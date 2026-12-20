@@ -54,13 +54,20 @@ Move the pointer away from the menu and the columns fold into narrow tabs. Move 
 
 Select the sliders icon beside **Stacked menu** to open **Rail settings**.
 
+Choose the opening and closing order independently. By default, the column next to the panel opens first and the outermost column closes first. Select **All at once** for either direction to move its columns together.
+
 | Setting | Default | What it controls |
 | --- | --- | --- |
+| Opening order | Away from panel | Which column opens first. |
+| Closing order | Toward panel | Which column folds first. |
+| Delay between rails | 100 ms | Time between consecutive column starts, from 0 to 500 ms. |
 | Opening animation | 260 ms | How long the rails take to open. Set to 0 for instant opening. |
 | Close delay | 320 ms | How long the rails wait after the pointer moves away. |
 | Closing animation | 260 ms | How long the rails take to fold, independently of opening. |
 | Opening distance | 48 px | How close the pointer must come to the panel’s left edge. |
 | Folded tab width | 6 px | How much of each tab remains visible, from 0 to 24 px. |
+
+With a 100 ms delay, three columns start moving at 0, 100, and 200 ms. To let each column finish before the next starts, set the delay to at least the animation duration.
 
 Set **Folded tab width** to **0 px** to hide the tabs completely. Move the pointer toward the panel or tap the panel to reopen them. **Keep rails open** disables automatic folding and preserves your settings. Select **Save** to remember your choices in this browser.
 

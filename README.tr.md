@@ -52,13 +52,20 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 **Katmanlı menü** başlığının yanındaki ayar simgesinden **Kulakçık ayarları** penceresini aç.
 
+Açılma ve kapanma sırasını ayrı ayrı seçebilirsin. Varsayılan olarak önce panele en yakın sütun açılır. Kapanış en dıştaki sütundan başlar. Tüm sütunların birlikte hareket etmesi için açılışta veya kapanışta **Aynı anda** seçeneğini kullan.
+
 | Ayar | Varsayılan | İşlevi |
 | --- | --- | --- |
+| Açılma sırası | Panelden dışa | İlk açılacak sütunu belirler. |
+| Kapanma sırası | Panele doğru | İlk kapanacak sütunu belirler. |
+| Basamaklar arası gecikme | 100 ms | Ardışık iki sütunun harekete başlama anları arasındaki süreyi 0–500 ms arasında ayarlar. |
 | Açılma animasyonu | 260 ms | İkonların açılma süresini belirler. Anında açılması için 0 seç. |
 | Kapanma gecikmesi | 320 ms | Fare uzaklaşınca kapanmadan önce beklenecek süredir. |
 | Kapanma animasyonu | 260 ms | Açılmadan bağımsız olarak kapanma süresini belirler. |
 | Açılma mesafesi | 48 px | Farenin panelin sol kenarına ne kadar yaklaşması gerektiğini belirler. |
 | Kapalı kulakçık genişliği | 6 px | Her kulakçığın görünür kalan kısmını 0–24 px arasında ayarlar. |
+
+100 ms gecikmeyle üç sütun sırasıyla 0, 100 ve 200. milisaniyede harekete başlar. Bir sütunun hareketi bitince diğerinin başlamasını istiyorsan gecikmeyi en az animasyon süresi kadar ayarla.
 
 Kulakçıkları tamamen gizlemek için **Kapalı kulakçık genişliği** ayarını **0 px** yap. İkonları geri açmak için imleci panele yaklaştır veya panele dokun. **Sürekli açık tut** otomatik kapanmayı durdurur ve seçtiğin değerleri korur. Tercihlerini bu tarayıcıda saklamak için **Kaydet** düğmesine bas.
 

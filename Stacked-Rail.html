@@ -75,15 +75,22 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 }
 .stack-level{
  --distance:calc(var(--depth) - var(--level) - 1);
- display:flex;flex:0 0 var(--slot);flex-direction:column;align-items:center;min-width:0;
+ display:flex;flex:none;width:var(--slot);flex-direction:column;align-items:center;min-width:0;
  min-height:0;gap:4px;padding:7px 0;
  margin-top:calc(max(46px + 2 * var(--step),min(177px,max(18dvh,100dvh - var(--bar-height) - 390px))) - var(--level) * var(--step));
  margin-bottom:max(0px,calc(var(--distance) * min(18px,2dvh)));
  background:#f0f4f9;color:#435b77;border-radius:16px 0 0 16px;
  box-shadow:inset 1px 0 0 #192b4809,inset 0 1px 0 #192b4809,inset 0 -1px 0 #192b4809;
  overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;
- transition:margin-bottom var(--collapse-duration) ease,flex-basis var(--rail-time) cubic-bezier(.22,.8,.26,1)
+ --start:0ms;
+ transition:margin-bottom var(--collapse-duration) ease,width var(--rail-time) cubic-bezier(.22,.8,.26,1) var(--start)
 }
+/* During a sequence, the sum of the individual widths keeps the panel stationary. */
+.sidebar-shell.rail-sequence,.rail-sequence .sidebar,.rail-sequence .stack-history{width:max-content}
+.rail-sequence .sidebar-panel{flex:none;width:var(--side-width)}
+.rail-sequence.is-collapsed .sidebar-panel{width:var(--collapsed-width)}
+.rail-sequence [data-order="out"] .stack-level{--start:calc(var(--distance) * var(--interval))}
+.rail-sequence [data-order="in"] .stack-level{--start:calc(var(--level) * var(--interval))}
 .stack-level::-webkit-scrollbar{display:none}
 .stack-level[data-distance="1"]{background:#e5edf6}
 .stack-level[data-distance="2"]{background:#dae5f1}
@@ -91,12 +98,12 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  display:grid;place-items:center;flex:none;position:relative;
  width:calc(var(--rail-size) - 10px);height:42px;padding:0;
  background:transparent;border:0;border-radius:11px;color:inherit;
- transition:background 140ms,color 140ms,opacity min(120ms,calc(var(--rail-time) * .6)) min(80ms,calc(var(--rail-time) * .4))
+ transition:background 140ms,color 140ms,opacity min(120ms,calc(var(--rail-time) * .6)) calc(var(--start) + min(80ms,var(--rail-time) * .4))
 }
 /* Shrink the actual hit area as well as the visible columns. */
 .sidebar-shell.rails-tucked{--slot:var(--tucked-width,6px)}
 .rails-tucked .stack-level{border-radius:6px 0 0 6px;cursor:pointer}
-.rails-tucked .stack-tab{opacity:0;pointer-events:none;transition:opacity min(120ms,var(--rail-time))}
+.rails-tucked .stack-tab{opacity:0;pointer-events:none;transition:opacity min(120ms,var(--rail-time)) var(--start)}
 .stack-tab svg{width:19px;height:19px}
 .stack-tab:hover{background:#ffffffb8;color:var(--navy)}
 .stack-tab:focus-visible{outline-offset:-2px}
@@ -248,7 +255,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 .is-collapsed #railOptions{display:none}
 @media(max-width:392px){.sidebar-shell:not(.is-collapsed) .brand-mark{display:none}}
 #railDialog{
- width:min(402px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;
+ width:min(538px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;
  padding:0;border:1px solid #e3e7f2;border-radius:20px;box-shadow:0 20px 70px #12234640;
  color:var(--navy);font:14px/1.45 system-ui,sans-serif
 }
@@ -263,6 +270,16 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 .rail-switch input:checked::before{transform:translateX(16px)}
 #railForm fieldset{margin:0;min-width:0;border:0;padding:0;display:grid;gap:12px}
 #railForm fieldset:disabled{opacity:.52}
+.rail-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rail-directions section{min-width:0;display:grid;gap:12px}
+.rail-directions select{display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #d5daeb;border-radius:9px;color:var(--navy);font:inherit;background:#f8f9fd}
+.rail-directions select:focus-visible{outline:2px solid #6046e9}
+.rail-setting:has(input:disabled){opacity:.55}
+#railAuto:disabled .rail-setting{opacity:1}
+@media(max-width:520px){
+ .rail-directions{grid-template-columns:1fr;gap:12px}
+ .rail-directions section{gap:7px}
+}
 .rail-setting output{font-variant-numeric:tabular-nums;color:#5139c6;background:#f3f1fe;padding:3px 8px;border-radius:7px;white-space:nowrap;font-size:13px}
 .rail-setting input{display:block;width:100%;margin:5px 0 0;height:22px;accent-color:#6046e9;cursor:pointer}
 .rail-setting small{display:block;color:#57667e;font-size:12px;margin-top:3px}
@@ -335,18 +352,45 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   <h2 id="railHeading">Kulakçık ayarları</h2>
   <label class="rail-switch"><span>Sürekli açık tut</span><input id="keepRails" type="checkbox" role="switch"></label>
   <fieldset id="railAuto">
+   <div class="rail-directions">
+    <section class="rail-setting">
+     <div>
+      <label for="railOpenOrder">Açılma sırası</label>
+      <select id="railOpenOrder">
+       <option value="together">Aynı anda</option>
+       <option value="out" selected>Panelden dışa</option>
+       <option value="in">Panele doğru</option>
+      </select>
+     </div>
+     <div>
+      <label for="railOpenDuration"><span>Açılma animasyonu</span><output for="railOpenDuration" aria-hidden="true"></output></label>
+      <input id="railOpenDuration" type="range" min="0" max="1000" step="20" value="260">
+     </div>
+    </section>
+    <section class="rail-setting">
+     <div>
+      <label for="railCloseOrder">Kapanma sırası</label>
+      <select id="railCloseOrder">
+       <option value="together">Aynı anda</option>
+       <option value="out">Panelden dışa</option>
+       <option value="in" selected>Panele doğru</option>
+      </select>
+     </div>
+     <div>
+      <label for="railDuration"><span>Kapanma animasyonu</span><output for="railDuration" aria-hidden="true"></output></label>
+      <input id="railDuration" type="range" min="0" max="1000" step="20" value="260">
+     </div>
+    </section>
+   </div>
    <div class="rail-setting">
-    <label for="railOpenDuration"><span>Açılma animasyonu</span><output for="railOpenDuration" aria-hidden="true"></output></label>
-    <input id="railOpenDuration" type="range" min="0" max="1000" step="20" value="260">
+    <label for="railInterval"><span>Basamaklar arası gecikme</span><output for="railInterval" aria-hidden="true"></output></label>
+    <input id="railInterval" type="range" min="0" max="500" step="10" value="100" aria-describedby="intervalHelp">
+    <small id="intervalHelp">Bir sonraki sütunun harekete başlamadan önce bekleyeceği süre.</small>
    </div>
    <div class="rail-setting">
     <label for="railDelay"><span>Kapanma gecikmesi</span><output for="railDelay" aria-hidden="true"></output></label>
     <input id="railDelay" type="range" min="0" max="3000" step="20" value="320" aria-describedby="railDelayHelp">
     <small id="railDelayHelp">Fare uzaklaşınca kapanmadan önce beklenecek süre.</small>
-   </div>
-   <div class="rail-setting">
-    <label for="railDuration"><span>Kapanma animasyonu</span><output for="railDuration" aria-hidden="true"></output></label>
-    <input id="railDuration" type="range" min="0" max="1000" step="20" value="260">
    </div>
    <div class="rail-setting">
     <label for="railDistance"><span>Açılma mesafesi</span><output for="railDistance" aria-hidden="true"></output></label>
@@ -373,6 +417,13 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 const translations={
  "Kulakçık ayarları":["Rail settings","Leisteneinstellungen"],
  "Sürekli açık tut":["Keep rails open","Leisten offen halten"],
+ "Açılma sırası":["Opening order","Öffnungsreihenfolge"],
+ "Kapanma sırası":["Closing order","Schließreihenfolge"],
+ "Aynı anda":["All at once","Gleichzeitig"],
+ "Panelden dışa":["Away from panel","Vom Menü weg"],
+ "Panele doğru":["Toward panel","Zum Menü hin"],
+ "Basamaklar arası gecikme":["Delay between rails","Verzögerung je Leiste"],
+ "Bir sonraki sütunun harekete başlamadan önce bekleyeceği süre.":["Time between the start of one column’s animation and the next.","Zeit zwischen dem Start einer Leiste und dem der nächsten."],
  "Açılma animasyonu":["Opening animation","Öffnungsanimation"],
  "Kapalı kulakçık genişliği":["Folded tab width","Eingeklappte Breite"],
  "Her kulakçık için geçerlidir. Tamamen gizlemek için 0 px seç.":["Width per tab. Set to 0 px to hide the tabs completely.","Breite pro Leiste. Bei 0 px sind die Leisten vollständig ausgeblendet."],
@@ -490,7 +541,7 @@ function t(key,...args){
  return line.replace(/\{(\d+)\}/g,(_,i)=>args[i]);
 }
 const staticCopy=[];
-for(const element of document.body.querySelectorAll('*:not(script,svg,option)')){
+for(const element of document.body.querySelectorAll('*:not(script,svg,option),#railAuto option')){
  for(const node of element.childNodes){
   if(node.nodeType!==Node.TEXT_NODE)continue;
   const key=node.data.trim();
@@ -753,6 +804,7 @@ function syncStack(){
  hideTip();
  const depth=navPath.length;
  if(!depth)revealRails();
+ stopRailSequence();
  railShell.style.removeProperty('--rail-time');
  $('sidebarShell').style.setProperty('--depth',depth);
  $('sidebar').classList.toggle('has-path',depth>0);
@@ -870,6 +922,7 @@ function renderMenu(dir='',restoreScroll=0){
 }
 function applyCollapsePresentation(){
  const shell=$('sidebarShell'),compact=iconMode();
+ stopRailSequence();
  shell.style.removeProperty('--rail-time');
  clearTransition();hideTip();
  if(modeTimer)clearTimeout(modeTimer);
@@ -899,10 +952,15 @@ $('collapseToggle').addEventListener('pointerenter',cancelHoverTimer);
 const railShell=$('sidebarShell'),railPanel=railShell.querySelector('.sidebar-panel');
 const railDialog=$('railDialog'),railForm=$('railForm'),railKey='menu-samples.stacked-rail.v1';
 const railInputs=Array.from(railForm.querySelectorAll('input[type="range"]'));
+const railOrders=[$('railOpenOrder'),$('railCloseOrder')];
 function readRailOptions(){
  let stored;
  try{stored=JSON.parse(localStorage.getItem(railKey))}catch{}
  const options={keepOpen:stored?.keepOpen===true};
+ for(const select of railOrders){
+  const value=stored?.[select.id];
+  options[select.id]=['together','out','in'].includes(value)?value:select.value;
+ }
  for(const input of railInputs){
   const value=stored?.[input.id];
   options[input.id]=Number.isInteger(value)&&value>=+input.min&&value<=+input.max&&value%input.step===0
@@ -913,6 +971,7 @@ function readRailOptions(){
 let railOptions=readRailOptions();
 function showRailValues(){
  $('railAuto').disabled=$('keepRails').checked;
+ $('railInterval').disabled=railOrders.every(select=>select.value==='together');
  for(const input of railInputs){
   const pixels=input.id==='railDistance'||input.id==='railWidth';
   const text=input.id==='railWidth'&&!input.valueAsNumber?t('Gizli'):input.value+(pixels?' px':' ms');
@@ -923,7 +982,7 @@ function showRailValues(){
 $('railOptions').onclick=()=>{
  revealRails();hideTip();
  $('keepRails').checked=railOptions.keepOpen;
- for(const input of railInputs)input.value=railOptions[input.id];
+ for(const input of [...railInputs,...railOrders])input.value=railOptions[input.id];
  showRailValues();
  railDialog.showModal();
 };
@@ -933,24 +992,47 @@ $('cancelRails').onclick=()=>railDialog.close();
 railForm.onsubmit=event=>{
  event.preventDefault();
  railOptions.keepOpen=$('keepRails').checked;
+ for(const select of railOrders)railOptions[select.id]=select.value;
  for(const input of railInputs)railOptions[input.id]=input.valueAsNumber;
  try{localStorage.setItem(railKey,JSON.stringify(railOptions))}catch{}
  railDialog.close();
 };
-let tuckTimer;
+let tuckTimer,sequenceId=0;
+function stopRailSequence(){
+ sequenceId++;
+ railShell.classList.remove('rail-sequence');
+}
+function animateRails(tucked){
+ const order=tucked?railOptions.railCloseOrder:railOptions.railOpenOrder;
+ const duration=tucked?railOptions.railDuration:railOptions.railOpenDuration;
+ // Keep sizing to the columns until both directions finish, even if a
+ // staggered transition is interrupted by an all-at-once reversal.
+ const stagger=navPath.length>1&&railOptions.railInterval>0&&!reducedMotion()
+  &&(order!=='together'||railShell.classList.contains('rail-sequence'));
+ const id=++sequenceId;
+ railShell.style.setProperty('--rail-time',duration+'ms');
+ railShell.style.setProperty('--tucked-width',railOptions.railWidth+'px');
+ stack.style.setProperty('--interval',railOptions.railInterval+'ms');
+ stack.dataset.order=order;
+ railShell.classList.toggle('rail-sequence',stagger);
+ railShell.classList.toggle('rails-tucked',tucked);
+ if(!stagger)return;
+ // Ignore the old completion when the pointer reverses direction mid-animation.
+ const widths=stack.getAnimations({subtree:true}).filter(a=>a.transitionProperty==='width');
+ Promise.allSettled(widths.map(a=>a.finished)).then(()=>{
+  if(sequenceId===id)stopRailSequence();
+ });
+}
 function revealRails(){
  clearTimeout(tuckTimer);tuckTimer=null;
  if(!railShell.classList.contains('rails-tucked'))return;
- railShell.style.setProperty('--rail-time',railOptions.railOpenDuration+'ms');
- railShell.classList.remove('rails-tucked');
+ animateRails(false);
 }
 function tuckRails(){
  tuckTimer=null;
  if(railOptions.keepOpen||railDialog.open||!navPath.length||stack.querySelector(':focus-visible'))return;
  hideTip();
- railShell.style.setProperty('--rail-time',railOptions.railDuration+'ms');
- railShell.style.setProperty('--tucked-width',railOptions.railWidth+'px');
- railShell.classList.add('rails-tucked');
+ animateRails(true);
 }
 function scheduleTuck(){
  if(railOptions.keepOpen||railDialog.open||!navPath.length||tuckTimer||railShell.classList.contains('rails-tucked'))return;
