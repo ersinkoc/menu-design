@@ -15,6 +15,16 @@ Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyan
 | [<img src="assets/orbit.jpg" width="430" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="223" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
 | Taşınabilir kısayol menüsü | Çok seviyeli yan menü |
 
+## Ortak menü kullanma
+
+Demolar **Ayrı menüler** modunda açılır. Birlikte kullanmak için üst çubukta dil seçicinin yanındaki zincir simgesine tıkla. **Ortak menü** seçeneğini işaretle, başlangıç ağacını seç ve **Uygula** düğmesine bas. Açık olan demo her zaman listelenir. Diğer demoda kayıtlı bir menü varsa onu da seçebilirsin. Henüz kaydetmediğin bir örnekle başlamak için paylaşımı o demodan aç.
+
+İki demo artık aynı kategorileri, bağlantıları, sıralamayı ve profil eşleşmelerini kullanır. Ortak profillerde her demonun animasyon ayarları ayrı tutulur. Bir demoda kaydettiğin değişiklikler açık sekmeler dahil diğerine de yansır. Diğer sekmede kaydedilmemiş değişiklik varsa taslak korunur ve yeni sürümü yükleme seçeneği görünür. Taslağını saklamak istiyorsan yeni sürümü yüklemeden önce dışarı aktar.
+
+**Ayrı menüler** moduna dönünce iki demo kendi bağımsız ağacını geri yükler. Ortak ağaç ayrıca saklanır. Paylaşımı tekrar açarken **Önceki ortak menü** seçeneğiyle kaldığın yerden devam edebilirsin. Farklı bir başlangıç ağacı seçersen önceki ortak menünün yerini alır.
+
+Paylaşım aynı tarayıcı profilinde ve aynı site adresinde çalışır. Cihazlar arasında eşitleme yapmaz. İki demoyu da canlı siteden veya aynı yerel sunucu adresinden açabilirsin. Yerel HTML dosyalarıyla canlı site farklı kayıt alanları kullanır.
+
 ## İki demo arasında menü taşıma
 
 Orbit FAB ve Stacked Rail, **Menü yedeği** ekranında hem tam hem seçili aktarım için ortak JSON biçimi kullanır. İki demo da diğerinin ve kendisinin eski menü yedeklerini okuyabilir.

@@ -8,9 +8,10 @@ import {randomUUID} from 'node:crypto';
 function demo(file, iconTable) {
   const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replaceAll('\r\n','\n');
   const code = html.match(/const MenuExchange=[\s\S]*?\/\/ End shared Menu Design JSON v1\./)[0];
+  const sync = html.match(/function connectMenus\([\s\S]*?\/\/ End shared menu mode\./)[0];
   const icons = html.split('const ' + iconTable + '={')[1].split('\n};')[0];
   return {
-    code,
+    code, sync,
     icons: runInNewContext('({' + icons + '})'),
     codec: runInNewContext(code + '\nMenuExchange', {URL, crypto:{randomUUID}})
   };
@@ -22,6 +23,7 @@ const read = (demo, value) => json(demo.codec.read(json(value), demo.icons));
 
 test('both standalone files implement the same contract and icon keys', () => {
   assert.equal(orbit.code, rail.code);
+  assert.equal(orbit.sync, rail.sync);
   assert.deepEqual(Object.keys(orbit.icons).sort(), Object.keys(rail.icons).sort());
 });
 
@@ -85,4 +87,64 @@ test('reject invalid links, settings, duplicate IDs and missing profiles in both
     change(invalid);
     for (const demo of [orbit,rail]) assert.throws(()=>read(demo,invalid));
   }
+});
+
+test('shared changes propagate, guard a draft, and leave the separate menus intact', () => {
+  const store = new Map();
+  const localStorage = {
+    getItem:key=>store.get(key)??null,
+    setItem:(key,value)=>store.set(key,value)
+  };
+  function tab(app,demo,original) {
+    const controls = new Map();
+    const $ = id => {
+      if (!controls.has(id)) controls.set(id,{
+        dataset:{}, hidden:true, setAttribute(){}, scrollIntoView(){},
+        replaceChildren(){this.value=''}, add(option){this.value ||= option.value},
+        showModal(){this.open=true}, close(){this.open=false}
+      });
+      return controls.get(id);
+    };
+    const editor = {open:false,addEventListener(){}};
+    const events = {addEventListener(){},querySelectorAll:()=>[editor]};
+    const make = runInNewContext(demo.sync+'\nconnectMenus',{
+      $,t:key=>key,MenuExchange:demo.codec,localStorage,structuredClone,
+      window:events,document:events,location:{protocol:'https:'},
+      Option:class {constructor(label,value){this.value=value}}
+    });
+    const state = {current:original,draft:null};
+    const sync=make(app,demo.icons,editor,()=>state.current,
+      doc=>{state.current=doc},()=>state.draft);
+    const toggle=enabled=>{
+      $('sharingButton').onclick();
+      $(enabled?'modeShared':'modeSeparate').onclick();
+      $('sharingForm').onsubmit({preventDefault(){}});
+    };
+    return {state,editor,sync,toggle,$};
+  }
+  const a=read(orbit,legacyOrbit), b=read(rail,legacyRail);
+  const first=tab('orbit',orbit,a), second=tab('rail',rail,b);
+  first.toggle(true);
+  second.sync.checkRemote();
+  assert.deepEqual(json(second.state.current),a);
+  second.editor.open=true;
+  second.sync.markEditor();
+  second.state.draft={unsaved:true};
+  const updated=json(a);
+  updated.menu.tree[0].name='Updated';
+  first.sync.commit(updated);
+  second.sync.checkRemote();
+  assert.equal(second.$('sharingWarning').hidden,false);
+  assert.throws(()=>second.sync.commit(b));
+  second.editor.open=false;
+  second.sync.checkRemote();
+  assert.deepEqual(json(second.state.current),updated);
+  second.toggle(false);
+  first.sync.checkRemote();
+  assert.deepEqual(json(first.state.current),a);
+  assert.deepEqual(json(second.state.current),b);
+  second.toggle(true);
+  first.sync.checkRemote();
+  assert.deepEqual(json(first.state.current),updated);
+  assert.deepEqual([...store.keys()],['menu-samples.shared.v1']);
 });

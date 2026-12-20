@@ -17,6 +17,16 @@ Click the small arrow below the bar to hide it. Hover over the tab at the top of
 | [<img src="assets/orbit.jpg" width="430" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="223" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
 | Floating shortcut menu | Multilevel sidebar |
 
+## Use a shared menu
+
+The demos start with **Separate menus**. To keep them in sync, open the chain icon beside the language picker, choose **Shared menu**, pick the starting menu, and select **Apply**. The current demo is always available. The other demo appears if it has a saved menu. To start from an untouched example, turn on sharing from that demo.
+
+Both demos now use the same categories, links, order, and profile assignments. Each keeps its own animation settings within the shared profiles. Save a change in either demo to update the other, including tabs that are already open. If another tab has unsaved edits, it keeps its draft and offers to load the latest version. Export the draft first if you want to keep it.
+
+Switch back to **Separate menus** to restore each demo’s independent tree. The shared tree is kept separately. Pick **Previous shared menu** next time to resume it. Choosing a different starting menu replaces the previous shared tree.
+
+Sharing uses browser storage on the same site and browser profile. It does not sync across devices. Use the hosted demos or the same local server address for both files. Local files and the hosted site use different storage.
+
 ## Transfer a menu between demos
 
 Orbit FAB and Stacked Rail share one JSON format for full and selective **Menu backup** exports. Each demo can also import older menu backups from either demo.
