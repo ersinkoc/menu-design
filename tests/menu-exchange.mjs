@@ -28,6 +28,51 @@ const {indexDockTree,moveDockItem,writeDockMenu}=runInNewContext(
   operations+'\n({indexDockTree,moveDockItem,writeDockMenu})',
   {MenuExchange:dock.codec,paths:dock.icons}
 );
+const motionModel=dockHtml.match(/const phases=\{open:[\s\S]*?\/\/ End Stack Dock motion model\./)[0];
+const {motionLibrary,motionSet,resolveMotion,detachProfile}=runInNewContext(
+  motionModel+'\n({motionLibrary,motionSet,resolveMotion,detachProfile})'
+);
+
+test('Stack Dock maps legacy settings to independent transitions and preserves them on reload',()=>{
+  const lib=motionLibrary(null,{motion:'fan',speed:1.6,sparkles:false});
+  const settings=resolveMotion(lib,'private',[]);
+  for(const name of ['open','close','enter','back']){
+    assert.deepEqual(json(settings[name]),{style:'fan',speed:1.6});
+  }
+  settings.close.speed=0.5;
+  settings.enter.style='off';
+  assert.equal(settings.open.speed,1.6);
+  assert.equal(settings.back.style,'fan');
+  assert.equal(settings.sparkles,false);
+  assert.equal(resolveMotion(lib,'shared',[]).close.speed,1.6);
+  assert.deepEqual(json(motionLibrary(json(lib),{})),json(lib));
+});
+
+test('Stack Dock profiles follow category IDs, inherit by path and detach with independent copies',()=>{
+  const lib=motionLibrary(null,{});
+  const profile={id:'p',name:'Mint',settings:motionSet({back:{style:'slide',speed:2}})};
+  lib.profiles.push(profile);
+  lib.private.root={profile:'p'};
+  lib.private.art={profile:'p'};
+  lib.private.code={profile:'p'};
+  const resolve=ids=>resolveMotion(lib,'private',ids);
+  assert.equal(resolve([]).back.speed,2);
+  assert.equal(resolve(['unassigned']).back.speed,2);
+  assert.equal(resolveMotion(motionLibrary(json(lib),{}),'private',[]).back.style,'slide');
+  assert.equal(resolve(['art','resources']).back.style,'slide');
+  assert.equal(resolveMotion(lib,'shared',['art']).back.speed,1);
+  lib.shared.art={profile:'p'};
+  lib.private.resources={settings:motionSet(resolve(['art','resources']))};
+  profile.settings.back.speed=1.5;
+  assert.equal(resolve(['code']).back.speed,1.5);
+  assert.equal(resolve(['newParent','art']).back.speed,1.5);
+  assert.equal(resolve(['art','resources']).back.speed,2);
+  detachProfile(lib,profile);
+  assert.equal(lib.profiles.length,0);
+  resolve(['art']).back.speed=1;
+  assert.equal(resolve(['code']).back.speed,1.5);
+  assert.equal(resolveMotion(lib,'shared',['art']).back.speed,1.5);
+});
 
 test('all standalone demos use the same portable menu contract and icons', () => {
   assert.ok(orbit.sync);

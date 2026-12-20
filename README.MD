@@ -67,7 +67,17 @@ Use the chain icon to select **My cards** for independent edits or **Shared menu
 
 ### Animate Stack Dock
 
-Open the lightning bolt in the side strip. Preview **Spring**, **Fan** or **Slide**, set the speed from 0.5× to 2× and toggle light particles. Choose **Off** to disable movement. Stack Dock remembers these settings separately from the other menus and respects your device’s reduced motion preference.
+Open the lightning bolt in the side strip. Select the main menu or a **Category**. Each transition has its own effect, speed from 0.5× to 2× and preview button. Choose **Spring**, **Fan**, **Slide**, **Flip**, **Fade** or **Off**. Your previous speed and effect become the starting values for all four transitions.
+
+- **Opening** and **Closing** apply to the card you expand or minimize.
+- **Enter category** plays the destination category’s effect. **Go back** uses the category you leave.
+- **Inherit from parent** follows the nearest configured ancestor. Editing an inherited setting makes a custom copy for this category.
+
+Choose **Save as profile**, give it a name and select **Create and link**. Use **Linked categories** to assign several at once, or choose a saved profile in another category’s **Profile** list. Select **Save** to commit all changes. **Cancel** discards the draft.
+
+Editing a linked profile updates all its categories, including those in the other Stack Dock tree. Choose **Custom settings** before editing to change one category independently. Unlinking or deleting a profile leaves each category with a copy of its last settings.
+
+Stack Dock stores motion profiles in this browser. **My cards** and **Shared menu** have separate category assignments and use the same Stack Dock profile library. These settings do not change Orbit FAB or Stacked Rail profiles and are outside the shared JSON backup. Stack Dock respects your device’s reduced motion preference.
 
 ## Orbit FAB
 

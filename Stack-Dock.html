@@ -297,15 +297,74 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 /* Motion controls and feedback */
 #motionButton{color:#8bf8d3}
 #motionButton svg{fill:#63dfbe22}
-#motionBox{width:374px}
+#motionBox{width:600px;--accent:#087965}
 #motionBox h2{display:flex;gap:8px;align-items:center}
-#motionBox h2 svg{color:#117864}
-#motionBox footer{margin-top:16px}
-#motionBox label{display:flex;align-items:center;gap:8px;margin-top:13px;font-weight:600}
-#motionBox input{accent-color:#087965;cursor:pointer}
-#motionBox input[type=range]{width:100%;margin:12px 0 2px}
-#motionRate{margin-left:auto;font-variant-numeric:tabular-nums;color:#07745a}
-#motionDemo{position:relative;background:radial-gradient(#29463720 1px,transparent 1.1px) center/16px 16px,#eff4ec;display:grid;place-items:center;overflow:hidden;height:168px;border-radius:15px;margin:14px 0}
+#motionBox h2 svg{color:var(--accent)}
+#motionSource{color:var(--accent);border-radius:20px;background:#def6eb;padding:4px 11px;font-weight:650}
+#motionBox :is(button,input,select),#profileBox input{accent-color:#087965}
+#motionBox select,#profileName{width:100%;min-width:0;height:37px;padding:0 8px;border:1px solid #c9d9d5;border-radius:10px;background:white;color:var(--ink);font:500 13px system-ui}
+#motionBox select{cursor:pointer}
+.scope-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 9px}
+.scope-pair label,#profileNameRow{display:grid;gap:4px;font-size:12px;font-weight:650}
+#profileTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#profileTools button{font-size:12px;padding:8px 10px;gap:5px}
+#profileTools svg{width:15px;height:15px}
+#profileTools #createMotion{color:#075e50;background:#daf7ee}
+#profileTools #linkMotion{color:#334f98;background:#e8efff}
+#profileTools #deleteMotion{color:#a5382a;background:#fff0ed}
+#motionDemo{position:relative;background:radial-gradient(#29463720 1px,transparent 1.1px) center/16px 16px,linear-gradient(120deg,#e1f4eb,#fbf2df);display:flex;align-items:center;justify-content:center;gap:28px;overflow:hidden;height:126px;border-radius:15px;margin:12px 0}
+#demoPile{display:grid;justify-items:center;filter:drop-shadow(0 10px 11px #2834301c);scale:.8}
+#sampleText{display:grid;gap:3px;min-width:135px}
+#sampleText strong{font-size:15px}
+#motionBox #play{position:absolute;right:9px;bottom:9px;padding:8px;border-radius:50%;background:#fff;box-shadow:0 3px 6px #14352f18}
+#motionBox #play svg{width:16px;height:16px}
+#phaseRows{display:grid;gap:4px}
+.phase{display:grid;grid-template-columns:1.12fr .86fr 1fr 44px 30px;gap:8px;align-items:center;padding:7px 8px;border-radius:12px;font-size:13px;font-weight:600}
+.phase.active{background:#e8f7f0}
+.phase.active .phase-name{color:#05735e}
+.phase input{width:100%;min-width:0;margin:0;cursor:pointer}
+.phase output{font-variant-numeric:tabular-nums;text-align:center;font-size:12px;color:#405d67}
+.phase button{width:30px;height:30px;border-radius:50%;padding:0;background:#f2f5f4;color:#395758}
+.phase button svg{width:15px;height:15px}
+.phase.active button{color:white;background:#087965}
+#motionBox .light,#profileTargets label{display:flex;gap:7px;align-items:center;font-size:13px;cursor:pointer}
+#motionBox .light{margin:9px 0 0;font-weight:600}
+#motionBox footer{background:white;padding:10px 0 0;margin-top:8px;border-top:1px solid #e6eeea}
+#motionHint,#motionWarning,#motionError,#profileError{margin-top:8px;padding:8px;background:#fff1cf;border-radius:10px}
+#motionWarning button{margin-top:6px;font-size:12px}
+#profileBox{width:410px}
+#profileForm{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#profileForm h2{overflow-wrap:anywhere}
+#profileTargets{overflow:auto;max-height:42dvh}
+#profileTargets label{padding:9px 6px;border-radius:9px;overflow-wrap:anywhere}
+#profileTargets label:has(input:checked){background:#e3f7ef;color:#006a54}
+#profileTargets input{flex-shrink:0}
+@media(max-width:565px){
+ .scope-pair{grid-template-columns:1fr}
+ .scope-pair label{grid-template-columns:72px minmax(0,1fr);align-items:center}
+ .phase{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px 30px;gap:3px 8px;padding:7px}
+ .phase .phase-name{grid-column:span 2;font-size:12px}
+ .phase select{grid-column:1;grid-row:2}
+ .phase input{grid-column:2;grid-row:2}
+ .phase output{grid-column:3;grid-row:2}
+ .phase button{grid-column:4;grid-row:2}
+ #motionDemo{gap:0;height:94px;justify-content:flex-start}
+ #demoPile{scale:.6;margin-inline:-20px}
+ #sampleText{min-width:0;padding-right:24px}
+ #sampleText strong{font-size:12px}
+ #motionBox #play{bottom:4px;right:4px}
+ #motionBox footer{position:sticky;bottom:-14px;padding-block:9px}
+ #profileTools button{font-size:11px;padding:8px 6px}
+ #profileTools #linkMotion span{display:none}
+ #profileTools #linkMotion{margin-left:auto}
+}
+@media(max-height:700px) and (min-width:566px){
+ #motionDemo{height:92px;margin-block:6px}
+ #demoPile{scale:.64}
+ .phase{padding-block:3px}
+ .scope-pair{margin-block:6px}
+}
+
 #demoPile{display:grid;justify-items:center;filter:drop-shadow(0 10px 11px #2834301c)}
 #demoPile div{height:42px;width:144px;border-radius:12px;background:#73ddc1;margin-bottom:-20px}
 #demoPile div+div{background:#ffae84;width:158px}
@@ -314,12 +373,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 #demoPile svg{color:#18846c}
 #demoPile svg:nth-of-type(2){color:#e78657}
 #demoPile i:last-child{width:70%}
-#motionStyles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-#motionStyles [aria-pressed=true]{background:var(--ink);color:var(--mint)}
-#motionStyles button{font-size:13px}
-#motionBox #play{position:absolute;right:9px;bottom:9px;padding:7px;border-radius:50%;background:#fff;box-shadow:0 3px 6px #14352f18}
-#motionBox #play svg{width:16px;height:16px}
-#motionBox #motionHint{margin-top:10px}
+
 #dock .sheet,.dock-item .glyph,.spine button,.dock-item>svg,.card-btn,.edit-row{transition:translate .2s,scale .25s,rotate .3s,background-color .2s,box-shadow .25s}
 .dock-item:hover .glyph{rotate:-9deg;scale:1.11;box-shadow:0 4px 11px var(--tone)}
 .dock-item:hover>svg{translate:2px 0}
@@ -471,27 +525,72 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
  <footer><button id="confirmCancel">İptal</button><button id="confirmApply" class="primary"></button></footer>
 </dialog>
 <dialog class="editor" id="motionBox" aria-labelledby="motionTitle">
- <h2 id="motionTitle">Animasyonlar</h2>
+ <header><h2 id="motionTitle">Animasyonlar</h2><small id="motionSource"></small></header>
+ <div class="scope-pair">
+  <label><span>Kategori</span><select id="motionScope"></select></label>
+  <label><span>Profil</span><select id="motionProfile"></select></label>
+ </div>
+ <div id="profileTools">
+  <button id="createMotion"><span>Profil olarak kaydet</span></button>
+  <button id="linkMotion" title="Bağlı kategoriler" aria-label="Bağlı kategoriler"><span>Bağlı kategoriler</span></button>
+  <button id="nameMotion" aria-label="Yeniden adlandır" title="Yeniden adlandır"></button>
+  <button id="deleteMotion" aria-label="Sil" title="Sil"></button>
+ </div>
+ <p id="motionNote"></p>
  <div id="motionDemo">
   <div id="demoPile" aria-hidden="true"><div></div><div></div><div id="demoFront"></div></div>
+  <div id="sampleText"><strong id="samplePhase"></strong><small id="sampleStyle"></small></div>
   <button id="play" aria-label="Tekrar oynat" title="Tekrar oynat"></button>
  </div>
- <div id="motionStyles">
-  <button data-style="spring">Yaylanma</button>
-  <button data-style="fan">Yelpaze</button>
-  <button data-style="slide">Kaydırma</button>
-  <button data-style="off">Kapalı</button>
- </div>
- <label for="motionSpeed"><span>Animasyon hızı</span><output id="motionRate"></output></label>
- <input id="motionSpeed" type="range" min="0.5" max="2" step="0.1">
- <label><input id="sparkles" type="checkbox"><span>Işık parçacıkları</span></label>
+ <div id="phaseRows"></div>
+ <label class="light"><input id="sparkles" type="checkbox"><span>Işık parçacıkları</span></label>
  <p id="motionHint" hidden>Hareketi azalt tercihin açık.</p>
- <footer><button class="primary" id="motionDone">Kapat</button></footer>
+ <div id="motionWarning" hidden role="alert">
+  <p>Menü veya profiller başka bir sekmede değişti. Son sürümü yükle.</p>
+  <button id="reloadMotion">Son sürümü yükle</button>
+ </div>
+ <p id="motionError" hidden role="alert"></p>
+ <footer><button id="motionCancel">İptal</button><button class="primary" id="motionDone">Kaydet</button></footer>
+</dialog>
+<dialog class="editor" id="profileBox" aria-labelledby="profileTitle">
+ <form id="profileForm">
+  <h2 id="profileTitle"></h2>
+  <label id="profileNameRow"><span>Profil adı</span><input id="profileName" maxlength="60" autocomplete="off" required></label>
+  <div id="profileTargets" hidden></div>
+  <p id="targetHelp" hidden>Seçimi kaldırdığında kategori mevcut ayarlarının bir kopyasını korur.</p>
+  <p id="profileError" hidden role="alert"></p>
+  <footer><button type="button" id="cancelProfile">İptal</button><button class="primary" id="applyProfile" type="submit"></button></footer>
+ </form>
 </dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Açılış":["Opening","Öffnen"],
+ "Kapanış":["Closing","Schließen"],
+ "Alt kategoriye giriş":["Enter category","Kategorie öffnen"],
+ "Geri dönüş":["Go back","Zurück"],
+ "Döndürme":["Flip","Drehen"],
+ "Solma":["Fade","Überblenden"],
+ "Profil":["Profile","Profil"],
+ "Profil olarak kaydet":["Save as profile","Als Profil speichern"],
+ "Profil adı":["Profile name","Profilname"],
+ "Özel ayarlar":["Custom settings","Eigene Einstellungen"],
+ "Üst kategoriden devral":["Inherit from parent","Vom übergeordneten Menü übernehmen"],
+ "Bağlı kategoriler":["Linked categories","Verknüpfte Kategorien"],
+ "Oluştur ve bağla":["Create and link","Erstellen und verknüpfen"],
+ "Yeniden adlandır":["Rename","Umbenennen"],
+ "Bu adla bir profil zaten var.":["A profile with this name already exists.","Dieser Profilname ist bereits vergeben."],
+ "Bu kategorinin ayarları girişte ve buradan geri dönerken kullanılır.":["These settings apply when entering and leaving this category.","Diese Einstellungen gelten beim Öffnen und Verlassen dieser Kategorie."],
+ "Değişiklikler bu profile bağlı tüm kategorilere uygulanır.":["Changes apply to all categories linked to this profile.","Änderungen gelten für alle mit diesem Profil verknüpften Kategorien."],
+ "Seçimi kaldırdığında kategori mevcut ayarlarının bir kopyasını korur.":["Unchecking a category keeps an independent copy of its settings.","Entfernst du das Häkchen, behält die Kategorie eine eigene Kopie der Einstellungen."],
+ "“{0}” profili silinsin mi? Bağlı kategoriler mevcut ayarlarını korur.":["Delete “{0}”? Linked categories will keep their settings.","„{0}“ löschen? Verknüpfte Kategorien behalten ihre Einstellungen."],
+ "Animasyonlar kaydedildi":["Animations saved","Animationen gespeichert"],
+ "Menü veya profiller başka bir sekmede değişti. Son sürümü yükle.":["The menu or profiles changed in another tab. Load the latest version.","Menü oder Profile wurden in einem anderen Tab geändert. Lade die aktuelle Version."],
+ "Efekt":["Effect","Effekt"],
+ "Önizle":["Preview","Vorschau"],
+ "Devralınan ayarları değiştirirsen bu kategoriye özel bir kopya oluşturulur.":["Editing inherited settings creates a custom copy for this category.","Beim Ändern geerbter Einstellungen erhält diese Kategorie eine eigene Kopie."],
+ "Profil oluştur":["Create profile","Profil erstellen"],
  "Animasyonlar":["Animations","Animationen"],
  "Animasyon hızı":["Animation speed","Animationstempo"],
  "Tekrar oynat":["Replay","Wiederholen"],
@@ -1226,8 +1325,8 @@ function move(side){
  animate($('toggle'),[{transform:'scale(.82)'},{transform:'scale(1.16)'},{transform:'none'}],440);
  animate(right?$('rightEdge'):$('leftEdge'),[{opacity:1,transform:'scaleY(.5)'},{opacity:0,transform:'scaleY(1)'}],540);
 }
-function layout(){
- const resizing=document.body.classList.contains('closed')!==closed;
+function layout(instant=false){
+ const resizing=document.body.classList.contains('closed')!==closed||instant;
  if(resizing)dock.classList.add('resizing');
  document.body.classList.toggle('right',right);
  document.body.classList.toggle('closed',closed);
@@ -1259,11 +1358,14 @@ function drawPins(){
 }
 function navigate(next){
  stopClosing();
- const back=path.length>next.length;
+ const back=(path.length>next.length&&next.every((node,i)=>path[i]===node))||(!find.hidden&&next===path);
+ const phase=closed?'open':back?'back':'enter';
+ const leaving=currentMotion();
  path=next;closed=false;find.hidden=true;find.value='';
- render(back?-1:1);remember();
+ render(phase,phase==='back'?leaving:currentMotion());remember();
 }
-function render(direction=0){
+function render(phase,settings=currentMotion()){
+ syncMotion();
  const searching=!find.hidden;
  const current=path.at(-1)||rootNode;
  $('cardTitle').textContent=searching?t('Ara'):text(current);
@@ -1305,8 +1407,11 @@ function render(direction=0){
   $('items').append(el);
  });
  if(!visible.length){const p=document.createElement('p');p.style.textAlign='center';p.textContent=t(searching?'Sonuç yok':'Kart boş');$('items').append(p)}
- $('items').scrollTop=0;drawPins();layout();
- if(direction)playDeck(direction<0);
+ $('items').scrollTop=0;drawPins();
+ if(phase)dock.style.setProperty('--tempo',1/settings[phase].speed);
+ else dock.style.removeProperty('--tempo');
+ layout(phase&&settings[phase].style==='off');
+ if(phase)playDeck(phase,settings);
 }
 // Stack Dock tree operations. Keep IDs and profile assignments intact when moving a branch.
 function indexDockTree(tree){
@@ -1383,6 +1488,7 @@ function source(onlyIfChanged=false){
  $('editMenu').disabled=!useShared&&!privateDoc;
  if(!useShared&&!privateDoc)notice(t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.'));
  if(editor.open&&draft&&(draft.shared!==useShared||draft.original!==(draft.shared?storage:own)))showStale();
+ if(motionBox.open)staleMotion();
  render();
 }
 function refreshLanguage(){source()}
@@ -1426,7 +1532,7 @@ $('pin').onclick=()=>{
  }
  notice(t(remove?'Kart kaldırıldı':'Kart sabitlendi'));
 };
-$('searchDock').onclick=$('cardFoot').onclick=()=>{stopClosing();closed=false;find.hidden=false;find.value='';render(1);find.focus();remember()};
+$('searchDock').onclick=$('cardFoot').onclick=()=>{stopClosing();closed=false;find.hidden=false;find.value='';render('open');find.focus();remember()};
 find.oninput=()=>render();
 find.onkeydown=e=>{if(e.key==='Enter')$('items').querySelector('.dock-item')?.click()};
 document.addEventListener('keydown',e=>{
@@ -1478,7 +1584,7 @@ $('grip').onkeydown=e=>{
 };
 window.addEventListener('blur',()=>finish(false));
 window.addEventListener('resize',()=>{finish(false);layout()});
-new ResizeObserver(layout).observe(stage);
+new ResizeObserver(()=>layout()).observe(stage);
 for(const [id,k] of Object.entries({toggle:'layers',homeDock:'home',searchDock:'search',flip:'right',back:'left',pin:'pin',minimize:'close'}))paintControl(id,k);
 for(const id of ['dockLeft','dockRight'])$(id).insertAdjacentHTML('afterbegin',icon('left'));
 $('cardFoot').insertAdjacentHTML('afterbegin',icon('search'));
@@ -1713,43 +1819,113 @@ window.addEventListener('blur',()=>endSort(false));
 editor.oncancel=e=>{if(sort){e.preventDefault();endSort(false)}};
 for(const [id,k] of Object.entries({editMenu:'pencil',addCategory:'folder',addLink:'link'}))$(id).insertAdjacentHTML('afterbegin',icon(k));
 // Coordinate card, editor and dock motion. Animations never delay tree updates.
+// Stack Dock motion model. Keep these profiles separate from Orbit/Rail bindings.
+const phases={open:'Açılış',close:'Kapanış',enter:'Alt kategoriye giriş',back:'Geri dönüş'};
+const styles={spring:'Yaylanma',fan:'Yelpaze',slide:'Kaydırma',flip:'Döndürme',fade:'Solma',off:'Kapalı'};
+function motionSet(input={},legacy={}){
+ const choice={sparkles:input.sparkles??legacy.sparkles??true};
+ for(const phase of Object.keys(phases)){
+  const style=input[phase]?.style??legacy.motion;
+  const speed=input[phase]?.speed??legacy.speed;
+  choice[phase]={style:Object.hasOwn(styles,style)?style:'spring',
+   speed:Number.isFinite(speed)&&speed>=.5&&speed<=2?speed:1};
+ }
+ return choice;
+}
+function motionLibrary(stored,legacy){
+ const library={profiles:[],private:{},shared:{}};
+ for(const p of stored?.profiles||[]){
+  library.profiles.push({id:p.id,name:p.name,settings:motionSet(p.settings)});
+ }
+ for(const key of ['private','shared']){
+  const group=library[key];
+  group.root={settings:motionSet({},legacy)};
+  for(const [id,binding] of Object.entries(stored?.[key]||{})){
+   if(binding.profile&&library.profiles.some(p=>p.id===binding.profile))group[id]={profile:binding.profile};
+   else if(binding.settings)group[id]={settings:motionSet(binding.settings)};
+  }
+ }
+ return library;
+}
+function resolveMotion(library,group,ids){
+ // Navigation paths omit the main menu. Resolve its profile just like a category.
+ for(let i=ids.length-1;i>=-1;i--){
+  const binding=library[group][i===-1?'root':ids[i]];
+  if(binding?.settings)return binding.settings;
+  if(binding?.profile){
+   const profile=library.profiles.find(p=>p.id===binding.profile);
+   if(profile)return profile.settings;
+  }
+ }
+ return motionSet();
+}
+function detachProfile(library,profile){
+ for(const group of [library.private,library.shared]){
+  for(const [id,binding] of Object.entries(group)){
+   if(binding.profile===profile.id)group[id]={settings:motionSet(profile.settings)};
+  }
+ }
+ library.profiles=library.profiles.filter(p=>p.id!==profile.id);
+}
+// End Stack Dock motion model.
+const motionKey='menu-samples.stack-dock.motion.v1';
+let motionData=motionLibrary(saved(motionKey),options),motionDraft;
 const reduceQuery=matchMedia('(prefers-reduced-motion: reduce)');
-const still=()=>reduceQuery.matches||options.motion==='off';
-const tempo=()=>1/(options.speed||1);
+const motionGroup=()=>useShared?'shared':'private';
+const currentMotion=()=>resolveMotion(motionData,motionGroup(),path.map(n=>n.id));
+const allOff=set=>Object.keys(phases).every(k=>set[k].style==='off');
+const still=()=>reduceQuery.matches||allOff(currentMotion());
+const tempo=()=>1/currentMotion().open.speed;
 const glide='cubic-bezier(.18,.8,.24,1)';
 const spring='cubic-bezier(.18,.93,.32,1.26)';
-function animate(el,frames,duration,delay=0,easing=glide){
- if(!el||still())return;
- return el.animate(frames,{duration:duration*tempo(),delay:delay*tempo(),easing,fill:'backwards'});
+function syncMotion(){
+ document.body.style.setProperty('--tempo',tempo());
+ document.body.classList.toggle('still',still());
 }
-function slideIn(el,index,back=false,side=1){
- const sign=side*(back?-1:1);
- const fan=options.motion==='fan',slide=options.motion==='slide';
- const start=fan?'translateY(38px) rotate('+sign*16+'deg) scale(.8)':
-  slide?'translateX('+sign*64+'px)':'translateY('+(back?-32:40)+'px) scale(.88)';
- el.style.transformOrigin=fan?(sign>0?'left bottom':'right bottom'):'center top';
- animate(el,[{transform:start,opacity:0},{transform:'none',opacity:1}],slide?340:460,index*58,slide?glide:spring);
+function animate(el,frames,duration,delay=0,easing=glide,timing){
+ if(!el||reduceQuery.matches||(timing?timing.style==='off':still()))return;
+ const rate=timing?1/timing.speed:tempo();
+ return el.animate(frames,{duration:duration*rate,delay:delay*rate,easing,fill:'backwards'});
 }
-function playDeck(back=false){
- if(still()||closed)return;
- const side=right?-1:1;
- card.getAnimations().forEach(a=>a.cancel());
+function playLayer(el,index,phase,set){
+ const timing=set[phase],style=timing.style;
+ const exit=phase==='close',back=phase==='back';
+ const sign=(right?-1:1)*(back||exit?-1:1);
+ const edge={
+  spring:exit?'translateY(15px) scale(.72)':'translateY('+(back?-32:40)+'px) scale(.88)',
+  slide:'translateX('+sign*(exit?80:64)+'px)',
+  fan:'translateY(38px) rotate('+sign*16+'deg) scale(.8)',
+  flip:'perspective(580px) rotateY('+sign*72+'deg) scale(.94)',
+  fade:'none'
+ };
+ const frames=[{transform:edge[style]||'none',opacity:0},{transform:'none',opacity:1}];
+ el.style.transformOrigin=style==='fan'||style==='flip'?(sign>0?'left bottom':'right bottom'):'center top';
+ const ease=style==='fade'||style==='slide'?glide:spring;
+ return animate(el,exit?frames.reverse():frames,exit?240:style==='slide'?340:460,index*58,exit?'ease-in':ease,timing);
+}
+function playDeck(phase='open',set=currentMotion()){
+ if(closed)return;
+ const side=right?-1:1,back=phase==='back',timing=set[phase];
+ for(const a of deck.getAnimations({subtree:true}))if(a.id==='deck')a.cancel();
+ if(timing.style==='off'||reduceQuery.matches)return;
  const sheets=[...$('stack').children];
  if(back)sheets.reverse();
- sheets.forEach((s,i)=>slideIn(s,i,back,side));
- slideIn(card,sheets.length*.52,back,side);
+ const track=a=>{if(a)a.id='deck'};
+ sheets.forEach((s,i)=>track(playLayer(s,i,phase,set)));
+ track(playLayer(card,sheets.length*.52,phase,set));
+ if(timing.style==='fade')return;
  for(const [i,item] of [...$('items').children].slice(0,9).entries()){
-  animate(item,[{opacity:0,transform:'translateX('+side*(back?-18:18)+'px)'},{opacity:1,transform:'none'}],275,75+i*32);
-  animate(item.querySelector('.glyph'),[{transform:'rotate(-28deg) scale(.5)'},{transform:'none'}],310,90+i*32,spring);
+  track(animate(item,[{opacity:0,transform:'translateX('+side*(back?-18:18)+'px)'},{opacity:1,transform:'none'}],275,75+i*32,glide,timing));
+  track(animate(item.querySelector('.glyph'),[{transform:'rotate(-28deg) scale(.5)'},{transform:'none'}],310,90+i*32,spring,timing));
  }
 }
 function flash(){
- if(still()||options.sparkles===false)return;
+ if(still()||!currentMotion().sparkles)return;
  const spine=document.querySelector('.spine');
  spine.classList.remove('shimmer');void spine.offsetWidth;spine.classList.add('shimmer');
 }
-function sparks(el,container=document.body){
- if(!el||still()||options.sparkles===false)return;
+function sparks(el,container=document.body,timing){
+ if(!el||reduceQuery.matches||(!timing&&(still()||!currentMotion().sparkles)))return;
  const {left,top,width,height}=el.getBoundingClientRect();
  for(let i=0;i<12;i++){
   const p=document.createElement('i'),theta=i*2.4,r=32+11*(i%4);
@@ -1762,7 +1938,7 @@ function sparks(el,container=document.body){
   }
   container.append(p);
   const a=animate(p,[{opacity:0,transform:'scale(.3)'},{opacity:1,offset:.22},
-   {opacity:0,transform:'translate('+Math.cos(theta)*r+'px,'+Math.sin(theta)*r+'px) rotate(160deg) scale(.25)'}],590,i%3*25,'ease-out');
+   {opacity:0,transform:'translate('+Math.cos(theta)*r+'px,'+Math.sin(theta)*r+'px) rotate(160deg) scale(.25)'}],590,i%3*25,'ease-out',timing);
   a.onfinish=a.oncancel=()=>p.remove();
  }
 }
@@ -1779,38 +1955,217 @@ function settlePositions(before,elements){
   animate(el,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],350,0,glide);
  }
 }
-function previewMotion(){
- const pile=$('demoPile');
- pile.getAnimations({subtree:true}).forEach(a=>a.cancel());
- [...pile.children].forEach((el,i)=>slideIn(el,i*1.6));
- $('motionDemo').querySelectorAll('.spark').forEach(el=>el.remove());
- sparks($('demoFront'),$('motionDemo'));
+const motionBox=$('motionBox'),profileBox=$('profileBox');
+const scopeSelect=$('motionScope'),profileSelect=$('motionProfile');
+const phaseControls={};
+const motionBindings=()=>motionDraft.data[motionDraft.group];
+const selectedProfile=()=>motionDraft.data.profiles.find(p=>p.id===motionBindings()[scopeSelect.value]?.profile);
+function selectedSettings(){
+ const ids=motionDraft.categories.get(scopeSelect.value).ids;
+ return resolveMotion(motionDraft.data,motionDraft.group,ids);
 }
-function motionSettings(){
- document.body.style.setProperty('--tempo',tempo());
- document.body.classList.toggle('still',still());
- $('motionSpeed').value=options.speed||1;
- $('motionRate').textContent=Number($('motionSpeed').value).toFixed(1)+'×';
- $('sparkles').checked=options.sparkles!==false;
- $('sparkles').disabled=$('motionSpeed').disabled=$('play').disabled=still();
+function profileCategories(){
+ const categories=new Map([['root',{label:t('Ana menü'),ids:[]}]]);
+ for(const {node,parents} of entries){
+  if(!node.children)continue;
+  const branch=[...parents,node];
+  categories.set(node.id,{label:branch.map(text).join(' › '),ids:branch.map(n=>n.id)});
+ }
+ return categories;
+}
+function staleMotion(){
+ if(!motionDraft||!motionBox.open)return false;
+ const changed=motionDraft.group!==motionGroup()||
+  motionDraft.menu!==(useShared?lastShared:lastPrivate)||
+  motionDraft.original!==localStorage.getItem(motionKey);
+ $('motionWarning').hidden=!changed;$('motionDone').disabled=changed;
+ return changed;
+}
+function openMotion(){
+ source(true);
+ const categories=profileCategories();
+ try{
+  const original=localStorage.getItem(motionKey);
+  motionDraft={original,group:motionGroup(),categories,menu:useShared?lastShared:lastPrivate,
+   data:motionLibrary(JSON.parse(original),options),phase:'open'};
+ }catch{notice(t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.'));return}
+ $('motionWarning').hidden=true;$('motionDone').disabled=false;
+ problem('motionError','');
+ $('motionSource').textContent=t(useShared?'Ortak menü':'Kartlarım');
+ scopeSelect.replaceChildren();
+ for(const [id,entry] of categories)scopeSelect.add(new Option(entry.label,id));
+ scopeSelect.value=path.at(-1)?.id||'root';
+ if(!motionBox.open)motionBox.showModal();
+ motionBox.scrollTop=0;fillMotion();
+}
+function profileControls(){
+ const scope=scopeSelect.value,link=motionBindings()[scope],profile=selectedProfile();
+ profileSelect.replaceChildren();
+ if(scope!=='root')profileSelect.add(new Option(t('Üst kategoriden devral'),'inherit'));
+ profileSelect.add(new Option(t('Özel ayarlar'),'custom'));
+ for(const p of motionDraft.data.profiles)profileSelect.add(new Option(p.name,p.id));
+ profileSelect.value=profile?.id||(link?'custom':'inherit');
+ for(const id of ['linkMotion','nameMotion','deleteMotion'])$(id).hidden=!profile;
+ $('motionNote').textContent=t(profile?'Değişiklikler bu profile bağlı tüm kategorilere uygulanır.':
+  !link?'Devralınan ayarları değiştirirsen bu kategoriye özel bir kopya oluşturulur.':
+  'Bu kategorinin ayarları girişte ve buradan geri dönerken kullanılır.');
+}
+function fillMotion(){
+ profileControls();
+ const set=selectedSettings();
+ for(const [k,{select,slider,rate,play}] of Object.entries(phaseControls)){
+  const {style,speed}=set[k];
+  select.value=style;slider.value=speed;rate.textContent=speed.toFixed(1)+'×';
+  slider.disabled=style==='off';play.disabled=style==='off'||reduceQuery.matches;
+ }
+ $('sparkles').checked=set.sparkles;
+ $('sparkles').disabled=allOff(set)||reduceQuery.matches;
  $('motionHint').hidden=!reduceQuery.matches;
- for(const b of $('motionStyles').children)b.setAttribute('aria-pressed',String((options.motion||'spring')===b.dataset.style));
+ previewMotion();
 }
-function changeMotion(){
- remember();motionSettings();previewMotion();
+function previewMotion(phase=motionDraft.phase){
+ motionDraft.phase=phase;
+ const set=selectedSettings(),timing=set[phase];
+ const pile=$('demoPile');
+ for(const [key,c] of Object.entries(phaseControls))c.row.classList.toggle('active',key===phase);
+ $('samplePhase').textContent=t(phases[phase]);
+ $('sampleStyle').textContent=t(styles[timing.style])+(timing.style==='off'?'':' · '+timing.speed.toFixed(1)+'×');
+ $('play').disabled=timing.style==='off'||reduceQuery.matches;
+ pile.getAnimations({subtree:true}).forEach(a=>a.cancel());
+ $('motionDemo').querySelectorAll('.spark').forEach(el=>el.remove());
+ if($('play').disabled)return;
+ if(phase==='close'){
+  const exit=playLayer(pile,0,phase,set);
+  exit.onfinish=()=>animate(pile,[{opacity:0},{opacity:1}],160,200,glide,timing);
+ }else{
+  const layers=[...pile.children];
+  if(phase==='back')layers.reverse();
+  layers.forEach((el,i)=>playLayer(el,i,phase,set));
+ }
+ if(set.sparkles)sparks($('demoFront'),$('motionDemo'),timing);
+}
+function editSettings(){
+ const bindings=motionBindings(),id=scopeSelect.value;
+ if(!bindings[id]){
+  bindings[id]={settings:motionSet(selectedSettings())};
+  profileControls();
+ }
+ return selectedSettings();
+}
+function buildPhases(){
+ for(const [phase,key] of Object.entries(phases)){
+  const row=document.createElement('div');row.className='phase';row.dataset.phase=phase;
+  row.innerHTML='<label class="phase-name"></label><select></select><input type="range" min="0.5" max="2" step="0.1"><output></output>';
+  const [label,select,slider,rate]=row.children;
+  select.id=label.htmlFor=phase+'Style';slider.id=phase+'Speed';rate.setAttribute('for',slider.id);
+  const play=button('play','',()=>previewMotion(phase));
+  row.append(play);$('phaseRows').append(row);
+  phaseControls[phase]={row,select,slider,rate,play};
+  select.onchange=()=>{
+   editSettings()[phase].style=select.value;
+   motionDraft.phase=phase;fillMotion();
+  };
+  slider.oninput=()=>{
+   editSettings()[phase].speed=slider.valueAsNumber;
+   rate.textContent=slider.valueAsNumber.toFixed(1)+'×';
+   previewMotion(phase);
+  };
+  staticCopy.push(()=>{
+   const name=t(key);label.textContent=name;
+   hint(select,name+' · '+t('Efekt'));hint(slider,name+' · '+t('Animasyon hızı'));hint(play,t('Önizle')+' · '+name);
+   select.replaceChildren();
+   for(const [value,title] of Object.entries(styles))select.add(new Option(t(title),value));
+  });
+  staticCopy.at(-1)();
+ }
+}
+function profileDialog(action){
+ const p=selectedProfile(),assign=action==='assign',name=$('profileName');
+ $('profileTitle').textContent=assign?t('Bağlı kategoriler')+' · '+p.name:t(action==='new'?'Profil oluştur':'Yeniden adlandır');
+ $('profileNameRow').hidden=name.disabled=assign;
+ name.value=action==='rename'?p.name:'';
+ $('profileTargets').hidden=$('targetHelp').hidden=!assign;
+ $('profileTargets').replaceChildren();
+ if(assign){
+  for(const [id,entry] of motionDraft.categories){
+   const label=document.createElement('label'),check=document.createElement('input');
+   check.type='checkbox';check.value=id;check.checked=motionBindings()[id]?.profile===p.id;
+   label.append(check,document.createTextNode(entry.label));$('profileTargets').append(label);
+  }
+ }
+ problem('profileError','');
+ $('applyProfile').textContent=t(action==='new'?'Oluştur ve bağla':'Uygula');
+ $('profileForm').onsubmit=e=>{
+  e.preventDefault();
+  const data=motionDraft.data,bindings=motionBindings();
+  if(assign){
+   for(const check of $('profileTargets').querySelectorAll('input')){
+    if(check.checked)bindings[check.value]={profile:p.id};
+    else if(bindings[check.value]?.profile===p.id)bindings[check.value]={settings:motionSet(p.settings)};
+   }
+  }else{
+   const next=name.value.trim().normalize('NFC');
+   if(!next){problem('profileError','Ad gir.');return}
+   if(data.profiles.some(entry=>(action==='new'||entry!==p)&&entry.name.toLowerCase()===next.toLowerCase())){
+    problem('profileError','Bu adla bir profil zaten var.');return;
+   }
+   if(action==='rename')p.name=next;
+   else{
+    const id=crypto.randomUUID();
+    data.profiles.push({id,name:next,settings:motionSet(selectedSettings())});
+    bindings[scopeSelect.value]={profile:id};
+   }
+  }
+  profileBox.close();fillMotion();
+ };
+ profileBox.showModal();
+ if(!assign){name.focus();name.select()}
 }
 $('demoFront').innerHTML=icon('folder')+'<i></i>'+icon('star')+'<i></i>';
-$('motionTitle').insertAdjacentHTML('afterbegin',icon('bolt'));
-paintControl('play','undo');paintControl('motionButton','bolt');
-$('motionButton').onclick=()=>{$('motionBox').showModal();previewMotion()};
-$('play').onclick=previewMotion;
-$('motionDone').onclick=()=>$('motionBox').close();
-$('motionBox').onclose=()=>{playDeck();flash()};
-for(const b of $('motionStyles').children)b.onclick=()=>{options.motion=b.dataset.style;changeMotion()};
-$('sparkles').onchange=()=>{options.sparkles=$('sparkles').checked;changeMotion()};
-$('motionSpeed').oninput=()=>{options.speed=$('motionSpeed').valueAsNumber;changeMotion()};
-reduceQuery.addEventListener('change',motionSettings);
-motionSettings();
+for(const [id,k] of Object.entries({motionTitle:'bolt',createMotion:'plus',linkMotion:'link'}))$(id).insertAdjacentHTML('afterbegin',icon(k));
+for(const [id,k] of Object.entries({play:'undo',motionButton:'bolt',nameMotion:'pencil',deleteMotion:'trash'}))paintControl(id,k);
+buildPhases();
+$('motionButton').onclick=$('reloadMotion').onclick=openMotion;
+$('play').onclick=()=>previewMotion();
+scopeSelect.onchange=fillMotion;
+profileSelect.onchange=()=>{
+ const id=scopeSelect.value,value=profileSelect.value,bindings=motionBindings();
+ if(value==='inherit')delete bindings[id];
+ else if(value==='custom')bindings[id]={settings:motionSet(selectedSettings())};
+ else bindings[id]={profile:value};
+ fillMotion();
+};
+$('sparkles').onchange=()=>{editSettings().sparkles=$('sparkles').checked;previewMotion()};
+$('createMotion').onclick=()=>profileDialog('new');
+$('nameMotion').onclick=()=>profileDialog('rename');
+$('linkMotion').onclick=()=>profileDialog('assign');
+$('cancelProfile').onclick=()=>profileBox.close();
+$('deleteMotion').onclick=()=>{
+ const profile=selectedProfile();
+ confirmAction(t('“{0}” profili silinsin mi? Bağlı kategoriler mevcut ayarlarını korur.',profile.name),t('Sil'),()=>{
+  detachProfile(motionDraft.data,profile);fillMotion();
+ });
+};
+$('motionCancel').onclick=()=>motionBox.close();
+$('motionDone').onclick=()=>{
+ try{
+  source(true);
+  if(staleMotion())return;
+  localStorage.setItem(motionKey,JSON.stringify(motionDraft.data));
+ }catch{problem('motionError','Kaydedilemedi. Tarayıcı depolama alanını kontrol et.');return}
+ motionData=motionDraft.data;syncMotion();
+ motionBox.close();notice(t('Animasyonlar kaydedildi'));
+ playDeck();flash();
+};
+motionBox.onclose=()=>{motionDraft=null};
+window.addEventListener('storage',e=>{
+ if(e.key!==motionKey&&e.key!==null)return;
+ motionData=motionLibrary(saved(motionKey),options);syncMotion();staleMotion();
+});
+reduceQuery.addEventListener('change',()=>{
+ syncMotion();
+ if(motionBox.open)fillMotion();
+});
 for(const dialog of document.querySelectorAll('dialog')){
  new MutationObserver(()=>{
   if(dialog.open)animate(dialog,[{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],235);
@@ -1827,12 +2182,12 @@ function toggleDeck(){
   closing=null;closed=!closed;drawPins();layout();remember();
   if(!closed)playDeck();
  }
- if(closed||still()){change();return}
- const exit=options.motion==='fan'?'rotate(-12deg) translateY(36px) scale(.8)':
-  options.motion==='slide'?'translateX('+(right?80:-80)+'px)':'translateY(15px) scale(.72)';
- closing=animate(deck,[{opacity:1,transform:'none'},{opacity:0,transform:exit}],210,0,'ease-in');
+ const set=currentMotion();
+ if(closed||reduceQuery.matches||set.close.style==='off'){change();return}
+ closing=playLayer(deck,0,'close',set);
  closing.onfinish=change;
 }
+
 source();
 playDeck();flash();
 </script>

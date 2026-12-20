@@ -65,7 +65,17 @@ Bir kategori açınca önceki kartın renkli başlığı görünür kalır. O se
 
 ### Stack Dock animasyonları
 
-Yan çubuktaki şimşek simgesine tıkla. **Yaylanma**, **Yelpaze** veya **Kaydırma** efektini önizleyebilir, hızı 0,5× ile 2× arasında ayarlayabilir ve ışık parçacıklarını açıp kapatabilirsin. Hareketi durdurmak için **Kapalı** seçeneğini kullan. Stack Dock bu ayarları diğer menülerden ayrı saklar ve cihazın hareketi azaltma tercihine uyar.
+Yan çubuktaki şimşek simgesine tıkla. **Kategori** listesinden ana menüyü veya bir kategoriyi seç. Dört geçişin her biri için ayrı efekt, 0,5× ile 2× arasında hız ve önizleme düğmesi var. **Yaylanma**, **Yelpaze**, **Kaydırma**, **Döndürme**, **Solma** veya **Kapalı** seçeneklerini kullanabilirsin. Önceki efekt ve hızın dört geçiş için de başlangıç ayarı olur.
+
+- **Açılış** ve **Kapanış**, açtığın veya küçülttüğün kartın ayarlarını kullanır.
+- **Alt kategoriye giriş** girdiğin kategorinin, **Geri dönüş** çıktığın kategorinin efektini oynatır.
+- **Üst kategoriden devral** en yakın üst kategorinin ayarlarını izler. Devralınan bir ayarı değiştirirsen o kategoriye özel bir kopya oluşur.
+
+**Profil olarak kaydet** ile bir ad ver ve **Oluştur ve bağla** düğmesine tıkla. **Bağlı kategoriler** bölümünde birden çok kategoriyi işaretleyebilir veya başka bir kategorinin **Profil** listesinden kayıtlı bir profil seçebilirsin. Tüm değişiklikler için **Kaydet** düğmesine tıkla. **İptal** taslağı siler.
+
+Bir profili düzenlediğinde diğer Stack Dock ağacındakiler dahil tüm bağlı kategoriler güncellenir. Tek bir kategoriyi bağımsız düzenlemek için önce **Özel ayarlar** seç. Profil bağlantısını kaldırdığında veya profili sildiğinde kategori son ayarlarının bir kopyasını korur.
+
+Stack Dock animasyon profillerini bu tarayıcıda saklar. **Kartlarım** ve **Ortak menü** aynı profil listesini kullanır, kategori bağlantıları ayrı tutulur. Bu ayarlar Orbit FAB ve Stacked Rail profillerini değiştirmez ve ortak JSON yedeğine dahil edilmez. Stack Dock cihazının hareketi azaltma tercihine uyar.
 
 ## Orbit FAB
 
