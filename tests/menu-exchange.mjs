@@ -232,9 +232,38 @@ test('choose visual settings without replacing either new tree or unrelated disp
     loom:{tree:false,profiles:[],settings:['palette']},
     infinity:{tree:false,profiles:[],settings:['zoom']}});
   assert.deepEqual(JSON.parse(values.get(keys.loomVisual)),{palette:1,paused:false});
-  assert.deepEqual(JSON.parse(values.get(keys.infinityVisual)),{sky:0,motion:'wave',zoom:2,speed:1,lights:true,enabled:true,idle:30});
+  assert.deepEqual(JSON.parse(values.get(keys.infinityVisual)),{sky:0,motion:'wave',zoom:2,speed:1,lights:true,enabled:true,idle:30,
+    dragHover:{enabled:true,enter:600,back:600}});
   for(const key of [keys.revision,keys.loomVisual,keys.infinityVisual])values.delete(key);
   assert.deepEqual(values,before);
+});
+
+test('drag navigation delays restore independently and old backups keep the 600 ms default',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,snapshot,signature,unpack}=loom.backup;
+  const w=file.workspace;
+  delete w.stackDock.layout.dragHover;
+  delete w.infinityDock.dragHover;
+  const legacy=unpack(file,loom.icons);
+  for(const settings of [legacy.stackDock.layout,legacy.infinityDock]){
+    assert.deepEqual(json(settings.dragHover),{enabled:true,enter:600,back:600});
+  }
+  const dockDelay=w.stackDock.layout.dragHover={enabled:false,enter:100,back:950};
+  const infinityDelay=w.infinityDock.dragHover={enabled:true,enter:3000,back:150};
+  const before=values.get(keys.layout);
+  restore(storage,file,loom.icons,signature(storage),{mode:'replace',motion:[],settings:[],
+    infinity:{tree:false,profiles:[],settings:['dragHover']}});
+  assert.equal(values.get(keys.layout),before);
+  assert.deepEqual(JSON.parse(values.get(keys.infinityVisual)).dragHover,infinityDelay);
+  restore(storage,file,loom.icons,signature(storage),{mode:'merge',motion:[],settings:[],
+    dock:{tree:false,profiles:[],settings:['dragHover']}});
+  const exported=json(snapshot(storage,loom.icons)).workspace;
+  assert.deepEqual(exported.stackDock.layout.dragHover,dockDelay);
+  assert.deepEqual(exported.infinityDock.dragHover,infinityDelay);
+  for(const invalid of [{enabled:1},{back:3050},{enter:0},{enter:152}]){
+    w.stackDock.layout.dragHover={...dockDelay,...invalid};
+    assert.throws(()=>unpack(file,loom.icons));
+  }
 });
 
 test('Infinity Dock migrates legacy preferences to four independent timings',()=>{
@@ -741,7 +770,8 @@ test('drag hover visits nested folders and Back without moving the item until re
     setTimeout(fn,ms){timers.set(fn,ms);return fn},clearTimeout:fn=>timers.delete(fn),
     structuredClone,archive:{current:noop},localStorage:{},privateKey:'local',flipPositions:noop,settlePositions:noop,t:s=>s
   });
-  install({list,selector:'.tile',horizontal:true,indexTree:indexDockTree,moveItem:moveDockItem,
+  const delays={enabled:true,enter:250,back:1100};
+  install({list,selector:'.tile',horizontal:true,indexTree:indexDockTree,moveItem:moveDockItem,hover:delays,
     snapshot:()=>({data,parent,up:parent==='nested'?'group':'root'}),
     browse:id=>{parent=id},saveView:()=>()=>{parent='root'},pause:noop,redraw:noop,report:noop,
     write(storage,key,original,next){saved.push(next);return true}
@@ -751,7 +781,7 @@ test('drag hover visits nested folders and Back without moving the item until re
     hit=element(id);event.clientX=x;document.pointermove(event);
     assert.equal(timers.size,1);
     const [[fn,wait]]=timers;
-    assert.equal(wait,600);timers.delete(fn);fn();
+    assert.equal(wait,id==='back'?1100:250);timers.delete(fn);fn();
     document.pointermove(event);
     assert.equal(timers.size,0);
   }
@@ -767,6 +797,12 @@ test('drag hover visits nested folders and Back without moving the item until re
   assert.equal(saved.length,1);
   assert.equal(indexDockTree(saved[0].menu.tree).get('one').parent,'nested');
   assert.equal(indexDockTree(tree).get('one').parent,'root');
+  parent='root';delays.enabled=false;
+  list.pointerdown(event);
+  hit=element('group');event.clientX=60;document.pointermove(event);
+  assert.equal(timers.size,0);
+  document.pointerup(event);
+  assert.equal(indexDockTree(saved[1].menu.tree).get('one').parent,'group');
 });
 
 test('Stack Dock reorders siblings and reparents branches without losing IDs, settings or profiles',()=>{

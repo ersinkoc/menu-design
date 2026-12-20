@@ -95,7 +95,9 @@ Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail`
 
 Bir simgeyi sürükleyip ışıklı çizginin olduğu yere bırakarak sırayı değiştir. Kategorinin ortasına bıraktığında öğe içine taşınır. **Geri** simgesine bırakırsan bir üst menüye, **Ana menü** simgesine bırakırsan en başa taşınır. Sürüklerken sayfa okunun üzerinde bekleyerek sayfa değiştirebilirsin.
 
-Sürükleme sırasında bir kategorinin ortasında **0,6 saniye** bekle. Küçük halka dolunca kategori açılır. Öğeyi bırakmadan başka bir kategorinin üzerine geçerek daha derine inebilir veya **Geri** simgesinde bekleyerek bir üst menüye dönebilirsin. Öğeyi açık kategoriye yerleştirmek için bırak. **Esc** işlemi iptal eder ve başlangıçtaki görünüme döndürür. Ortak menü yalnızca öğeyi bıraktığında değişir.
+Sürükleme sırasında bir kategorinin ortasında bekle. Küçük halka dolunca kategori açılır. Öğeyi bırakmadan başka bir kategorinin üzerine geçerek daha derine inebilir veya **Geri** simgesinde bekleyerek bir üst menüye dönebilirsin. Öğeyi açık kategoriye yerleştirmek için bırak. **Esc** işlemi iptal eder ve başlangıçtaki görünüme döndürür. Ortak menü yalnızca öğeyi bıraktığında değişir.
+
+**Dock ayarları → Sürüklerken gezin** bölümünde **Giriş** ve **Geri dönüş** sürelerini ayrı ayrı ayarlayabilirsin. İkisi de varsayılan olarak 600 ms. 100 ile 3.000 ms arasında 50 ms’lik adımlarla seçim yapabilirsin. Geri dönüş süresi ev simgesi için de geçerlidir. Özelliği kapattığında kategoriler kendiliğinden açılmaz, öğeleri doğrudan içine bırakabilirsin. Sayfa oklarında bekleme süresi 600 ms olarak kalır.
 
 Alt kenardaki sonsuzluk düğmesi menüyü açar veya kapatır. Simgeye yaklaştıkça komşuları da büyüyüp yer açar. Her kategori aynı dock içinde açılır. Önceki menüye ve kaldığın sayfaya dönmek için ilk simge olan **Geri** düğmesine dokun veya **Esc** tuşuna bas. İkinci seviyeden itibaren yanındaki ev simgesi doğrudan ana menüye döner. **Tasarım → Renk araçları → Renk paletleri → Renk geçişleri** yolunu deneyebilirsin.
 
@@ -117,7 +119,9 @@ Işıklı dalları izleyerek kategorileri ve bağlantıları aç. Bir seviye ger
 
 ## Stack Dock
 
-Karttaki satırları simgelerinden sürükleyerek sırala. Öğeyi bir kategorinin ortasına, sabitlenmiş kategoriye, önceki kartın başlığına, **Geri** veya **Ana menü** simgesine bırakarak oraya taşıyabilirsin. Bu hedeflerden birinin üzerinde **0,6 saniye** bekleyerek öğeyi bırakmadan kartlar arasında gezinebilirsin. İstediğin alt kategoriye ulaşınca öğeyi seçtiğin konuma bırak. **Esc** kaydetmeden başlangıçtaki karta döner. Kenar çubuğundaki sabit simgeleri ayrıca sürükleyip sıralayabilirsin. Sıralamadan önce aramayı kapat. Dokunmatik ekranda listeyi kaydırmak için metinlerin üzerinden sürükle.
+Karttaki satırları simgelerinden sürükleyerek sırala. Öğeyi bir kategorinin ortasına, sabitlenmiş kategoriye, önceki kartın başlığına, **Geri** veya **Ana menü** simgesine bırakarak oraya taşıyabilirsin. Bu hedeflerden birinin üzerinde bekleyerek öğeyi bırakmadan kartlar arasında gezinebilirsin. İstediğin alt kategoriye ulaşınca öğeyi seçtiğin konuma bırak. **Esc** kaydetmeden başlangıçtaki karta döner. Kenar çubuğundaki sabit simgeleri ayrıca sürükleyip sıralayabilirsin. Sıralamadan önce aramayı kapat. Dokunmatik ekranda listeyi kaydırmak için metinlerin üzerinden sürükle.
+
+Kenar çubuğundaki ayar simgesinden **Dock ayarları → Sürüklerken gezin** bölümünü aç. **Giriş** ve **Geri dönüş** sürelerini ayrı ayrı ayarla veya özelliği kapat. Varsayılan süreler 600 ms. Ortak menüyü kullanırken de her dock kendi ayarlarını otomatik kaydeder. Bu ayarlar tam yedeğe girer ve her dock için ayrı geri yüklenebilir.
 
 Noktalı tutamacı veya kart başlığını sürükle. Bıraktığında menü aydınlanan kenara yapışır. Tutamaç odaktayken yön tuşlarıyla konumu değiştirebilirsin. Tarayıcı seçtiğin kenarı ve yüksekliği hatırlar.
 

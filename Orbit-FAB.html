@@ -1635,6 +1635,7 @@ const $=id=>document.getElementById(id);
 // Bind the original static copy once. User-created names are handled separately.
 let menuSync;
 const translations={
+ "Sürüklerken gezin":["Navigate while dragging","Beim Ziehen navigieren"],
  "Bu tarayıcı Web Audio desteği sunmuyor.":["This browser does not support Web Audio.","Dieser Browser unterstützt Web Audio nicht."],
  "Sayı arttığında":["When the count rises","Bei höherem Zählerstand"],
  "Uyarıyı dene":["Test alert","Alarm testen"],
@@ -6648,6 +6649,12 @@ const MenuArchive=(()=>{
   }
   return result;
  }
+ function dragHover(value={enabled:true,enter:600,back:600}){
+  check(record(value)&&typeof value.enabled==='boolean');
+  const {enabled,enter,back}=value;
+  check([enter,back].every(n=>Number.isInteger(n)&&n>=100&&n<=3000&&n%50===0));
+  return {enabled,enter,back};
+ }
  function dockState(input,menus,exporting,infinity=false){
   check(record(input)&&Array.isArray(input.profiles));
   let layout;
@@ -6655,7 +6662,7 @@ const MenuArchive=(()=>{
    check(record(input.layout));
    const {right,closed,level,demoOnly}=input.layout;
    check([right,closed,demoOnly].every(v=>typeof v==='boolean')&&Number.isFinite(level)&&level>=0&&level<=1);
-   layout={right,closed,level,demoOnly};
+   layout={right,closed,level,demoOnly,dragHover:dragHover(input.layout.dragHover)};
   }
   const ids=new Set(),names=new Set();
   const profiles=input.profiles.map(p=>{
@@ -6711,7 +6718,7 @@ const MenuArchive=(()=>{
   check(Number.isFinite(zoom)&&zoom>=1&&zoom<=2.2&&Number.isInteger(zoom*10));
   check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
   return {auroraLoom:{privateOnly:loom.privateOnly,palette,paused},
-   infinityDock:{privateOnly:infinity.privateOnly,sky,motion,zoom,speed,lights,enabled,idle}};
+   infinityDock:{privateOnly:infinity.privateOnly,sky,motion,zoom,speed,lights,enabled,idle,dragHover:dragHover(infinity.dragHover)}};
  }
  function unpack(raw,icons){
   const w=raw?.workspace;
@@ -6762,7 +6769,7 @@ const MenuArchive=(()=>{
   const fallback={sparkles:dock.sparkles??true};
   for(const k of ['open','close','enter','back'])fallback[k]={style:dock.motion||'spring',speed:dock.speed??1};
   const layout={right:dock.right??false,closed:dock.closed??false,level:dock.level??.5,demoOnly:dock.demoOnly??false,
-   pins:dock.pins??['studio','code','daily'],sharedPins:dock.sharedPins??[]};
+   pins:dock.pins??['studio','code','daily'],sharedPins:dock.sharedPins??[],dragHover:dock.dragHover};
   const stackDock=dockState({layout,profiles:motion?.profiles??[],
    private:{root:{settings:fallback},...motion?.private},shared:{root:{settings:fallback},...motion?.shared}},menus,true);
   const visuals=visualState(
@@ -6937,6 +6944,7 @@ const MenuArchive=(()=>{
   const include=k=>pick.settings.includes(k);
   if(include('language'))state.language=incoming.language;
   if(include('bar'))state.hideBar=incoming.hideBar;
+  if(pick.dock?.settings.includes('dragHover'))sd.layout.dragHover=from.layout.dragHover;
   if(include('position'))for(const k of ['right','level','closed'])sd.layout[k]=from.layout[k];
   if(include('sharing')){
    if(incoming.active&&!state.menus.shared)throw new Error('missing shared');
@@ -6998,7 +7006,7 @@ const MenuArchive=(()=>{
    throw error;
   }
  }
- return {keys,snapshot,unpack,plan,restore,signature};
+ return {keys,snapshot,unpack,plan,restore,signature,dragHover};
 })();
 // End complete backup v2.
 // Complete backup UI
@@ -7031,7 +7039,7 @@ function archiveControls(icons,app){
   const groups=$('archiveGroups'),mode=$('archiveMerge'),replace=$('archiveReplace');
   groups.replaceChildren();groups.scrollTop=0;
   const inputs=[],masters=[];
-  const settings={idle:'Ana menüye otomatik dön',infinityBindings:'Infinity Dock geçişleri ve atamaları',palette:'Renk paleti',paused:'Hareketi duraklat',privateOnly:'Kişisel veya ortak menü tercihi',
+  const settings={dragHover:'Sürüklerken gezin',idle:'Ana menüye otomatik dön',infinityBindings:'Infinity Dock geçişleri ve atamaları',palette:'Renk paleti',paused:'Hareketi duraklat',privateOnly:'Kişisel veya ortak menü tercihi',
    sky:'Manzara',motionStyle:'Geçiş efekti',zoom:'Büyütme oranı',speed:'Animasyon hızı',lights:'Işık parçacıkları',enabled:'Hareketi etkinleştir',orbit:'Yörünge ve efektler',rail:'Kulakçıklar',appearance:'Tema, konum ve sekmeler',
    bindings:'Profil atamaları',motion:'Kart animasyonları ve atamaları',pins:'Sabit kartlar',
    position:'Stack Dock konumu ve boyutu',language:'Dil',bar:'Üst çubuk',sharing:'Paylaşım modu'};
@@ -7075,6 +7083,7 @@ function archiveControls(icons,app){
    const flags=slot==='loom'?['palette','paused','privateOnly']:slot==='infinity'?['sky','zoom','idle','lights','enabled','privateOnly']:['bindings','orbit','rail','appearance'];
    if((slot==='loom'||slot==='infinity')&&doc.profiles.length)flags.push('bindings');
    if(slot==='dock'||slot==='shared')flags.push('motion','pins');
+   if(slot==='dock'||slot==='infinity')flags.push('dragHover');
    if(state.infinityMotion&&(slot==='infinity'||slot==='shared'))flags.push('infinityBindings');
    group(slot,names[slot],list.children[i++].lastChild.textContent,doc.profiles,flags,true);
   }
