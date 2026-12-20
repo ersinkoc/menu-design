@@ -4,7 +4,7 @@
 
 [Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html) · [Infinity Dock](https://menu-design.oxog.dev/Infinity-Dock.html)
 
-Try five ways to navigate a menu. Infinity Dock stacks rows of icons above the footer. Aurora Loom draws glowing paths to your shortcuts. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
+Try five ways to navigate a menu. Infinity Dock switches categories inside one row of icons. Aurora Loom draws glowing paths to your shortcuts. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
 
 Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. The gallery and demos open in English by default. Choose Turkish or German in the upper-right corner and the site remembers your preference.
 
@@ -15,7 +15,7 @@ Click the small arrow below the bar to hide it. Hover over the tab at the top of
 | [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) | [Infinity Dock](Infinity-Dock.html) |
 | --- | --- | --- | --- | --- |
 | [<img src="assets/orbit.jpg" width="305" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="165" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-en.png" width="172" alt="Stacked cards beside the dock">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-en.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) | [<img src="assets/infinity.jpg" width="240" alt="Infinity Dock">](https://menu-design.oxog.dev/Infinity-Dock.html) |
-| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |Light strands | Stacked dock |
+| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |Light strands | Single-row dock |
 
 ## Use a shared menu
 
@@ -38,17 +38,17 @@ Both options keep the last shared tree available under **Previous shared menu**.
 
 Sharing uses browser storage on the same site and browser profile. It does not sync across devices. Use the hosted demos or the same local server address for both files. Local files and the hosted site use different storage.
 
-## Back up the three menu editors
+## Back up all five menus
 
-Open **Menu backup** from **Edit shortcuts** in Orbit FAB, **Rail settings** in Stacked Rail or **Edit menu** in Stack Dock. In Stack Dock you can also use the chain icon.
+Open **Menu backup** from **Edit shortcuts** in Orbit FAB, **Rail settings** in Stacked Rail or **Edit menu** in Stack Dock, Aurora Loom or Infinity Dock. In Stack Dock you can also use the chain icon.
 
-1. Leave **Include all three menus** checked and select **Export**. The JSON file includes the current editor’s draft and the other demos’ last saved data from this browser profile and site. Save changes in other tabs first.
-2. Select **Import** in any of the three editors. Review the counts and expand **Category assignments** to check linked profiles.
-3. **Restore all three menus** replaces the three private trees, the current or previous shared tree, sharing mode, profiles and settings. The demos reload. Export the current state first if you need to keep a copy.
+1. Leave **Include all five menus** checked and select **Export**. The JSON file includes the current editor’s draft and the other demos’ last saved data from this browser profile and site. Save changes in other tabs first.
+2. Select **Import** in any of the five editors. Review the counts and expand **Category assignments** to check linked profiles.
+3. **Restore all five menus** replaces the five private trees, the current or previous shared tree, sharing mode, profiles and settings. The demos reload. Export the current state first if you need to keep a copy.
 
-The file includes Orbit FAB’s position, theme and effects, Stacked Rail’s animation and folding settings, Stack Dock’s layout, pins, animation profiles, per-category overrides and assignments for both trees. Language and top bar preferences also travel with it. **A full backup can contain private links from menus you are not viewing.** Clear the checkbox or use a selective export to share only one tree or a subset.
+The file includes Orbit FAB’s position, theme and effects, Stacked Rail’s animation and folding settings, Stack Dock’s layout, pins, animation profiles, per-category overrides and assignments for both trees. It also includes Aurora Loom’s palette and pause preference, Infinity Dock’s landscape, magnification, transition, speed, particles and motion preference, plus each demo’s menu source. Language and top bar preferences travel with it. **A full backup can contain private links from menus you are not viewing.** Clear the checkbox or use a selective export to share only one tree or a subset.
 
-The top level remains a version 1 `menu-design` document for the exported tree. Its optional `workspace` section names that tree in `source`, contains the remaining trees in `menus`, and stores the Dock library, assignments and layout in `stackDock`. Single-tree exports and selections omit this section.
+The top level remains a version 1 `menu-design` document for the exported tree. Its optional `workspace` section names that tree in `source`, contains the remaining trees in `menus`, and stores the Dock library, assignments and layout in `stackDock`. Version 2 of this section adds the private trees for Aurora Loom and Infinity Dock and their settings in `auroraLoom` and `infinityDock`. Restoring a version 1 workspace leaves these two private trees and their visual preferences untouched. Single-tree exports and selections omit this section.
 
 ### Restore a selection or merge
 
@@ -61,11 +61,11 @@ In the full backup preview, click a menu name to expand it. Its checkbox selects
 
 ## Transfer a single tree
 
-The three editors accept single-tree JSON files and older Orbit FAB or Stacked Rail menu backups. In Orbit FAB and Stacked Rail, **Open this tree only** opens the top-level tree from a complete backup for merging or selective import.
+All five editors accept single-tree JSON files and older Orbit FAB or Stacked Rail menu backups. In Orbit FAB and Stacked Rail, **Open this tree only** opens the top-level tree from a complete backup for merging or selective import.
 
-1. Open **Menu backup** and clear **Include all three menus**, or choose a selection in Orbit FAB or Stacked Rail.
+1. Open **Menu backup** and clear **Include all five menus**, or choose a selection in Orbit FAB or Stacked Rail.
 2. Export a file. In the destination demo, select **Import** and choose the file.
-3. Check the preview and profile assignments. Orbit FAB and Stacked Rail offer **Replace** and **Merge**. Stack Dock replaces only the active tree for single-tree files.
+3. Check the preview and profile assignments. Orbit FAB and Stacked Rail offer **Replace** and **Merge**. Stack Dock, Aurora Loom and Infinity Dock replace only the active tree for single-tree files.
 
 The file uses `format: "menu-design"` and `version: 1`. The ordered tree is in `menu.tree`. Each node has an ID, name and icon. Categories have `children` and links have `url`. A `profileId` points to an entry in `profiles`. Shared profiles stay linked.
 
@@ -73,11 +73,11 @@ Orbit motion and lighting settings live in `orbit`, and rail effects and timing 
 
 ## Infinity Dock
 
-Use the infinity button at the bottom to show or hide the dock. Icons grow as you approach, and their neighbors shift aside. Open a category marked with an up arrow to add a row. Switch branches from any lower row. Press **Esc** or use a row’s close button to go back. Side arrows page through long lists.
+Use the infinity button at the bottom to show or hide the dock. Icons grow as you approach, and their neighbors shift aside. Each category opens inside the same dock. The first icon is **Back**. Click it or press **Esc** to return to the previous menu and page. Side arrows page through long lists.
 
 Use **Dock settings** at the top right to choose a landscape, magnification, speed, light particles and **Wave**, **Fan** or **Flip** motion. Use **Edit menu** to add links and categories, drag to reorder and save.
 
-Select **My menu** to start or resume sharing. Changes saved in the shared tree reach the other four demos on the same site and browser profile. Select **Shared menu** to return to the private tree. The three-menu backup includes the shared tree. Infinity Dock’s private tree and visual preferences stay in this browser.
+Select **My menu** to start or resume sharing. Changes saved in the shared tree reach the other four demos on the same site and browser profile. Select **Shared menu** to return to the private tree.
 
 ## Aurora Loom
 
@@ -85,7 +85,7 @@ Follow a glowing strand to open a category or link. Tap the center to return one
 
 Use **Edit menu** (the pencil on mobile) to add categories and links, change their names, icons and destinations, or delete items. Drag the dots to reorder the tree or drop onto a category to move inside it. Select **Save** to apply your draft. Dragging a glowing branch directly saves immediately. Drop near the top or bottom of a branch to reorder it, or in the center of a category to move inside.
 
-Use **My menu** to start or resume sharing. In **Shared menu**, saved changes reach Orbit FAB, Stacked Rail, Stack Dock and Infinity Dock on the same site and browser profile. Click **Shared menu** to return to your private tree. The three-menu backup includes the shared tree. Aurora Loom’s private tree stays in this browser. The palette and pause buttons control the lighting.
+Use **My menu** to start or resume sharing. In **Shared menu**, saved changes reach Orbit FAB, Stacked Rail, Stack Dock and Infinity Dock on the same site and browser profile. Click **Shared menu** to return to your private tree. The palette and pause buttons control the lighting.
 
 ## Stack Dock
 

@@ -327,6 +327,65 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  #demoNav{padding-inline:3px;column-gap:2px}
  #demoNav .tabs{gap:1px}
 }
+/* Full backup preview */
+#archivePreview{width:min(510px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:20px;overflow:auto;box-sizing:border-box;border:1px solid #dfe6f2;border-radius:20px;background:#fff;color:#152e38;font:14px/1.45 system-ui,sans-serif;box-shadow:0 20px 70px #11214d35;overflow-wrap:anywhere}
+#archivePreview::backdrop{background:#121c3d50;backdrop-filter:blur(4px)}
+#archivePreview h2{color:#152e38;font:700 20px/1.3 system-ui;margin:0}
+#archivePreview p{font:400 13px/1.5 system-ui;color:#4b6170;margin:10px 0}
+#archivePreview #archiveWarning{padding:10px 12px;border-radius:10px;background:#fff1dc;color:#793c11}
+#archiveList{display:grid;gap:6px;margin:12px 0}
+#archiveList div{display:grid;gap:2px;background:#f2f5fa;border-radius:10px;padding:8px 12px}
+#archiveList div:last-child{background:#e2f6ef;color:#075e50}
+#archiveList span,#archiveLinks p{font-size:12px}
+#archiveDetails summary{color:#4344a2;font-weight:600;cursor:pointer}
+#archiveLinks{overflow:auto;max-height:150px}
+#archivePreview .archive-buttons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+#archivePreview button,#archiveNotice button{border:0;background:#eff1f8;color:#354465;padding:9px 11px;font:600 13px/1.4 system-ui;border-radius:10px;cursor:pointer}
+#archivePreview #restoreAll{background:#a93433;color:#fff}
+#archivePreview button:hover{filter:brightness(.96)}
+#archiveNotice{position:sticky;top:0;z-index:9999;color:#fff;background:#14303d;padding:10px;border-radius:12px;display:flex;gap:10px;align-items:center;font:13px/1.45 system-ui}
+#archivePreview [hidden],#archiveOption[hidden],#archiveNotice[hidden],#backupForm:is(.exporting,.review) #archiveOption{display:none!important}
+#backupDialog #archiveOption{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:#eff4fb;color:#213751;text-align:left;cursor:pointer;line-height:1.4}
+#backupDialog #archiveOption input{flex:none;margin:2px 0;width:16px;height:16px;accent-color:#5146c7}
+#archiveOption b{display:block;font:650 13px/1.45 system-ui}
+#archiveOption small{display:block;margin-top:3px;color:#51627a;font:12px/1.45 system-ui}
+#archiveError{color:#a62339!important}
+#backupDialog{width:410px}
+#backupDialog header,#backupDialog p,#backupDialog #archiveOption{margin-bottom:12px}
+#menuEditor #menuBackup{font-size:13px;align-self:start;padding:6px 10px}
+#menuBackup svg{width:16px;height:16px}
+#backupError{margin-top:10px;color:#a62339}
+#archivePreview:has(#archiveSelect:not([hidden])){width:min(624px,calc(100vw - 20px));padding:16px}
+#archivePreview .archive-modes,#archivePreview .archive-picks{display:flex;gap:6px;justify-content:flex-end}
+#archivePreview .archive-modes{background:#edf1f8;padding:4px;border-radius:12px}
+#archivePreview .archive-modes button{flex:1;background:none;padding:7px}
+#archivePreview .archive-modes button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #152b491a;color:#5238be}
+#archivePreview .archive-picks button{background:none;color:#5144b2;padding:6px;font-size:12px}
+#archiveGroups{display:grid;gap:5px;max-height:min(39dvh,395px);overflow:auto;overscroll-behavior:contain}
+#archiveGroups details{border:1px solid #dfe5ec;border-radius:11px;background:#fff}
+#archiveGroups summary{display:flex;align-items:center;gap:9px;padding:8px 10px;cursor:pointer;background:#f4f6fb;border-radius:10px;font-weight:650;font-size:13px;color:#213751}
+#archiveGroups summary::after{content:"⌄";margin-left:auto;font-size:17px}
+#archiveGroups details[open] summary::after{transform:rotate(180deg)}
+#archiveGroups summary small{font-weight:500;display:block;color:#53617c;font-size:11px}
+#archiveGroups label{display:flex;gap:7px;align-items:center;font:500 13px/1.35 system-ui;color:#192f4a;cursor:pointer;padding:6px 0}
+#archiveGroups input{appearance:auto;position:static;opacity:1;accent-color:#5740c9;width:16px;height:16px;flex:none;margin:0;cursor:pointer}
+#archiveGroups .choice-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:5px 13px 10px}
+#archiveGroups .choice-set b{grid-column:1/-1;color:#5546a8;font-size:12px;margin:6px 0 2px}
+#archiveSelect #archiveTotals{font-size:12px;color:#3e5187}
+#archiveCopies{max-height:70px;overflow:auto;color:#10584a;font-size:12px}
+#archivePreview.merge #archiveWarning{color:#145853;background:#e6f8ef}
+#archivePreview.merge #restoreAll{background:#08735f}
+#archivePreview button:disabled{opacity:.5;cursor:default}
+#archivePreview .archive-buttons{position:sticky;bottom:-16px;background:white;padding:8px 0}
+@media(max-width:500px){
+ #archiveGroups .choice-set{grid-template-columns:1fr}
+ #archivePreview .archive-buttons button{font-size:12px;padding:8px}
+ #archiveGroups{max-height:42dvh}
+}
+
+#archivePreview,#archivePreview input,#archiveOption{color-scheme:light}
+#archivePreview :focus-visible,#archiveOption input:focus-visible{outline:2px solid #6251cf;outline-offset:2px}
+#backupDialog #backupError{color:#ffb7ab}
 </style>
 </head>
 <body>
@@ -392,6 +451,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   <button id="addCategory"><span>Kategori ekle</span></button>
   <button id="addLink"><span>Bağlantı ekle</span></button>
  </div>
+ <button id="menuBackup" aria-haspopup="dialog" aria-controls="backupDialog">Menü yedeği</button>
  <p id="dragHelp">Sıralamak için noktalardan sürükle. İçine taşımak için bir kategorinin ortasına bırak.</p>
  <div id="editTree" aria-describedby="dragHelp"></div>
  <div id="stale" hidden role="alert">
@@ -420,10 +480,117 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  <h3 id="confirmText"></h3>
  <footer><button id="confirmCancel">İptal</button><button id="confirmApply" class="primary"></button></footer>
 </dialog>
+<dialog class="editor" id="backupDialog" aria-labelledby="backupTitle">
+ <header><h2 id="backupTitle">Menü yedeği</h2><button id="closeBackup">Kapat</button></header>
+ <p>Bu düzenleyicideki taslak ve diğer demoların son kayıtları kullanılır.</p>
+  <label id="archiveOption">
+   <input type="checkbox" id="includeAll" checked>
+   <span><b>Beş menüyü de dahil et</b><small>Ayrı ve ortak ağaçlar, özel bağlantılar, tüm profiller ve görünüm ayarları dahil.</small></span>
+  </label>
+ <div class="edit-tools">
+  <button id="exportMenu"><span>Dışarı aktar</span></button>
+  <button id="importMenu"><span>İçeri aktar</span></button>
+  <input type="file" id="backupFile" accept=".json,application/json" hidden>
+ </div>
+ <p id="backupError" role="alert" hidden></p>
+</dialog>
+<dialog id="archivePreview" aria-labelledby="archiveHeading">
+ <h2 id="archiveHeading"></h2>
+ <p id="archiveFilename"></p>
+ <div id="archiveSelect" hidden>
+  <div class="archive-modes">
+   <button type="button" id="archiveReplace">Seçilenleri değiştir</button>
+   <button type="button" id="archiveMerge">Mevcutlarla birleştir</button>
+  </div>
+  <div class="archive-picks"><button id="archiveAll" type="button">Tümünü seç</button><button id="archiveNone" type="button">Seçimi temizle</button></div>
+  <div id="archiveGroups"></div>
+  <p>Profil seçilmezse yeni bir bağlantı kurulmaz. Profil tek başına da alınabilir.</p>
+  <strong id="archiveTotals" aria-live="polite"></strong>
+  <div id="archiveCopies"></div>
+ </div>
+ <div id="archiveList"></div>
+ <details id="archiveDetails"><summary>Kategori bağlantıları</summary><div id="archiveLinks"></div></details>
+ <p id="archiveWarning"></p>
+ <p id="archiveError" role="alert" hidden></p>
+ <div class="archive-buttons">
+  <button type="button" id="archiveCancel">İptal</button>
+  <button type="button" id="archiveTree">Yalnızca bu ağacı aç</button>
+  <button type="button" id="restoreAll"></button>
+ </div>
+</dialog>
+<div id="archiveNotice" role="alert" hidden><span>Yedek başka bir sekmede geri yüklendi. Düzenlemeye devam etmeden önce sayfayı yenile.</span><button type="button">Yenile</button></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Renk paleti":["Color palette","Farbpalette"],
+ "Hareketi duraklat":["Pause motion","Bewegung pausieren"],
+ "Kişisel veya ortak menü tercihi":["Private or shared menu preference","Eigenes oder gemeinsames Menü"],
+ "Manzara":["Landscape","Landschaft"],
+ "Geçiş efekti":["Transition effect","Übergangseffekt"],
+ "Büyütme oranı":["Magnification","Vergrößerung"],
+ "Animasyon hızı":["Animation speed","Animationstempo"],
+ "Işık parçacıkları":["Light particles","Lichtpartikel"],
+ "Hareketi etkinleştir":["Enable motion","Bewegung aktivieren"],
+ "Eski yedek: Aurora Loom ve Infinity Dock kişisel verileri korunur.":["Legacy backup. Aurora Loom and Infinity Dock keep their private data.","Ältere Sicherung. Private Daten von Aurora Loom und Infinity Dock bleiben erhalten."],
+ "Beş menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.":["This replaces the five saved menus and the current editor draft. The demos will reload.","Diese Sicherung ersetzt alle fünf gespeicherten Menüs und den aktuellen Entwurf. Die Demos werden neu geladen."],
+ "Beş menüyü geri yükle":["Restore all five menus","Alle fünf Menüs wiederherstellen"],
+ "Yedekten geri yükle":["Restore from backup","Sicherung wiederherstellen"],
+ "Seçilenleri değiştir":["Replace selected","Auswahl ersetzen"],
+ "Mevcutlarla birleştir":["Merge with existing","Mit Bestand verbinden"],
+ "Tümünü seç":["Select all","Alle auswählen"],
+ "Seçimi temizle":["Clear selection","Auswahl aufheben"],
+ "Menü ağacı":["Menu tree","Menübaum"],
+ "Profiller":["Profiles","Profile"],
+ "Yörünge ve efektler":["Orbit and effects","Umlaufbahn und Effekte"],
+ "Kulakçıklar":["Rail settings","Leisten"],
+ "Tema, konum ve sekmeler":["Theme, position and tabs","Design, Position und Tabs"],
+ "Profil atamaları":["Profile assignments","Profilzuordnungen"],
+ "Kart animasyonları ve atamaları":["Card animations and assignments","Kartenanimationen und Zuordnungen"],
+ "Genel tercihler":["General preferences","Allgemeine Einstellungen"],
+ "Üst çubuk":["Top bar","Kopfleiste"],
+ "Paylaşım modu":["Sharing mode","Freigabemodus"],
+ "Stack Dock konumu ve boyutu":["Stack Dock position and collapsed state","Position und Zustand des Stack Dock"],
+ "Profil seçilmezse yeni bir bağlantı kurulmaz. Profil tek başına da alınabilir.":["Only checked profiles can be linked. You can also import profiles on their own.","Nur ausgewählte Profile können verknüpft werden. Ein einzelner Profilimport ist möglich."],
+ "Yalnızca seçilen ağaç ve ayarlar değiştirilir. Aynı adlı seçili profiller güncellenir.":["Only selected trees and settings are replaced. Selected profiles update matching names.","Nur ausgewählte Bäume und Einstellungen werden ersetzt. Gewählte Profile aktualisieren gleichnamige Profile."],
+ "Mevcut öğeler korunur. Aynı adlı kategoriler birleşir, farklı bağlantı ve profillere numara eklenir. Seçili genel ayarlar uygulanır.":["Existing items stay. Categories with matching names merge. Different links and profiles get numbered copies. Selected preferences are applied.","Vorhandene Einträge bleiben. Gleichnamige Kategorien werden zusammengeführt. Abweichende Links und Profile erhalten Nummern. Gewählte Einstellungen werden übernommen."],
+ "Geri yükle ve kaydet":["Restore and save","Wiederherstellen und speichern"],
+ "Birleştir ve kaydet":["Merge and save","Zusammenführen und speichern"],
+ "Ortak menüyü etkinleştirmek için ortak ağacı da seç.":["Select the shared tree to enable sharing.","Wähle auch den gemeinsamen Baum, um die Freigabe zu aktivieren."],
+ "En az bir öğe seç.":["Select at least one item.","Wähle mindestens einen Eintrag."],
+ "{0} seçim · {1} numaralı kopya":["Selected {0} · Numbered copies {1}","Auswahl {0} · Nummerierte Kopien {1}"],
+ "Kayıtlı veriler kullanılır. Açık taslaklar yenilemede kapanır.":["Uses saved data. Reloading closes the current draft.","Verwendet gespeicherte Daten. Beim Neuladen wird der aktuelle Entwurf geschlossen."],
+ "Yedekteki profil bağlantıları":["Profile assignments in the backup","Profilzuordnungen in der Sicherung"],
+ "Değişiklik yok.":["No changes.","Keine Änderungen."],
+ "Beş menüyü de dahil et":["Include all five menus","Alle fünf Menüs einbeziehen"],
+ "Ayrı ve ortak ağaçlar, özel bağlantılar, tüm profiller ve görünüm ayarları dahil.":["Includes separate and shared trees, private links, all profiles and display settings.","Enthält getrennte und gemeinsame Menüs, private Links, alle Profile und Anzeigeeinstellungen."],
+ "Üç menüyü geri yükle":["Restore all three menus","Alle drei Menüs wiederherstellen"],
+ "Yalnızca bu ağacı aç":["Open this tree only","Nur diesen Baum öffnen"],
+ "Üç menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.":["This replaces the three saved menus and the current editor draft. The demos will reload.","Diese Sicherung ersetzt alle drei gespeicherten Menüs und den aktuellen Entwurf. Die Demos werden neu geladen."],
+ "İçe aktarılacak menü":["Menu to import","Zu importierendes Menü"],
+ "Yalnızca etkin ağacı değiştir":["Replace active tree only","Nur aktiven Baum ersetzen"],
+ "Bu dosya tek bir ağaç içeriyor. Etkin menü ve profil bağlantıları değiştirilecek. Stack Dock animasyonları dosyada yok.":["This file contains one tree. It will replace the active menu and its profile assignments. There are no Stack Dock animations in the file.","Diese Datei enthält einen Baum und ersetzt das aktive Menü und seine Profilzuordnungen. Stack-Dock-Animationen sind nicht enthalten."],
+ "Önizlemeden sonra veriler değişti. Dosyayı tekrar aç.":["Data changed after preview. Reopen the file.","Daten haben sich seit der Vorschau geändert. Öffne die Datei erneut."],
+ "Yedek geçersiz. Menüler değiştirilmedi.":["Invalid backup. No menus were changed.","Ungültige Sicherung. Die Menüs wurden nicht geändert."],
+ "Yedek kaydedilemedi. Tarayıcı depolamasını kontrol et.":["Could not save the backup. Check browser storage.","Sicherung konnte nicht gespeichert werden. Überprüfe den Browserspeicher."],
+ "Yedek oluşturulamadı.":["Could not create the backup.","Die Sicherung konnte nicht erstellt werden."],
+ "Menü yedeği":["Menu backup","Menüsicherung"],
+ "İçeri aktar":["Import","Importieren"],
+ "Dışarı aktar":["Export","Exportieren"],
+ "Ayrı menüler":["Separate menus","Getrennte Menüs"],
+ "{0} kategori · {1} bağlantı · {2} profil":["Categories {0} · Links {1} · Profiles {2}","Kategorien {0} · Links {1} · Profile {2}"],
+ "Stack Dock animasyonları":["Stack Dock animations","Stack-Dock-Animationen"],
+ "{0} profil · {1} bağlantı · {2} sabit kart":["Profiles {0} · Assignments {1} · Pinned cards {2}","Profile {0} · Zuordnungen {1} · Angeheftete Karten {2}"],
+ "Kategori bağlantıları":["Category assignments","Kategoriezuordnungen"],
+ "Kişisel ayarlar":["Custom settings","Eigene Einstellungen"],
+ "Yedek başka bir sekmede geri yüklendi. Düzenlemeye devam etmeden önce sayfayı yenile.":["A backup was restored in another tab. Reload before continuing to edit.","Eine Sicherung wurde in einem anderen Tab wiederhergestellt. Lade die Seite vor dem Bearbeiten neu."],
+ "Yenile":["Reload","Neu laden"],
+ "Bu düzenleyicideki taslak ve diğer demoların son kayıtları kullanılır.":["Includes this editor’s draft and the latest saved data from the other demos.","Enthält den aktuellen Entwurf und die letzten gespeicherten Daten der anderen Demos."],
+ "Önizle":["Preview","Vorschau"],
+ "Animasyon hızı":["Animation speed","Animationstempo"],
+ "Işık parçacıkları":["Light particles","Lichtpartikel"],
+ "Kapat": ["Close","Schließen"],
+ "Sabit kartlar": ["Pinned cards","Angeheftete Karten"],
  "Ortak menü":["Shared menu","Gemeinsames Menü"],
  "İş":["Work","Arbeit"],
  "Takvim":["Calendar","Kalender"],
@@ -1101,28 +1268,20 @@ window.addEventListener('pageshow',()=>{
  if(!supported.includes(saved)||saved===lang)return;
  lang=saved;applyLanguage();refreshLanguage();
 });
-let exampleId=0;
-const group=(name,icon,children)=>({id:'loom-'+(++exampleId),name,icon,children,sample:true});
-const link=(name,icon,url)=>({id:'loom-'+(++exampleId),name,icon,sample:false,url:'https://'+url});
-const examples=[
- group('Tasarım','pen',[
-  group('Renk araçları','palette',[link('Coolors','swatch','coolors.co/'),link('Adobe Color','lens','color.adobe.com/'),link('Color Hunt','palette','colorhunt.co/')]),
-  group('İkon setleri','shapes',[link('Lucide','star','lucide.dev/icons/'),link('Tabler Icons','grid','tabler.io/icons'),link('Phosphor','pen','phosphoricons.com/')]),
-  link('Figma','pen','www.figma.com/'),link('Dribbble','palette','dribbble.com/'),link('Google Fonts','file','fonts.google.com/')
- ]),
- group('Müzik','music',[link('Bandcamp','play','bandcamp.com/'),link('SoundCloud','cloud','soundcloud.com/'),link('Spotify','music','open.spotify.com/'),link('Radio Garden','globe','radio.garden/')]),
- group('Geliştirme','code',[link('GitHub','git','github.com/'),link('CodePen','code','codepen.io/'),link('MDN','book','developer.mozilla.org/'),link('npm','box','www.npmjs.com/'),link('Stack Overflow','layers','stackoverflow.com/')]),
- group('Fotoğraf','photo',[link('Unsplash','photo','unsplash.com/'),link('Pexels','lens','pexels.com/'),link('Flickr','grid','flickr.com/')]),
- group('Okuma listesi','book',[link('Wikipedia','globe','www.wikipedia.org/'),link('A List Apart','newspaper','alistapart.com/'),link('Project Gutenberg','book','www.gutenberg.org/'),link('Internet Archive','history','archive.org/')]),
- group('Keşif','globe',[link('NASA','star','www.nasa.gov/'),link('ESA','globe','www.esa.int/'),link('Earth','lens','earth.google.com/'),link('OpenStreetMap','route','www.openstreetmap.org/')])
-];
 const palettes=[
  ['#ff89be','#cf94ff','#859dff','#6ae4ff','#65f2cf','#ffcb87'],
  ['#ff9b72','#ff747c','#ff97c7','#f280ff','#ac93ff','#ffdb88'],
  ['#8ffff4','#65edcf','#68e6ff','#79b8ff','#b8a9ff','#80efff']
 ];
 const prefer=matchMedia('(prefers-reduced-motion: reduce)');
-let palette=0,stopped=prefer.matches,doc=null,shared=false,trail=[],page=0,collapsed=false,hover=-1,noticeTimer;
+const effectKey='menu-samples.aurora-loom.effects.v1';
+let effectPrefs;
+try{effectPrefs=JSON.parse(localStorage.getItem(effectKey))}catch{}
+let palette=[0,1,2].includes(effectPrefs?.palette)?effectPrefs.palette:0,paused=effectPrefs?.paused===true;
+function saveVisuals(){
+ try{localStorage.setItem(effectKey,JSON.stringify({palette,paused}))}catch{}
+}
+let stopped=paused||prefer.matches,doc=null,shared=false,trail=[],page=0,collapsed=false,hover=-1,noticeTimer;
 const stage=$('loom'),sky=$('sky'),map=$('map'),branches=$('branches'),core=$('core'),ctx=sky.getContext('2d');
 const label=n=>n.sample?t(n.name):n.name;
 const text=label;
@@ -1195,8 +1354,7 @@ function highlight(i){
 }
 // Both the private cards and the shared tree use the portable menu document.
 const privateKey='menu-samples.aurora-loom.menu.v1',sharedKey='menu-samples.shared.v1',modeKey='menu-samples.aurora-loom.private';
-const initialMenu=MenuExchange.read({format:MenuExchange.format,version:1,profiles:[],
- menu:{tree:examples,blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}},paths);
+const initialMenu=visualExample('loom',paths);
 let lastShared,lastPrivate,privateOnly,previousMenu,sourceReady=false;
 function rememberBranch(pathIds){
  let nodes=doc.menu.tree;
@@ -1259,6 +1417,7 @@ $('mode').onclick=()=>{
  confirmAction(t(previousMenu?'Önceki ortak menü beş demoda da açılsın mı? Kişisel menüler korunur.':'Bu menünün bir kopyası beş demoda paylaşılsın mı? Kişisel menüler korunur.'),
   t(previousMenu?'Ortak menüye devam et':'Menüyü paylaş'),()=>{
    try{
+    archive.current();
     if(localStorage.getItem(privateKey)!==own||!writeMenuDocument(localStorage,sharedKey,original,menu,true)){
      refreshTree(true);notifyUser(t('Menü değişti. Tekrar dene.'));return;
     }
@@ -1278,7 +1437,7 @@ function changePage(by){page=(page+by+pageCount())%pageCount();render()}
 $('prev').innerHTML=icon('left');$('next').innerHTML=icon('right');
 $('prev').onclick=()=>changePage(-1);$('next').onclick=()=>changePage(1);
 $('palette').innerHTML=icon('palette');
-$('palette').onclick=()=>{palette=(palette+1)%palettes.length;render()};
+$('palette').onclick=()=>{palette=(palette+1)%palettes.length;saveVisuals();render()};
 function controls(){
  $('pause').innerHTML=stopped?icon('play'):'<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.6" d="M8 5v14M16 5v14"/></svg>';
  hint($('pause'),stopped?'Hareketi başlat':'Hareketi durdur');
@@ -1289,8 +1448,8 @@ function pause(value){
  if(stopped)for(const animation of branches.getAnimations({subtree:true}))animation.cancel();
  paint();run();
 }
-$('pause').onclick=()=>pause(!stopped);
-prefer.onchange=()=>pause(prefer.matches);
+$('pause').onclick=()=>{paused=!stopped;saveVisuals();pause(paused)};
+prefer.onchange=()=>pause(paused||prefer.matches);
 document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]'))return;
  if(rayDrag){if(e.key==='Escape')finishRay(false);return}
@@ -1520,6 +1679,7 @@ $('saveMenu').onclick=()=>{
  refreshTree();
  if($('saveMenu').disabled)return;
  try{
+  archive.current();
   if(!writeMenuDocument(localStorage,draft.shared?sharedKey:privateKey,draft.original,draft.data,draft.shared)){
    showStale();return;
   }
@@ -1778,6 +1938,7 @@ function finishRay(commit){
  const next=structuredClone(doc),tree=next.menu.tree;
  if(!moveMenuItem(tree,indexMenuTree(tree),drag.id,move.parent,move.anchor,move.after))return;
  try{
+  archive.current();
   if(!writeMenuDocument(localStorage,drag.shared?sharedKey:privateKey,drag.original,next,drag.shared)){
    refreshTree(true);notifyUser(t('Menü değişti. Tekrar dene.'));return;
   }
@@ -1790,6 +1951,718 @@ document.addEventListener('pointercancel',e=>{if(rayDrag?.pointer===e.pointerId)
 branches.onlostpointercapture=e=>{if(e.target===branches&&rayDrag?.pointer===e.pointerId)finishRay(false)};
 window.addEventListener('blur',()=>finishRay(false));
 controls();refreshTree(true);run();
+function orbitExample(){
+ const groups=[
+  ['İş','work','#6551e4',[['Gmail','mail','mail.google.com'],['Takvim','calendar','calendar.google.com'],['Drive','cloud','drive.google.com'],['Notion','file','www.notion.so'],['Slack','chat','slack.com']]],
+  ['Sosyal','users','#2177d9',[['Instagram','lens','www.instagram.com'],['LinkedIn','work','www.linkedin.com'],['WhatsApp','chat','web.whatsapp.com'],['Telegram','plane','web.telegram.org']]],
+  ['Medya','play','#e0446b',[['YouTube','video','www.youtube.com'],['Spotify','music','open.spotify.com'],['Netflix','film','www.netflix.com'],['Twitch','play','www.twitch.tv']]],
+  ['Tasarım','pen','#c043ba',[['Figma','pen','www.figma.com'],['Dribbble','palette','dribbble.com'],['Unsplash','photo','unsplash.com'],['Canva','star','www.canva.com']]],
+  ['Geliştirme','code','#058778',[['GitHub','git','github.com'],['CodePen','code','codepen.io'],['npm','box','www.npmjs.com'],['MDN','book','developer.mozilla.org']]],
+  ['Araçlar','tools','#d67110',[['Haritalar','pin','maps.google.com'],['Çeviri','globe','translate.google.com'],['Arama','search','www.google.com'],['Wikipedia','book','tr.wikipedia.org']]]
+ ].map(([name,symbol,color,items])=>({name,symbol,color,links:items.map(([name,symbol,host])=>({name,symbol,url:'https://'+host+'/'}))}));
+ const makeTree=lists=>groups.map(({name,symbol,color},i)=>({name,symbol,color,children:lists[i]}));
+ function exampleTree(){
+  const tree=makeTree(groups.map(group=>group.links));
+  const [mail,calendar,drive,notion,slack]=tree[0].children;
+  const files={name:'Dosyalar',symbol:'folder',children:[drive,{name:'Dokümanlar',symbol:'file',url:'https://docs.google.com/'}]};
+  const team={name:'Ekip',symbol:'users',children:[files,slack,notion]};
+  tree[0].children=[team,calendar];
+  tree.push(mail);
+  return tree;
+ }
+ const tree=exampleTree();
+ function mark(nodes){
+  for(const node of nodes){
+   node.sample=true;
+   if(node.children)mark(node.children);
+  }
+ }
+ mark(tree);
+ tree[0].appearance={direction:-1};
+ tree[1].appearance={spin:false};
+ return {groups,makeTree,tree};
+}
+function railExample(){
+ let seq=0;
+ const leaf=(name,ico)=>({id:'n'+(++seq),name,icon:ico});
+ const group=(name,ico,children)=>({...leaf(name,ico),children});
+ const root={
+  id:'root',name:'Ana menü',icon:'home',children:[
+  leaf('Genel bakış','grid'),
+  group('Katalog','box',[leaf('Ürünler','box'),leaf('Stok','layers'),leaf('Kategoriler','tree'),leaf('Rozetler','award'),leaf('Etiketler','tag'),leaf('Koleksiyonlar','layers'),leaf('Seçmeli Paketler','box'),leaf('Bilgi Bağlantıları','book'),leaf('Özelleştirme','shapes'),leaf('Varyasyon Şablonları','sliders'),leaf('Açıklama Şablonları','file')]),
+  group('Satış','cart',[leaf('Siparişler','cart'),leaf('Ödemeler','wallet'),leaf('Kargo Takip','truck'),leaf('Müşteriler','users'),leaf('Segmentler','users'),leaf('Kampanyalar','megaphone'),leaf('Kuponlar','ticket'),leaf('Değerlendirmeler','message'),leaf('İade Talepleri','undo'),leaf('Alarm Raporu','bell')]),
+  group('İçerik','newspaper',[leaf('Sayfalar','file'),leaf('Blog Yazıları','newspaper'),leaf('Blog Kategorileri','tree'),leaf('Menüler','list'),leaf('Formlar','clipboard'),leaf('Dinamik Metinler','shapes'),leaf('Açılır Pencereler','message')]),
+  group('SEO','search',[leaf('SEO Ayarları','search'),leaf('llms.txt','bot'),leaf('Yönlendirmeler','route'),leaf('Ürün Akışı','rss'),leaf('IndexNow','bolt'),leaf('Ölçümleme','chart')]),
+  group('Sistem','settings',[
+  group('Ayarlar','settings',[
+  group('Mağaza','store',[leaf('Genel','store'),leaf('Marka','palette'),leaf('Görünüm','swatch')]),
+  group('Satış','cart',[leaf('Sepet Kurtarma','cart'),leaf('İade','undo'),leaf('Kupon','ticket'),leaf('Kargo','truck'),leaf('Şubeler','pin'),leaf('Fatura','file'),leaf('Ödeme','card')]),
+  group('İletişim','mail',[leaf('E-posta','mail'),leaf('Şablonlar','file'),leaf('Bildirimler','bell'),leaf('Telegram','plane')]),
+  group('Sistem','settings',[leaf('Giriş ve Hesap','key'),leaf('Eklentiler','puzzle'),leaf('Webhooks','route'),leaf('API','book'),leaf('Özel Kodlar','code'),leaf('Doğrulama Dosyaları','file'),leaf('Çerez Ayarları','cookie'),leaf('Bakım Modu','wrench'),leaf('Yedekleme','database')])
+  ]),
+  leaf('Ekip','users'),leaf('Etkinlik','activity'),leaf('Bildirim Geçmişi','history'),leaf('Veri Aktarımı','database'),leaf('Rehber','book')]),
+  group('Kuruluma özel','puzzle',[leaf('Vitrin Duyurusu','megaphone')])
+  ]};
+ return root;
+}
+function dockExample(icons){
+let nextExample=0;
+const shortcut=(name,icon,address)=>({id:'dock-'+(++nextExample),name,icon,sample:false,url:'https://'+address});
+const folder=(id,name,icon,children)=>({id,name,icon,children,sample:true});
+const examples=[
+ folder('studio','Tasarım stüdyosu','pen',[
+  folder('resources','Kaynaklar','layers',[
+   folder('icons','İkon setleri','shapes',[shortcut('Lucide','star','lucide.dev/icons/'),shortcut('Tabler Icons','grid','tabler.io/icons'),shortcut('Phosphor','pen','phosphoricons.com/')]),
+   shortcut('Google Fonts','file','fonts.google.com/'),shortcut('Unsplash','photo','unsplash.com/'),shortcut('Figma Community','users','www.figma.com/community'),shortcut('Dribbble','palette','dribbble.com/')
+  ]),
+  folder('colors','Renk araçları','palette',[shortcut('Coolors','swatch','coolors.co/'),shortcut('Adobe Color','lens','color.adobe.com/'),shortcut('Color Hunt','palette','colorhunt.co/')]),
+  shortcut('Figma','pen','www.figma.com/'),shortcut('Canva','photo','www.canva.com/')
+ ]),
+ folder('code','Kod araçları','code',[shortcut('GitHub','git','github.com/'),shortcut('CodePen','code','codepen.io/'),shortcut('MDN','book','developer.mozilla.org/'),shortcut('npm','box','www.npmjs.com/')]),
+ folder('daily','Günlük araçlar','work',[shortcut('Gmail','mail','mail.google.com/'),shortcut('Calendar','calendar','calendar.google.com/'),shortcut('Drive','cloud','drive.google.com/'),shortcut('Notion','file','www.notion.so/')]),
+ folder('read','Okuma listesi','book',[shortcut('Wikipedia','globe','www.wikipedia.org/'),shortcut('A List Apart','newspaper','alistapart.com/'),shortcut('CSS-Tricks','code','css-tricks.com/')]),
+ shortcut('Menu Design','git','github.com/ersinkoc/menu-design')
+];
+ return MenuExchange.read({format:MenuExchange.format,version:1,profiles:[],
+  menu:{tree:examples,blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}},icons);
+}
+function visualExample(slot,icons){
+ const prefix=slot==='loom'?'loom-':'infinity-';
+let exampleId=0;
+const group=(name,icon,children)=>({id:prefix+(++exampleId),name,icon,children,sample:true});
+const link=(name,icon,url)=>({id:prefix+(++exampleId),name,icon,sample:false,url:'https://'+url});
+const examples=[
+ group('Tasarım','pen',[
+  group('Renk araçları','palette',[link('Coolors','swatch','coolors.co/'),link('Adobe Color','lens','color.adobe.com/'),link('Color Hunt','palette','colorhunt.co/')]),
+  group('İkon setleri','shapes',[link('Lucide','star','lucide.dev/icons/'),link('Tabler Icons','grid','tabler.io/icons'),link('Phosphor','pen','phosphoricons.com/')]),
+  link('Figma','pen','www.figma.com/'),link('Dribbble','palette','dribbble.com/'),link('Google Fonts','file','fonts.google.com/')
+ ]),
+ group('Müzik','music',[link('Bandcamp','play','bandcamp.com/'),link('SoundCloud','cloud','soundcloud.com/'),link('Spotify','music','open.spotify.com/'),link('Radio Garden','globe','radio.garden/')]),
+ group('Geliştirme','code',[link('GitHub','git','github.com/'),link('CodePen','code','codepen.io/'),link('MDN','book','developer.mozilla.org/'),link('npm','box','www.npmjs.com/'),link('Stack Overflow','layers','stackoverflow.com/')]),
+ group('Fotoğraf','photo',[link('Unsplash','photo','unsplash.com/'),link('Pexels','lens','pexels.com/'),link('Flickr','grid','flickr.com/')]),
+ group('Okuma listesi','book',[link('Wikipedia','globe','www.wikipedia.org/'),link('A List Apart','newspaper','alistapart.com/'),link('Project Gutenberg','book','www.gutenberg.org/'),link('Internet Archive','history','archive.org/')]),
+ group('Keşif','globe',[link('NASA','star','www.nasa.gov/'),link('ESA','globe','www.esa.int/'),link('Earth','lens','earth.google.com/'),link('OpenStreetMap','route','www.openstreetmap.org/')])
+];
+ if(slot==='infinity'){
+examples.splice(3,0,examples.shift());
+examples.unshift(group('İş','work',[link('Gmail','mail','mail.google.com/'),link('Calendar','calendar','calendar.google.com/'),link('Drive','cloud','drive.google.com/'),link('Notion','file','www.notion.so/')]));
+examples.push(link('GitHub','git','github.com/'));
+ }
+ return MenuExchange.read({format:MenuExchange.format,version:1,profiles:[],
+  menu:{tree:examples,blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}},icons);
+}
+// Complete backup v2. The top-level menu stays readable by single-tree importers.
+const MenuArchive=(()=>{
+ const keys={
+  orbit:'menu-samples.orbit.v2',profiles:'menu-samples.orbit.profiles.v1',rail:'menu-samples.stacked-rail.v1',
+  dock:'menu-samples.stack-dock.menu.v1',layout:'menu-samples.stack-dock.v1',motion:'menu-samples.stack-dock.motion.v1',
+  loom:'menu-samples.aurora-loom.menu.v1',loomVisual:'menu-samples.aurora-loom.effects.v1',loomMode:'menu-samples.aurora-loom.private',
+  infinity:'menu-samples.infinity-dock.menu.v1',infinityVisual:'menu-samples.infinity-dock.effects.v1',infinityMode:'menu-samples.infinity-dock.private',
+  language:'menu-samples.language',bar:'menu-samples.hideBar',shared:'menu-samples.shared.v1',revision:'menu-samples.restore.v1'
+ };
+ const legacySlots=['orbit','rail','dock','shared'];
+ const slots=['orbit','rail','dock','loom','infinity','shared'];
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ function check(ok){if(!ok)throw new Error('Invalid complete menu backup')}
+ function folderIds(doc){
+  const ids=new Set();
+  function visit(nodes){
+   for(const node of nodes)if(node.children){ids.add(node.id);visit(node.children)}
+  }
+  if(doc){ids.add('root');visit(doc.menu.tree)}
+  return ids;
+ }
+ function motionSettings(set){
+  check(record(set)&&typeof set.sparkles==='boolean');
+  const result={sparkles:set.sparkles};
+  for(const name of ['open','close','enter','back']){
+   const {style,speed}=set[name]||{};
+   check(['spring','fan','slide','flip','fade','off'].includes(style));
+   check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
+   result[name]={style,speed};
+  }
+  return result;
+ }
+ function dockState(input,menus,exporting){
+  check(record(input)&&record(input.layout)&&Array.isArray(input.profiles));
+  const {right,closed,level,demoOnly}=input.layout;
+  check([right,closed,demoOnly].every(v=>typeof v==='boolean')&&Number.isFinite(level)&&level>=0&&level<=1);
+  const layout={right,closed,level,demoOnly};
+  const ids=new Set(),names=new Set();
+  const profiles=input.profiles.map(p=>{
+   check(record(p)&&typeof p.id==='string'&&/^[a-z0-9-]+$/i.test(p.id)&&!['inherit','custom'].includes(p.id)&&!ids.has(p.id));
+   check(typeof p.name==='string'&&p.name.trim()&&p.name.length<=60);
+   const name=p.name.trim().normalize('NFC');
+   check(!names.has(name.toLowerCase()));
+   ids.add(p.id);names.add(name.toLowerCase());
+   return {id:p.id,name,settings:motionSettings(p.settings)};
+  });
+  const result={layout,profiles};
+  for(const group of ['private','shared']){
+   const categories=folderIds(group==='private'?menus.dock:menus.shared);
+   const pins=group==='private'?'pins':'sharedPins';
+   const list=input.layout[pins];
+   check(Array.isArray(list));
+   // Deleted categories may leave stale keys in the browser. Never export those keys.
+   layout[pins]=exporting?list.filter(id=>categories.has(id)):list.slice();
+   check(layout[pins].every(id=>id!=='root'&&categories.has(id))&&new Set(layout[pins]).size===layout[pins].length);
+   const source=input[group],bindings=result[group]={};
+   check(record(source));
+   if(categories.size)check(Object.hasOwn(source,'root'));
+   for(const [id,binding] of Object.entries(source)){
+    if(exporting&&!categories.has(id))continue;
+    check(categories.has(id)&&record(binding));
+    if(Object.hasOwn(binding,'profile')){
+     check(!Object.hasOwn(binding,'settings')&&ids.has(binding.profile));
+     bindings[id]={profile:binding.profile};
+    }else bindings[id]={settings:motionSettings(binding.settings)};
+   }
+  }
+  return result;
+ }
+ // A legacy archive has no private Loom or Infinity data. Omit those keys on restore.
+ function visualState(loom,infinity){
+  check(record(loom)&&record(infinity));
+  const {palette,paused}=loom,{sky,motion,zoom,speed,lights,enabled}=infinity;
+  check([0,1,2].includes(palette)&&[0,1,2].includes(sky));
+  check([loom.privateOnly,infinity.privateOnly,paused,lights,enabled].every(v=>typeof v==='boolean'));
+  check(['wave','bloom','flip'].includes(motion));
+  check(Number.isFinite(zoom)&&zoom>=1&&zoom<=2.2&&Number.isInteger(zoom*10));
+  check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
+  return {auroraLoom:{privateOnly:loom.privateOnly,palette,paused},
+   infinityDock:{privateOnly:infinity.privateOnly,sky,motion,zoom,speed,lights,enabled}};
+ }
+ function unpack(raw,icons){
+  const w=raw?.workspace;
+  check(raw?.format===MenuExchange.format&&record(w)&&[1,2].includes(w.version));
+  const available=w.version===1?legacySlots:slots;
+  check(available.includes(w.source));
+  check(typeof w.active==='boolean'&&typeof w.hideBar==='boolean'&&['tr','en','de'].includes(w.language));
+  check(record(w.menus)&&!Object.hasOwn(w.menus,w.source));
+  const menus={};
+  for(const slot of available){
+   const value=w.source===slot?raw:w.menus[slot];
+   if(slot==='shared'&&value===null&&!w.active){menus.shared=null;continue}
+   check(value?.format===MenuExchange.format&&value.partial===false);
+   menus[slot]=MenuExchange.read(value,icons);
+  }
+  check(w.source!=='shared'||w.active);
+  const visuals=w.version===2?visualState(w.auroraLoom,w.infinityDock):{};
+  return {menus,source:w.source,active:w.active,hideBar:w.hideBar,language:w.language,stackDock:dockState(w.stackDock,menus,false),...visuals};
+ }
+ function snapshot(storage,icons,app,doc,sharing){
+  const read=id=>JSON.parse(storage.getItem(keys[id]));
+  const last=read('shared'),dock=read('layout')||{},motion=read('motion');
+  const active=!!last?.active;
+  check(!app||active===sharing||['dock','loom','infinity'].includes(app)&&!sharing);
+  const source=app?(sharing?'shared':app):'orbit';
+  const menus={};
+  for(const slot of slots){
+   let value;
+   if(app&&slot===source)value=doc;
+   else if(slot==='shared')value=last?.data;
+   else if(slot==='orbit'){
+    const saved=read('orbit')||{tree:orbitExample().tree,blank:true,night:false};
+    const profiles=(read('profiles')||[]).map(p=>({...p,id:p.id||'legacy:'+p.name.toLowerCase()}));
+    value=MenuExchange.fromOrbit({menu:{...saved,appearance:{...MenuExchange.orbitDefaults,...saved}},profiles});
+   }else if(slot==='rail'){
+    const saved=read('rail');
+    value=MenuExchange.fromRail(saved?.version===2?saved:{menu:railExample().children,profiles:[],
+     categories:{root:{settings:{...MenuExchange.railDefaults,...saved}}}});
+   }else if(slot==='dock')value=read('dock')||dockExample(icons);
+   else value=read(slot)||visualExample(slot,icons);
+   menus[slot]=slot==='shared'&&!value&&!active?null:MenuExchange.read(value,icons);
+  }
+  const fallback={sparkles:dock.sparkles??true};
+  for(const k of ['open','close','enter','back'])fallback[k]={style:dock.motion||'spring',speed:dock.speed??1};
+  const layout={right:dock.right??false,closed:dock.closed??false,level:dock.level??.5,demoOnly:dock.demoOnly??false,
+   pins:dock.pins??['studio','code','daily'],sharedPins:dock.sharedPins??[]};
+  const stackDock=dockState({layout,profiles:motion?.profiles??[],
+   private:{root:{settings:fallback},...motion?.private},shared:{root:{settings:fallback},...motion?.shared}},menus,true);
+  const visuals=visualState(
+   {palette:0,paused:false,...read('loomVisual'),privateOnly:read('loomMode')??false},
+   {sky:0,motion:'wave',zoom:1.8,speed:1,lights:true,enabled:true,...read('infinityVisual'),privateOnly:read('infinityMode')??false});
+  const workspace={version:2,...visuals,source,active,language:storage.getItem(keys.language)||'en',
+   hideBar:read('bar')??false,stackDock,menus:{...menus}};
+  delete workspace.menus[source];
+  const result={...menus[source],workspace};
+  unpack(result,icons);
+  return result;
+ }
+ function signature(storage){
+  return JSON.stringify(Object.values(keys).map(k=>storage.getItem(k)));
+ }
+ // Build a proposed state from the saved menus. No writes occur during preview.
+ function plan(storage,raw,icons,pick,label=s=>s){
+  const incoming=unpack(raw,icons);
+  if(!pick)return {state:incoming,renamed:[]};
+  check(['merge','replace'].includes(pick.mode));
+  const base=unpack(snapshot(storage,icons),icons);
+  const state=structuredClone(base),merge=pick.mode==='merge',renamed=[];
+  const normalized=name=>name.trim().normalize('NFC').toLowerCase();
+  const title=n=>n.sample?label(n.name):n.name;
+  const allocate=(used,id)=>{
+   let next=id,i=1;
+   while(used.has(next))next=id+'-'+(++i);
+   used.add(next);return next;
+  };
+  function addProfiles(dest,source,selected){
+   const used=new Set(dest.map(p=>p.id)),byName=new Map(dest.map(p=>[normalized(p.name),p])),ids=new Map();
+   const same=(a,b)=>JSON.stringify([a.settings,a.orbit,a.rail])===JSON.stringify([b.settings,b.orbit,b.rail]);
+   for(const p of source){
+    if(!selected.includes(p.id))continue;
+    let name=p.name,n=1,match=byName.get(normalized(name));
+    if(merge){
+     while(match&&!same(match,p)){
+      const suffix=' ('+(++n)+')';
+      name=p.name.slice(0,Math.max(1,60-suffix.length)).trimEnd()+suffix;
+      match=byName.get(normalized(name));
+     }
+    }
+    if(!match){
+     match={...p,id:allocate(used,p.id),name};
+     dest.push(match);byName.set(normalized(name),match);
+     if(name!==p.name)renamed.push([p.name,name]);
+    }else if(!merge)Object.assign(match,p,{id:match.id});
+    ids.set(p.id,match.id);
+   }
+   return ids;
+  }
+  const sd=state.stackDock,from=incoming.stackDock;
+  const motionIds=addProfiles(sd.profiles,from.profiles,pick.motion);
+  for(const slot of slots){
+   const source=incoming.menus[slot],choice=pick[slot];
+   if(!source||!choice||!(choice.tree||choice.profiles.length||choice.settings.length))continue;
+   const has=k=>choice.settings.includes(k);
+   const target=state.menus[slot]??={format:MenuExchange.format,version:1,partial:false,profiles:[],
+    menu:{tree:[],blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}};
+   const profileIds=addProfiles(target.profiles,source.profiles,choice.profiles);
+   const ids=new Map([['root','root']]),existing=folderIds(target),used=new Set();
+   function reserve(nodes){for(const node of nodes){used.add(node.id);if(node.children)reserve(node.children)}}
+   reserve(target.menu.tree);
+   function applySettings(dest,item,reused){
+    if(item.profileId){
+     const linked=profileIds.get(item.profileId);
+     if(linked&&has('bindings')&&(!merge||!dest.profileId&&!dest.orbit&&!dest.rail)){
+      dest.profileId=linked;delete dest.orbit;delete dest.rail;
+     }
+     return;
+    }
+    if(dest.profileId&&has('bindings')&&!merge)delete dest.profileId;
+    if(dest.profileId)return;
+    for(const k of ['orbit','rail']){
+     if(!has(k)||merge&&reused&&dest[k])continue;
+     if(item[k])dest[k]=item[k];else delete dest[k];
+    }
+   }
+   const root=target.menu;
+   if(has('appearance')){
+    for(const key of ['night','blank','anchor']){
+     if(source.menu[key]===undefined)delete root[key];else root[key]=source.menu[key];
+    }
+   }
+   // A root has baseline settings even when a profile is attached.
+   if(source.menu.profileId&&profileIds.has(source.menu.profileId)&&has('bindings')&&(!merge||!root.profileId)){
+    root.profileId=profileIds.get(source.menu.profileId);
+   }else if(!source.menu.profileId){
+    if(!merge&&has('bindings'))delete root.profileId;
+    if(!root.profileId)for(const key of ['orbit','rail'])if(has(key))root[key]=source.menu[key];
+   }
+   function combine(local,items){
+    const output=choice.tree&&!merge?[]:local.slice();
+    const available=new Set(local);
+    const names=new Map(local.map(n=>[normalized(title(n)),n]));
+    for(const item of items){
+     const name=title(item),folder=!!item.children;
+     const compatible=n=>!!n.children===folder&&(folder||n.url===item.url&&
+      (!n.url||(n.newTab??root.blank)===(item.newTab??source.menu.blank)));
+     let match=[...available].find(n=>normalized(title(n))===normalized(name)&&compatible(n));
+     if(!match&&!merge)match=[...available].find(n=>n.id===item.id&&!!n.children===folder);
+     let display=name;
+     if(!match&&merge){
+      let count=1;
+      while(names.has(normalized(display))){
+       const other=names.get(normalized(display));
+       if(available.has(other)&&compatible(other)){match=other;break}
+       display=name+' ('+(++count)+')';
+      }
+     }
+     if(!match&&!choice.tree)continue;
+     if(match)available.delete(match);
+     const node=match||{id:allocate(used,item.id)};
+     if(!match||choice.tree&&!merge){
+      const prev=node.children;
+      Object.assign(node,{name:item.name,sample:item.sample,icon:item.icon});
+      if(item.color)node.color=item.color;else delete node.color;
+      if(display!==name){node.name=display;node.sample=false;renamed.push([name,display])}
+      if(folder)node.children=prev||[];
+      else{
+       node.url=item.url;
+       if(item.newTab!==undefined||source.menu.blank!==root.blank)node.newTab=item.newTab??source.menu.blank;
+       else delete node.newTab;
+      }
+      output.push(node);names.set(normalized(display),node);
+     }
+     if(folder){
+      ids.set(item.id,node.id);
+      applySettings(node,item,!!match);
+      node.children=combine(node.children,item.children);
+     }
+    }
+    return output;
+   }
+   root.tree=combine(root.tree,source.menu.tree);
+   state.menus[slot]=MenuExchange.read(target,icons);
+   if(slot!=='shared'&&slot!=='dock')continue;
+   const group=slot==='dock'?'private':'shared',pins=slot==='dock'?'pins':'sharedPins';
+   const bindings=sd[group];
+   if(has('motion')){
+    for(const [old,id] of ids){
+     const binding=from[group][old];
+     if(merge&&existing.has(id)&&bindings[id])continue;
+     if(binding?.settings)bindings[id]={settings:binding.settings};
+     else if(binding?.profile&&motionIds.has(binding.profile))bindings[id]={profile:motionIds.get(binding.profile)};
+     else if(!binding&&!merge)delete bindings[id];
+    }
+   }
+   bindings.root??={settings:{sparkles:true,...Object.fromEntries(['open','close','enter','back'].map(k=>[k,{style:'spring',speed:1}]))}};
+   if(has('pins')){
+    const next=from.layout[pins].map(id=>ids.get(id)).filter(Boolean);
+    sd.layout[pins]=merge?[...new Set([...sd.layout[pins],...next])]:next;
+   }
+  }
+  for(const [slot,name] of [['loom','auroraLoom'],['infinity','infinityDock']]){
+   if(!incoming[name])continue;
+   for(const field of Object.keys(incoming[name])){
+    if(pick[slot]?.settings.includes(field))state[name][field]=incoming[name][field];
+   }
+  }
+  const include=k=>pick.settings.includes(k);
+  if(include('language'))state.language=incoming.language;
+  if(include('bar'))state.hideBar=incoming.hideBar;
+  if(include('position'))for(const k of ['right','level','closed'])sd.layout[k]=from.layout[k];
+  if(include('sharing')){
+   if(incoming.active&&!state.menus.shared)throw new Error('missing shared');
+   state.active=incoming.active;sd.layout.demoOnly=from.layout.demoOnly;
+  }
+  state.stackDock=dockState(sd,state.menus,true);
+  const changed=new Set();
+  for(const k of slots)if(JSON.stringify(base.menus[k])!==JSON.stringify(state.menus[k]))changed.add(k);
+  for(const [slot,name] of [['loom','auroraLoom'],['infinity','infinityDock']]){
+   const {privateOnly,...effects}=state[name],{privateOnly:priorMode,...priorEffects}=base[name];
+   if(privateOnly!==priorMode)changed.add(slot+'Mode');
+   if(JSON.stringify(effects)!==JSON.stringify(priorEffects))changed.add(slot+'Visual');
+  }
+  if(changed.has('orbit'))changed.add('profiles');
+  if(state.active!==base.active)changed.add('shared');
+  if(state.hideBar!==base.hideBar)changed.add('bar');
+  if(state.language!==base.language)changed.add('language');
+  const {layout,...motion}=state.stackDock,{layout:previous,...prior}=base.stackDock;
+  if(JSON.stringify(layout)!==JSON.stringify(previous))changed.add('layout');
+  if(JSON.stringify(motion)!==JSON.stringify(prior))changed.add('motion');
+  return {state,renamed,changed};
+ }
+ function restore(storage,raw,icons,expected,pick,label){
+  const {state,changed}=plan(storage,raw,icons,pick,label);
+  const {menus,active,language,hideBar,stackDock}=state;
+  const {layout,...motion}=stackDock;
+  const {menu,profiles}=MenuExchange.toOrbit(menus.orbit);
+  const {appearance,...orbit}=menu;
+  const rail=MenuExchange.toRail(menus.rail);
+  const data={orbit:{...orbit,...appearance},profiles,rail:{version:2,menu:rail.menu,profiles:rail.profiles,categories:rail.categories,orbit:rail.orbit},
+   dock:menus.dock,layout,motion,language,bar:hideBar,shared:menus.shared?{active,data:menus.shared,copied:false}:null,
+   revision:crypto.randomUUID()};
+  for(const [slot,name] of [['loom','auroraLoom'],['infinity','infinityDock']]){
+   if(!state[name])continue;
+   const {privateOnly,...effects}=state[name];
+   data[slot]=menus[slot];data[slot+'Visual']=effects;data[slot+'Mode']=privateOnly;
+  }
+  const writes=Object.entries(data).filter(([k])=>!changed||changed.has(k)||k==='revision').map(([field,value])=>{
+   const key=keys[field],before=storage.getItem(key);
+   const after=value===null?null:typeof value==='string'?value:JSON.stringify(value);
+   return {key,before,after};
+  }).filter(w=>w.before!==w.after);
+  check(signature(storage)===expected);
+  // Free space before growing other keys and publish the revision only after all writes succeed.
+  const revision=writes.find(w=>w.key===keys.revision);
+  check(revision);
+  writes.splice(writes.indexOf(revision),1);
+  const delta=w=>(w.after?.length||0)-(w.before?.length||0);
+  writes.sort((a,b)=>delta(a)-delta(b));writes.push(revision);
+  const put=(key,value)=>value===null?storage.removeItem(key):storage.setItem(key,value);
+  const done=[];
+  try{
+   for(const w of writes){put(w.key,w.after);done.push(w)}
+  }catch(error){
+   for(const w of done.reverse())put(w.key,w.before);
+   throw error;
+  }
+ }
+ return {keys,snapshot,unpack,plan,restore,signature};
+})();
+// End complete backup v2.
+// Complete backup UI
+function archiveControls(icons,app){
+ const box=$('archivePreview'),notice=$('archiveNotice');
+ const {keys}=MenuArchive;
+ let revision;
+ try{revision=localStorage.getItem(keys.revision)}catch{}
+ function otherRestore(){
+  try{if(localStorage.getItem(keys.revision)===revision)return}catch{return}
+  const dialog=[...document.querySelectorAll('dialog[open]')].at(-1);
+  if(!dialog){location.reload();return}
+  // Keep the open draft visible instead of silently dismissing it.
+  dialog.prepend(notice);notice.hidden=false;
+ }
+ notice.querySelector('button').onclick=()=>location.reload();
+ window.addEventListener('storage',e=>{if(e.key===keys.revision)otherRestore()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)otherRestore()});
+ window.addEventListener('focus',otherRestore);
+ document.addEventListener('close',()=>{if(!notice.hidden)otherRestore()},true);
+ function current(){
+  if(localStorage.getItem(keys.revision)!==revision)throw new Error('Reload menus');
+ }
+ function pack(doc,sharing){
+  if(!$('includeAll').checked)return doc;
+  current();
+  return MenuArchive.snapshot(localStorage,icons,app,doc,sharing);
+ }
+ function choices(state,raw,list,names){
+  const groups=$('archiveGroups'),mode=$('archiveMerge'),replace=$('archiveReplace');
+  groups.replaceChildren();groups.scrollTop=0;
+  const inputs=[],masters=[];
+  const settings={palette:'Renk paleti',paused:'Hareketi duraklat',privateOnly:'Kişisel veya ortak menü tercihi',
+   sky:'Manzara',motionStyle:'Geçiş efekti',zoom:'Büyütme oranı',speed:'Animasyon hızı',lights:'Işık parçacıkları',enabled:'Hareketi etkinleştir',orbit:'Yörünge ve efektler',rail:'Kulakçıklar',appearance:'Tema, konum ve sekmeler',
+   bindings:'Profil atamaları',motion:'Kart animasyonları ve atamaları',pins:'Sabit kartlar',
+   position:'Stack Dock konumu ve boyutu',language:'Dil',bar:'Üst çubuk',sharing:'Paylaşım modu'};
+  let merging=false,selection=null;
+  function group(key,title,summary,profiles,flags,tree){
+   const el=document.createElement('details'),head=document.createElement('summary'),master=document.createElement('input');
+   master.type='checkbox';master.checked=true;master.setAttribute('aria-label',title);master.dataset.group=key;
+   const content=document.createElement('span'),count=document.createElement('small');
+   content.textContent=title;count.textContent=summary;content.append(count);head.append(master,content);
+   const area=document.createElement('div');area.className='choice-set';el.append(head,area);groups.append(el);
+   const children=[];
+   function add(kind,value,label){
+    const wrapper=document.createElement('label'),input=document.createElement('input');
+    input.type='checkbox';input.checked=true;
+    input.dataset.slot=key;input.dataset.kind=kind;input.value=value;
+    wrapper.append(input,document.createTextNode(label));area.append(wrapper);
+    children.push(input);inputs.push(input);
+   }
+   function heading(text){const b=document.createElement('b');b.textContent=t(text);area.append(b)}
+   if(tree)add('tree',key,t('Menü ağacı'));
+   if(profiles.length){
+    heading('Profiller');
+    for(const p of profiles)add('profile',p.id,p.name);
+   }
+   if(flags.length){
+    if(tree)heading('Ayarlar');
+    for(const flag of flags)add('setting',flag,t(settings[key==='infinity'&&flag==='motion'?'motionStyle':flag]));
+   }
+   el.ontoggle=()=>{
+    if(!el.open)return;
+    const rect=el.getBoundingClientRect(),box=groups.getBoundingClientRect();
+    if(rect.top<box.top||rect.bottom>box.bottom)groups.scrollTop+=rect.top-box.top;
+   };
+   master.onclick=e=>e.stopPropagation();
+   master.onchange=()=>{for(const child of children)child.checked=master.checked};
+   masters.push({master,children});
+  }
+  let i=0;
+  for(const slot of ['orbit','rail','dock','loom','infinity','shared']){
+   const doc=state.menus[slot];if(!doc)continue;
+   const flags=slot==='loom'?['palette','paused','privateOnly']:slot==='infinity'?['sky','motion','zoom','speed','lights','enabled','privateOnly']:['bindings','orbit','rail','appearance'];
+   if((slot==='loom'||slot==='infinity')&&doc.profiles.length)flags.push('bindings');
+   if(slot==='dock'||slot==='shared')flags.push('motion','pins');
+   group(slot,names[slot],list.children[i++].lastChild.textContent,doc.profiles,flags,true);
+  }
+  const motion=state.stackDock.profiles;
+  if(motion.length)group('motion',t('Stack Dock animasyonları'),list.children[i].lastChild.textContent,motion,[],false);
+  group('general',t('Genel tercihler'),'',[],['position','sharing','language','bar'],false);
+  function refresh(){
+   const selected=inputs.filter(input=>input.checked);
+   for(const {master,children} of masters){
+    master.checked=children.every(c=>c.checked);master.indeterminate=!master.checked&&children.some(c=>c.checked);
+   }
+   const full=!merging&&selected.length===inputs.length;
+   selection=full?null:{mode:merging?'merge':'replace',motion:[],settings:[]};
+   if(!full)for(const {dataset:{slot,kind},value} of selected){
+    if(slot==='motion')selection.motion.push(value);
+    else if(slot==='general')selection.settings.push(value);
+    else{
+     const target=selection[slot]??={tree:false,profiles:[],settings:[]};
+     if(kind==='tree')target.tree=true;
+     else target[kind+'s'].push(value);
+    }
+   }
+   box.classList.toggle('merge',merging);
+   mode.setAttribute('aria-pressed',String(merging));replace.setAttribute('aria-pressed',String(!merging));
+   $('archiveWarning').textContent=full?t(state.auroraLoom?'Beş menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.':'Üç menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.'):
+    t(merging?'Mevcut öğeler korunur. Aynı adlı kategoriler birleşir, farklı bağlantı ve profillere numara eklenir. Seçili genel ayarlar uygulanır.':'Yalnızca seçilen ağaç ve ayarlar değiştirilir. Aynı adlı seçili profiller güncellenir.')+' '+t('Kayıtlı veriler kullanılır. Açık taslaklar yenilemede kapanır.');
+   const submit=$('restoreAll'),error=$('archiveError');
+   submit.textContent=t(full?(state.auroraLoom?'Beş menüyü geri yükle':'Üç menüyü geri yükle'):merging?'Birleştir ve kaydet':'Geri yükle ve kaydet');
+   submit.disabled=false;error.hidden=true;
+   let renamed=[];
+   if(!selected.length){submit.disabled=true;error.hidden=false;error.textContent=t('En az bir öğe seç.')}
+   else if(!full){
+    try{
+     const result=MenuArchive.plan(localStorage,raw,icons,selection,t);
+     renamed=result.renamed;
+     if(!result.changed.size){submit.disabled=true;error.hidden=false;error.textContent=t('Değişiklik yok.')}
+    }catch(e){
+     submit.disabled=true;error.hidden=false;
+     error.textContent=t(e.message==='missing shared'?'Ortak menüyü etkinleştirmek için ortak ağacı da seç.':'Yedek geçersiz. Menüler değiştirilmedi.');
+    }
+   }
+   $('archiveTotals').textContent=t('{0} seçim · {1} numaralı kopya',selected.length,renamed.length);
+   $('archiveCopies').textContent=renamed.map(pair=>pair.join(' → ')).join(' · ');
+  }
+  // Protect local preferences on the first switch to merge. Keep explicit choices.
+  let omitted=[];
+  mode.onclick=()=>{
+   if(!merging&&inputs.every(input=>input.checked)){
+    omitted=inputs.filter(input=>input.dataset.slot==='general'||input.value==='appearance'||(['loom','infinity'].includes(input.dataset.slot)&&input.dataset.kind==='setting'&&input.value!=='bindings'));
+    for(const input of omitted)input.checked=false;
+   }
+   merging=true;refresh();
+  };
+  replace.onclick=()=>{
+   for(const input of omitted)input.checked=true;
+   omitted=[];merging=false;refresh();
+  };
+  $('archiveAll').onclick=$('archiveNone').onclick=e=>{
+   omitted=[];
+   for(const input of inputs)input.checked=e.currentTarget===$('archiveAll');
+   refresh();
+  };
+  groups.onchange=()=>{omitted=[];refresh()};refresh();
+  return ()=>selection;
+ }
+ function preview(raw,fileName,openTree,restoreTree){
+  const single=!Object.hasOwn(raw,'workspace');
+  if(single&&!restoreTree)return false;
+  const doc=MenuExchange.read(raw,icons);
+  const state=single?null:MenuArchive.unpack(raw,icons);
+  const expected=MenuArchive.signature(localStorage);
+  const list=$('archiveList'),links=$('archiveLinks');
+  const names={orbit:'Orbit FAB',rail:'Stacked Rail',dock:'Stack Dock',loom:'Aurora Loom',infinity:'Infinity Dock',shared:t('Ortak menü')};
+  function row(title,summary){
+   const el=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');
+   b.textContent=title;span.textContent=summary;el.append(b,span);list.append(el);
+  }
+  function tree(title,value,bindings){
+   if(!value)return;
+   let folders=0,items=0;
+   const nodeLabel=n=>n.sample?t(n.name):n.name;
+   const profiles=new Map(value.profiles.map(p=>[p.id,p.name]));
+   function append(path,profile){
+    const p=document.createElement('p');
+    p.textContent=title+' · '+(path.join(' › ')||t('Ana menü'))+' → '+profile;links.append(p);
+   }
+   function walk(node,id,path){
+    if(node.profileId)append(path,profiles.get(node.profileId));
+    const setting=bindings?.[id];
+    if(setting){
+     if(setting.profile)linked++;
+     const name=setting.profile?state.stackDock.profiles.find(p=>p.id===setting.profile).name:t('Kişisel ayarlar');
+     append(path,(title==='Stack Dock'?'':'Stack Dock · ')+name);
+    }
+    for(const n of node.children){
+     if(n.children){folders++;walk(n,n.id,[...path,nodeLabel(n)])}
+     else items++;
+    }
+   }
+   walk({...value.menu,children:value.menu.tree},'root',[]);
+   row(title,t('{0} kategori · {1} bağlantı · {2} profil',folders,items,profiles.size));
+  }
+  let linked=0;
+  list.replaceChildren();links.replaceChildren();
+  $('archiveHeading').textContent=t(single?'İçe aktarılacak menü':'Yedekten geri yükle');
+  $('archiveFilename').textContent=fileName;
+  if(single)tree(t('İçe aktarılacak menü'),doc);
+  else{
+   const {stackDock:sd,menus}=state;
+   if(!state.auroraLoom)$('archiveFilename').textContent+=' · '+t('Eski yedek: Aurora Loom ve Infinity Dock kişisel verileri korunur.');
+   $('archiveFilename').textContent+=' · '+t(state.active?'Ortak menü':'Ayrı menüler')+' · '+state.language.toUpperCase();
+   for(const key of ['orbit','rail','dock','loom','infinity','shared']){
+    tree(names[key],menus[key],key==='dock'?sd.private:key==='shared'?sd.shared:null);
+   }
+   row(t('Stack Dock animasyonları'),t('{0} profil · {1} bağlantı · {2} sabit kart',sd.profiles.length,linked,sd.layout.pins.length+sd.layout.sharedPins.length));
+  }
+  $('archiveDetails').hidden=!links.childElementCount;$('archiveDetails').open=false;
+  $('archiveWarning').textContent=t(single?'Bu dosya tek bir ağaç içeriyor. Etkin menü ve profil bağlantıları değiştirilecek. Stack Dock animasyonları dosyada yok.':
+   '');
+  $('archiveCancel').onclick=()=>box.close();
+  $('archiveTree').hidden=single||!openTree;
+  $('archiveTree').textContent=t('Yalnızca bu ağacı aç')+(state?' · '+names[state.source]:'');
+  $('archiveTree').onclick=()=>{box.close();openTree(doc)};
+  const error=$('archiveError');error.hidden=true;
+  $('restoreAll').textContent=t('Yalnızca etkin ağacı değiştir');
+  $('archiveSelect').hidden=single;list.hidden=!single;
+  $('archiveDetails').querySelector('summary').textContent=t('Yedekteki profil bağlantıları');
+  $('restoreAll').disabled=false;
+  box.classList.remove('merge');
+  const getSelection=single?null:choices(state,raw,list,names);
+  $('restoreAll').onclick=()=>{
+   try{
+    current();
+    if(expected!==MenuArchive.signature(localStorage)){
+     error.textContent=t('Önizlemeden sonra veriler değişti. Dosyayı tekrar aç.');error.hidden=false;return;
+    }
+    if(single)restoreTree(doc);
+    else MenuArchive.restore(localStorage,raw,icons,expected,getSelection(),t);
+    location.reload();
+   }catch{
+    error.textContent=t('Yedek kaydedilemedi. Tarayıcı depolamasını kontrol et.');error.hidden=false;
+   }
+  };
+  box.onclose=()=>{
+   for(const id of ['archiveAll','archiveNone','archiveMerge','archiveReplace'])$(id).onclick=null;
+   $('archiveGroups').onchange=null;$('archiveGroups').replaceChildren();
+   $('restoreAll').onclick=$('archiveTree').onclick=null;list.replaceChildren();links.replaceChildren()};
+  box.showModal();box.scrollTop=0;
+  return true;
+ }
+ return {pack,preview,current};
+}
+// End complete backup UI
+const archive=archiveControls(paths,'loom');
+const menuBackupBox=$('backupDialog');
+function openMenuBackup(){
+ refreshTree();
+ problem('backupError','');menuBackupBox.showModal();
+}
+$('menuBackup').onclick=openMenuBackup;
+$('menuBackup').insertAdjacentHTML('afterbegin',icon('database'));
+$('closeBackup').onclick=()=>menuBackupBox.close();
+$('exportMenu').onclick=()=>{
+ try{
+  refreshTree();
+  if(editor.open&&!$('stale').hidden)throw new Error('Changed menu');
+  const currentDoc=editor.open?draft.data:doc;
+  const data=archive.pack(currentDoc,shared);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download=(data.workspace?'menu-design-all-':'aurora-loom-')+new Date().toISOString().slice(0,19).replaceAll(':','-')+'.json';
+  menuBackupBox.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  problem('backupError','');
+ }catch{problem('backupError','Yedek oluşturulamadı.')}
+};
+$('importMenu').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file)return;
+ try{
+  const raw=JSON.parse(await file.text());
+  if(!menuBackupBox.open)return;
+  problem('backupError','');refreshTree();
+  const useShared=shared,previous=shared?lastShared:lastPrivate;
+  archive.preview(raw,file.name,null,doc=>{
+   if(!writeMenuDocument(localStorage,useShared?sharedKey:privateKey,previous,doc,useShared))throw new Error('Changed menu');
+  });
+ }catch{problem('backupError','Yedek geçersiz. Menüler değiştirilmedi.')}
+};
 </script>
 </body>
 </html>

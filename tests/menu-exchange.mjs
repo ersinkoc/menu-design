@@ -9,10 +9,10 @@ function demo(file, iconTable) {
   const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replaceAll('\r\n','\n');
   const code = html.match(/const MenuExchange=[\s\S]*?\/\/ End shared Menu Design JSON v1\./)[0];
   const sync = html.match(/function connectMenus\([\s\S]*?\/\/ End shared menu mode\./)?.[0];
-  const archive = html.match(/const MenuArchive=[\s\S]*?\/\/ End complete backup v1\./)[0];
+  const archive = html.match(/const MenuArchive=[\s\S]*?\/\/ End complete backup v2\./)[0];
   const factories = html.match(/function orbitExample\(\)[\s\S]*?\/\/ End shared menu mode\./)?.[0]
     ?? html.slice(html.indexOf('function orbitExample(){'),html.indexOf('function dockExample(icons)'));
-  const cards = html.slice(html.indexOf('function dockExample(icons)'),html.indexOf('// Complete backup v1.'));
+  const cards = html.slice(html.indexOf('function dockExample(icons)'),html.indexOf('// Complete backup v2.'));
   const icons = html.split('const ' + iconTable + '={')[1].split('\n};')[0];
   return {
     code, sync, archive,
@@ -24,6 +24,8 @@ function demo(file, iconTable) {
 const orbit = demo('Orbit-FAB.html', 'symbols');
 const rail = demo('Stacked-Rail.html', 'paths');
 const dock = demo('Stack-Dock.html', 'paths');
+const loom = demo('Aurora-Loom.html','paths');
+const infinity = demo('Infinity-Dock.html','paths');
 const json = value => JSON.parse(JSON.stringify(value));
 const read = (demo, value) => json(demo.codec.read(json(value), demo.icons));
 
@@ -94,6 +96,8 @@ test('all standalone demos use the same portable menu contract and icons', () =>
   assert.equal(orbit.code, dock.code);
   assert.equal(orbit.archive, dock.archive);
   assert.equal(orbit.archive, rail.archive);
+  assert.equal(orbit.archive, loom.archive);
+  assert.equal(orbit.archive, infinity.archive);
   assert.deepEqual(Object.keys(orbit.icons).sort(), Object.keys(dock.icons).sort());
   assert.equal(orbit.code, rail.code);
   assert.equal(orbit.sync, rail.sync);
@@ -151,7 +155,7 @@ function archiveFixture() {
   return {file,storage,values,keys};
 }
 
-test('one file restores three private trees, sharing, layout, motion links and unused profiles in any demo',()=>{
+test('one file restores five private trees, sharing, layout, motion links and unused profiles in any demo',()=>{
   const {file}=archiveFixture();
   const {stackDock:sd}=file.workspace;
   assert.deepEqual(sd.layout.pins,['resources']);
@@ -160,7 +164,7 @@ test('one file restores three private trees, sharing, layout, motion links and u
   assert.ok(!sd.private.deleted);
   assert.equal(sd.profiles.length,2);
   assert.deepEqual(read(dock,file),read(rail,legacyRail));
-  for(const demo of [orbit,rail,dock]){
+  for(const demo of [orbit,rail,dock,loom,infinity]){
     const {storage,values,keys}=archiveFixture();
     values.clear();
     const {restore,snapshot,signature}=demo.backup;
@@ -174,6 +178,82 @@ test('one file restores three private trees, sharing, layout, motion links and u
     assert.deepEqual(json(snapshot(storage,demo.icons,'dock',shared.data,true)),file);
     assert.equal(read(orbit,JSON.parse(values.get(keys.dock))).menu.tree[0].id,'studio');
   }
+});
+
+test('a v1 workspace never overwrites newer private trees, display settings or sharing preferences',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const w=file.workspace;
+  w.version=1;
+  delete w.menus.loom;delete w.menus.infinity;
+  delete w.auroraLoom;delete w.infinityDock;
+  const existing={
+    loom:read(loom,legacyOrbit),infinity:read(infinity,legacyRail),
+    loomMode:true,infinityMode:false,loomVisual:{palette:2,paused:true},
+    infinityVisual:{sky:1,motion:'flip',zoom:2,speed:1.5,lights:false,enabled:true}
+  };
+  for(const [k,v] of Object.entries(existing))storage.setItem(keys[k],JSON.stringify(v));
+  const {restore,signature}=loom.backup;
+  restore(storage,file,loom.icons,signature(storage));
+  for(const [k,v] of Object.entries(existing))assert.equal(values.get(keys[k]),JSON.stringify(v));
+});
+
+test('editing a personal tree while sharing preserves all five trees, visuals and menu choices',()=>{
+  const {storage,values,keys}=archiveFixture();
+  const {restore,snapshot,signature}=infinity.backup;
+  storage.setItem(keys.loomMode,'true');
+  storage.setItem(keys.infinityMode,'true');
+  storage.setItem(keys.loomVisual,JSON.stringify({palette:2,paused:true}));
+  storage.setItem(keys.infinityVisual,JSON.stringify({sky:2,motion:'bloom',zoom:1.7,speed:1.4,lights:false,enabled:false}));
+  storage.setItem(keys.loom,JSON.stringify(read(loom,legacyRail)));
+  const draft=read(infinity,legacyOrbit);
+  draft.menu.tree[0].name='Unsaved folder';
+  const file=json(snapshot(storage,infinity.icons,'infinity',draft,false));
+  assert.equal(file.workspace.version,2);
+  assert.equal(file.workspace.source,'infinity');
+  assert.equal(file.menu.tree[0].name,'Unsaved folder');
+  assert.ok(file.workspace.active);
+  assert.ok(file.workspace.auroraLoom.privateOnly);
+  assert.equal(file.workspace.auroraLoom.palette,2);
+  assert.equal(file.workspace.infinityDock.zoom,1.7);
+  values.clear();
+  restore(storage,file,infinity.icons,signature(storage));
+  assert.deepEqual(json(snapshot(storage,infinity.icons,'infinity',JSON.parse(values.get(keys.infinity)),false)),file);
+});
+
+test('choose visual settings without replacing either new tree or unrelated display settings',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,signature}=loom.backup;
+  file.workspace.auroraLoom.palette=1;
+  file.workspace.auroraLoom.paused=true;
+  file.workspace.infinityDock.sky=2;
+  file.workspace.infinityDock.zoom=2;
+  const before=new Map(values);
+  restore(storage,file,loom.icons,signature(storage),{mode:'replace',motion:[],settings:[],
+    loom:{tree:false,profiles:[],settings:['palette']},
+    infinity:{tree:false,profiles:[],settings:['zoom']}});
+  assert.deepEqual(JSON.parse(values.get(keys.loomVisual)),{palette:1,paused:false});
+  assert.deepEqual(JSON.parse(values.get(keys.infinityVisual)),{sky:0,motion:'wave',zoom:2,speed:1,lights:true,enabled:true});
+  for(const key of [keys.revision,keys.loomVisual,keys.infinityVisual])values.delete(key);
+  assert.deepEqual(values,before);
+});
+
+test('both new trees merge without overwriting local shortcuts and settings',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,signature,plan}=infinity.backup;
+  const pick={mode:'merge',motion:[],settings:[]};
+  for(const slot of ['loom','infinity']){
+    const doc=file.workspace.menus[slot];
+    storage.setItem(keys[slot],JSON.stringify(doc));
+    doc.menu.tree.push({name:'New shortcut',icon:'link',url:'https://example.org/',sample:false,id:'new-link'});
+    pick[slot]={tree:true,profiles:[],settings:[]};
+  }
+  restore(storage,file,infinity.icons,signature(storage),pick);
+  for(const slot of ['loom','infinity']){
+    const tree=JSON.parse(values.get(keys[slot])).menu.tree;
+    assert.equal(tree.at(-1).id,'new-link');
+    assert.equal(tree.length,file.workspace.menus[slot].menu.tree.length);
+  }
+  assert.equal(plan(storage,file,infinity.icons,pick).changed.size,0);
 });
 
 test('a settings-only restore leaves all unrelated keys untouched',()=>{
@@ -263,7 +343,10 @@ test('invalid motion data, missing trees and stale confirmations cannot change s
   const {restore,signature}=rail.backup;
   const before=signature(storage);
   for(const change of [
-    w=>{w.version=2},w=>{delete w.menus.orbit},w=>{w.menus.dock.menu.tree[0].icon='invalid'},
+    w=>{w.version=3},w=>{delete w.menus.orbit},w=>{w.menus.dock.menu.tree[0].icon='invalid'},
+    w=>{delete w.menus.loom},w=>{delete w.menus.infinity},w=>{w.auroraLoom.palette=3},
+    w=>{w.auroraLoom.paused='yes'},w=>{w.infinityDock.speed=3},w=>{w.infinityDock.zoom=0},
+    w=>{w.infinityDock.sky=-1},w=>{w.infinityDock.motion='other'},w=>{w.infinityDock.privateOnly=null},
     w=>{w.stackDock.shared.n1.profile='missing'},w=>{w.stackDock.shared.l2={profile:'mint'}},
     w=>{w.stackDock.profiles[0].settings.enter.speed=5},w=>{w.stackDock.profiles[0].settings.close.style='unknown'},
     w=>{w.stackDock.profiles[1].name='MINT'},w=>{w.stackDock.layout.sharedPins=['missing']},

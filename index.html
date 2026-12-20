@@ -130,7 +130,7 @@ footer svg{width:16px}
    <div class="image"><img src="assets/infinity.jpg" width="1000" height="600" alt=""></div>
    <div class="text">
     <div class="title"><h2>Infinity Dock</h2><span class="open"><span data-text="open">Open demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-    <p data-text="infinity">Move closer to magnify icons. Open categories to stack glass shelves above the dock, then switch branches from any row.</p>
+    <p data-text="infinity">Move closer to magnify icons. Each category opens in the same dock. Use the first icon to go back.</p>
    </div>
   </a>
  </div>
@@ -142,7 +142,7 @@ const labels={
  en:Object.fromEntries([...document.querySelectorAll('[data-text]')].map(el=>[el.dataset.text,el.textContent])),
  tr:{"title":"Menü tasarımları",
      "intro":"Kısayollarında gezinmenin beş farklı yolunu dene.",
-     "infinity":"Yaklaştıkça simgeler büyür. Kategoriler alttan yukarıya doğru cam katmanlar halinde açılır. Her sıradan başka bir dala geçebilirsin.",
+     "infinity":"Yaklaştıkça simgeler büyür. Her kategori aynı dock içinde açılır. İlk simgeyle önceki menüye dön.",
      "loom":"Işıklı dalları takip ederek kısayollarına ulaş. Renkleri değiştir, ortak menüyü keşfet ve merkeze dokunarak geri dön.",
      "dock":"Menüyü sağ veya sol kenara sürükle. Kategorileri üst üste aç, favorilerini sabitle ve tek tıkla önceki kartlara dön.",
      "open":"Demoyu aç",
@@ -150,7 +150,7 @@ const labels={
      "rail":"Menü sağda sabit kalır. Önceki seviyelerin ikonları menünün solunda basamaklar halinde açılır. Bir ikona tıklayarak başka bir dala geç.",
      "guide":"Kullanım kılavuzu"},
  de:{title:'Menüdesigns',intro:'Entdecke fünf Wege zu deinen Verknüpfungen.',open:'Demo öffnen',guide:'Anleitung',
-     infinity:'Beim Annähern wachsen die Symbole. Öffne Kategorien als Glasleisten über dem Dock und wechsle von jeder Ebene aus den Zweig.',
+     infinity:'Beim Annähern wachsen die Symbole. Öffne Kategorien direkt im Dock und gehe mit dem ersten Symbol zurück.',
      loom:'Folge leuchtenden Fäden zu deinen Links. Wechsle die Farben, erkunde das gemeinsame Menü und tippe auf die Mitte, um zurückzukehren.',
      dock:'Ziehe das Menü an den linken oder rechten Rand. Öffne Kategorien als Karten, hefte Favoriten an und springe mit einem Klick zurück.',
      orbit:'Verschiebe die mittlere Schaltfläche und ziehe Symbole in Kategorien. Wähle für jede Kategorie Drehtempo und Lichteffekte.',

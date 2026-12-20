@@ -13,7 +13,7 @@ Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyan
 | [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) | [Infinity Dock](Infinity-Dock.html) |
 | --- | --- | --- | --- | --- |
 | [<img src="assets/orbit.jpg" width="305" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="165" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-tr.png" width="172" alt="Kenara sabitlenen kartlar">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-tr.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) | [<img src="assets/infinity.jpg" width="240" alt="Infinity Dock">](https://menu-design.oxog.dev/Infinity-Dock.html) |
-| Taşınabilir kısayol menüsü | Çok seviyeli yan menü | Kenara yapışan kartlar | Işıklı dallar | Alttan açılan katmanlar |
+| Taşınabilir kısayol menüsü | Çok seviyeli yan menü | Kenara yapışan kartlar | Işıklı dallar | Tek sıralı dock |
 
 ## Ortak menü kullanma
 
@@ -36,17 +36,17 @@ Her iki seçenekte de son ortak ağaca **Önceki ortak menü** seçeneğiyle dö
 
 Paylaşım aynı tarayıcı profilinde ve aynı site adresinde çalışır. Cihazlar arasında eşitleme yapmaz. İki demoyu da canlı siteden veya aynı yerel sunucu adresinden açabilirsin. Yerel HTML dosyalarıyla canlı site farklı kayıt alanları kullanır.
 
-## Üç menüyü tek dosyada yedekleme
+## Beş menüyü tek dosyada yedekleme
 
-Orbit FAB’de **Kısayolları düzenle**, Stacked Rail’de **Kulakçık ayarları**, Stack Dock’ta **Menüyü düzenle** bölümünden **Menü yedeği** ekranını aç. Stack Dock’ta üstteki zincir simgesini de kullanabilirsin.
+Orbit FAB’de **Kısayolları düzenle**, Stacked Rail’de **Kulakçık ayarları**, Stack Dock, Aurora Loom ve Infinity Dock’ta **Menüyü düzenle** bölümünden **Menü yedeği** ekranını aç. Stack Dock’ta üstteki zincir simgesini de kullanabilirsin.
 
-1. **Üç menüyü de dahil et** işaretliyken **Dışarı aktar** düğmesine tıkla. Dosya, açık düzenleyicinin taslağını ve aynı tarayıcı profilinde aynı site adresindeki diğer demoların son kayıtlarını içerir. Diğer sekmelerdeki değişikliklerini önce kaydet.
-2. Üç düzenleyiciden herhangi birinde **İçeri aktar** ile dosyayı aç. Sayıları ve **Kategori bağlantıları** bölümündeki profil eşleşmelerini incele.
-3. **Üç menüyü geri yükle** ile üç ayrı ağacı, etkin veya önceki ortak ağacı, paylaşım durumunu, profilleri ve ayarları değiştir. Demolar yeniden yüklenir. Mevcut durumun bir kopyasını saklamak istiyorsan önce dışarı aktar.
+1. **Beş menüyü de dahil et** işaretliyken **Dışarı aktar** düğmesine tıkla. Dosya, açık düzenleyicinin taslağını ve aynı tarayıcı profilinde aynı site adresindeki diğer demoların son kayıtlarını içerir. Diğer sekmelerdeki değişikliklerini önce kaydet.
+2. Beş düzenleyiciden herhangi birinde **İçeri aktar** ile dosyayı aç. Sayıları ve **Kategori bağlantıları** bölümündeki profil eşleşmelerini incele.
+3. **Beş menüyü geri yükle** ile beş ayrı ağacı, etkin veya önceki ortak ağacı, paylaşım durumunu, profilleri ve ayarları değiştir. Demolar yeniden yüklenir. Mevcut durumun bir kopyasını saklamak istiyorsan önce dışarı aktar.
 
-Yedek, Orbit FAB’in konumunu, temasını ve efektlerini, Stacked Rail’in animasyonlarını ve kulakçık ayarlarını, Stack Dock’un konumunu, sabit kartlarını, animasyon profillerini ve her iki ağacın kategoriye özel ayarlarıyla profil bağlantılarını içerir. Dil ve üst çubuk tercihleri de taşınır. **Tam yedekte o anda görmediğin menülerdeki özel bağlantılar da bulunabilir.** Tek ağaç veya belirli öğeleri paylaşmak için işareti kaldır veya seçili aktarımı kullan.
+Yedek, Orbit FAB’in konumunu, temasını ve efektlerini, Stacked Rail’in animasyonlarını ve kulakçık ayarlarını, Stack Dock’un konumunu, sabit kartlarını, animasyon profillerini ve her iki ağacın kategoriye özel ayarlarıyla profil bağlantılarını içerir. Aurora Loom’un renk paleti ve duraklatma tercihi, Infinity Dock’un manzarası, büyütme oranı, geçiş efekti, hızı, ışık parçacıkları ve hareket tercihi de yedeklenir. Menü kaynağı, dil ve üst çubuk tercihleri de taşınır. **Tam yedekte o anda görmediğin menülerdeki özel bağlantılar da bulunabilir.** Tek ağaç veya belirli öğeleri paylaşmak için işareti kaldır veya seçili aktarımı kullan.
 
-Dosyanın üst düzeyinde dışarı aktardığın ağacın sürüm 1 `menu-design` belgesi bulunur. İsteğe bağlı `workspace` bölümünde `source` bu ağacı belirtir. Diğer ağaçlar `menus`, Stack Dock profilleri, bağlantıları ve görünümü `stackDock` içinde tutulur. Tek ağaç ve seçili öğe yedeklerinde bu bölüm yer almaz.
+Dosyanın üst düzeyinde dışarı aktardığın ağacın sürüm 1 `menu-design` belgesi bulunur. İsteğe bağlı `workspace` bölümünde `source` bu ağacı belirtir. Diğer ağaçlar `menus`, Stack Dock profilleri, bağlantıları ve görünümü `stackDock` içinde tutulur. Bu bölümün 2. sürümü Aurora Loom ve Infinity Dock’un kişisel ağaçlarıyla `auroraLoom` ve `infinityDock` ayarlarını ekler. 1. sürüm bir yedek geri yüklenirken bu iki kişisel ağaç ve görsel ayarları korunur. Tek ağaç ve seçili öğe yedeklerinde bu bölüm yer almaz.
 
 ### Seçerek geri yükleme ve birleştirme
 
@@ -59,11 +59,11 @@ Tam yedek önizlemesinde menü adına tıklayarak ayrıntıları aç. Yanındaki
 
 ## Tek bir ağacı taşıma
 
-Üç düzenleyici de tek ağaç içeren JSON dosyalarını ve eski Orbit FAB veya Stacked Rail menü yedeklerini açabilir. Orbit FAB ve Stacked Rail’de tam yedeğin üst düzeyindeki ağacı birleştirmek veya seçerek aktarmak için **Yalnızca bu ağacı aç** seçeneğini kullan.
+Beş düzenleyici de tek ağaç içeren JSON dosyalarını ve eski Orbit FAB veya Stacked Rail menü yedeklerini açabilir. Orbit FAB ve Stacked Rail’de tam yedeğin üst düzeyindeki ağacı birleştirmek veya seçerek aktarmak için **Yalnızca bu ağacı aç** seçeneğini kullan.
 
-1. **Menü yedeği** ekranında **Üç menüyü de dahil et** işaretini kaldır veya Orbit FAB ya da Stacked Rail’de aktarılacak öğeleri seç.
+1. **Menü yedeği** ekranında **Beş menüyü de dahil et** işaretini kaldır veya Orbit FAB ya da Stacked Rail’de aktarılacak öğeleri seç.
 2. Menüyü dışarı aktar. Diğer demoda **İçeri aktar** ile aynı dosyayı seç.
-3. Önizlemeyi ve profil eşleşmelerini kontrol et. Orbit FAB ve Stacked Rail’de **Değiştir** veya **Birleştir** seçeneklerini kullanabilirsin. Stack Dock tek ağaç içeren dosyalar için yalnızca etkin ağacı değiştirir.
+3. Önizlemeyi ve profil eşleşmelerini kontrol et. Orbit FAB ve Stacked Rail’de **Değiştir** veya **Birleştir** seçeneklerini kullanabilirsin. Stack Dock, Aurora Loom ve Infinity Dock tek ağaç içeren dosyalar için yalnızca etkin ağacı değiştirir.
 
 Dosyada `format: "menu-design"` ve `version: 1` alanları bulunur. Sıralı menü ağacı `menu.tree` içinde tutulur. Her öğenin kimliği, adı ve simgesi vardır. Kategorilerde `children`, bağlantılarda `url` alanı bulunur. `profileId`, `profiles` listesindeki bir profile işaret eder. Ortak profil bağlantıları korunur.
 
@@ -71,11 +71,11 @@ Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail`
 
 ## Infinity Dock
 
-Alt kenardaki sonsuzluk düğmesi menüyü açar veya kapatır. Simgeye yaklaştıkça komşuları da büyüyüp yer açar. Yukarı oklu bir kategoriye dokunduğunda yeni bir sıra eklenir. Başka bir dala geçmek için alttaki sıralardan bir simge seç. **Esc** veya sıranın sonundaki çarpı bir katman kapatır. Uzun listelerde yan oklarla sayfa değiştir.
+Alt kenardaki sonsuzluk düğmesi menüyü açar veya kapatır. Simgeye yaklaştıkça komşuları da büyüyüp yer açar. Her kategori aynı dock içinde açılır. İlk simge **Geri** düğmesidir. Önceki menüye ve kaldığın sayfaya dönmek için bu simgeye dokun veya **Esc** tuşuna bas. Uzun listelerde yan oklarla sayfa değiştir.
 
 Sağ üstteki **Dock ayarları** ile manzarayı, büyütme oranını, geçiş hızını, ışık parçacıklarını ve **Dalga**, **Yelpaze** veya **Takla** animasyonunu seç. **Menüyü düzenle** ile kategori ve bağlantı ekle, sürükleyerek sırala ve kaydet.
 
-**Menüm** düğmesi paylaşımı başlatır veya mevcut ortak ağaca geçer. Ortak menüde kaydedilen değişiklikler aynı tarayıcı ve site üzerindeki diğer dört demoya yansır. **Ortak menü** düğmesiyle kişisel ağacına dönebilirsin. Ortak ağaç üç menünün yedeğine dahildir. Infinity Dock’un kişisel ağacı ve görünüm ayarları bu tarayıcıda kalır.
+**Menüm** düğmesi paylaşımı başlatır veya mevcut ortak ağaca geçer. Ortak menüde kaydedilen değişiklikler aynı tarayıcı ve site üzerindeki diğer dört demoya yansır. **Ortak menü** düğmesiyle kişisel ağacına dönebilirsin.
 
 ## Aurora Loom
 
@@ -83,7 +83,7 @@ Işıklı dalları izleyerek kategorileri ve bağlantıları aç. Bir seviye ger
 
 **Menüyü düzenle** düğmesiyle (mobilde kalem simgesi) kategori ve bağlantı ekleyebilir, adlarını, simgelerini ve hedeflerini değiştirebilir veya öğeleri silebilirsin. Noktalardan sürükleyerek sırayı değiştir, kategori ortasına bırakarak içine taşı. Taslağını **Kaydet** ile uygula. Işıklı dalları doğrudan sürüklediğinde değişiklik hemen kaydedilir. Sıralamak için dalın üst veya alt kenarına, içine taşımak için kategori ortasına bırak.
 
-**Menüm** düğmesiyle paylaşımı başlat veya önceki ortak menüye dön. **Ortak menü** üzerinde kaydedilen değişiklikler aynı site ve tarayıcı profilindeki Orbit FAB, Stacked Rail, Stack Dock ve Infinity Dock’a yansır. Kişisel ağacına dönmek için **Ortak menü** düğmesine tıkla. Üç menünün yedeği ortak ağacı içerir. Aurora Loom’un kişisel ağacı bu tarayıcıda kalır. Palet ve duraklatma düğmeleri ışık efektlerini yönetir.
+**Menüm** düğmesiyle paylaşımı başlat veya önceki ortak menüye dön. **Ortak menü** üzerinde kaydedilen değişiklikler aynı site ve tarayıcı profilindeki Orbit FAB, Stacked Rail, Stack Dock ve Infinity Dock’a yansır. Kişisel ağacına dönmek için **Ortak menü** düğmesine tıkla. Palet ve duraklatma düğmeleri ışık efektlerini yönetir.
 
 ## Stack Dock
 

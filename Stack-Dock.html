@@ -582,7 +582,7 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
  <p>Bu düzenleyicideki taslak ve diğer demoların son kayıtları kullanılır.</p>
   <label id="archiveOption">
    <input type="checkbox" id="includeAll" checked>
-   <span><b>Üç menüyü de dahil et</b><small>Ayrı ve ortak ağaçlar, özel bağlantılar, tüm profiller ve görünüm ayarları dahil.</small></span>
+   <span><b>Beş menüyü de dahil et</b><small>Ayrı ve ortak ağaçlar, özel bağlantılar, tüm profiller ve görünüm ayarları dahil.</small></span>
   </label>
  <div class="edit-tools">
   <button id="exportMenu"><span>Dışarı aktar</span></button>
@@ -702,6 +702,16 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Renk paleti":["Color palette","Farbpalette"],
+ "Hareketi duraklat":["Pause motion","Bewegung pausieren"],
+ "Kişisel veya ortak menü tercihi":["Private or shared menu preference","Eigenes oder gemeinsames Menü"],
+ "Manzara":["Landscape","Landschaft"],
+ "Geçiş efekti":["Transition effect","Übergangseffekt"],
+ "Büyütme oranı":["Magnification","Vergrößerung"],
+ "Hareketi etkinleştir":["Enable motion","Bewegung aktivieren"],
+ "Eski yedek: Aurora Loom ve Infinity Dock kişisel verileri korunur.":["Legacy backup. Aurora Loom and Infinity Dock keep their private data.","Ältere Sicherung. Private Daten von Aurora Loom und Infinity Dock bleiben erhalten."],
+ "Beş menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.":["This replaces the five saved menus and the current editor draft. The demos will reload.","Diese Sicherung ersetzt alle fünf gespeicherten Menüs und den aktuellen Entwurf. Die Demos werden neu geladen."],
+ "Beş menüyü geri yükle":["Restore all five menus","Alle fünf Menüs wiederherstellen"],
  "Müzik":["Music","Musik"],
  "Fotoğraf":["Photography","Fotografie"],
  "Keşif":["Explore","Entdecken"],
@@ -732,9 +742,8 @@ const translations={
  "Kayıtlı veriler kullanılır. Açık taslaklar yenilemede kapanır.":["Uses saved data. Reloading closes the current draft.","Verwendet gespeicherte Daten. Beim Neuladen wird der aktuelle Entwurf geschlossen."],
  "Yedekteki profil bağlantıları":["Profile assignments in the backup","Profilzuordnungen in der Sicherung"],
  "Değişiklik yok.":["No changes.","Keine Änderungen."],
- "Üç menüyü de dahil et":["Include all three menus","Alle drei Menüs einbeziehen"],
+ "Beş menüyü de dahil et":["Include all five menus","Alle fünf Menüs einbeziehen"],
  "Ayrı ve ortak ağaçlar, özel bağlantılar, tüm profiller ve görünüm ayarları dahil.":["Includes separate and shared trees, private links, all profiles and display settings.","Enthält getrennte und gemeinsame Menüs, private Links, alle Profile und Anzeigeeinstellungen."],
- "Üç menü için tek JSON dosyası":["One JSON file for all three menus","Eine JSON-Datei für alle drei Menüs"],
  "Üç menüyü geri yükle":["Restore all three menus","Alle drei Menüs wiederherstellen"],
  "Yalnızca bu ağacı aç":["Open this tree only","Nur diesen Baum öffnen"],
  "Üç menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.":["This replaces the three saved menus and the current editor draft. The demos will reload.","Diese Sicherung ersetzt alle drei gespeicherten Menüs und den aktuellen Entwurf. Die Demos werden neu geladen."],
@@ -756,7 +765,7 @@ const translations={
  "Kişisel ayarlar":["Custom settings","Eigene Einstellungen"],
  "Yedek başka bir sekmede geri yüklendi. Düzenlemeye devam etmeden önce sayfayı yenile.":["A backup was restored in another tab. Reload before continuing to edit.","Eine Sicherung wurde in einem anderen Tab wiederhergestellt. Lade die Seite vor dem Bearbeiten neu."],
  "Yenile":["Reload","Neu laden"],
- "Bu dosyayı üç demoda da açabilirsin.":["You can open this file in any of the three demos.","Du kannst diese Datei in allen drei Demos öffnen."],
+ "Bu dosyayı beş demoda da açabilirsin.":["You can open this file in any of the five demos.","Du kannst diese Datei in allen fünf Demos öffnen."],
  "Bu düzenleyicideki taslak ve diğer demoların son kayıtları kullanılır.":["Includes this editor’s draft and the latest saved data from the other demos.","Enthält den aktuellen Entwurf und die letzten gespeicherten Daten der anderen Demos."],
  "Açılış":["Opening","Öffnen"],
  "Kapanış":["Closing","Schließen"],
@@ -2441,14 +2450,42 @@ const examples=[
  return MenuExchange.read({format:MenuExchange.format,version:1,profiles:[],
   menu:{tree:examples,blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}},icons);
 }
-// Complete backup v1. The top-level menu stays readable by single-tree importers.
+function visualExample(slot,icons){
+ const prefix=slot==='loom'?'loom-':'infinity-';
+let exampleId=0;
+const group=(name,icon,children)=>({id:prefix+(++exampleId),name,icon,children,sample:true});
+const link=(name,icon,url)=>({id:prefix+(++exampleId),name,icon,sample:false,url:'https://'+url});
+const examples=[
+ group('Tasarım','pen',[
+  group('Renk araçları','palette',[link('Coolors','swatch','coolors.co/'),link('Adobe Color','lens','color.adobe.com/'),link('Color Hunt','palette','colorhunt.co/')]),
+  group('İkon setleri','shapes',[link('Lucide','star','lucide.dev/icons/'),link('Tabler Icons','grid','tabler.io/icons'),link('Phosphor','pen','phosphoricons.com/')]),
+  link('Figma','pen','www.figma.com/'),link('Dribbble','palette','dribbble.com/'),link('Google Fonts','file','fonts.google.com/')
+ ]),
+ group('Müzik','music',[link('Bandcamp','play','bandcamp.com/'),link('SoundCloud','cloud','soundcloud.com/'),link('Spotify','music','open.spotify.com/'),link('Radio Garden','globe','radio.garden/')]),
+ group('Geliştirme','code',[link('GitHub','git','github.com/'),link('CodePen','code','codepen.io/'),link('MDN','book','developer.mozilla.org/'),link('npm','box','www.npmjs.com/'),link('Stack Overflow','layers','stackoverflow.com/')]),
+ group('Fotoğraf','photo',[link('Unsplash','photo','unsplash.com/'),link('Pexels','lens','pexels.com/'),link('Flickr','grid','flickr.com/')]),
+ group('Okuma listesi','book',[link('Wikipedia','globe','www.wikipedia.org/'),link('A List Apart','newspaper','alistapart.com/'),link('Project Gutenberg','book','www.gutenberg.org/'),link('Internet Archive','history','archive.org/')]),
+ group('Keşif','globe',[link('NASA','star','www.nasa.gov/'),link('ESA','globe','www.esa.int/'),link('Earth','lens','earth.google.com/'),link('OpenStreetMap','route','www.openstreetmap.org/')])
+];
+ if(slot==='infinity'){
+examples.splice(3,0,examples.shift());
+examples.unshift(group('İş','work',[link('Gmail','mail','mail.google.com/'),link('Calendar','calendar','calendar.google.com/'),link('Drive','cloud','drive.google.com/'),link('Notion','file','www.notion.so/')]));
+examples.push(link('GitHub','git','github.com/'));
+ }
+ return MenuExchange.read({format:MenuExchange.format,version:1,profiles:[],
+  menu:{tree:examples,blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}},icons);
+}
+// Complete backup v2. The top-level menu stays readable by single-tree importers.
 const MenuArchive=(()=>{
  const keys={
   orbit:'menu-samples.orbit.v2',profiles:'menu-samples.orbit.profiles.v1',rail:'menu-samples.stacked-rail.v1',
   dock:'menu-samples.stack-dock.menu.v1',layout:'menu-samples.stack-dock.v1',motion:'menu-samples.stack-dock.motion.v1',
+  loom:'menu-samples.aurora-loom.menu.v1',loomVisual:'menu-samples.aurora-loom.effects.v1',loomMode:'menu-samples.aurora-loom.private',
+  infinity:'menu-samples.infinity-dock.menu.v1',infinityVisual:'menu-samples.infinity-dock.effects.v1',infinityMode:'menu-samples.infinity-dock.private',
   language:'menu-samples.language',bar:'menu-samples.hideBar',shared:'menu-samples.shared.v1',revision:'menu-samples.restore.v1'
  };
- const slots=['orbit','rail','dock','shared'];
+ const legacySlots=['orbit','rail','dock','shared'];
+ const slots=['orbit','rail','dock','loom','infinity','shared'];
  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  function check(ok){if(!ok)throw new Error('Invalid complete menu backup')}
  function folderIds(doc){
@@ -2507,26 +2544,41 @@ const MenuArchive=(()=>{
   }
   return result;
  }
+ // A legacy archive has no private Loom or Infinity data. Omit those keys on restore.
+ function visualState(loom,infinity){
+  check(record(loom)&&record(infinity));
+  const {palette,paused}=loom,{sky,motion,zoom,speed,lights,enabled}=infinity;
+  check([0,1,2].includes(palette)&&[0,1,2].includes(sky));
+  check([loom.privateOnly,infinity.privateOnly,paused,lights,enabled].every(v=>typeof v==='boolean'));
+  check(['wave','bloom','flip'].includes(motion));
+  check(Number.isFinite(zoom)&&zoom>=1&&zoom<=2.2&&Number.isInteger(zoom*10));
+  check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
+  return {auroraLoom:{privateOnly:loom.privateOnly,palette,paused},
+   infinityDock:{privateOnly:infinity.privateOnly,sky,motion,zoom,speed,lights,enabled}};
+ }
  function unpack(raw,icons){
   const w=raw?.workspace;
-  check(raw?.format===MenuExchange.format&&record(w)&&w.version===1&&slots.includes(w.source));
+  check(raw?.format===MenuExchange.format&&record(w)&&[1,2].includes(w.version));
+  const available=w.version===1?legacySlots:slots;
+  check(available.includes(w.source));
   check(typeof w.active==='boolean'&&typeof w.hideBar==='boolean'&&['tr','en','de'].includes(w.language));
   check(record(w.menus)&&!Object.hasOwn(w.menus,w.source));
   const menus={};
-  for(const slot of slots){
+  for(const slot of available){
    const value=w.source===slot?raw:w.menus[slot];
    if(slot==='shared'&&value===null&&!w.active){menus.shared=null;continue}
    check(value?.format===MenuExchange.format&&value.partial===false);
    menus[slot]=MenuExchange.read(value,icons);
   }
   check(w.source!=='shared'||w.active);
-  return {menus,source:w.source,active:w.active,hideBar:w.hideBar,language:w.language,stackDock:dockState(w.stackDock,menus,false)};
+  const visuals=w.version===2?visualState(w.auroraLoom,w.infinityDock):{};
+  return {menus,source:w.source,active:w.active,hideBar:w.hideBar,language:w.language,stackDock:dockState(w.stackDock,menus,false),...visuals};
  }
  function snapshot(storage,icons,app,doc,sharing){
   const read=id=>JSON.parse(storage.getItem(keys[id]));
   const last=read('shared'),dock=read('layout')||{},motion=read('motion');
   const active=!!last?.active;
-  check(!app||active===sharing||app==='dock'&&!sharing);
+  check(!app||active===sharing||['dock','loom','infinity'].includes(app)&&!sharing);
   const source=app?(sharing?'shared':app):'orbit';
   const menus={};
   for(const slot of slots){
@@ -2541,7 +2593,8 @@ const MenuArchive=(()=>{
     const saved=read('rail');
     value=MenuExchange.fromRail(saved?.version===2?saved:{menu:railExample().children,profiles:[],
      categories:{root:{settings:{...MenuExchange.railDefaults,...saved}}}});
-   }else value=read('dock')||dockExample(icons);
+   }else if(slot==='dock')value=read('dock')||dockExample(icons);
+   else value=read(slot)||visualExample(slot,icons);
    menus[slot]=slot==='shared'&&!value&&!active?null:MenuExchange.read(value,icons);
   }
   const fallback={sparkles:dock.sparkles??true};
@@ -2550,7 +2603,10 @@ const MenuArchive=(()=>{
    pins:dock.pins??['studio','code','daily'],sharedPins:dock.sharedPins??[]};
   const stackDock=dockState({layout,profiles:motion?.profiles??[],
    private:{root:{settings:fallback},...motion?.private},shared:{root:{settings:fallback},...motion?.shared}},menus,true);
-  const workspace={version:1,source,active,language:storage.getItem(keys.language)||'en',
+  const visuals=visualState(
+   {palette:0,paused:false,...read('loomVisual'),privateOnly:read('loomMode')??false},
+   {sky:0,motion:'wave',zoom:1.8,speed:1,lights:true,enabled:true,...read('infinityVisual'),privateOnly:read('infinityMode')??false});
+  const workspace={version:2,...visuals,source,active,language:storage.getItem(keys.language)||'en',
    hideBar:read('bar')??false,stackDock,menus:{...menus}};
   delete workspace.menus[source];
   const result={...menus[source],workspace};
@@ -2699,6 +2755,12 @@ const MenuArchive=(()=>{
     sd.layout[pins]=merge?[...new Set([...sd.layout[pins],...next])]:next;
    }
   }
+  for(const [slot,name] of [['loom','auroraLoom'],['infinity','infinityDock']]){
+   if(!incoming[name])continue;
+   for(const field of Object.keys(incoming[name])){
+    if(pick[slot]?.settings.includes(field))state[name][field]=incoming[name][field];
+   }
+  }
   const include=k=>pick.settings.includes(k);
   if(include('language'))state.language=incoming.language;
   if(include('bar'))state.hideBar=incoming.hideBar;
@@ -2710,6 +2772,11 @@ const MenuArchive=(()=>{
   state.stackDock=dockState(sd,state.menus,true);
   const changed=new Set();
   for(const k of slots)if(JSON.stringify(base.menus[k])!==JSON.stringify(state.menus[k]))changed.add(k);
+  for(const [slot,name] of [['loom','auroraLoom'],['infinity','infinityDock']]){
+   const {privateOnly,...effects}=state[name],{privateOnly:priorMode,...priorEffects}=base[name];
+   if(privateOnly!==priorMode)changed.add(slot+'Mode');
+   if(JSON.stringify(effects)!==JSON.stringify(priorEffects))changed.add(slot+'Visual');
+  }
   if(changed.has('orbit'))changed.add('profiles');
   if(state.active!==base.active)changed.add('shared');
   if(state.hideBar!==base.hideBar)changed.add('bar');
@@ -2729,6 +2796,11 @@ const MenuArchive=(()=>{
   const data={orbit:{...orbit,...appearance},profiles,rail:{version:2,menu:rail.menu,profiles:rail.profiles,categories:rail.categories,orbit:rail.orbit},
    dock:menus.dock,layout,motion,language,bar:hideBar,shared:menus.shared?{active,data:menus.shared,copied:false}:null,
    revision:crypto.randomUUID()};
+  for(const [slot,name] of [['loom','auroraLoom'],['infinity','infinityDock']]){
+   if(!state[name])continue;
+   const {privateOnly,...effects}=state[name];
+   data[slot]=menus[slot];data[slot+'Visual']=effects;data[slot+'Mode']=privateOnly;
+  }
   const writes=Object.entries(data).filter(([k])=>!changed||changed.has(k)||k==='revision').map(([field,value])=>{
    const key=keys[field],before=storage.getItem(key);
    const after=value===null?null:typeof value==='string'?value:JSON.stringify(value);
@@ -2752,7 +2824,7 @@ const MenuArchive=(()=>{
  }
  return {keys,snapshot,unpack,plan,restore,signature};
 })();
-// End complete backup v1.
+// End complete backup v2.
 // Complete backup UI
 function archiveControls(icons,app){
  const box=$('archivePreview'),notice=$('archiveNotice');
@@ -2781,9 +2853,10 @@ function archiveControls(icons,app){
  }
  function choices(state,raw,list,names){
   const groups=$('archiveGroups'),mode=$('archiveMerge'),replace=$('archiveReplace');
-  groups.replaceChildren();
+  groups.replaceChildren();groups.scrollTop=0;
   const inputs=[],masters=[];
-  const settings={orbit:'Yörünge ve efektler',rail:'Kulakçıklar',appearance:'Tema, konum ve sekmeler',
+  const settings={palette:'Renk paleti',paused:'Hareketi duraklat',privateOnly:'Kişisel veya ortak menü tercihi',
+   sky:'Manzara',motionStyle:'Geçiş efekti',zoom:'Büyütme oranı',speed:'Animasyon hızı',lights:'Işık parçacıkları',enabled:'Hareketi etkinleştir',orbit:'Yörünge ve efektler',rail:'Kulakçıklar',appearance:'Tema, konum ve sekmeler',
    bindings:'Profil atamaları',motion:'Kart animasyonları ve atamaları',pins:'Sabit kartlar',
    position:'Stack Dock konumu ve boyutu',language:'Dil',bar:'Üst çubuk',sharing:'Paylaşım modu'};
   let merging=false,selection=null;
@@ -2809,16 +2882,22 @@ function archiveControls(icons,app){
    }
    if(flags.length){
     if(tree)heading('Ayarlar');
-    for(const flag of flags)add('setting',flag,t(settings[flag]));
+    for(const flag of flags)add('setting',flag,t(settings[key==='infinity'&&flag==='motion'?'motionStyle':flag]));
    }
+   el.ontoggle=()=>{
+    if(!el.open)return;
+    const rect=el.getBoundingClientRect(),box=groups.getBoundingClientRect();
+    if(rect.top<box.top||rect.bottom>box.bottom)groups.scrollTop+=rect.top-box.top;
+   };
    master.onclick=e=>e.stopPropagation();
    master.onchange=()=>{for(const child of children)child.checked=master.checked};
    masters.push({master,children});
   }
   let i=0;
-  for(const slot of ['orbit','rail','dock','shared']){
+  for(const slot of ['orbit','rail','dock','loom','infinity','shared']){
    const doc=state.menus[slot];if(!doc)continue;
-   const flags=['bindings','orbit','rail','appearance'];
+   const flags=slot==='loom'?['palette','paused','privateOnly']:slot==='infinity'?['sky','motion','zoom','speed','lights','enabled','privateOnly']:['bindings','orbit','rail','appearance'];
+   if((slot==='loom'||slot==='infinity')&&doc.profiles.length)flags.push('bindings');
    if(slot==='dock'||slot==='shared')flags.push('motion','pins');
    group(slot,names[slot],list.children[i++].lastChild.textContent,doc.profiles,flags,true);
   }
@@ -2843,10 +2922,10 @@ function archiveControls(icons,app){
    }
    box.classList.toggle('merge',merging);
    mode.setAttribute('aria-pressed',String(merging));replace.setAttribute('aria-pressed',String(!merging));
-   $('archiveWarning').textContent=full?t('Üç menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.'):
+   $('archiveWarning').textContent=full?t(state.auroraLoom?'Beş menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.':'Üç menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.'):
     t(merging?'Mevcut öğeler korunur. Aynı adlı kategoriler birleşir, farklı bağlantı ve profillere numara eklenir. Seçili genel ayarlar uygulanır.':'Yalnızca seçilen ağaç ve ayarlar değiştirilir. Aynı adlı seçili profiller güncellenir.')+' '+t('Kayıtlı veriler kullanılır. Açık taslaklar yenilemede kapanır.');
    const submit=$('restoreAll'),error=$('archiveError');
-   submit.textContent=t(full?'Üç menüyü geri yükle':merging?'Birleştir ve kaydet':'Geri yükle ve kaydet');
+   submit.textContent=t(full?(state.auroraLoom?'Beş menüyü geri yükle':'Üç menüyü geri yükle'):merging?'Birleştir ve kaydet':'Geri yükle ve kaydet');
    submit.disabled=false;error.hidden=true;
    let renamed=[];
    if(!selected.length){submit.disabled=true;error.hidden=false;error.textContent=t('En az bir öğe seç.')}
@@ -2867,7 +2946,7 @@ function archiveControls(icons,app){
   let omitted=[];
   mode.onclick=()=>{
    if(!merging&&inputs.every(input=>input.checked)){
-    omitted=inputs.filter(input=>input.dataset.slot==='general'||input.value==='appearance');
+    omitted=inputs.filter(input=>input.dataset.slot==='general'||input.value==='appearance'||(['loom','infinity'].includes(input.dataset.slot)&&input.dataset.kind==='setting'&&input.value!=='bindings'));
     for(const input of omitted)input.checked=false;
    }
    merging=true;refresh();
@@ -2891,7 +2970,7 @@ function archiveControls(icons,app){
   const state=single?null:MenuArchive.unpack(raw,icons);
   const expected=MenuArchive.signature(localStorage);
   const list=$('archiveList'),links=$('archiveLinks');
-  const names={orbit:'Orbit FAB',rail:'Stacked Rail',dock:'Stack Dock',shared:t('Ortak menü')};
+  const names={orbit:'Orbit FAB',rail:'Stacked Rail',dock:'Stack Dock',loom:'Aurora Loom',infinity:'Infinity Dock',shared:t('Ortak menü')};
   function row(title,summary){
    const el=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');
    b.textContent=title;span.textContent=summary;el.append(b,span);list.append(el);
@@ -2928,21 +3007,22 @@ function archiveControls(icons,app){
   if(single)tree(t('İçe aktarılacak menü'),doc);
   else{
    const {stackDock:sd,menus}=state;
+   if(!state.auroraLoom)$('archiveFilename').textContent+=' · '+t('Eski yedek: Aurora Loom ve Infinity Dock kişisel verileri korunur.');
    $('archiveFilename').textContent+=' · '+t(state.active?'Ortak menü':'Ayrı menüler')+' · '+state.language.toUpperCase();
-   for(const key of ['orbit','rail','dock','shared']){
+   for(const key of ['orbit','rail','dock','loom','infinity','shared']){
     tree(names[key],menus[key],key==='dock'?sd.private:key==='shared'?sd.shared:null);
    }
    row(t('Stack Dock animasyonları'),t('{0} profil · {1} bağlantı · {2} sabit kart',sd.profiles.length,linked,sd.layout.pins.length+sd.layout.sharedPins.length));
   }
   $('archiveDetails').hidden=!links.childElementCount;$('archiveDetails').open=false;
   $('archiveWarning').textContent=t(single?'Bu dosya tek bir ağaç içeriyor. Etkin menü ve profil bağlantıları değiştirilecek. Stack Dock animasyonları dosyada yok.':
-   'Üç menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.');
+   '');
   $('archiveCancel').onclick=()=>box.close();
   $('archiveTree').hidden=single||!openTree;
   $('archiveTree').textContent=t('Yalnızca bu ağacı aç')+(state?' · '+names[state.source]:'');
   $('archiveTree').onclick=()=>{box.close();openTree(doc)};
   const error=$('archiveError');error.hidden=true;
-  $('restoreAll').textContent=t(single?'Yalnızca etkin ağacı değiştir':'Üç menüyü geri yükle');
+  $('restoreAll').textContent=t('Yalnızca etkin ağacı değiştir');
   $('archiveSelect').hidden=single;list.hidden=!single;
   $('archiveDetails').querySelector('summary').textContent=t('Yedekteki profil bağlantıları');
   $('restoreAll').disabled=false;
