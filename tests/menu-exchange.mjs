@@ -8,7 +8,7 @@ import {randomUUID} from 'node:crypto';
 function demo(file, iconTable) {
   const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replaceAll('\r\n','\n');
   const code = html.match(/const MenuExchange=[\s\S]*?\/\/ End shared Menu Design JSON v1\./)[0];
-  const sync = html.match(/function connectMenus\([\s\S]*?\/\/ End shared menu mode\./)[0];
+  const sync = html.match(/function connectMenus\([\s\S]*?\/\/ End shared menu mode\./)?.[0];
   const icons = html.split('const ' + iconTable + '={')[1].split('\n};')[0];
   return {
     code, sync,
@@ -18,10 +18,14 @@ function demo(file, iconTable) {
 }
 const orbit = demo('Orbit-FAB.html', 'symbols');
 const rail = demo('Stacked-Rail.html', 'paths');
+const dock = demo('Stack-Dock.html', 'paths');
 const json = value => JSON.parse(JSON.stringify(value));
 const read = (demo, value) => json(demo.codec.read(json(value), demo.icons));
 
-test('both standalone files implement the same contract and icon keys', () => {
+test('all standalone demos use the same portable menu contract and icons', () => {
+  assert.ok(orbit.sync);
+  assert.equal(orbit.code, dock.code);
+  assert.deepEqual(Object.keys(orbit.icons).sort(), Object.keys(dock.icons).sort());
   assert.equal(orbit.code, rail.code);
   assert.equal(orbit.sync, rail.sync);
   assert.deepEqual(Object.keys(orbit.icons).sort(), Object.keys(rail.icons).sort());
@@ -116,6 +120,61 @@ test('merge combines names within a parent, remaps collisions and preserves nati
   assert.equal(rejoined.profiles.length,1);
   assert.equal(rejoined.profiles[0].rail.railWidth,18);
   assert.equal(rejoined.profiles[0].orbit.radius,182);
+});
+
+test('reviewing the two trees preserves inputs and applies choices to nested links and profiles', () => {
+  const a=read(orbit,legacyRail), b=json(a);
+  b.profiles[0].rail.railWidth=18;
+  b.menu.tree[0].children[0].url='https://other.example/';
+  b.menu.tree[1].name='Different group';
+  const original=json([a,b]);
+  const rows=[], decisions=new Map();
+  function preview(){
+    rows.length=0;
+    return json(orbit.codec.mergeMenus(a,b,'orbit',orbit.icons,s=>s,decisions,rows));
+  }
+  const pick=(kind,choice)=>decisions.set(rows.find(row=>row.kind===kind).id,choice);
+  preview();
+  assert.deepEqual(rows.map(row=>row.kind),['profile','category','link']);
+  pick('profile','both');
+  pick('link','rail');
+  const merged=preview();
+  assert.equal(merged.menu.tree[0].children[0].url,'https://other.example/');
+  assert.equal(merged.menu.tree[0].children.length,15);
+  const other=merged.menu.tree[2].profileId;
+  assert.notEqual(other,merged.menu.tree[0].profileId);
+  assert.equal(merged.profiles.find(p=>p.id===other).rail.railWidth,18);
+  assert.deepEqual(read(dock,merged),merged);
+  pick('category','both');
+  const split=preview();
+  assert.deepEqual(rows.map(row=>row.kind),['profile','category']);
+  assert.equal(split.menu.tree[2].name,'Group (2)');
+  assert.equal(split.menu.tree[2].profileId,other);
+  assert.notEqual(split.menu.tree[0].children[0].id,split.menu.tree[2].children[0].id);
+  pick('category','rail');
+  pick('profile','orbit');
+  const railOnly=preview();
+  assert.equal(railOnly.menu.tree[0].children[0].url,'https://other.example/');
+  assert.equal(railOnly.profiles[0].rail.railWidth,0);
+  pick('profile','rail');
+  pick('category','orbit');
+  const orbitOnly=preview();
+  assert.equal(orbitOnly.menu.tree[0].children[0].url,'https://example.org/0');
+  assert.equal(orbitOnly.profiles[0].rail.railWidth,18);
+  assert.deepEqual(json([a,b]),original);
+});
+
+test('identical items are skipped and a folder colliding with a link can be kept separately', () => {
+  const a=read(rail,legacyRail), b=json(a);
+  const rows=[], decisions=new Map();
+  const merge=()=>json(rail.codec.mergeMenus(a,b,'rail',rail.icons,s=>s,decisions,rows));
+  assert.deepEqual(merge(),a);
+  assert.equal(rows.length,0);
+  b.menu.tree[0]={id:'n1',name:'Group',sample:false,icon:'link',url:'https://example.net/'};
+  assert.equal(merge().menu.tree[2].name,'Group (2)');
+  assert.equal(rows[0].kind,'mixed');
+  decisions.set(rows[0].id,'orbit');
+  assert.equal(merge().menu.tree[0].url,'https://example.net/');
 });
 
 function sharingFixture() {

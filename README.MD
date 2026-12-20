@@ -2,26 +2,30 @@
 
 **English** · [Türkçe](README.tr.md)
 
-[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html)
+[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html)
 
-Try two ways to navigate a menu. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
+Try three ways to navigate a menu. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
 
 Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. The gallery and demos open in English by default. Choose Turkish or German in the upper-right corner and the site remembers your preference.
 
-Use the top bar to switch between **Orbit FAB** and **Stacked Rail**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
+Use the top bar to switch between **Orbit FAB**, **Stacked Rail** and **Stack Dock**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
 
-Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. Both demos remember your choice.
+Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. All three demos remember your choice.
 
-| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) |
-| --- | --- |
-| [<img src="assets/orbit.jpg" width="430" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="223" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
-| Floating shortcut menu | Multilevel sidebar |
+| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) |
+| --- | --- | --- |
+| [<img src="assets/orbit.jpg" width="305" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="165" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-en.png" width="172" alt="Stacked cards beside the dock">](https://menu-design.oxog.dev/Stack-Dock.html) |
+| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |
 
 ## Use a shared menu
 
-The demos start with **Separate menus**. Open the chain icon beside the language picker and choose **Shared menu**. You can start with either demo, resume the previous shared menu, or choose **Merge both menus**. A demo without a saved tree contributes its built-in example.
+Orbit FAB and Stacked Rail start with **Separate menus**. Open the chain icon beside the language picker and choose **Shared menu**. You can start with either demo, resume the previous shared menu, or choose **Merge both menus**. A demo without a saved tree contributes its built-in example.
 
-**Merge and share** combines categories with the same name under the same parent. A link with the same name and URL appears once. Different links or profiles with the same name receive numbered names. If a category has conflicting profile assignments, the demo where you started the merge takes priority. The preview shows the resulting category, link, and profile counts before you confirm.
+Compare items with the same name under the same parent and profiles with matching names. Identical items appear once. For each conflict, choose **Orbit FAB**, **Stacked Rail** or **Keep both**. Keeping both adds a numbered copy.
+
+- Choosing one category keeps only its branch. **Merge contents** lets you resolve child conflicts individually. The current category’s profile assignment takes priority when combining branches.
+- **Combine settings** keeps each menu’s own effects. Keeping both profiles preserves the original assignments on separate branches.
+- The counts update as you choose. Select **Merge and share** to confirm or cancel without changing either menu.
 
 Both demos now use the same categories, links, order, and profile assignments. Each keeps its own animation settings within the shared profiles. Save a change in either demo to update the other, including tabs that are already open. If another tab has unsaved edits, it keeps its draft and offers to load the latest version. Export the draft first if you want to keep it.
 
@@ -45,6 +49,14 @@ Orbit FAB and Stacked Rail share one JSON format for full and selective **Menu b
 The file uses `format: "menu-design"` and `version: 1`. The ordered tree is in `menu.tree`. Each node has an ID, name and icon. Categories have `children` and links have `url`. A `profileId` points to an entry in `profiles`. Shared profiles stay linked.
 
 Orbit motion and lighting settings live in `orbit`, and rail effects and timing live in `rail`. Each demo preserves the other demo’s settings on a full round trip. A profile that has never been used in the other demo starts with that demo’s defaults. Orbit’s separate profile-only export does not include a tree.
+
+## Stack Dock
+
+Drag the dotted grip or the card heading. Release to snap to the highlighted edge. With the grip focused, use the arrow keys to reposition the menu. The browser remembers its side and height.
+
+Open a category to stack a card. Click an earlier colored heading to jump back. Pin any category to the side strip for quick access. Search the tree with **Ctrl + K** or **⌘ + K** and go back with **Esc**.
+
+Stack Dock follows the shared menu when sharing is enabled. Edit the tree in Orbit FAB or Stacked Rail. Use the chain icon to switch to sample cards without changing the shared tree.
 
 ## Orbit FAB
 
@@ -141,7 +153,7 @@ Set **Folded tab width** to **0 px** to hide the tabs completely. Move the point
 
 ## Run locally
 
-Open `index.html` in a browser. Keep the `assets/` directory next to it for the gallery previews. To run either demo on its own, open its HTML file directly.
+Open `index.html` in a browser. Keep the `assets/` directory next to it for the gallery previews. To run any demo on its own, open its HTML file directly.
 
 To serve the gallery locally, run this command from the project directory and open [localhost:8000](http://localhost:8000/).
 
@@ -153,6 +165,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Run `node --test tests/menu-exchange.mjs` to check the shared format, backward compatibility, and round trips. The Pages workflow runs these tests before publishing.
 
-On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, both demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
+On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, all three demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
 
 GitHub Pages uses **GitHub Actions** as its deployment source and serves **menu-design.oxog.dev** over HTTPS. The DNS CNAME record for `menu-design` points to `ersinkoc.github.io`.

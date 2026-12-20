@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu designs · Menu Design</title>
-<meta name="description" content="Try Orbit FAB and Stacked Rail, two interactive menu designs, in your browser.">
+<meta name="description" content="Try Orbit FAB, Stacked Rail and Stack Dock, three interactive menu designs, in your browser.">
 <meta name="theme-color" content="#f8f9fd">
 <style>
 *{box-sizing:border-box}
 :root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#181931;background:#f8f9fd;--violet:#5b42db}
-body{margin:auto;width:min(1100px,91%)}
+body{margin:auto;width:min(1240px,92%)}
 header,.brand,nav,a,footer,label,.title{display:flex;align-items:center}
 header,footer,.title{justify-content:space-between}
 header{padding:22px 0;border-bottom:1px solid #e0e3ef}
@@ -28,14 +28,16 @@ main{padding:clamp(30px,5.4vh,74px) 0}
 h1,h2,p{margin:0}
 h1{font-size:clamp(35px,5vw,58px);letter-spacing:-.055em;line-height:1.12;font-weight:740}
 main>p{margin:12px 0 32px;font-size:clamp(16px,1.5vw,19px);color:#545972}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .demo{display:block;overflow:hidden;border-radius:23px;background:white;box-shadow:0 0 0 1px #23295910,0 8px 26px #23295909;transition:box-shadow .25s,transform .25s}
 .image{overflow:hidden;position:relative;aspect-ratio:5/3;background:#32295e}
 .rail{background:radial-gradient(#466ba324 1px,transparent 1.25px) 0 0/16px 16px,linear-gradient(125deg,#dceaff,#c8d6f1)}
 img{display:block;width:100%;height:auto;transition:transform .45s}
 .rail img{width:57%;margin:4.5% 0 0 auto;filter:drop-shadow(0 10px 12px #26426824)}
-.text{padding:21px 26px 26px}
-h2{font-size:28px;letter-spacing:-1px;line-height:1.25}
+.dock{background:radial-gradient(#29463720 1px,transparent 1.1px) center/14px 14px,linear-gradient(125deg,#d2eee2,#fbf4df);display:grid;place-items:center}
+.dock img{width:53%;margin-top:4%}
+.text{padding:20px 21px 24px}
+h2{font-size:clamp(21px,2vw,27px);letter-spacing:-1px;line-height:1.25}
 .open{display:flex;align-items:center;gap:6px;color:var(--violet)}
 .open svg{width:18px;transition:transform .25s}
 .demo p{font-size:16px;line-height:1.55;font-weight:400;color:#565c76;margin-top:10px}
@@ -44,13 +46,13 @@ h2{font-size:28px;letter-spacing:-1px;line-height:1.25}
 .demo:hover .open svg{transform:translate(2px,-2px)}
 footer{border-top:1px solid #e0e3ef;padding:20px 0 28px;color:#646983;font-size:14px;gap:12px;flex-wrap:wrap}
 footer svg{width:16px}
-@media(max-width:850px){
+@media(max-width:1150px){
  .text{padding:18px}
  .gallery{gap:18px}
- h2{font-size:23px}
+ h2{font-size:21px}
  .open{font-size:13px}
 }
-@media(max-width:730px){
+@media(max-width:1000px){
  body{max-width:535px}
  header{padding:16px 0}
  nav{gap:14px}
@@ -82,7 +84,7 @@ footer svg{width:16px}
 </header>
 <main>
  <h1 data-text="title">Menu designs</h1>
- <p data-text="intro">Organize shortcuts in orbit or explore a layered sidebar.</p>
+ <p data-text="intro">Explore a rotating menu, a layered sidebar or a stack of draggable cards.</p>
  <div class="gallery">
   <a class="demo" href="Orbit-FAB.html">
    <div class="image"><img src="assets/orbit.jpg" width="1260" height="756" alt=""></div>
@@ -98,6 +100,13 @@ footer svg{width:16px}
     <p data-text="rail">The menu stays on the right. Earlier levels stack to its left as columns of icons. Click an icon to switch branches.</p>
    </div>
   </a>
+  <a class="demo" href="Stack-Dock.html">
+   <div class="image dock"><img id="dockPreview" src="assets/dock-en.png" alt=""></div>
+   <div class="text">
+    <div class="title"><h2>Stack Dock</h2><span class="open"><span data-text="open">Open demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+    <p data-text="dock">Drag the menu to either edge. Open categories as stacked cards, pin your favorites and jump back with a click.</p>
+   </div>
+  </a>
  </div>
 </main>
 <footer><span>HTML · CSS · JavaScript</span><a id="guide" href="https://github.com/ersinkoc/menu-design/blob/main/README.MD"><span data-text="guide">User guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
@@ -106,12 +115,14 @@ const picker=document.querySelector('#language');
 const labels={
  en:Object.fromEntries([...document.querySelectorAll('[data-text]')].map(el=>[el.dataset.text,el.textContent])),
  tr:{"title":"Menü tasarımları",
-     "intro":"Kısayollarını yörüngede düzenle veya katmanlı bir yan menüde gezin.",
+     "intro":"Dönen kısayolları, katmanlı yan menüyü ve kenara yapışan kartları dene.",
+     "dock":"Menüyü sağ veya sol kenara sürükle. Kategorileri üst üste aç, favorilerini sabitle ve tek tıkla önceki kartlara dön.",
      "open":"Demoyu aç",
      "orbit":"Ortadaki düğmeyi sürükle, ikonları kategorilere taşı. Her kategoriye kendi dönüş hızını ve ışık efektlerini ver.",
      "rail":"Menü sağda sabit kalır. Önceki seviyelerin ikonları menünün solunda basamaklar halinde açılır. Bir ikona tıklayarak başka bir dala geç.",
      "guide":"Kullanım kılavuzu"},
- de:{title:'Menüdesigns',intro:'Ordne Verknüpfungen im Kreis an oder erkunde eine mehrstufige Seitenleiste.',open:'Demo öffnen',guide:'Anleitung',
+ de:{title:'Menüdesigns',intro:'Entdecke ein rotierendes Menü, eine mehrstufige Seitenleiste und stapelbare Karten.',open:'Demo öffnen',guide:'Anleitung',
+     dock:'Ziehe das Menü an den linken oder rechten Rand. Öffne Kategorien als Karten, hefte Favoriten an und springe mit einem Klick zurück.',
      orbit:'Verschiebe die mittlere Schaltfläche und ziehe Symbole in Kategorien. Wähle für jede Kategorie Drehtempo und Lichteffekte.',
      rail:'Das Menü bleibt rechts. Frühere Ebenen erscheinen links daneben als Symbolleisten. Klicke auf ein Symbol, um den Zweig zu wechseln.'}
 };
@@ -123,6 +134,7 @@ function display(lang){
  document.querySelector('#guide').href='https://github.com/ersinkoc/menu-design/blob/main/'+(lang==='tr'?'README.tr.md':'README.MD');
  document.querySelector('#code').textContent=lang.toUpperCase();
  document.querySelector('#preview').src='assets/rail-'+lang+'.png';
+ document.querySelector('#dockPreview').src='assets/dock-'+lang+'.png';
  document.querySelectorAll('[data-text]').forEach(el=>el.textContent=labels[lang][el.dataset.text]);
 }
 const key='menu-samples.language';

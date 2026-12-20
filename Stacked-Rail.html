@@ -565,6 +565,50 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  .demo-nav .gallery-link,#sharingButton{width:32px}
  .demo-nav .menu-tools label{min-width:32px;padding:0 5px}
 }
+#sharingDialog.reviewing{width:min(650px,calc(100vw - 20px))}
+#sharingDialog.reviewing #sharingForm{gap:10px;padding-block:16px}
+#sharingDialog.reviewing #sharingDescription{display:none}
+#conflictList{max-height:min(39dvh,370px);padding:3px;overflow:auto;overscroll-behavior:contain}
+#conflictCount{display:block;margin:0 0 6px}
+.conflict-card{display:grid;gap:8px;padding:12px;border:1px solid #dfe3ef;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.conflict-card+.conflict-card{margin-top:10px}
+.conflict-card small{color:#626b81;font-size:12px}
+.conflict-card summary{cursor:pointer;color:#543abf;font-size:12px;font-weight:600}
+.conflict-card details p{padding:6px 0}
+.compare-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.compare-sides div{display:grid;align-content:start;gap:3px;padding:8px;background:#f3f1ff;border-radius:8px;color:#433684;font-size:12px}
+.compare-sides div+div{background:#edf4fc;color:#284d76}
+#sharingDialog.reviewing .sharing-actions{background:white;padding:4px 0}
+@media(max-height:740px){
+ #sharingDialog.reviewing #sharingForm{gap:7px;padding-block:12px}
+ #sharingDialog.reviewing #sharingInfo,#sharingDialog.reviewing #sharingHint{padding-block:5px;font-size:12px}
+ #sharingDialog.reviewing #conflictList{max-height:max(180px,100dvh - 422px)}
+}
+@media(max-width:480px){#sharingDialog.reviewing #sharingForm{padding-inline:12px}.compare-sides{grid-template-columns:1fr}}
+/* The third tab remains reachable at narrow widths. */
+@media(max-width:1020px){
+ #sharingButton span{display:none}
+ #sharingButton{width:37px;padding:0}
+ .demo-nav .tabs a{padding-inline:10px}
+}
+@media(max-width:755px){
+ .demo-nav .gallery-link span,.demo-nav .caret{display:none}
+ .demo-nav{grid-template-columns:auto 1fr auto;column-gap:4px;padding-inline:8px}
+ .demo-nav .tabs{justify-self:center}
+ .demo-nav .gallery-link{margin-left:0;width:34px}
+ .menu-tools{gap:4px}
+}
+@media(max-width:580px){
+ .demo-nav .tabs svg,.demo-nav label svg{display:none}
+ .demo-nav .tabs a{padding-inline:6px;font-size:12px}
+ .demo-nav .menu-tools label{min-width:32px;padding:0 5px}
+}
+@media(max-width:415px){
+ .demo-nav{padding-inline:4px;column-gap:2px}
+ .demo-nav .tabs{gap:0;padding:2px}
+ .demo-nav .tabs a{white-space:normal;line-height:1.15;text-align:center;padding:0 4px;max-width:70px}
+ .demo-nav .gallery-link,#sharingButton{width:31px}
+}
 </style>
 </head>
 <body>
@@ -579,6 +623,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  <div class="tabs">
   <a href="Orbit-FAB.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="19" cy="6" r="2" fill="currentColor"/></svg>Orbit FAB</a>
   <a aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Stacked Rail</a>
+  <a href="Stack-Dock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="3"/><path d="M5 5h14M8 2h8"/></svg>Stack Dock</a>
  </div>
  <div class="menu-tools">
   <button type="button" id="sharingButton" aria-haspopup="dialog" aria-controls="sharingDialog">
@@ -607,6 +652,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   <label id="splitChoice" hidden><span>Ayrı kullanıma geçerken</span><select id="sharingSplit"></select></label>
   <p id="sharingInfo"></p>
   <p id="mergeHint" hidden></p>
+  <div id="conflictReview" hidden><strong id="conflictCount"></strong><div id="conflictList"></div></div>
   <p id="sharingHint"></p>
   <p id="sharingError" role="alert" hidden></p>
   <div class="sharing-actions">
@@ -850,6 +896,59 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 // Bind the original static copy once. User-created names are handled separately.
 let menuSync;
 const translations={
+ "Dönüş":["Rotation","Drehung"],
+ "Dönüş hızı":["Rotation speed","Drehgeschwindigkeit"],
+ "Yön":["Direction","Richtung"],
+ "Yarıçap":["Radius","Radius"],
+ "Yörünge zemini":["Backdrop","Hintergrund"],
+ "Açılış":["Opening","Öffnen"],
+ "Açılış hızı":["Opening speed","Öffnungstempo"],
+ "Kapanış":["Closing","Schließen"],
+ "Kapanış hızı":["Closing speed","Schließtempo"],
+ "Alt kategori":["Subcategory","Unterkategorie"],
+ "Alt kategoriye giriş hızı":["Entry speed","Wechseltempo"],
+ "Geri dönüş":["Return","Zurück"],
+ "Geri dönüş hızı":["Return speed","Rückkehrtempo"],
+ "Işık":["Light","Licht"],
+ "Renkler":["Colors","Farben"],
+ "Yoğunluk":["Intensity","Intensität"],
+ "Işık hızı":["Light speed","Lichttempo"],
+ "Kulakçıklar açık kalsın":["Keep rails open","Leisten offen halten"],
+ "Açılış sırası":["Opening order","Öffnungsreihenfolge"],
+ "Kapanış sırası":["Closing order","Schließreihenfolge"],
+ "Açılış efekti":["Opening effect","Öffnungseffekt"],
+ "Kapanış efekti":["Closing effect","Schließeffekt"],
+ "Kapalı genişlik":["Folded width","Eingeklappte Breite"],
+ "Spiral":["Spiral","Spirale"],
+ "Radyal":["Radial","Radial"],
+ "Sekme":["Bounce","Federn"],
+ "Dalga":["Wave","Welle"],
+ "Solma":["Fade","Überblenden"],
+ "Yok":["None","Keine"],
+ "Dışa doğru":["Outwards","Nach außen"],
+ "İçe doğru":["Inwards","Nach innen"],
+ "Birlikte":["Together","Gleichzeitig"],
+ "Kayma":["Slide","Gleiten"],
+ "Ölçekleme":["Scale","Skalieren"],
+ "Katlanma":["Fold","Falten"],
+ "Evet":["Yes","Ja"],
+ "Hayır":["No","Nein"],
+ "Yeni sekme":["New tab","Neuer Tab"],
+ "Aynı sekme":["Same tab","Derselbe Tab"],
+ "Her menü kendi ayarlarını korur.":["Each menu keeps its own settings.","Jedes Menü behält seine eigenen Einstellungen."],
+ "Çakışmalar ({0})":["Conflicts ({0})","Konflikte ({0})"],
+ "İkisini de tut":["Keep both","Beide behalten"],
+ "İçerikleri birleştir":["Merge contents","Inhalte zusammenführen"],
+ "Ayarları birleştir":["Combine settings","Einstellungen kombinieren"],
+ "Kategori ve bağlantı":["Category and link","Kategorie und Link"],
+ "Adres yok":["No URL","Keine URL"],
+ "Profil bağlı değil":["No linked profile","Kein Profil"],
+ "Tek bir kategori seçersen yalnızca o dal kalır. İkisini de tutarsan ikinci kopya numaralandırılır.":["Picking one category keeps only its branch. Keeping both adds a numbered copy.","Bei Auswahl einer Kategorie bleibt nur ihr Zweig. Bei beiden wird eine nummerierte Kopie angelegt."],
+ "Farkları göster":["Show differences","Unterschiede anzeigen"],
+ "Profil seçimi bu profile bağlı tüm kategorilere uygulanır.":["This choice applies to every category linked to this profile.","Die Auswahl gilt für alle Kategorien mit diesem Profil."],
+ "Çakışma yok. Aynı öğeler yalnızca bir kez eklenir.":["No conflicts. Identical items are added only once.","Keine Konflikte. Identische Einträge werden nur einmal hinzugefügt."],
+ "Her çakışma için hangi sürümün kalacağını seç. Sayılar seçimine göre güncellenir.":["Choose what to keep for each conflict. The totals update as you choose.","Wähle für jeden Konflikt, was erhalten bleiben soll. Die Anzahl wird automatisch aktualisiert."],
+ "Menüler değişti. Güncel karşılaştırma için pencereyi tekrar aç.":["The menus changed. Reopen this dialog to review the latest versions.","Die Menüs wurden geändert. Öffne diesen Dialog erneut für den aktuellen Vergleich."],
  "Menü paylaşımı":["Menu sharing","Menüfreigabe"],
  "Ayrı menüler":["Separate menus","Getrennte Menüs"],
  "Ortak menü":["Shared menu","Gemeinsames Menü"],
@@ -869,7 +968,7 @@ const translations={
  "Paylaşımı kapatınca iki demo kendi menülerine döner. Ortak menü daha sonra kullanılmak üzere saklanır.":["Turning sharing off restores each demo’s separate menu. The shared menu is saved for later.","Beim Deaktivieren erhält jede Demo ihr eigenes Menü zurück. Das gemeinsame Menü bleibt für später gespeichert."],
  "Bu seçim önceki ortak menünün yerini alır. Ayrı menülerin korunur.":["This choice replaces the previous shared menu. Your separate menus are preserved.","Diese Auswahl ersetzt das bisherige gemeinsame Menü. Getrennte Menüs bleiben erhalten."],
  "Yalnızca bu tarayıcıda ve aynı site adresinde çalışır.":["Sharing is local to this browser and site.","Die Freigabe gilt nur für diesen Browser und diese Website."],
- "{0} kategori · {1} bağlantı · {2} profil":["{0} categories · {1} links · {2} profiles","{0} Kategorien · {1} Links · {2} Profile"],
+ "{0} kategori · {1} bağlantı · {2} profil":["Categories {0} · Links {1} · Profiles {2}","Kategorien {0} · Links {1} · Profile {2}"],
  "Menü başka bir sekmede değişti. Taslağını yedekleyebilir veya yeni sürümü yükleyebilirsin.":["The menu changed in another tab. Export your draft or load the latest version.","Das Menü wurde in einem anderen Tab geändert. Exportiere den Entwurf oder lade die aktuelle Version."],
  "Yeni sürümü yükle":["Load latest","Neu laden"],
  "Paylaşım değiştirilemedi. Tarayıcı depolama alanını kontrol et.":["Could not update sharing. Check your browser storage.","Freigabe konnte nicht geändert werden. Prüfe den Browserspeicher."],
@@ -1762,7 +1861,7 @@ function persistRailState({profiles,categories,orbit},menu){
 }
 
 // The portable format is independent of the browser storage version.
-// Shared Menu Design JSON v1. Keep this codec identical in the two standalone demos.
+// Shared Menu Design JSON v1. Keep this codec identical in all standalone demos.
 const MenuExchange=(()=>{
  const format='menu-design',orbitFormat='orbit-menu-backup',railFormat='stacked-rail-backup';
  const orbitDefaults={spin:true,speed:1,direction:1,radius:132,showDisc:false,
@@ -1952,11 +2051,20 @@ const MenuExchange=(()=>{
    orbit:{appearance:m.orbit,blank:m.blank,night:m.night,anchor:m.anchor},
    profiles:data.profiles.map(p=>({id:p.id,name:p.name,settings:p.rail,orbit:p.orbit}))};
  }
- // Combine portable documents, remapping colliding identifiers before binding children.
- function mergeMenus(first,second,primary,icons,label){
+ // Resolve the same preview used by the dialog. No source data is modified.
+ function mergeMenus(first,second,primary,icons,label,decisions=new Map(),conflicts=[]){
+  const secondary=primary==='orbit'?'rail':'orbit';
   const result=structuredClone(first),nodeIds=new Set(),profileIds=new Set(),remap=new Map();
   const key=name=>name.normalize('NFC').trim().toLowerCase();
+  const title=node=>node.sample?label(node.name):node.name;
   const profiles=new Map(result.profiles.map(p=>[key(p.name),p]));
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  function decide(kind,path,left,right,fallback){
+   const id=kind+':'+left.id+':'+right.id;
+   const choice=decisions.get(id)||fallback;
+   conflicts.push({id,kind,path,left:structuredClone(left),right,choice,fallback});
+   return choice;
+  }
   function reserve(id,used){
    let candidate=id,n=1;
    while(used.has(candidate))candidate=id+'-'+(++n);
@@ -1971,18 +2079,21 @@ const MenuExchange=(()=>{
   }
   remember(result.menu.tree);
   result.profiles.forEach(p=>profileIds.add(p.id));
+  const identicalProfile=(a,b)=>same([a.orbit,a.rail],[b.orbit,b.rail]);
   for(const incoming of second.profiles){
    let name=incoming.name,number=1,match=profiles.get(key(name));
-   while(match){
-    // Reuniting two copies of the same profile keeps each demo's own edits.
-    if(match.id===incoming.id&&number===1){
-     const other=primary==='orbit'?'rail':'orbit';
-     match[other]=incoming[other];
-     break;
+   if(match&&!identicalProfile(match,incoming)){
+    const choice=decide('profile',name,match,incoming,match.id===incoming.id?'merge':'both');
+    if(choice===secondary){
+     Object.assign(match,structuredClone(incoming),{id:match.id});
+    }else if(choice==='merge'){
+     match[secondary]=structuredClone(incoming[secondary]);
+    }else if(choice==='both'){
+     do{
+      name=incoming.name+' ('+(++number)+')';
+      match=profiles.get(key(name));
+     }while(match&&!identicalProfile(match,incoming));
     }
-    if(JSON.stringify([match.orbit,match.rail])===JSON.stringify([incoming.orbit,incoming.rail]))break;
-    name=incoming.name+' ('+(++number)+')';
-    match=profiles.get(key(name));
    }
    if(!match){
     match={...incoming,id:reserve(incoming.id,profileIds),name};
@@ -1997,47 +2108,72 @@ const MenuExchange=(()=>{
     delete target.orbit;delete target.rail;
     return;
    }
-   // Preserve the native appearance of each demo when a category exists in both.
    for(const part of ['orbit','rail']){
     if(source[part]&&(part!==primary||!target[part]))target[part]=source[part];
    }
   }
   const orbitMenu=primary==='orbit'?first.menu:second.menu;
-  const title=node=>node.sample?label(node.name):node.name;
-  function combine(dest,items){
+  function describe(node,incoming){
+   const profile=incoming?remap.get(node.profileId):node.profileId;
+   const target=node.url?(node.newTab??(incoming?second:first).menu.blank):null;
+   return [title(node),node.icon,node.color,profile,node.orbit,node.rail,node.url,target,
+    node.children?.map(child=>describe(child,incoming))];
+  }
+  function addBranch(item){
+   const added={...item,id:reserve(item.id,nodeIds)};
+   if(item.profileId)added.profileId=remap.get(item.profileId);
+   if(item.children)added.children=item.children.map(addBranch);
+   if(item.url&&item.newTab===undefined&&second.menu.blank!==orbitMenu.blank)added.newTab=second.menu.blank;
+   return added;
+  }
+  function combine(dest,items,path=[]){
    const existing=new Map(dest.map(n=>[key(title(n)),n]));
    for(const item of items){
-    const original=title(item);
-    let name=original,number=1,match=existing.get(key(name));
-    while(match){
-     if(match.children&&item.children)break;
-     if(!match.children&&!item.children&&match.url===item.url)break;
-     name=original+' ('+(++number)+')';
-     match=existing.get(key(name));
-    }
+    const original=title(item),match=existing.get(key(original));
     if(!match){
-     match={...item,id:reserve(item.id,nodeIds)};
-     if(name!==original){match.name=name;match.sample=false}
-     if(item.profileId)match.profileId=remap.get(item.profileId);
-     if(item.children)match.children=[];
-     if(item.url&&item.newTab===undefined&&second.menu.blank!==orbitMenu.blank)match.newTab=second.menu.blank;
-     dest.push(match);existing.set(key(name),match);
-    }else if(item.children)combineSettings(match,item);
-    if(item.children)combine(match.children,item.children);
-   }
-  }
-  if(first.menu.blank!==orbitMenu.blank){
-   function keepTargets(nodes){
-    for(const node of nodes){
-     if(node.children)keepTargets(node.children);
-     else if(node.url)node.newTab??=first.menu.blank;
+     const added=addBranch(item);
+     dest.push(added);existing.set(key(original),added);
+     continue;
+    }
+    const names=[...path,original];
+    if(same(describe(match,false),describe(item,true)))continue;
+    const folders=item.children&&match.children;
+    const kind=folders?'category':item.children||match.children?'mixed':'link';
+    const fallback=folders?'merge':kind==='link'&&match.url===item.url?primary:'both';
+    const choice=decide(kind,names.join(' › '),match,item,fallback);
+    if(choice===primary)continue;
+    if(choice===secondary){
+     const added=addBranch(item);
+     dest[dest.indexOf(match)]=added;existing.set(key(original),added);
+    }else if(choice==='merge'&&folders){
+     combineSettings(match,item);
+     combine(match.children,item.children,names);
+    }else{
+     let name,n=1,other;
+     do{
+      name=original+' ('+(++n)+')';
+      other=existing.get(key(name));
+     }while(other&&!same(describe(other,false).slice(1),describe(item,true).slice(1)));
+     if(other)continue;
+     const added=addBranch(item);
+     added.name=name;added.sample=false;
+     dest.push(added);existing.set(key(name),added);
     }
    }
-   keepTargets(result.menu.tree);
   }
   combineSettings(result.menu,second.menu);
   const {blank,night,anchor}=orbitMenu;
   Object.assign(result.menu,{blank,night,anchor});
+  if(first.menu.blank!==orbitMenu.blank){
+   // The global tab preference comes from Orbit. Preserve each Rail link's target.
+   function applyTargets(nodes){
+    for(const n of nodes){
+     if(n.children)applyTargets(n.children);
+     else if(n.url)n.newTab??=first.menu.blank;
+    }
+   }
+   applyTargets(result.menu.tree);
+  }
   combine(result.menu.tree,second.menu.tree);
   return validate(result,icons);
  }
@@ -2983,6 +3119,110 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
   button.title=t('Menü paylaşımı')+' · '+$('sharingStatus').textContent;
   button.setAttribute('aria-label',button.title);
  }
+ const decisions=new Map();
+ let mergeRows=[],originalStorage;
+ function privateVersion(){
+  return JSON.stringify([orbitKey,profilesKey,railKey].map(key=>localStorage.getItem(key)));
+ }
+ function compareMenus(){
+  mergeRows=[];
+  const merged=MenuExchange.mergeMenus(choices.get(app),choices.get(other),app,icons,t,decisions,mergeRows);
+  choices.set('merge',merged);
+ }
+ function setting(field,value){
+  const labels={
+   spin:'Dönüş',speed:'Dönüş hızı',direction:'Yön',radius:'Yarıçap',showDisc:'Yörünge zemini',
+   enterStyle:'Açılış',enterSpeed:'Açılış hızı',exitStyle:'Kapanış',exitSpeed:'Kapanış hızı',
+   drillStyle:'Alt kategori',drillSpeed:'Alt kategoriye giriş hızı',backStyle:'Geri dönüş',backSpeed:'Geri dönüş hızı',
+   lights:'Işık',colors:'Renkler',intensity:'Yoğunluk',lightSpeed:'Işık hızı',
+   keepOpen:'Kulakçıklar açık kalsın',railOpenOrder:'Açılış sırası',railCloseOrder:'Kapanış sırası',
+   railOpenEffect:'Açılış efekti',railCloseEffect:'Kapanış efekti',railOpenDuration:'Açılma süresi',
+   railDuration:'Kapanma süresi',railInterval:'Basamaklar arası gecikme',railDelay:'Kapanma gecikmesi',
+   railDistance:'Açılma mesafesi',railWidth:'Kapalı genişlik'
+  };
+  const values={spiral:'Spiral',radial:'Radyal',bounce:'Sekme',wave:'Dalga',fade:'Solma',none:'Yok',
+   out:'Dışa doğru',in:'İçe doğru',together:'Birlikte',slide:'Kayma',scale:'Ölçekleme',fold:'Katlanma'};
+  const unit=/Duration|Interval|Delay/.test(field)?' ms':/Width|Distance|radius/.test(field)?' px':/Speed|speed/.test(field)?'×':field==='intensity'?'%':'';
+  const display=field==='direction'?(value===1?'↻':'↺'):typeof value==='boolean'?t(value?'Evet':'Hayır'):
+   Array.isArray(value)?value.join(', '):values[value]?t(values[value]):value+unit;
+  return t(labels[field])+' '+display;
+ }
+ function reviewConflicts(){
+  const review=$('conflictReview');
+  const visible=requested&&!active&&source.value==='merge';
+  review.hidden=!visible||!mergeRows.length;
+  dialog.classList?.toggle('reviewing',!review.hidden);
+  if(!visible)return;
+  $('mergeHint').textContent=t(mergeRows.length?'Her çakışma için hangi sürümün kalacağını seç. Sayılar seçimine göre güncellenir.':'Çakışma yok. Aynı öğeler yalnızca bir kez eklenir.');
+  if(review.hidden)return;
+  const titleOf=n=>n.sample?t(n.name):n.name;
+  const list=$('conflictList');
+  const scroll=list.scrollTop;
+  const openRows=new Set([...list.querySelectorAll('details[open]')].map(d=>d.parentElement.dataset.key));
+  list.replaceChildren();
+  $('conflictCount').textContent=t('Çakışmalar ({0})',mergeRows.length);
+  for(const row of mergeRows){
+   const card=document.createElement('section'),heading=document.createElement('strong');
+   card.className='conflict-card';card.dataset.kind=row.kind;card.dataset.key=row.id;
+   const type=t({profile:'Profil',category:'Kategori',mixed:'Kategori ve bağlantı',link:'Bağlantı'}[row.kind]);
+   heading.textContent=type+' · '+row.path;card.append(heading);
+   const comparison=document.createElement('div');
+   comparison.className='compare-sides';
+   const details=document.createElement('details'),summary=document.createElement('summary');
+   summary.textContent=t('Farkları göster');details.append(summary);details.open=openRows.has(row.id);
+   for(const side of ['orbit','rail']){
+    const node=side===app?row.left:row.right,doc=choices.get(side);
+    const text=document.createElement('div'),name=document.createElement('b'),value=document.createElement('span');
+    name.textContent=names[side];
+    if(row.kind==='profile'){
+     const changed=[];
+     for(const group of ['orbit','rail']){
+      for(const field of Object.keys(node[group])){
+       if(JSON.stringify(row.left[group][field])!==JSON.stringify(row.right[group][field])){
+        changed.push(setting(field,node[group][field]));
+       }
+      }
+     }
+     value.textContent=changed.slice(0,3).join(' · ');
+     const extra=document.createElement('p');extra.textContent=names[side]+' · '+changed.join(' · ');details.append(extra);
+    }else{
+     if(node.children){
+      const linked=doc.profiles.find(p=>p.id===node.profileId);
+      value.textContent=(linked?.name||t('Profil bağlı değil'))+' · '+node.children.length+' · '+node.children.slice(0,4).map(titleOf).join(', ')+(node.children.length>4?'…':'');
+     }else value.textContent=node.url||t('Adres yok');
+     const extra=document.createElement('p');
+     const tree=n=>n.children?titleOf(n)+' ['+n.children.map(tree).join(', ')+']':titleOf(n)+' ('+(n.url||t('Adres yok'))+')';
+     extra.textContent=names[side]+' · '+node.icon+(node.color?' · '+node.color:'')+' · '+tree(node)+(node.url?' · '+t((node.newTab??doc.menu.blank)?'Yeni sekme':'Aynı sekme'):'')+
+      [node.orbit,node.rail].filter(Boolean).flatMap(settings=>Object.entries(settings).map(([field,v])=>' · '+setting(field,v))).join('');
+     details.append(extra);
+    }
+    text.append(name,value);comparison.append(text);
+   }
+   card.append(comparison,details);
+   const select=document.createElement('select');
+   select.setAttribute('aria-label',heading.textContent);
+   if(row.kind==='category'||row.kind==='profile'){
+    select.add(new Option(t(row.kind==='category'?'İçerikleri birleştir':'Ayarları birleştir'),'merge'));
+   }
+   for(const side of ['orbit','rail'])select.add(new Option(names[side],side));
+   select.add(new Option(t('İkisini de tut'),'both'));
+   select.value=row.choice;
+   select.onchange=()=>{
+    decisions.set(row.id,select.value);
+    compareMenus();describe();
+    const next=[...list.children].find(entry=>entry.dataset.key===row.id);
+    next?.querySelector('select').focus({preventScroll:true});
+   };
+   card.append(select);
+   if(row.kind!=='link'){
+    const note=document.createElement('small');
+    note.textContent=t(row.kind==='profile'&&row.choice==='merge'?'Her menü kendi ayarlarını korur.':row.kind==='profile'?'Profil seçimi bu profile bağlı tüm kategorilere uygulanır.':'Tek bir kategori seçersen yalnızca o dal kalır. İkisini de tutarsan ikinci kopya numaralandırılır.');
+    card.append(note);
+   }
+   list.append(card);
+  }
+  list.scrollTop=scroll;
+ }
  function describe(){
   $('modeSeparate').setAttribute('aria-pressed',String(!requested));
   $('modeShared').setAttribute('aria-pressed',String(requested));
@@ -2992,7 +3232,7 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
   $('sharingChoice').hidden=active||!requested;
   $('splitChoice').hidden=!separating;
   $('mergeHint').hidden=!merge;
-  $('mergeHint').textContent=t('Aynı adlı kategoriler birleşir, yinelenen bağlantılar atlanır. Adı aynı, içeriği farklı bağlantı ve profillere numara eklenir. Profil bağlantıları çakışırsa {0} önceliklidir.',names[app]);
+  reviewConflicts();
   $('sharingApply').textContent=t(copy?'Kopyaları oluştur':merge?'Birleştir ve paylaş':'Uygula');
   $('sharingDescription').textContent=t(requested?
    'İki demo bu tarayıcıda aynı menü ağacını ve profilleri kullanır. Kaydettiğin değişiklikler açık sekmelere de yansır.':
@@ -3081,13 +3321,14 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
  button.onclick=()=>{
   checkRemote();
   $('sharingError').hidden=true;
-  requested=active;
+  requested=active;decisions.clear();mergeRows=[];
   split.replaceChildren(new Option(t('Önceki ayrı menüleri geri getir'),'restore'),
    new Option(t('Ortak menünün iki kopyasıyla devam et'),'copy'));
   split.value='restore';
   choices.clear();source.replaceChildren();
   try{
    if(!active){
+    originalStorage=privateVersion();
     if(data)choices.set('shared',data);
     choices.set(app,portable(snapshot()));
     // An incompatible older save must not block sharing the current menu.
@@ -3095,7 +3336,7 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
      const another=readSeparate(other);
      if(another){
       choices.set(other,another);
-      choices.set('merge',MenuExchange.mergeMenus(choices.get(app),another,app,icons,t));
+      compareMenus();
      }
     }catch{}
 
@@ -3115,6 +3356,11 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
   event.preventDefault();
   if($('sharingApply').disabled)return;
   try{
+   if(requested&&source.value==='merge'&&privateVersion()!==originalStorage){
+    $('sharingError').hidden=false;
+    $('sharingError').textContent=t('Menüler değişti. Güncel karşılaştırma için pencereyi tekrar aç.');
+    return;
+   }
    const saved=store(requested,requested?choices.get(source.value):data,!requested&&split.value==='copy');
    dialog.close();adopt(saved.raw);initialized=true;
   }catch{showError()}

@@ -2,24 +2,28 @@
 
 [English](README.MD) · **Türkçe**
 
-[Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html)
+[Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html)
 
 Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyanın içindedir. Ana sayfa ve demolar varsayılan olarak İngilizce açılır. Sağ üstten Türkçe veya Almanca seçtiğinde site tercihini hatırlar.
 
-Üst çubuktan **Orbit FAB** ile **Stacked Rail** arasında geçiş yapabilirsin. Açık olan demo mor renkle vurgulanır. Galeriye dönmek için **Ana sayfa** bağlantısını kullan.
+Üst çubuktan **Orbit FAB**, **Stacked Rail** ve **Stack Dock** arasında geçiş yapabilirsin. Açık olan demo mor renkle vurgulanır. Galeriye dönmek için **Ana sayfa** bağlantısını kullan.
 
-Çubuğu gizlemek için altındaki küçük oka tıkla. İmleci ekranın üstündeki kulakçığa getirdiğinde çubuk geçici olarak açılır. İmleci uzaklaştırınca tekrar gizlenir. Açık tutmak için raptiyeye tıkla. Dokunmatik ekranda kulakçığa dokunarak çubuğu açıp kapatabilirsin. İki demo da tercihini hatırlar.
+Çubuğu gizlemek için altındaki küçük oka tıkla. İmleci ekranın üstündeki kulakçığa getirdiğinde çubuk geçici olarak açılır. İmleci uzaklaştırınca tekrar gizlenir. Açık tutmak için raptiyeye tıkla. Dokunmatik ekranda kulakçığa dokunarak çubuğu açıp kapatabilirsin. Üç demo da tercihini hatırlar.
 
-| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) |
-| --- | --- |
-| [<img src="assets/orbit.jpg" width="430" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="223" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
-| Taşınabilir kısayol menüsü | Çok seviyeli yan menü |
+| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) |
+| --- | --- | --- |
+| [<img src="assets/orbit.jpg" width="305" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="165" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-tr.png" width="172" alt="Kenara sabitlenen kartlar">](https://menu-design.oxog.dev/Stack-Dock.html) |
+| Taşınabilir kısayol menüsü | Çok seviyeli yan menü | Kenara yapışan kartlar |
 
 ## Ortak menü kullanma
 
-Demolar **Ayrı menüler** modunda açılır. Üst çubukta dil seçicinin yanındaki zincir simgesine tıkla ve **Ortak menü** seçeneğini işaretle. Başlangıç ağacı olarak iki demodan birini, önceki ortak menüyü veya **İki menüyü birleştir** seçeneğini kullanabilirsin. Kayıtlı ağacı olmayan demo için örnek menü kullanılır.
+Orbit FAB ve Stacked Rail **Ayrı menüler** modunda açılır. Üst çubukta dil seçicinin yanındaki zincir simgesine tıkla ve **Ortak menü** seçeneğini işaretle. Başlangıç ağacı olarak iki demodan birini, önceki ortak menüyü veya **İki menüyü birleştir** seçeneğini kullanabilirsin. Kayıtlı ağacı olmayan demo için örnek menü kullanılır.
 
-**Birleştir ve paylaş** aynı üst menüdeki aynı adlı kategorileri bir araya getirir. Adı ve adresi aynı olan bağlantı bir kez eklenir. Adı aynı, içeriği farklı bağlantı ve profillere numara eklenir. Aynı kategorinin profil bağlantıları çakışırsa birleştirmeyi başlattığın demo önceliklidir. Onaylamadan önce oluşacak kategori, bağlantı ve profil sayılarını görebilirsin.
+Önizlemede aynı üst menüdeki aynı adlı öğeleri ve aynı adlı profilleri karşılaştır. Birebir aynı öğeler yalnızca bir kez eklenir. Her çakışma için **Orbit FAB**, **Stacked Rail** veya **İkisini de tut** seçebilirsin. İki kopyayı da tutarsan ikinciye numara eklenir.
+
+- Bir kategori seçersen yalnızca o dal kalır. **İçerikleri birleştir** ile alt öğeleri tek tek karşılaştırabilirsin. Bu durumda mevcut profil bağlantısı önceliklidir.
+- **Ayarları birleştir** her menünün kendi animasyon ayarlarını korur. İki profili de tutarsan ayrı kalan kategoriler kendi profillerine bağlı kalır.
+- Seçimlerine göre sayılar güncellenir. **Birleştir ve paylaş** ile onayla veya değişiklik yapmadan iptal et.
 
 İki demo artık aynı kategorileri, bağlantıları, sıralamayı ve profil eşleşmelerini kullanır. Ortak profillerde her demonun animasyon ayarları ayrı tutulur. Bir demoda kaydettiğin değişiklikler açık sekmeler dahil diğerine de yansır. Diğer sekmede kaydedilmemiş değişiklik varsa taslak korunur ve yeni sürümü yükleme seçeneği görünür. Taslağını saklamak istiyorsan yeni sürümü yüklemeden önce dışarı aktar.
 
@@ -43,6 +47,14 @@ Orbit FAB ve Stacked Rail, **Menü yedeği** ekranında hem tam hem seçili akta
 Dosyada `format: "menu-design"` ve `version: 1` alanları bulunur. Sıralı menü ağacı `menu.tree` içinde tutulur. Her öğenin kimliği, adı ve simgesi vardır. Kategorilerde `children`, bağlantılarda `url` alanı bulunur. `profileId`, `profiles` listesindeki bir profile işaret eder. Ortak profil bağlantıları korunur.
 
 Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail` alanında saklanır. Tam yedeği diğer demoya taşıyıp geri getirdiğinde iki menünün ayarları da korunur. Diğer demoda ilk kez kullanılan profiller o demonun varsayılan ayarlarıyla başlar. Orbit’in yalnızca profilleri dışarı aktaran seçeneği menü ağacını içermez.
+
+## Stack Dock
+
+Noktalı tutamacı veya kart başlığını sürükle. Bıraktığında menü aydınlanan kenara yapışır. Tutamaç odaktayken yön tuşlarıyla konumu değiştirebilirsin. Tarayıcı seçtiğin kenarı ve yüksekliği hatırlar.
+
+Bir kategori açınca önceki kartın renkli başlığı görünür kalır. O seviyeye dönmek için başlığa tıkla. Konum iğnesiyle kartı kenar çubuğuna sabitle. **Ctrl + K** veya **⌘ + K** ile tüm ağaçta ara. **Esc** ile geri dön.
+
+Paylaşımı açtığında Stack Dock ortak menüyü gösterir. Düzenlemeleri Orbit FAB veya Stacked Rail üzerinden yap. Üstteki zincir simgesinden ortak menüyü değiştirmeden örnek kartlara geçebilirsin.
 
 ## Orbit FAB
 
@@ -139,7 +151,7 @@ Kulakçıkları tamamen gizlemek için **Kapalı kulakçık genişliği** ayarı
 
 ## Yerel kullanım
 
-`index.html` dosyasını tarayıcıda aç. Galeri önizlemeleri için `assets/` klasörünü aynı dizinde tut. İki demoyu ayrı ayrı açmak için yalnızca ilgili HTML dosyası yeterli.
+`index.html` dosyasını tarayıcıda aç. Galeri önizlemeleri için `assets/` klasörünü aynı dizinde tut. Her bir demoyu tek başına açmak için yalnızca ilgili HTML dosyası yeterli.
 
 Yerel bir sunucuda denemek istersen proje dizininde şu komutu çalıştır ve [localhost:8000](http://localhost:8000/) adresini aç.
 
@@ -151,6 +163,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Ortak biçimi, eski yedeklerle uyumluluğu ve çift yönlü aktarımı `node --test tests/menu-exchange.mjs` komutuyla kontrol edebilirsin. Pages iş akışı bu testleri her yayından önce çalıştırır.
 
-[`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, iki demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
+[`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, üç demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
 
 Pages kaynağı **GitHub Actions**, özel alan adı **menu-design.oxog.dev** olarak ayarlanmıştır. DNS'teki `menu-design` CNAME kaydı `ersinkoc.github.io` hedefine gider. HTTPS zorunludur.
