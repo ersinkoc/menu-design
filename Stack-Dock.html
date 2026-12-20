@@ -518,6 +518,20 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 .notice-title,.notice-inputs,#badgeOptions,#badgeColors,.notice-config #badgeOptions label{display:flex;gap:8px;align-items:center}
 .notice-title,#badgeOptions{justify-content:space-between}
 #badgePreview{display:flex;align-items:center;min-height:20px}
+#badgeAlert{display:grid;gap:9px;border-top:1px solid #9396ba59;padding-top:10px;min-width:0}
+#badgeAlert .alert-top,#badgeAlert #tryAlert{display:flex;align-items:center;gap:7px;justify-content:space-between}
+#badgeAlert .alert-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#badgeAlert .alert-fields label{align-content:space-between}
+#badgeAlert select{box-sizing:border-box;min-width:0;width:100%;height:35px;font:500 13px system-ui;padding:4px 7px;border:1px solid #9396ba73;border-radius:9px;cursor:pointer}
+#badgeAlert #tryAlert{flex:none;padding:6px 10px;border:1px solid #9682ef70;border-radius:11px;background:#9582ff20;color:inherit;cursor:pointer;font:600 12px system-ui}
+#badgeAlert #tryAlert:hover{background:#9582ff40}
+#badgeAlert #tryAlert:disabled{opacity:.5;cursor:default}
+#alertGlyph{display:grid;place-items:center}
+#alertGlyph svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+#badgeAlert #volumeRow{display:grid;grid-template-columns:auto minmax(0,1fr) 4ch;align-items:center;gap:10px}
+.notice-config #badgeApi #badgeVolume{min-width:0;width:100%;height:22px;accent-color:#886fea;cursor:pointer;padding:0;border:none;box-shadow:none;background:none;margin:0}
+#badgeLevel{text-align:right;font-variant-numeric:tabular-nums}
+#alertStatus:empty{display:none}
 #badgeApi,#badgeApi label{display:grid;min-width:0;gap:6px}
 #badgeApi{gap:9px}
 #badgeApi .api-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:9px}
@@ -700,6 +714,19 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
     <small>Çerezsiz GET isteği. API {"count": 8} gibi bir yanıt döndürebilir. Adres yedeğe girer. Gizli anahtar ekleme.</small>
     <label class="api-check"><input id="badgeEnabled" type="checkbox"><span>Bu API’yi bu tarayıcıda etkinleştir</span></label>
     <div class="api-test"><button type="button" id="testBadgeApi">API’yi dene</button><small id="badgeApiStatus" role="status"></small></div>
+    <div id="badgeAlert">
+     <div class="alert-top">
+      <strong>Sayı arttığında</strong>
+      <button type="button" id="tryAlert"><span id="alertGlyph" aria-hidden="true"></span><span>Uyarıyı dene</span></button>
+     </div>
+     <div class="alert-fields">
+      <label><span>Simge animasyonu</span><select id="badgeAttention"></select></label>
+      <label><span>Bildirim sesi</span><select id="badgeSound"></select></label>
+     </div>
+     <label id="volumeRow" hidden><span>Ses düzeyi</span><input id="badgeVolume" type="range" min="1" max="100" step="1" value="35"><output id="badgeLevel" for="badgeVolume">35%</output></label>
+     <small id="soundHelp" hidden>Ses için sayfayla etkileşim kurman gerekebilir.</small>
+     <small id="alertStatus" role="status"></small>
+    </div>
    </div>
    <label class="api-check" id="resetBadgeRow" hidden><input id="badgeReset" type="checkbox"><span>Bağlantı açılınca sıfırla</span></label>
    <small id="badgeResetHint" hidden>Sıfırlama bu tarayıcıda geçerlidir. Yalnızca yeni bildirimler gösterilir.</small>
@@ -780,6 +807,23 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Bu tarayıcı Web Audio desteği sunmuyor.":["This browser does not support Web Audio.","Dieser Browser unterstützt Web Audio nicht."],
+ "Sayı arttığında":["When the count rises","Bei höherem Zählerstand"],
+ "Uyarıyı dene":["Test alert","Alarm testen"],
+ "Simge animasyonu":["Icon animation","Symbolanimation"],
+ "Bildirim sesi":["Notification sound","Benachrichtigungston"],
+ "Ses düzeyi":["Volume","Lautstärke"],
+ "Zıplama":["Bounce","Hüpfen"],
+ "Zil salınımı":["Swing","Schwingen"],
+ "Işıltı":["Glow","Leuchten"],
+ "Tam dönüş":["Spin","Drehung"],
+ "Kristal":["Chime","Kristall"],
+ "Damla":["Drop","Tropfen"],
+ "Çan":["Bell","Glocke"],
+ "Yıldız":["Star","Stern"],
+ "Ses için sayfayla etkileşim kurman gerekebilir.":["You may need to interact with the page to enable sound.","Zum Aktivieren des Tons ggf. die Seite anklicken."],
+ "Ses çalınamadı. Bu site için ses iznini kontrol et.":["Sound could not play. Check site permissions.","Ton konnte nicht abgespielt werden. Prüfe die Websiteberechtigungen."],
+ "Hareket azaltma açık.":["Reduced motion is on.","Reduzierte Bewegung ist aktiv."],
  "API sayacı":["API count","API-Zähler"],
  "API adresi":["API URL","API-Adresse"],
  "Aralık (sn)":["Interval (s)","Intervall (s)"],
@@ -1224,6 +1268,18 @@ const MenuExchange=(()=>{
    check(validEndpoint(input.endpoint)&&validCountPath(input.path??''));
    check(Number.isInteger(input.interval)&&input.interval>=5&&input.interval<=86400);
    Object.assign(badge,{endpoint:input.endpoint,path:input.path??'',interval:input.interval});
+   if(input.attention!==undefined){
+    check(['off','bounce','swing','glow','spin'].includes(input.attention));
+    badge.attention=input.attention;
+   }
+   if(input.sound!==undefined){
+    check(['off','chime','drop','bell','sparkle'].includes(input.sound));
+    badge.sound=input.sound;
+   }
+   if(input.volume!==undefined){
+    check(Number.isInteger(input.volume)&&input.volume>=1&&input.volume<=100);
+    badge.volume=input.volume;
+   }
   }
   if(input.type==='count'){
    check(Number.isInteger(input.value)&&input.value>=1&&input.value<=999999);
@@ -3360,7 +3416,66 @@ async function fetchBadgeCount(badge,controller){
   return MenuExchange.apiCount(await response.json(),badge.path);
  }finally{clearTimeout(timeout)}
 }
+// Animate the glyph independently of the layout, drag and navigation transforms.
+function alertMotionPaused(){
+ return matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('still')||
+  !!document.querySelector('#stage.still')||typeof stopped==='boolean'&&stopped;
+}
+function animateBadgeIcon(host,style='bounce',badge){
+ if(style==='off'||alertMotionPaused())return;
+ const glyph=host.querySelector('svg');
+ if(!glyph?.animate)return;
+ const color=badge?getComputedStyle(badge).backgroundColor:'currentColor';
+ const glow='drop-shadow(0 0 5px '+color+')';
+ const frames={
+  bounce:{transform:['none','translateY(7%) scale(1.12,.84)','translateY(-28%) scale(1.08)','translateY(5%) scale(1.1,.9)','translateY(-12%)','none']},
+  swing:{transform:['none','rotate(-26deg)','rotate(24deg)','rotate(-18deg)','rotate(14deg)','rotate(-7deg)','none'],transformOrigin:['50% 20%','50% 20%']},
+  spin:{transform:['rotate(0deg)','rotate(-18deg) scale(.9)','rotate(200deg) scale(1.14)','rotate(376deg)','rotate(360deg)']},
+  glow:{filter:['none',glow,'none',glow,'none'],transform:['none','scale(1.18)','none','scale(1.1)','none']}
+ };
+ for(const a of glyph.getAnimations())if(a.id==='badge-attention')a.cancel();
+ glyph.animate(frames[style],{id:'badge-attention',duration:style==='glow'?1100:820,easing:'ease-in-out'});
+ if(badge)badge.animate({scale:[1,1.3,1,1.12,1],boxShadow:['0 0 0 0 '+color,'0 0 0 10px transparent','0 0 0 0 transparent']},
+  {id:'badge-wave',duration:820,easing:'ease-out'});
+}
+// Synthesized locally. Create or resume the audio context only on a user gesture.
+function createAlertPlayer(){
+ let audio;
+ const notes={
+  chime:[[659,0,.4],[988,.105,.55]],
+  drop:[[880,0,.21,440]],
+  bell:[[784,0,.85],[1570,0,.45],[2354,0,.23]],
+  sparkle:[[880,0,.22],[1109,.075,.28],[1319,.15,.4]]
+ };
+ const Context=window.AudioContext||window.webkitAudioContext;
+ function unlock(){
+  if(!Context)return;
+  try{
+   if(!audio||audio.state==='closed')audio=new Context();
+   if(audio.state!=='running')audio.resume().catch(()=>{});
+  }catch{}
+ }
+ function ready(){return audio?.state==='running'}
+ function play(sound,volume=35){
+  if(!ready()||!notes[sound])return false;
+  const start=audio.currentTime+.012;
+  for(const [index,[hz,delay,length,endHz]] of notes[sound].entries()){
+   const osc=audio.createOscillator(),gain=audio.createGain(),at=start+delay;
+   osc.frequency.setValueAtTime(hz,at);
+   if(endHz)osc.frequency.exponentialRampToValueAtTime(endHz,at+length);
+   const peak=volume/100*.18/(sound==='bell'?1+index*2:1);
+   gain.gain.setValueAtTime(0,at);
+   gain.gain.linearRampToValueAtTime(peak,at+.009);
+   gain.gain.exponentialRampToValueAtTime(.00001,at+length);
+   osc.connect(gain);gain.connect(audio.destination);
+   osc.start(at);osc.stop(at+length+.01);
+  }
+  return true;
+ }
+ return {unlock,ready,play,supported:!!Context};
+}
 function createLiveBadges(){
+ const player=createAlertPlayer();
  const prefix='menu-samples.badge.v1.',bindings=new Map(),jobs=new Map(),pending=new Map(),cache=new Map();
  let ready=false,queued=false,timer,scope;
  function get(key){
@@ -3438,6 +3553,35 @@ function createLiveBadges(){
   put(scope+'.'+node.id,saved);
   refresh();
  }
+ // Only compare successive valid samples. Mounting a view, resetting and testing stay silent.
+ function announce(job,saved){
+  const {node,b,key}=job;
+  function includesLink(item){
+   if(!item.children)return item.id===node.id;
+   return !item.badge&&item.children.some(includesLink);
+  }
+  if(b.attention!=='off'){
+   for(const [host,entry] of bindings){
+    if(entry.marker.isConnected&&entry.el?.isConnected&&!host.closest('dialog')&&includesLink(entry.node)){
+     animateBadgeIcon(host,b.attention,entry.el);
+    }
+   }
+  }
+  if(!b.sound||b.sound==='off'||!player.ready())return;
+  // All visible menus animate, but only one audio-enabled tab plays this sample.
+  const claim='heard.'+key;
+  function playOnce(){
+   if(document.hidden||jobs.get(key)!==job||!player.ready())return;
+   cache.delete(claim);
+   if(get(claim).at>=saved.at)return;
+   if(player.play(b.sound,b.volume))put(claim,{at:saved.at});
+  }
+  if(navigator.locks)navigator.locks.request(prefix+claim,playOnce).catch(playOnce);
+  else playOnce();
+ }
+ function unlockSound(){
+  for(const {b} of jobs.values())if(b.sound&&b.sound!=='off'){player.unlock();break}
+ }
  async function poll(job){
   const {node,b,key}=job;
   const current=()=>jobs.get(key)===job&&enabled(node,b);
@@ -3468,6 +3612,7 @@ function createLiveBadges(){
   clearTimeout(timer);
   const source=badgeSource();
   scope=source.scope;
+  refresh();
   const active=new Set();
   let next=Infinity;
   function visit(nodes){
@@ -3482,7 +3627,11 @@ function createLiveBadges(){
      job?.controller?.abort();
      jobs.set(key,job={key,node,b});
     }
-    const wait=(state(node,b).at||0)+b.interval*1000-Date.now();
+    const saved=state(node,b);
+    const increased=job.total!==undefined&&saved.total>job.total;
+    job.total=saved.total;
+    if(increased)announce(job,saved);
+    const wait=(saved.at||0)+b.interval*1000-Date.now();
     if(!job.busy&&wait<=0)poll(job).finally(schedule);
     else if(!job.busy)next=Math.min(next,wait);
    }
@@ -3492,7 +3641,6 @@ function createLiveBadges(){
    jobs.delete(key);job.controller?.abort();
   }
   if(Number.isFinite(next))timer=setTimeout(schedule,Math.min(next,86400000));
-  refresh();
  }
  function schedule(){
   if(!ready||queued)return;
@@ -3502,6 +3650,7 @@ function createLiveBadges(){
   ready=true;
   dialog.addEventListener('close',()=>{pending.clear();schedule()});
   document.addEventListener('visibilitychange',schedule);
+  for(const event of ['pointerup','keydown','touchend'])document.addEventListener(event,unlockSound,{capture:true,passive:true});
   window.addEventListener('pageshow',()=>{cache.clear();schedule()});
   window.addEventListener('storage',e=>{
    if(e.key===null||e.key.startsWith(prefix)){cache.clear();schedule()}
@@ -3512,7 +3661,7 @@ function createLiveBadges(){
   for(const [id,endpoint] of pending)put('allow.'+id,{endpoint});
   pending.clear();schedule();
  }
- return {bind,reset,start,state,commit,resolve,pending,enabled};
+ return {bind,reset,start,state,commit,resolve,pending,enabled,player};
 }
 // Some menus render before the editor is initialized.
 var liveBadges;
@@ -3530,6 +3679,43 @@ function initBadgeEditor(){
  const reset=$('badgeReset'),test=$('testBadgeApi'),status=$('badgeApiStatus');
  const colors={rose:'Kırmızı',amber:'Turuncu',green:'Yeşil',blue:'Mavi',violet:'Mor'};
  const kinds={auto:'Otomatik',count:'Sayı',api:'API sayacı',dot:'Nokta',text:'Etiket',off:'Kapalı'};
+ const attention=$('badgeAttention'),sound=$('badgeSound'),volume=$('badgeVolume'),tryAlert=$('tryAlert');
+ const alertStatus=$('alertStatus'),glyph=$('alertGlyph');
+ const animations={off:'Kapalı',bounce:'Zıplama',swing:'Zil salınımı',glow:'Işıltı',spin:'Tam dönüş'};
+ const sounds={off:'Kapalı',chime:'Kristal',drop:'Damla',bell:'Çan',sparkle:'Yıldız'};
+ function choices(select,options,selected){
+  select.replaceChildren(...Object.entries(options).map(([id,label])=>new Option(t(label),id)));
+  select.value=selected;
+ }
+ function updateAlert(){
+  const silent=sound.value==='off';
+  $('volumeRow').hidden=$('soundHelp').hidden=silent;
+  if(!liveBadges.player.supported)$('soundHelp').textContent=t('Bu tarayıcı Web Audio desteği sunmuyor.');
+  $('badgeLevel').value=volume.value+'%';
+  tryAlert.disabled=silent&&attention.value==='off';
+  alertStatus.textContent='';
+ }
+ volume.oninput=attention.onchange=updateAlert;
+ sound.onchange=()=>{
+  updateAlert();
+  if(sound.value!=='off')liveBadges.player.unlock();
+ };
+ let previewTimer;
+ tryAlert.onclick=()=>{
+  clearTimeout(previewTimer);
+  const motion=attention.value!=='off';
+  alertStatus.textContent=motion&&alertMotionPaused()?t('Hareket azaltma açık.'):'';
+  if(motion)animateBadgeIcon(glyph,attention.value);
+  if(sound.value==='off')return;
+  const {player}=liveBadges;
+  if(!player.supported)return;
+  player.unlock();
+  function listen(){
+   if(!player.play(sound.value,volume.valueAsNumber))alertStatus.textContent=t('Ses çalınamadı. Bu site için ses iznini kontrol et.');
+  }
+  if(player.ready())listen();else previewTimer=setTimeout(listen,180);
+ };
+ type.closest('dialog').addEventListener('close',()=>clearTimeout(previewTimer));
  const apiOption=type.querySelector('[value=api]');
  let color='rose',target=null,folder=false,controller,tested;
  function value(){
@@ -3538,7 +3724,10 @@ function initBadgeEditor(){
   const badge={type:type.value,color,pulse:pulse.checked};
   if(type.value==='count')badge.value=number.valueAsNumber;
   if(type.value==='text')badge.value=label.value.trim();
-  if(type.value==='api')Object.assign(badge,{endpoint:endpoint.value.trim(),interval:interval.valueAsNumber,path:path.value.trim()});
+  if(type.value==='api'){
+   Object.assign(badge,{endpoint:endpoint.value.trim(),interval:interval.valueAsNumber,path:path.value.trim(),
+    attention:attention.value,sound:sound.value,volume:volume.valueAsNumber});
+  }
   if(!folder&&reset.checked)badge.reset=true;
   return badge;
  }
@@ -3609,6 +3798,11 @@ function initBadgeEditor(){
    endpoint.value=badge?.endpoint||'';path.value=badge?.path||'';
    interval.value=badge?.interval||60;reset.checked=!!badge?.reset;
    enabled.checked=true;
+   choices(attention,animations,badge?.attention||'bounce');
+   choices(sound,sounds,badge?.sound||'off');
+   volume.value=badge?.volume??35;
+   glyph.innerHTML=icon(node?.icon||node?.symbol||'bell');
+   updateAlert();
    if(badge?.type==='api'){
     enabled.checked=liveBadges.pending.has(node.id)?liveBadges.pending.get(node.id)===badge.endpoint:liveBadges.enabled(node,badge);
     const saved=liveBadges.state(node,badge);

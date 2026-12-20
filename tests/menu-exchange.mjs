@@ -331,7 +331,8 @@ test('badges aggregate once across nested categories and round-trip in all five 
 test('per-link API settings and reset flags survive every menu and full backups',()=>{
   const doc=read(loom,legacyRail);
   const folder=doc.menu.tree[0],link=folder.children[0];
-  const badge={type:'api',endpoint:'https://example.org/counter',interval:60,path:'mail.unseen',color:'blue',pulse:false,reset:true};
+  const badge={type:'api',endpoint:'https://example.org/counter',interval:60,path:'mail.unseen',color:'blue',pulse:false,reset:true,
+    attention:'swing',sound:'chime',volume:42};
   link.badge=badge;
   folder.children[1].badge={type:'count',value:4,color:'rose',pulse:true,reset:true};
   for(const demo of [orbit,rail,dock,loom,infinity]){
@@ -349,9 +350,21 @@ test('per-link API settings and reset flags survive every menu and full backups'
   assert.throws(()=>read(dock,doc));
   delete folder.badge;
   for(const invalid of [{endpoint:'file:///data'},{endpoint:'https://user:pass@example.org'},
-    {endpoint:'/relative'},{interval:4},{interval:86401},{interval:5.5},{path:'a..b'},{reset:'on'}]){
+    {endpoint:'/relative'},{interval:4},{interval:86401},{interval:5.5},{path:'a..b'},{reset:'on'},
+    {attention:'unknown'},{sound:'https://example.org/sound'},{volume:0},{volume:101},{volume:3.5}]){
     link.badge={...badge,...invalid};
     assert.throws(()=>read(dock,doc));
+  }
+});
+
+test('legacy API badges stay portable and each link keeps independent alert choices',()=>{
+  const api={type:'api',endpoint:'https://example.org/counter',interval:30,path:'',color:'blue',pulse:false};
+  const doc=read(loom,legacyRail);
+  const [a,b]=doc.menu.tree[0].children;
+  for(const [attention,sound] of [['off','bell'],['bounce','off'],['swing','drop'],['glow','sparkle'],['spin','chime']]){
+    a.badge={...api,attention,sound,volume:15};
+    b.badge=api;
+    for(const demo of [orbit,rail,dock,loom,infinity])assert.deepEqual(read(demo,doc),doc);
   }
 });
 
@@ -380,7 +393,8 @@ test('live badges require local opt-in, poll on schedule and retain read state o
   for(const name of ['Orbit-FAB','Stacked-Rail','Aurora-Loom','Infinity-Dock']){
     assert.ok(readFileSync(new URL('../'+name+'.html',import.meta.url),'utf8').replaceAll('\r\n','\n').includes(runtime));
   }
-  const badge={type:'api',endpoint:'https://example.org/counter',interval:30,path:'',color:'blue',pulse:false,reset:true};
+  const badge={type:'api',endpoint:'https://example.org/counter',interval:30,path:'',color:'blue',pulse:false,reset:true,
+    attention:'off',sound:'bell',volume:24};
   const node={id:'link',url:'https://example.org/',badge};
   const events=new EventTarget(),store=new Map(),timers=new Map(),requests=[];
   let now=100000,count=8;
@@ -399,6 +413,9 @@ test('live badges require local opt-in, poll on schedule and retain read state o
     for(const [fn,time] of timers)if(time<=now){timers.delete(fn);fn()}
     await new Promise(resolve=>setImmediate(resolve));
   }
+  const sounds=[];
+  live.player.ready=()=>true;
+  live.player.play=(tone,volume)=>{sounds.push([tone,volume]);return true};
   live.start(events);
   await advance();
   assert.equal(requests.length,0);
@@ -410,11 +427,13 @@ test('live badges require local opt-in, poll on schedule and retain read state o
   assert.equal(live.resolve(node,badge).value,8);
   live.reset(node);
   assert.equal(live.resolve(node,badge),null);
+  assert.deepEqual(sounds,[]);
   count=10;
   await advance(29);
   assert.equal(requests.length,1);
   await advance(1);
   assert.equal(live.resolve(node,badge).value,2);
+  assert.deepEqual(sounds,[['bell',24]]);
   count=-1;
   await advance(30);
   assert.equal(live.resolve(node,badge).value,2);
@@ -428,10 +447,21 @@ test('live badges require local opt-in, poll on schedule and retain read state o
   await advance();
   assert.equal(requests.length,4);
   assert.equal(live.resolve(node,badge),null);
+  count=4;
+  await advance(30);
+  await advance(30);
+  count=2;
+  await advance(30);
+  assert.deepEqual(sounds,[['bell',24],['bell',24]]);
+  badge.sound='off';
+  count=12;
+  await advance(30);
+  assert.equal(live.resolve(node,badge).value,12);
+  assert.equal(sounds.length,2);
   live.pending.set(node.id,null);
   live.commit();
   await advance(30);
-  assert.equal(requests.length,4);
+  assert.equal(requests.length,8);
 });
 
 test('a settings-only restore leaves all unrelated keys untouched',()=>{

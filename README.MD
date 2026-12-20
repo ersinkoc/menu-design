@@ -54,6 +54,12 @@ Edit a link or category in any demo and open **Notification badge**. Choose **Co
 
 The browser sends a GET request without cookies and never writes to the API. Use HTTPS on the hosted site. A cross-origin API must allow the demo origin via CORS. Keep secrets out of the URL because the address and badge settings travel with the menu and its JSON backups. Browser permissions, fetched values and read counts stay local. After importing into another browser, enable each API you trust and save the menu.
 
+### Alerts when the count rises
+
+Under **API count → When the count rises**, choose an icon effect and a sound independently for each link. The default is **Bounce** with sound **Off**. Pick **Swing**, **Glow**, **Spin** or **Off** to change the effect. For sound, choose **Chime**, **Drop**, **Bell** or **Star** and adjust the volume. **Test alert** previews the combination without contacting the API. Apply the link and save the menu. These settings are shared with the link and included in backups.
+
+The first successful response sets the baseline. Only a higher count triggers an alert. When a link sits inside a closed category, its visible automatic category badge can signal the increase. Shared menus coordinate playback so one tab plays the tone. Reduced motion suppresses the effect. Sounds are generated locally with Web Audio and may require a click or key press after opening the page.
+
 ## Back up all five menus
 
 Open **Menu backup** from **Edit shortcuts** in Orbit FAB, **Rail settings** in Stacked Rail or **Edit menu** in Stack Dock, Aurora Loom or Infinity Dock. In Stack Dock you can also use the chain icon.

@@ -52,6 +52,12 @@ Herhangi bir demoda bağlantıyı veya kategoriyi düzenlerken **Bildirim rozeti
 
 Tarayıcı çerez göndermeden GET isteği yapar. API’ye veri yazmaz. Canlı sitede HTTPS kullan. Farklı bir adresteki API, demo sitesine CORS izni vermeli. Adres ve rozet ayarları menüyle ve JSON yedeğiyle taşındığı için adrese gizli anahtar ekleme. Tarayıcı izinleri, API’den gelen sayılar ve okundu bilgisi yerel kalır. Yeni bir tarayıcıya aktardıktan sonra güvendiğin API’leri etkinleştirip menüyü kaydet.
 
+### Sayı arttığında uyarı
+
+**API sayacı → Sayı arttığında** bölümünde her bağlantının simge animasyonunu ve sesini ayrı ayrı ayarlayabilirsin. Varsayılan animasyon **Zıplama**, ses ise **Kapalı**. Animasyonu **Zil salınımı**, **Işıltı**, **Tam dönüş** veya **Kapalı** olarak değiştirebilirsin. Ses için **Kristal**, **Damla**, **Çan** veya **Yıldız** tonlarından birini seçip ses düzeyini ayarla. **Uyarıyı dene** ile API’ye istek göndermeden sonucu önizleyebilirsin. Değişikliği uygula ve menüyü kaydet. Ayarlar bağlantıyla birlikte paylaşılır ve yedeğe girer.
+
+İlk geçerli yanıt başlangıç sayısını belirler. Yalnızca sayı arttığında uyarı verilir. Bağlantı kapalı bir kategorideyse artışı ekranda görünen otomatik kategori rozeti de gösterebilir. Ortak menü birden fazla sekmede açıksa sesi tek sekme çalar. Hareket azaltma açıkken animasyonlar çalışmaz. Sesler tarayıcıda Web Audio ile üretilir. Sayfayı açtıktan sonra sesi etkinleştirmek için tıklaman veya bir tuşa basman gerekebilir.
+
 ## Beş menüyü tek dosyada yedekleme
 
 Orbit FAB’de **Kısayolları düzenle**, Stacked Rail’de **Kulakçık ayarları**, Stack Dock, Aurora Loom ve Infinity Dock’ta **Menüyü düzenle** bölümünden **Menü yedeği** ekranını aç. Stack Dock’ta üstteki zincir simgesini de kullanabilirsin.
