@@ -549,6 +549,9 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 .dock-drop-marker.inside{border-radius:14px;background:color-mix(in srgb,var(--drop) 16%,transparent);box-shadow:0 0 0 3px var(--drop),0 0 18px var(--drop)}
 .dock-drop-marker.invalid{--drop:#f74363}
 .direct-lift{opacity:.32!important}
+.dock-drop-marker svg{display:none;position:absolute;right:-8px;bottom:-9px;width:24px;height:24px;transform:rotate(-90deg);background:#172043;border-radius:50%;box-shadow:0 2px 9px #11163850}
+.dock-drop-marker.waiting svg{display:block}
+.dock-drop-marker circle{fill:none;stroke:var(--drop);stroke-width:3;stroke-linecap:round;stroke-dasharray:100}
 .dock-drop-marker[hidden]{display:none}
 #shelf .tile[data-id]{touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .dock-drop-marker{--drop:#72fff0}
@@ -783,7 +786,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
- "Sıralamak için sürükle veya kategori ortasına bırak.":["Drag to reorder or drop in the center of a folder.","Zum Sortieren ziehen oder in der Ordnermitte ablegen."],
+ "Sürüklerken kategoriye girmek veya geri dönmek için simgenin üzerinde bekle.":["Drag to reorder. Hold over a folder or Back to navigate.","Zum Sortieren ziehen. Über einem Ordner oder Zurück kurz halten."],
  "Bu tarayıcı Web Audio desteği sunmuyor.":["This browser does not support Web Audio.","Dieser Browser unterstützt Web Audio nicht."],
  "Sayı arttığında":["When the count rises","Bei höherem Zählerstand"],
  "Uyarıyı dene":["Test alert","Alarm testen"],
@@ -1990,7 +1993,7 @@ function render(direction=1,playback=true,origin,timing){
   $('dockName').textContent=name;
   if(!stopped&&playback)$('dockName').animate([{opacity:0,transform:'translateX('+direction*22+'px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:330/timing.speed});
  }
- $('dockHelp').textContent=t(collapsed?'Menüyü açmak için sonsuzluk simgesine dokun.':trail.length>1?'İlk simge bir üst menüye, ev simgesi ana menüye döner.':trail.length?'İlk simgeyle önceki menüye dön.':'Sıralamak için sürükle veya kategori ortasına bırak.');
+ $('dockHelp').textContent=t(collapsed?'Menüyü açmak için sonsuzluk simgesine dokun.':trail.length>1?'İlk simge bir üst menüye, ev simgesi ana menüye döner.':trail.length?'İlk simgeyle önceki menüye dön.':'Sürüklerken kategoriye girmek veya geri dönmek için simgenin üzerinde bekle.');
  $('pageMark').textContent=pageCount()>1?(page+1)+' / '+pageCount():'';
  rows=[];
  if(collapsed){
@@ -4114,7 +4117,7 @@ function dockDrop(index,id,target,fraction){
  const forward=dest.nodes.indexOf(dest.node)>dest.nodes.indexOf(from.node);
  return {parent:dest.parent,anchor:target,after:Math.abs(fraction-.5)<.1?forward:fraction>=.5};
 }
-function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,write,redraw,report,pause,turn,reorderPins}){
+function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,write,redraw,report,pause,turn,reorderPins,browse,saveView}){
  let grab=null,blockClick=false;
  const items=()=>[...list.querySelectorAll(selector)];
  const marker=document.createElement('div');
@@ -4127,11 +4130,12 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
   if(!horizontal&&!reorderPins&&e.pointerType==='touch'&&!e.target.closest('.glyph'))return;
   const data=snapshot();
   if(!data)return;
-  grab={...data,id:el.dataset.id,pointer:e.pointerId,x:e.clientX,y:e.clientY,el};
+  grab={...data,id:el.dataset.id,pointer:e.pointerId,slop:e.pointerType==='touch'?6:3,x:e.clientX,y:e.clientY,el};
  });
  function lift(){
   const g=grab;
   g.index=indexTree(g.data.menu.tree);
+  g.origin=g.parent;g.restore=saveView?.();
   const item=g.index.get(g.id).node;
   list.setPointerCapture(g.pointer);
   document.body.classList.add('sorting-dock');pause(true);
@@ -4149,8 +4153,54 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
   const y=inside||horizontal?r.top:(after?r.bottom:r.top)-1.5;
   Object.assign(marker.style,{left:x+'px',top:y+'px',width:(inside||!horizontal?r.width:3)+'px',height:(inside||horizontal?r.height:3)+'px'});
  }
+ // A stationary pointer must not drill through several levels after the layout changes.
+ const dwell=600;
+ const ring=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ ring.setAttribute('viewBox','0 0 24 24');ring.setAttribute('aria-hidden','true');
+ ring.innerHTML='<circle cx="12" cy="12" r="9" pathLength="100"/>';
+ marker.append(ring);
+ function clearHover(g){
+  clearTimeout(g.hoverTimer);g.hover=null;
+  marker.classList.remove('waiting');
+  g.progress?.cancel();g.progress=null;
+ }
  function update(){
-  const g=grab,{x,y,ghost,index}=g;
+  const g=grab;
+  if(g.landed){
+   if(Math.hypot(g.x-g.landed.x,g.y-g.landed.y)<g.slop)return;
+   g.landed=null;
+  }
+  g.candidate=null;
+  locateDrop(g);
+  if(g.candidate===g.hover)return;
+  clearHover(g);
+  if(!g.candidate)return;
+  const target=g.hover=g.candidate;
+  const parent=g.move.parent;
+  marker.classList.add('waiting');
+  if(!alertMotionPaused())g.progress=ring.firstChild.animate({strokeDashoffset:[100,0]},{duration:dwell,fill:'forwards'});
+  g.hoverTimer=setTimeout(()=>{
+   if(grab!==g||g.hover!==target)return;
+   // Recheck the target after any scrolling or changes from another tab.
+   const current=snapshot();
+   if(current?.data!==g.data||current.parent!==g.parent){
+    finish(false);report(t('Menü değişti. Tekrar dene.'));return;
+   }
+   update();
+   if(g.hover!==target||g.move?.parent!==parent)return;
+   clearHover(g);clearTimeout(g.scrollTimer);
+   g.browsed=true;
+   browse(parent,g.index);
+   const view=snapshot();
+   g.parent=view.parent;g.up=view.up;
+   g.landed={x:g.x,y:g.y};
+   g.move=g.parent===g.origin?null:{parent:g.parent};
+   items().find(el=>el.dataset.id===g.id)?.classList.add('direct-lift');
+   mark(list.getBoundingClientRect(),true,false,false);
+  },dwell);
+ }
+ function locateDrop(g){
+  const {x,y,ghost,index}=g;
   g.move=null;marker.hidden=true;
   ghost.style.left=Math.max(6,Math.min(innerWidth-ghost.offsetWidth-6,x+12))+'px';
   ghost.style.top=Math.max(5,y-ghost.offsetHeight-25)+'px';
@@ -4159,10 +4209,10 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
   if(step!==g.step){
    clearTimeout(g.turnTimer);g.step=step;
    if(step)g.turnTimer=setTimeout(()=>{
-    turn(step);g.step=null;
+    g.browsed=true;turn(step);g.step=null;
     items().find(el=>el.dataset.id===g.id)?.classList.add('direct-lift');
     update();
-   },600);
+   },dwell);
   }
   clearTimeout(g.scrollTimer);
   const bounds=list.getBoundingClientRect();
@@ -4196,7 +4246,12 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
      return x>=r.left-10&&x<=r.right+10&&y>=r.top-8&&y<=r.bottom+8;
     });
    }
-   if(!target)return;
+   if(!target){
+    if(!items().length&&g.parent!==g.origin){
+     mark(bounds,true,false,false);g.move={parent:g.parent};
+    }
+    return;
+   }
    const r=target.getBoundingClientRect();
    const fraction=horizontal?(x-r.left)/r.width:(y-r.top)/r.height;
    const drop=dockDrop(index,g.id,target.dataset.id,fraction);
@@ -4206,6 +4261,7 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
   const error=destinationError(index,index.get(g.id).node,parent);
   mark(target.getBoundingClientRect(),!anchor,after,error);
   g.move={parent,anchor,after,error};
+  if(!anchor&&!error)g.candidate=target;
  }
  document.addEventListener('pointermove',e=>{
   if(!grab||e.pointerId!==grab.pointer)return;
@@ -4220,11 +4276,13 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
   const g=grab;if(!g)return;
   grab=null;
   if(!g.ghost)return;
-  clearTimeout(g.scrollTimer);clearTimeout(g.turnTimer);
+  clearHover(g);clearTimeout(g.scrollTimer);clearTimeout(g.turnTimer);
   if(list.hasPointerCapture(g.pointer))list.releasePointerCapture(g.pointer);
   document.body.classList.remove('sorting-dock');
   items().forEach(el=>el.classList.remove('direct-lift'));
-  g.ghost.remove();marker.hidden=true;pause(false);
+  g.ghost.remove();marker.hidden=true;
+  if((!commit||!g.move)&&g.browsed&&snapshot()?.data===g.data)g.restore();
+  pause(false);
   blockClick=true;
   const move=g.move;
   if(!commit||!move)return;
@@ -4242,8 +4300,11 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
     redraw();report(t('Menü değişti. Tekrar dene.'));return;
    }
   }catch{report(t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.'));return}
-  redraw(move.anchor?g.id:move.parent);
-  if(!horizontal)list.scrollTop=scroll;
+  redraw(move.anchor||move.parent===g.parent?g.id:move.parent);
+  if(!horizontal){
+   list.scrollTop=scroll;
+   if(g.browsed)items().find(el=>el.dataset.id===g.id)?.scrollIntoView({block:'nearest'});
+  }
   settlePositions(before,items());report(t('Menü kaydedildi'));
  }
  document.addEventListener('pointerup',e=>{
@@ -4269,6 +4330,16 @@ installDockSort({
  indexTree:indexMenuTree,moveItem:moveMenuItem,write:writeMenuDocument,
  redraw:id=>refreshTree(true,id,false),report:notifyUser,
  pause:active=>{if(active)relax(true);armReturn(!active)},
+ saveView(){
+  const start=trail.slice(),first=page;
+  return ()=>{trail=start;page=first;render(1,false)};
+ },
+ browse(parent,index){
+  if(parent===(trail.at(-2)?.node.id||'root'))page=trail.pop().page;
+  else if(parent==='root'){trail=[];page=0}
+  else{trail.push({node:index.get(parent).node,page});page=0}
+  render(1,false);
+ },
  turn:step=>{
   const by=step===$('shelf').querySelector('.step')?-1:1;
   page=(page+by+pageCount())%pageCount();render(by,false);

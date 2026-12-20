@@ -95,7 +95,9 @@ Orbit motion and lighting settings live in `orbit`, and rail effects and timing 
 
 ## Infinity Dock
 
-Drag an icon to a highlighted gap to reorder it. Drop on the center of a folder to move inside, on **Back** to move up one level or on **Home** to return the item to the root. Hold over a page arrow to change pages while dragging. **Esc** cancels. Dropping saves the change immediately and updates other demos using the shared menu.
+Drag an icon to a highlighted gap to reorder it. Drop on a folder to move inside, on **Back** to move up one level or on **Home** to move to the root. Hold over a page arrow to change pages while dragging.
+
+To browse while dragging, hold over the center of a folder for **0.6 seconds**. A small ring shows the wait. Keep holding the item and move to another folder to go deeper, or hover over **Back** to go up one level. Release to place the item in the open folder. **Esc** cancels and restores the original view. Only the drop changes the shared menu.
 
 Use the infinity button at the bottom to show or hide the dock. Icons grow as you approach, and their neighbors shift aside. Each category opens inside the same dock. The first icon is **Back**. Click it or press **Esc** to return to the previous menu and page. From the second level, the adjacent **Home** icon returns directly to the main menu. Try **Design → Color tools → Color palettes → Gradients**.
 
@@ -117,7 +119,7 @@ Use **My menu** to start or resume sharing. In **Shared menu**, saved changes re
 
 ## Stack Dock
 
-Drag a row by its icon to reorder the card. Drop on the center of a folder, a pinned category, an earlier card heading, **Back** or **Home** to move the item there. Drag the pins themselves to reorder the side strip independently. **Esc** cancels. Drops save immediately. Close search before rearranging items. On touchscreens, swipe the labels to scroll.
+Drag a row by its icon to reorder the card. Drop on the center of a folder, a pinned category, an earlier card heading, **Back** or **Home** to move the item there. Hold over any of these targets for **0.6 seconds** to navigate without releasing the item. Repeat to reach a nested card, then drop in the desired position. **Esc** returns to the original card without saving. Drag the pins themselves to reorder the side strip independently. Close search before rearranging items. On touchscreens, swipe the labels to scroll.
 
 Drag the dotted grip or the card heading. Release to snap to the highlighted edge. With the grip focused, use the arrow keys to reposition the menu. The browser remembers its side and height.
 

@@ -718,6 +718,57 @@ test('both live docks distinguish insertion edges, folder centers and link order
   assert.equal(drop(index,'l1','l0',.5).after,false);
 });
 
+test('drag hover visits nested folders and Back without moving the item until release',()=>{
+  const script=dockHtml.replaceAll('\r\n','\n').match(/function dockDrop\([\s\S]*?\n\}\n(?=installDockSort\()/)[0];
+  assert.ok(readFileSync(new URL('../Infinity-Dock.html',import.meta.url),'utf8').replaceAll('\r\n','\n').includes(script));
+  const tree=[{id:'one',url:''},{id:'group',children:[{id:'nested',children:[]}]}];
+  const data={menu:{tree}},timers=new Map(),saved=[];
+  let parent='root',hit;
+  const noop=()=>{};
+  function element(id){
+    return {
+      id,dataset:{id},isConnected:true,style:{},lastChild:{},
+      addEventListener(name,fn){this[name]=fn},
+      closest(selector){return selector==='.tile'||(id==='back'&&selector.startsWith('#back,'))?this:null},
+      getBoundingClientRect:()=>({left:0,top:0,width:100,height:100}),
+      append:noop,remove:noop,setAttribute:noop,classList:{add:noop,remove:noop,toggle:noop}
+    };
+  }
+  const document={...element(),body:element(),createElement:element,createElementNS:element,elementFromPoint:()=>hit};
+  const list={...element(),querySelectorAll:()=>[],contains:()=>true,setPointerCapture:noop,hasPointerCapture:()=>false};
+  const install=runInNewContext(operations+'\n'+script+'\ninstallDockSort',{
+    document,window:element(),$:element,icon:noop,text:n=>n.id,innerWidth:600,alertMotionPaused:()=>true,
+    setTimeout(fn,ms){timers.set(fn,ms);return fn},clearTimeout:fn=>timers.delete(fn),
+    structuredClone,archive:{current:noop},localStorage:{},privateKey:'local',flipPositions:noop,settlePositions:noop,t:s=>s
+  });
+  install({list,selector:'.tile',horizontal:true,indexTree:indexDockTree,moveItem:moveDockItem,
+    snapshot:()=>({data,parent,up:parent==='nested'?'group':'root'}),
+    browse:id=>{parent=id},saveView:()=>()=>{parent='root'},pause:noop,redraw:noop,report:noop,
+    write(storage,key,original,next){saved.push(next);return true}
+  });
+  const event={isPrimary:true,button:0,pointerId:1,clientX:0,clientY:0,target:element('one')};
+  function hover(id,x){
+    hit=element(id);event.clientX=x;document.pointermove(event);
+    assert.equal(timers.size,1);
+    const [[fn,wait]]=timers;
+    assert.equal(wait,600);timers.delete(fn);fn();
+    document.pointermove(event);
+    assert.equal(timers.size,0);
+  }
+  list.pointerdown(event);
+  hover('group',40);assert.equal(parent,'group');
+  hover('nested',60);assert.equal(parent,'nested');
+  hover('back',40);assert.equal(parent,'group');
+  assert.equal(saved.length,0);
+  document.pointercancel(event);assert.equal(parent,'root');
+  list.pointerdown(event);
+  hover('group',60);hover('nested',40);
+  document.pointerup(event);
+  assert.equal(saved.length,1);
+  assert.equal(indexDockTree(saved[0].menu.tree).get('one').parent,'nested');
+  assert.equal(indexDockTree(tree).get('one').parent,'root');
+});
+
 test('Stack Dock reorders siblings and reparents branches without losing IDs, settings or profiles',()=>{
   const doc=read(dock,legacyRail);
   const {tree}=doc.menu;
