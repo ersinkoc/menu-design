@@ -328,6 +328,112 @@ test('badges aggregate once across nested categories and round-trip in all five 
   }
 });
 
+test('per-link API settings and reset flags survive every menu and full backups',()=>{
+  const doc=read(loom,legacyRail);
+  const folder=doc.menu.tree[0],link=folder.children[0];
+  const badge={type:'api',endpoint:'https://example.org/counter',interval:60,path:'mail.unseen',color:'blue',pulse:false,reset:true};
+  link.badge=badge;
+  folder.children[1].badge={type:'count',value:4,color:'rose',pulse:true,reset:true};
+  for(const demo of [orbit,rail,dock,loom,infinity]){
+    assert.deepEqual(read(demo,doc),doc);
+    assert.equal(demo.codec.badgeFor(folder).value,4);
+    const resolve=(_,b)=>b.type==='api'?{...b,type:'count',value:8}:b;
+    assert.equal(demo.codec.badgeFor(folder,resolve).value,12);
+  }
+  assert.deepEqual(read(orbit,orbit.codec.toOrbit(doc)),doc);
+  assert.deepEqual(read(rail,rail.codec.toRail(doc)),doc);
+  const {storage}=archiveFixture();
+  const full=loom.backup.snapshot(storage,loom.icons,'loom',doc,false);
+  assert.deepEqual(json(infinity.backup.unpack(full,infinity.icons).menus.loom),doc);
+  folder.badge=badge;
+  assert.throws(()=>read(dock,doc));
+  delete folder.badge;
+  for(const invalid of [{endpoint:'file:///data'},{endpoint:'https://user:pass@example.org'},
+    {endpoint:'/relative'},{interval:4},{interval:86401},{interval:5.5},{path:'a..b'},{reset:'on'}]){
+    link.badge={...badge,...invalid};
+    assert.throws(()=>read(dock,doc));
+  }
+});
+
+test('badge APIs accept zero, common JSON shapes and explicit own fields only',()=>{
+  const {apiCount,badgeDelta}=orbit.codec;
+  for(const payload of [8,'8',{count:8},{unread:'8'},{data:{unread_count:8}}]){
+    assert.equal(apiCount(payload),8);
+  }
+  assert.equal(apiCount({count:0,total:9}),0);
+  assert.equal(apiCount({inbox:[{new:2}],total:40},'inbox.0.new'),2);
+  for(const payload of [false,null,{},[],1.2,-1,Infinity,'',Number.MAX_SAFE_INTEGER+1,{unread:'3x'}]){
+    assert.throws(()=>apiCount(payload));
+  }
+  assert.throws(()=>apiCount(Object.create({count:1})));
+  assert.throws(()=>apiCount({count:8},'missing'));
+  let seen=8;
+  for(const [total,unread] of [[8,0],[10,2],[5,0],[7,2],[0,0],[1,1]]){
+    const result=badgeDelta(total,seen);
+    assert.equal(result.unread,unread);
+    seen=result.read;
+  }
+});
+
+test('live badges require local opt-in, poll on schedule and retain read state on errors', async()=>{
+  const runtime=dockHtml.replaceAll('\r\n','\n').match(/async function fetchBadgeCount\([\s\S]*?function initBadgeEditor/)[0].split('function initBadgeEditor')[0];
+  for(const name of ['Orbit-FAB','Stacked-Rail','Aurora-Loom','Infinity-Dock']){
+    assert.ok(readFileSync(new URL('../'+name+'.html',import.meta.url),'utf8').replaceAll('\r\n','\n').includes(runtime));
+  }
+  const badge={type:'api',endpoint:'https://example.org/counter',interval:30,path:'',color:'blue',pulse:false,reset:true};
+  const node={id:'link',url:'https://example.org/',badge};
+  const events=new EventTarget(),store=new Map(),timers=new Map(),requests=[];
+  let now=100000,count=8;
+  const live=runInNewContext(runtime+'\ncreateLiveBadges()',{
+    MenuExchange:dock.codec,window:events,document:events,navigator:{},AbortController,queueMicrotask,
+    localStorage:{getItem:key=>store.get(key),setItem:(key,value)=>store.set(key,value)},
+    badgeSource:()=>({tree:[{children:[node]}],scope:'shared'}),
+    Date:{now:()=>now},setTimeout:(fn,ms)=>timers.set(fn,now+ms)&&fn,clearTimeout:fn=>timers.delete(fn),
+    fetch:async(url,options)=>{
+      requests.push({url,options});
+      return {ok:true,json:async()=>({count})};
+    }
+  });
+  async function advance(seconds=0){
+    now+=seconds*1000;
+    for(const [fn,time] of timers)if(time<=now){timers.delete(fn);fn()}
+    await new Promise(resolve=>setImmediate(resolve));
+  }
+  live.start(events);
+  await advance();
+  assert.equal(requests.length,0);
+  live.pending.set(node.id,badge.endpoint);
+  live.commit();
+  await advance();
+  assert.equal(requests[0].url,badge.endpoint);
+  assert.equal(requests[0].options.credentials,'omit');
+  assert.equal(live.resolve(node,badge).value,8);
+  live.reset(node);
+  assert.equal(live.resolve(node,badge),null);
+  count=10;
+  await advance(29);
+  assert.equal(requests.length,1);
+  await advance(1);
+  assert.equal(live.resolve(node,badge).value,2);
+  count=-1;
+  await advance(30);
+  assert.equal(live.resolve(node,badge).value,2);
+  events.hidden=true;
+  events.dispatchEvent(new Event('visibilitychange'));
+  await advance(60);
+  assert.equal(requests.length,3);
+  events.hidden=false;
+  count=0;
+  events.dispatchEvent(new Event('visibilitychange'));
+  await advance();
+  assert.equal(requests.length,4);
+  assert.equal(live.resolve(node,badge),null);
+  live.pending.set(node.id,null);
+  live.commit();
+  await advance(30);
+  assert.equal(requests.length,4);
+});
+
 test('a settings-only restore leaves all unrelated keys untouched',()=>{
   const {storage,values,file,keys}=archiveFixture();
   const {restore,signature}=dock.backup;

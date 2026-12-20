@@ -42,7 +42,17 @@ Sharing uses browser storage on the same site and browser profile. It does not s
 
 Edit a link or category in any demo and open **Notification badge**. Choose **Count**, **Dot** or **Label**, pick a color and optionally enable **Pulse**. Check the preview and save the menu. Counts above 99 display as **99+**. A label accepts up to eight characters.
 
-**Automatic** adds up notification counts from the children of a category. If there are only dots or labels, it displays a dot. A manual category badge takes precedence. **Off** hides the badge and excludes that branch from the total. These are sample or manually entered values. They travel with the menu and its JSON backup, and do not read external inboxes.
+**Automatic** adds up notification counts from the children of a category. If there are only dots or labels, it displays a dot. A manual category badge takes precedence. **Off** hides the badge and excludes that branch from the total.
+
+### Live counters
+
+1. Edit a link in any of the five demos. Choose **Notification badge → API count**, enter the API URL and set the interval in seconds. The default is 60 seconds and the range is 5 to 86,400.
+2. Leave **JSON field** empty for responses such as `8`, `{"count":8}` or `{"data":{"unread":8}}`. For `{"mail":{"unseen":8}}`, enter `mail.unseen`. Choose **Test API** to preview a single response.
+3. Check **Enable this API in this browser**, apply the link changes and save the menu. Polling pauses while the page is hidden. Zero hides the badge. A timeout or invalid response keeps the last valid count.
+
+**Reset when the link opens** is optional. Opening a link marks the current count as read in this browser. If you clear 8 and the API next reports 10, the badge shows 2. A lower total reduces the read baseline, and zero clears it. Shared menus on the same origin share this state. Manual link badges can also be dismissed on click.
+
+The browser sends a GET request without cookies and never writes to the API. Use HTTPS on the hosted site. A cross-origin API must allow the demo origin via CORS. Keep secrets out of the URL because the address and badge settings travel with the menu and its JSON backups. Browser permissions, fetched values and read counts stay local. After importing into another browser, enable each API you trust and save the menu.
 
 ## Back up all five menus
 

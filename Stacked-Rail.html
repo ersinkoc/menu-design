@@ -718,6 +718,19 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 .notice-title,.notice-inputs,#badgeOptions,#badgeColors,.notice-config #badgeOptions label{display:flex;gap:8px;align-items:center}
 .notice-title,#badgeOptions{justify-content:space-between}
 #badgePreview{display:flex;align-items:center;min-height:20px}
+#badgeApi,#badgeApi label{display:grid;min-width:0;gap:6px}
+#badgeApi{gap:9px}
+#badgeApi .api-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:9px}
+#badgeApi .api-test,.notice-config .api-check,#itemForm .notice-config .api-check,#badgeApi .api-check{display:flex;align-items:center;gap:7px;min-width:0;font:500 12px/1.35 system-ui}
+.notice-config small{font:400 11.5px/1.4 system-ui;overflow-wrap:anywhere}
+#badgeApi label{font:600 12px/1.3 system-ui}
+.notice-config #badgeApi input:not([type=checkbox]){width:100%;height:35px;min-width:0;padding:6px 9px;border:1px solid #9396ba73;border-radius:9px;font:400 13px system-ui}
+.notice-config .api-check input[type=checkbox],#nodeForm .api-check input[type=checkbox]{width:16px;height:16px;flex:none;margin:0;padding:0;accent-color:#7560e7}
+#testBadgeApi{background:#6152ca;color:#fff;padding:7px 10px;border:none;border-radius:9px;cursor:pointer;flex:none;font:600 12px system-ui}
+#testBadgeApi:disabled{opacity:.55}
+#badgeApiStatus[data-error=true]{color:#ce4c63}
+#badgeApiStatus{font-size:12px}
+.notice-config .api-check{cursor:pointer}
 .notice-config [hidden]{display:none!important}
 .notice-config #badgeOptions label{font-size:12px;gap:5px;cursor:pointer}
 .notice-config .notice-inputs :is(select,input){width:100%;min-width:0;border-radius:9px;padding:7px 8px;border:1px solid #9396ba73;font:500 14px system-ui}
@@ -996,13 +1009,25 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
    <div class="notice-title"><strong>Bildirim rozeti</strong><span id="badgePreview" aria-live="polite"></span></div>
    <div class="notice-inputs">
     <select id="badgeType" aria-label="Rozet türü">
-     <option value="auto">Otomatik</option><option value="count">Sayı</option><option value="dot">Nokta</option>
+     <option value="auto">Otomatik</option><option value="count">Sayı</option><option value="api">API sayacı</option><option value="dot">Nokta</option>
      <option value="text">Etiket</option><option value="off">Kapalı</option>
     </select>
     <input id="badgeNumber" type="number" aria-label="Bildirim sayısı" inputmode="numeric" min="1" max="999999" step="1" required hidden disabled>
     <input id="badgeText" type="text" aria-label="Rozet metni" maxlength="8" autocomplete="off" required hidden disabled>
    </div>
    <div id="badgeOptions" hidden><div id="badgeColors"></div><label><input id="badgePulse" type="checkbox"><span>Nabız</span></label></div>
+   <div id="badgeApi" hidden>
+    <label><span>API adresi</span><input id="badgeEndpoint" type="url" required disabled autocomplete="off" placeholder="https://example.com/notifications"></label>
+    <div class="api-grid">
+     <label><span>Aralık (sn)</span><input id="badgeInterval" type="number" inputmode="numeric" min="5" max="86400" step="1" value="60" required disabled></label>
+     <label><span>JSON alanı</span><input id="badgePath" type="text" maxlength="150" autocomplete="off" placeholder="Otomatik algıla" disabled></label>
+    </div>
+    <small>Çerezsiz GET isteği. API {"count": 8} gibi bir yanıt döndürebilir. Adres yedeğe girer. Gizli anahtar ekleme.</small>
+    <label class="api-check"><input id="badgeEnabled" type="checkbox"><span>Bu API’yi bu tarayıcıda etkinleştir</span></label>
+    <div class="api-test"><button type="button" id="testBadgeApi">API’yi dene</button><small id="badgeApiStatus" role="status"></small></div>
+   </div>
+   <label class="api-check" id="resetBadgeRow" hidden><input id="badgeReset" type="checkbox"><span>Bağlantı açılınca sıfırla</span></label>
+   <small id="badgeResetHint" hidden>Sıfırlama bu tarayıcıda geçerlidir. Yalnızca yeni bildirimler gösterilir.</small>
    <small id="badgeHelp">Kategoriler alt öğelerin sayılarını toplar. Yalnızca etiket veya nokta varsa nokta gösterir.</small>
   </div>
   <p class="profile-note" id="itemNote"></p>
@@ -1069,6 +1094,22 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 // Bind the original static copy once. User-created names are handled separately.
 let menuSync;
 const translations={
+ "API sayacı":["API count","API-Zähler"],
+ "API adresi":["API URL","API-Adresse"],
+ "Aralık (sn)":["Interval (s)","Intervall (s)"],
+ "JSON alanı":["JSON field","JSON-Feld"],
+ "Otomatik algıla":["Auto-detect","Automatisch erkennen"],
+ "Bağlantı açılınca sıfırla":["Reset when the link opens","Beim Öffnen des Links zurücksetzen"],
+ "Bu API’yi bu tarayıcıda etkinleştir":["Enable this API in this browser","Diese API in diesem Browser aktivieren"],
+ "API’yi dene":["Test API","API testen"],
+ "Kontrol ediliyor…":["Checking…","Wird geprüft…"],
+ "Sayı okunamadı. API adresini, JSON alanını ve CORS iznini kontrol et.":["Cannot read the count. Check the URL, JSON field and CORS permission.","Zähler nicht lesbar. Prüfe Adresse, JSON-Feld und CORS-Freigabe."],
+ "Geçerli bir API adresi gir. Kullanıcı adı veya parola ekleme.":["Enter a valid API URL without a username or password.","Gib eine gültige API-Adresse ohne Benutzername oder Passwort ein."],
+ "JSON alanını data.unread gibi yaz.":["Enter a field such as data.unread.","Gib ein Feld wie data.unread ein."],
+ "Çerezsiz GET isteği. API {\"count\": 8} gibi bir yanıt döndürebilir. Adres yedeğe girer. Gizli anahtar ekleme.":["GET without cookies. The API can return {\"count\": 8}. The URL is included in backups. Keep secrets out of it.","GET ohne Cookies. Die API kann {\"count\": 8} zurückgeben. Die URL wird gesichert. Keine geheimen Schlüssel eintragen."],
+ "Bu tarayıcıda kapalı. Etkinleştirip menüyü kaydet.":["Off in this browser. Enable it and save the menu.","Hier deaktiviert. Aktivieren und das Menü speichern."],
+ "Son sayı · {0}":["Last count · {0}","Letzter Zählerstand · {0}"],
+ "Sıfırlama bu tarayıcıda geçerlidir. Yalnızca yeni bildirimler gösterilir.":["Reset applies in this browser. Only new notifications will appear.","Gilt für diesen Browser. Nur neue Meldungen werden angezeigt."],
  "Bildirim rozeti":["Notification badge","Benachrichtigungsabzeichen"],
  "Rozet türü":["Badge type","Abzeichentyp"],
  "Otomatik":["Automatic","Automatisch"],
@@ -1754,6 +1795,7 @@ function choose(node,keyboard=false){
   if(keyboard)menuContent.querySelector('button')?.focus();
  }else{
   if(node.url&&validLink(node.url)){
+   liveBadges.reset(node);
    if(node.newTab??railState.orbit?.blank??true)window.open(node.url,'_blank','noopener,noreferrer');
    else{location.assign(node.url);return}
   }
@@ -2117,6 +2159,7 @@ railForm.onsubmit=event=>{
   return;
  }
  railState=editorState;
+ liveBadges.commit();
  applyEditedMenu();
  railDialog.close();
 };
@@ -2140,12 +2183,49 @@ const MenuExchange=(()=>{
  const color=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v);
  function check(ok){if(!ok)throw new Error('Invalid menu-design JSON')}
  // Badges are optional per entry. A folder without a manual badge summarizes its children.
+ function validEndpoint(value){
+  if(typeof value!=='string'||value.length>2048||!/^https?:\/\/[^\s]/i.test(value))return false;
+  try{
+   const url=new URL(value);
+   return !!url.hostname&&!url.username&&!url.password&&!url.hash;
+  }catch{return false}
+ }
+ function validCountPath(path){
+  return typeof path==='string'&&path.length<=150&&(!path||/^[\w$-]+(?:\.[\w$-]+)*$/.test(path));
+ }
+ function apiCount(payload,path=''){
+  check(validCountPath(path));
+  function lookup(field){
+   let value=payload;
+   if(field)for(const part of field.split('.')){
+    if(value===null||typeof value!=='object'||!Object.hasOwn(value,part))return;
+    value=value[part];
+   }
+   if(typeof value==='string'&&/^\d+$/.test(value.trim()))value=Number(value);
+   if(Number.isSafeInteger(value)&&value>=0)return value;
+  }
+  for(const field of path?[path]:['','count','unread','unreadCount','unread_count','notifications','total','data','data.count','data.unread','data.unreadCount','data.unread_count','data.total']){
+   const count=lookup(field);if(count!==undefined)return count;
+  }
+  throw new Error('Invalid notification count');
+ }
+ function badgeDelta(total,seen=0){
+  const read=Math.min(total,seen);
+  return {total,read,unread:total-read};
+ }
  function readBadge(input){
   if(input===undefined)return;
-  check(record(input)&&['count','dot','text','off'].includes(input.type));
+  check(record(input)&&['count','dot','text','off','api'].includes(input.type));
   if(input.type==='off')return {type:'off'};
   check(['rose','amber','green','blue','violet'].includes(input.color)&&typeof input.pulse==='boolean');
   const badge={type:input.type,color:input.color,pulse:input.pulse};
+  check(input.reset===undefined||typeof input.reset==='boolean');
+  if(input.reset)badge.reset=true;
+  if(input.type==='api'){
+   check(validEndpoint(input.endpoint)&&validCountPath(input.path??''));
+   check(Number.isInteger(input.interval)&&input.interval>=5&&input.interval<=86400);
+   Object.assign(badge,{endpoint:input.endpoint,path:input.path??'',interval:input.interval});
+  }
   if(input.type==='count'){
    check(Number.isInteger(input.value)&&input.value>=1&&input.value<=999999);
    badge.value=input.value;
@@ -2156,12 +2236,16 @@ const MenuExchange=(()=>{
   }
   return badge;
  }
- function badgeFor(node){
-  if(node.badge)return node.badge.type==='off'?null:node.badge;
+ function badgeFor(node,resolve){
+  if(node.badge){
+   if(node.badge.type==='off')return null;
+   if(resolve)return resolve(node,node.badge);
+   return node.badge.type==='api'?null:node.badge;
+  }
   if(!node.children)return null;
   let count=0,first=null,pulse=false;
   for(const child of node.children){
-   const b=badgeFor(child);
+   const b=badgeFor(child,resolve);
    if(!b)continue;
    if(!first||!count&&b.type==='count')first=b;
    if(b.type==='count')count+=b.value;
@@ -2290,7 +2374,7 @@ const MenuExchange=(()=>{
     if(n.badge!==undefined)node.badge=readBadge(n.badge);
     if(n.color!==undefined){check(color(n.color));node.color=n.color}
     if(n.children!==undefined){
-     check(n.url===undefined&&n.newTab===undefined);
+     check(n.url===undefined&&n.newTab===undefined&&node.badge?.type!=='api'&&!node.badge?.reset);
      node.children=branch(n.children,depth+1);bind(node,n);
     }else{
      check(typeof n.url==='string'&&n.profileId===undefined&&n.orbit===undefined&&n.rail===undefined);
@@ -2480,7 +2564,7 @@ const MenuExchange=(()=>{
   combine(result.menu.tree,second.menu.tree);
   return validate(result,icons);
  }
- return {format,orbitDefaults,railDefaults,fromOrbit,fromRail,read,toOrbit,toRail,mergeMenus,readBadge,badgeFor};
+ return {format,orbitDefaults,railDefaults,fromOrbit,fromRail,read,toOrbit,toRail,mergeMenus,readBadge,badgeFor,apiCount,validEndpoint,validCountPath,badgeDelta};
 })();
 // End shared Menu Design JSON v1.
 const backupFormat='stacked-rail-backup';
@@ -3085,7 +3169,7 @@ function renderMenuEditor(){
 }
 function clearDrop(){treeView.querySelectorAll('[data-drop]').forEach(row=>delete row.dataset.drop)}
 function editItem(node,folder){
- itemTarget=node;itemFolder=folder;badgeEditor.load(node);
+ itemTarget=node;itemFolder=folder;badgeEditor.load(node,folder);
  $('itemHeading').textContent=t(node?(folder?'Kategoriyi düzenle':'Bağlantıyı düzenle'):(folder?'Kategori ekle':'Bağlantı ekle'));
  $('itemError').hidden=true;
  itemName.value=node?.name||'';
@@ -4455,54 +4539,253 @@ function archiveControls(icons,app){
 }
 // End complete backup UI
 const archive=archiveControls(paths,'rail');
-// Badge UI. The displayed value is calculated from the tree, never written back to parents.
-function showBadge(host,node,owner=host){
- const b=MenuExchange.badgeFor(node);
- if(!b)return;
- const el=document.createElement('span');
- el.className='notify-badge'+(b.pulse?' pulse':'');
- el.dataset.color=b.color;el.dataset.type=b.type;
- el.textContent=b.type==='count'?(b.value>99?'99+':String(b.value)):b.type==='text'?b.value:'';
- const description=b.type==='count'?t('{0} bildirim',b.value):b.type==='text'?b.value:t('Bildirim var');
- el.title=description;el.setAttribute('aria-hidden','true');
- host.append(el);
- if(owner){
-  const before=owner.getAttribute('aria-description');
-  owner.setAttribute('aria-description',(before?before+' · ':'')+description);
+function badgeSource(){return {tree:root.children||[],scope:menuSync?.active?'shared':'rail'}}
+// Dynamic counters are local browser state. Only the configuration travels with the menu.
+async function fetchBadgeCount(badge,controller){
+ const timeout=setTimeout(()=>controller.abort(),8000);
+ try{
+  const response=await fetch(badge.endpoint,{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+  if(!response.ok)throw new Error('Badge request failed');
+  return MenuExchange.apiCount(await response.json(),badge.path);
+ }finally{clearTimeout(timeout)}
+}
+function createLiveBadges(){
+ const prefix='menu-samples.badge.v1.',bindings=new Map(),jobs=new Map(),pending=new Map(),cache=new Map();
+ let ready=false,queued=false,timer,scope;
+ function get(key){
+  if(!cache.has(key)){
+   try{cache.set(key,JSON.parse(localStorage.getItem(prefix+key))||{})}catch{return {}}
+  }
+  return cache.get(key);
  }
+ function put(key,value){
+  cache.set(key,value);
+  try{localStorage.setItem(prefix+key,JSON.stringify(value))}catch{}
+ }
+ function enabled(node,badge){
+  return get('allow.'+node.id).endpoint===badge.endpoint;
+ }
+ function state(node,b){
+  const key=scope+'.'+node.id;
+  const signature=JSON.stringify([b.type,b.endpoint,b.path,b.value,!!b.reset]);
+  const saved=get(key);
+  return saved.signature===signature?saved:{signature};
+ }
+ function resolve(node,b){
+  if(b.type!=='api'&&!b.reset)return b;
+  const saved=state(node,b);
+  if(b.type!=='api')return saved.hidden?null:b;
+  if(!enabled(node,b)||!saved.total)return null;
+  const count=MenuExchange.badgeDelta(saved.total,saved.read).unread;
+  return count?{...b,type:'count',value:count}:null;
+ }
+ function paint(entry){
+  const {node,owner,marker}=entry;
+  const b=MenuExchange.badgeFor(node,resolve);
+  const key=JSON.stringify(b);
+  if(key===entry.key)return;
+  entry.key=key;
+  entry.el?.remove();
+  if(owner){
+   if(entry.before===null)owner.removeAttribute('aria-description');
+   else owner.setAttribute('aria-description',entry.before);
+  }
+  if(!b)return;
+  const el=entry.el=document.createElement('span');
+  el.className='notify-badge'+(b.pulse?' pulse':'');
+  el.dataset.color=b.color;el.dataset.type=b.type;
+  el.textContent=b.type==='count'?(b.value>99?'99+':String(b.value)):b.type==='text'?b.value:'';
+  const description=b.type==='count'?t('{0} bildirim',b.value):b.type==='text'?b.value:t('Bildirim var');
+  el.title=description;el.setAttribute('aria-hidden','true');
+  marker.before(el);
+  if(owner)owner.setAttribute('aria-description',(entry.before?entry.before+' · ':'')+description);
+ }
+ function refresh(){
+  for(const [host,entry] of bindings){
+   if(entry.marker.isConnected)paint(entry);
+   else bindings.delete(host);
+  }
+ }
+ function bind(host,node,owner){
+  const old=bindings.get(host);
+  old?.el?.remove();old?.marker.remove();
+  const marker=document.createComment('badge');
+  host.append(marker);
+  const entry={node,owner,marker,before:old?old.before:owner?.getAttribute('aria-description')};
+  if(owner)bindings.set(host,entry);
+  paint(entry);
+  if(owner)schedule();
+ }
+ function reset(node){
+  const b=node.badge;
+  if(!node.url||!b?.reset)return;
+  const saved=state(node,b);
+  if(b.type==='api'){
+   if(!enabled(node,b)||!saved.total)return;
+   saved.read=saved.total;
+  }else saved.hidden=true;
+  put(scope+'.'+node.id,saved);
+  refresh();
+ }
+ async function poll(job){
+  const {node,b,key}=job;
+  const current=()=>jobs.get(key)===job&&enabled(node,b);
+  async function request(){
+   if(!current()||Date.now()<(state(node,b).at||0)+b.interval*1000)return;
+   job.controller=new AbortController();
+   try{
+    const total=await fetchBadgeCount(b,job.controller);
+    if(!current())return;
+    const saved=state(node,b);
+    const {read}=MenuExchange.badgeDelta(total,saved.read);
+    put(key,{signature:saved.signature,total,read,at:Date.now()});
+   }catch{
+    // Keep the last good count even if the server times out or returns invalid JSON.
+    if(current())put(key,{...state(node,b),at:Date.now(),failed:true});
+   }
+  }
+  job.busy=true;
+  try{
+   if(navigator.locks){
+    try{await navigator.locks.request(prefix+key,()=>{cache.delete(key);return request()})}
+    catch{await request()}
+   }else await request();
+  }finally{job.busy=false;refresh()}
+ }
+ function sync(){
+  queued=false;
+  clearTimeout(timer);
+  const source=badgeSource();
+  scope=source.scope;
+  const active=new Set();
+  let next=Infinity;
+  function visit(nodes){
+   for(const node of nodes){
+    if(node.children){visit(node.children);continue}
+    const b=node.badge;
+    if(b?.type!=='api'||!enabled(node,b))continue;
+    const key=scope+'.'+node.id;
+    active.add(key);
+    let job=jobs.get(key);
+    if(!job||job.b!==b){
+     job?.controller?.abort();
+     jobs.set(key,job={key,node,b});
+    }
+    const wait=(state(node,b).at||0)+b.interval*1000-Date.now();
+    if(!job.busy&&wait<=0)poll(job).finally(schedule);
+    else if(!job.busy)next=Math.min(next,wait);
+   }
+  }
+  if(!document.hidden)visit(source.tree);
+  for(const [key,job] of jobs)if(!active.has(key)){
+   jobs.delete(key);job.controller?.abort();
+  }
+  if(Number.isFinite(next))timer=setTimeout(schedule,Math.min(next,86400000));
+  refresh();
+ }
+ function schedule(){
+  if(!ready||queued)return;
+  queued=true;queueMicrotask(sync);
+ }
+ function start(dialog){
+  ready=true;
+  dialog.addEventListener('close',()=>{pending.clear();schedule()});
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('pageshow',()=>{cache.clear();schedule()});
+  window.addEventListener('storage',e=>{
+   if(e.key===null||e.key.startsWith(prefix)){cache.clear();schedule()}
+  });
+  schedule();
+ }
+ function commit(){
+  for(const [id,endpoint] of pending)put('allow.'+id,{endpoint});
+  pending.clear();schedule();
+ }
+ return {bind,reset,start,state,commit,resolve,pending,enabled};
+}
+// Some menus render before the editor is initialized.
+var liveBadges;
+function showBadge(host,node,owner=host){
+ liveBadges??=createLiveBadges();
+ liveBadges.bind(host,node,owner);
+}
+function watchBadgeLink(anchor,node){
+ anchor.addEventListener('click',()=>liveBadges.reset(node));
+ anchor.addEventListener('auxclick',event=>{if(event.button===1)liveBadges.reset(node)});
 }
 function initBadgeEditor(){
  const type=$('badgeType'),number=$('badgeNumber'),label=$('badgeText'),pulse=$('badgePulse');
+ const endpoint=$('badgeEndpoint'),interval=$('badgeInterval'),path=$('badgePath'),enabled=$('badgeEnabled');
+ const reset=$('badgeReset'),test=$('testBadgeApi'),status=$('badgeApiStatus');
  const colors={rose:'Kırmızı',amber:'Turuncu',green:'Yeşil',blue:'Mavi',violet:'Mor'};
- const kinds={auto:'Otomatik',count:'Sayı',dot:'Nokta',text:'Etiket',off:'Kapalı'};
- let color='rose',target=null;
+ const kinds={auto:'Otomatik',count:'Sayı',api:'API sayacı',dot:'Nokta',text:'Etiket',off:'Kapalı'};
+ const apiOption=type.querySelector('[value=api]');
+ let color='rose',target=null,folder=false,controller,tested;
  function value(){
   if(type.value==='auto')return undefined;
   if(type.value==='off')return {type:'off'};
   const badge={type:type.value,color,pulse:pulse.checked};
   if(type.value==='count')badge.value=number.valueAsNumber;
   if(type.value==='text')badge.value=label.value.trim();
+  if(type.value==='api')Object.assign(badge,{endpoint:endpoint.value.trim(),interval:interval.valueAsNumber,path:path.value.trim()});
+  if(!folder&&reset.checked)badge.reset=true;
   return badge;
  }
  function preview(){
-  const active=!['auto','off'].includes(type.value);
+  const active=!['auto','off'].includes(type.value),api=type.value==='api';
   number.disabled=number.hidden=type.value!=='count';
   label.disabled=label.hidden=type.value!=='text';
   label.setCustomValidity(!label.disabled&&!label.value.trim()?t('Bir etiket gir.'):'');
   $('badgeOptions').hidden=!active;$('badgeHelp').hidden=type.value!=='auto';
+  $('badgeApi').hidden=endpoint.disabled=interval.disabled=path.disabled=!api;
+  $('resetBadgeRow').hidden=folder||!active;
+  $('badgeResetHint').hidden=folder||!active||!reset.checked;
+  endpoint.setCustomValidity(api&&!MenuExchange.validEndpoint(endpoint.value.trim())?t('Geçerli bir API adresi gir. Kullanıcı adı veya parola ekleme.'):'');
+  path.setCustomValidity(api&&!MenuExchange.validCountPath(path.value.trim())?t('JSON alanını data.unread gibi yaz.'):'');
   for(const b of $('badgeColors').children)b.setAttribute('aria-pressed',String(color===b.dataset.color));
   const box=$('badgePreview');box.replaceChildren();
-  if(number.validity.valid&&label.validity.valid)showBadge(box,{children:target?.children,badge:value()},null);
+  if(api){
+   if(tested)showBadge(box,{badge:{type:'count',color,pulse:pulse.checked,value:tested}},null);
+  }else if(number.validity.valid&&label.validity.valid){
+   const badge=value();if(badge)delete badge.reset;
+   showBadge(box,{children:target?.children,badge},null);
+  }
+ }
+ function clearTest(){
+  controller?.abort();controller=null;tested=undefined;test.disabled=false;
+  status.textContent='';status.dataset.error='false';
+ }
+ test.onclick=async()=>{
+  if(!endpoint.reportValidity()||!path.reportValidity())return;
+  clearTest();test.disabled=true;status.textContent=t('Kontrol ediliyor…');
+  const request=controller=new AbortController();
+  try{
+   const count=await fetchBadgeCount(value(),request);
+   if(controller!==request)return;
+   tested=count;status.textContent=t('Son sayı · {0}',count);
+  }catch{
+   if(controller!==request)return;
+   status.dataset.error='true';
+   status.textContent=t('Sayı okunamadı. API adresini, JSON alanını ve CORS iznini kontrol et.');
+  }finally{if(controller===request){test.disabled=false;preview()}}
+ };
+ function setFolder(isFolder){
+  folder=apiOption.hidden=apiOption.disabled=isFolder;
+  if(folder&&type.value==='api')type.value='auto';
+  preview();
  }
  for(const [key,name] of Object.entries(colors)){
   const b=document.createElement('button');b.type='button';b.dataset.color=key;
   b.onclick=()=>{color=key;preview()};$('badgeColors').append(b);
  }
- type.addEventListener('change',preview);
- for(const input of [number,label,pulse])input.addEventListener('input',preview);
+ type.addEventListener('change',()=>{clearTest();preview()});
+ for(const input of [number,label,pulse,reset])input.addEventListener('input',preview);
+ for(const input of [endpoint,path,enabled])input.addEventListener('input',()=>{clearTest();preview()});
+ type.closest('dialog').addEventListener('close',clearTest);
  return {
-  load(node){
-   target=node;
+  setFolder,
+  load(node,isFolder=!!node?.children){
+   clearTest();target=node;
    for(const option of type.options)option.textContent=t(kinds[option.value]);
    for(const b of $('badgeColors').children){
     b.title=t(colors[b.dataset.color]);b.setAttribute('aria-label',b.title);
@@ -4512,16 +4795,33 @@ function initBadgeEditor(){
    pulse.checked=badge?.pulse||false;
    number.value=badge?.type==='count'?badge.value:1;
    label.value=badge?.type==='text'?badge.value:'';
-   preview();
+   endpoint.value=badge?.endpoint||'';path.value=badge?.path||'';
+   interval.value=badge?.interval||60;reset.checked=!!badge?.reset;
+   enabled.checked=true;
+   if(badge?.type==='api'){
+    enabled.checked=liveBadges.pending.has(node.id)?liveBadges.pending.get(node.id)===badge.endpoint:liveBadges.enabled(node,badge);
+    const saved=liveBadges.state(node,badge);
+    if(!enabled.checked)status.textContent=t('Bu tarayıcıda kapalı. Etkinleştirip menüyü kaydet.');
+    else{
+     tested=saved.total;
+     if(saved.failed){status.dataset.error='true';status.textContent=t('Sayı okunamadı. API adresini, JSON alanını ve CORS iznini kontrol et.')}
+     else if(tested!==undefined)status.textContent=t('Son sayı · {0}',tested);
+    }
+   }
+   setFolder(isFolder);
   },
   apply(node){
    const badge=value();
+   if(badge?.type==='api'||badge?.reset)node.id??=crypto.randomUUID();
+   if(badge?.type==='api'||node.badge?.type==='api')liveBadges.pending.set(node.id,badge?.type==='api'&&enabled.checked?badge.endpoint:null);
    if(badge)node.badge=MenuExchange.readBadge(badge);
    else delete node.badge;
   }
  };
 }
+liveBadges??=createLiveBadges();
 const badgeEditor=initBadgeEditor();
+liveBadges.start(railDialog);
 </script>
 </body>
 </html>

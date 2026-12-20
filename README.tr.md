@@ -40,7 +40,17 @@ Paylaşım aynı tarayıcı profilinde ve aynı site adresinde çalışır. Ciha
 
 Herhangi bir demoda bağlantıyı veya kategoriyi düzenlerken **Bildirim rozeti** bölümünden **Sayı**, **Nokta** veya **Etiket** seç. Rengi belirle, istersen **Nabız** efektini aç. Önizlemeyi kontrol edip menüyü kaydet. 99’u aşan sayılar **99+** olarak görünür. Etiket en fazla sekiz karakter alır.
 
-**Otomatik** seçeneği alt öğelerdeki bildirim sayılarını toplar. Yalnızca nokta veya etiket varsa kategoride bir nokta gösterir. Kategoriye elle verdiğin rozet önceliklidir. **Kapalı** seçeneği rozeti gizler ve o dalı toplama dahil etmez. Rozetler örnek veya elle girilmiş değerlerdir. Menüyle birlikte eşitlenir ve JSON yedeğine dahil edilir. Harici gelen kutularına bağlanmaz.
+**Otomatik** seçeneği alt öğelerdeki bildirim sayılarını toplar. Yalnızca nokta veya etiket varsa kategoride bir nokta gösterir. Kategoriye elle verdiğin rozet önceliklidir. **Kapalı** seçeneği rozeti gizler ve o dalı toplama dahil etmez.
+
+### Canlı sayaçlar
+
+1. Beş demodan birinde bağlantıyı düzenle. **Bildirim rozeti → API sayacı** seçeneğini seç, API adresini gir ve yenileme aralığını belirle. Varsayılan süre 60 saniye. 5 ile 86.400 saniye arasında bir değer girebilirsin.
+2. API `8`, `{"count":8}` veya `{"data":{"unread":8}}` döndürüyorsa **JSON alanı** boş kalabilir. `{"mail":{"unseen":8}}` için `mail.unseen` yaz. **API’yi dene** ile tek bir istek gönderip sonucu önizleyebilirsin.
+3. **Bu API’yi bu tarayıcıda etkinleştir** seçeneğini işaretle, değişiklikleri uygula ve menüyü kaydet. Sekme gizliyken sorgular duraklar. Sayı sıfırsa rozet gizlenir. İstek zaman aşımına uğrarsa veya yanıt geçersizse son geçerli sayı korunur.
+
+**Bağlantı açılınca sıfırla** seçeneğini açarsan bağlantıya tıklamak o anki sayıyı bu tarayıcıda okundu olarak işaretler. 8 bildirimi sıfırladıktan sonra API 10 döndürürse rozette 2 görürsün. Toplam sayı okunan sayının altına düştüğünde okunan sayı da düşer. Toplam sıfıra inince sayaç baştan başlar. Aynı site adresindeki ortak menüler okundu bilgisini paylaşır. Elle eklediğin bağlantı rozetlerini de tıklayınca gizleyebilirsin.
+
+Tarayıcı çerez göndermeden GET isteği yapar. API’ye veri yazmaz. Canlı sitede HTTPS kullan. Farklı bir adresteki API, demo sitesine CORS izni vermeli. Adres ve rozet ayarları menüyle ve JSON yedeğiyle taşındığı için adrese gizli anahtar ekleme. Tarayıcı izinleri, API’den gelen sayılar ve okundu bilgisi yerel kalır. Yeni bir tarayıcıya aktardıktan sonra güvendiğin API’leri etkinleştirip menüyü kaydet.
 
 ## Beş menüyü tek dosyada yedekleme
 
