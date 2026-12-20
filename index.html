@@ -100,7 +100,7 @@ footer svg{width:16px}
   </a>
  </div>
 </main>
-<footer><span>HTML · CSS · JavaScript</span><a href="https://github.com/ersinkoc/menu-design#readme"><span data-text="guide">Kullanım kılavuzu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer><span>HTML · CSS · JavaScript</span><a id="guide" href="https://github.com/ersinkoc/menu-design/blob/main/README.tr.md"><span data-text="guide">Kullanım kılavuzu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 <script>
 const picker=document.querySelector('#language');
 const labels={
@@ -117,6 +117,7 @@ function display(lang){
  picker.value=document.documentElement.lang=lang;
  picker.setAttribute('aria-label',({tr:'Dil',en:'Language',de:'Sprache'})[lang]);
  document.title=labels[lang].title+' · Menu Design';
+ document.querySelector('#guide').href='https://github.com/ersinkoc/menu-design/blob/main/'+(lang==='tr'?'README.tr.md':'README.MD');
  document.querySelector('#code').textContent=lang.toUpperCase();
  document.querySelector('#preview').src='assets/rail-'+lang+'.png';
  document.querySelectorAll('[data-text]').forEach(el=>el.textContent=labels[lang][el.dataset.text]);

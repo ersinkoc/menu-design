@@ -1,56 +1,60 @@
 # Menu Design
 
-[Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html)
+**English** · [Türkçe](README.tr.md)
 
-İki etkileşimli menü örneği. Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyanın içindedir. Arayüz Türkçe, İngilizce ve Almanca kullanılabilir.
+[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html)
+
+Try two ways to navigate a menu. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
+
+Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. Both support English, Turkish, and German. Use the language picker to switch languages.
 
 | [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) |
 | --- | --- |
-| [<img src="assets/orbit.jpg" width="430" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="223" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
-| Taşınabilir kısayol menüsü | Çok seviyeli yan menü |
+| [<img src="assets/orbit.jpg" width="430" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="223" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
+| Floating shortcut menu | Multilevel sidebar |
 
 ## Orbit FAB
 
-Sağ alttaki düğmeye tıkla veya imleci üzerinde beklet. Düğmeyi sürükleyerek ekrandaki yerini değiştir. Klasör işaretli ikonlar alt menüleri, ok işaretli ikonlar bağlantıları açar. Ortadaki düğmeyle geri dön.
+Click or hover over the button in the lower-right corner to open the menu. Drag the button to reposition it. A folder badge marks a submenu and an arrow badge marks a link. Click the center button to go back.
 
-- Bir ikonu tuttuğunda dönüş durur. Başka bir kategorinin üzerine bıraktığında o kategoriye taşınır.
-- **Kısayolları düzenle → Kısayollar** içinde ara, sonuçları seç ve topluca taşı, kopyala veya sil. Ağaçta dört kategori seviyesine ve her menüde sekiz öğeye kadar yer var.
-- **Yörünge** ve **Efektler** sekmelerinde dönüş yönünü, hızı, yarıçapı, geçişleri ve ışıkları ayarla. Açılış, kapanış, alt menüye giriş ve geri dönüş için ayrı animasyonlar seçebilirsin.
-- **Profiller** sekmesinde bir ayar grubunu kaydet, birden çok kategoriye bağla ve bağlı kategorileri birlikte güncelle.
+- **Reorganize shortcuts.** Grab an icon to pause rotation, then drop it onto a category to move it there.
+- **Edit in bulk.** Open **Edit shortcuts → Shortcuts**, search the tree, and select results to move, copy, or delete together. The tree supports up to four category levels and eight items per menu.
+- **Customize motion.** Use **Orbit** and **Effects** to adjust rotation speed, direction, radius, and lighting. Choose separate animations for opening, closing, entering a category, and going back.
+- **Share settings.** Save a set of settings under **Profiles** and link it to several categories. Editing the profile updates all linked categories.
 
-### Kategoriyi profilleriyle çoğaltma
+### Duplicate a category and its profiles
 
-1. **Kısayollar** sekmesinde kategorinin yanındaki **Çoğalt** düğmesini kullan. Birden çok öğe için kutuları işaretleyip **Kopyala** düğmesine bas.
-2. Hedef menüyü seç. Seçtiğin kategorilere veya alt kategorilerine profil bağlıysa **Profil bağlantıları** bölümünde iki seçenek görünür.
+1. In **Shortcuts**, click **Duplicate** next to a category. To copy multiple items, select their checkboxes and click **Copy**.
+2. Choose a destination. If any selected category or subcategory has a linked profile, choose how to handle **Profile links**.
 
-   | Seçenek | Sonuç |
+   | Option | What happens |
    | --- | --- |
-   | **Aynı profilleri kullan** (varsayılan) | Aynı profilde yapılan değişiklikler hem asıl kategorilere hem de kopyalarına yansır. |
-   | **Profilleri de çoğalt** | Her farklı profil için bağımsız bir kopya oluşturulur. Aynı işlemde çoğalttığın kategoriler ortak bir profil kullanıyorsa yeni profili de paylaşır. |
+   | **Keep the same profiles** (default) | Editing a shared profile updates both the original categories and their copies. |
+   | **Duplicate profiles too** | Each distinct profile gets one independent copy. Categories copied together that shared a profile still share the new one. |
 
-3. İşlemi onayla ve ana düzenleme penceresinde **Kaydet** düğmesine bas. **İptal** ile kategori kopyaları ve onlar için oluşturulan yeni profiller birlikte atılır.
+3. Confirm the operation, then click **Save** in the main editor. **Cancel** discards the copied categories and any profiles created for them.
 
-Örneğin **İş** ve **İş → Ekip** aynı **Hızlı** profiline bağlıysa, **İş** kategorisini profilleriyle çoğalttığında her iki kopya da **Hızlı (2)** profiline bağlanır. Bu profilin hızını değiştirdiğinde ilk iki kategorinin hızı aynı kalır.
+For example, suppose **Work** and **Work → Team** both use a profile called **Fast**. If you duplicate **Work** with its profiles, both copied categories use **Fast (2)**. Changing the rotation speed in **Fast (2)** leaves the original categories unchanged.
 
-### Yedekleme
+### Back up and restore your menu
 
-Menüyü JSON olarak dışarı aktarabilir, içeri alırken mevcut menüyle birleştirebilir veya yedeği geri yükleyebilirsin. İki yönde de arama yapabilir, tek tek bağlantıları veya tüm dalları seçebilirsin. İlgili profiller ve bağlantıları yedeğe dahil edilir. Yalnızca profilleri taşımak için **Profiller** sekmesindeki aktarım seçeneklerini kullan.
+Open **Edit shortcuts → Menu backup** to export a JSON file. When importing, you can merge the backup with the current menu or replace the menu. In either direction, search and select individual links or entire branches. The backup includes the relevant profiles and their category assignments. To transfer profiles alone, use the import and export controls under **Profiles**.
 
-Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel HTML dosyasıyla canlı site ayrı kayıt alanları kullanır. Başka bir tarayıcıya veya canlı siteye geçerken JSON yedeğini kullan. Yedekler kişisel bağlantılarını içerebilir.
+The browser stores your menu, profiles, and language preference in `localStorage`. Local HTML files and the live site use separate storage. Use a JSON backup to move your menu between them or to another browser. Review backups before sharing them because they can contain personal links.
 
 ## Stacked Rail
 
-**Sistem → Ayarlar → Satış → Kargo** yolunu izle. Her seviyede solda bir ikon sütunu belirir. Bu sütunlardan bir ikona tıklayarak önceki seviyedeki başka bir dala geçebilirsin. Menüdeki mağaza işlemleri örnek gezinme hedefleridir.
+Follow **System → Settings → Sales → Shipping**. Each time you open a submenu, the previous level appears as a column of icons on the left. Click an icon to jump to another branch. The store menu items are sample navigation targets.
 
-- **Ctrl + K** veya **⌘ + K** ile aramayı aç.
-- **Esc** ile geri dön.
-- Üstteki okla yan menüyü daralt veya genişlet.
+- Press **Ctrl + K** or **⌘ + K** to search.
+- Press **Esc** to go back.
+- Use the arrow at the top to collapse or expand the sidebar.
 
-## Yerel kullanım
+## Run locally
 
-`index.html` dosyasını tarayıcıda aç. Galeri önizlemeleri için `assets/` klasörünü aynı dizinde tut. İki demoyu ayrı ayrı açmak için yalnızca ilgili HTML dosyası yeterli.
+Open `index.html` in a browser. Keep the `assets/` directory next to it for the gallery previews. To run either demo on its own, open its HTML file directly.
 
-Yerel bir sunucuda denemek istersen proje dizininde şu komutu çalıştır ve [localhost:8000](http://localhost:8000/) adresini aç.
+To serve the gallery locally, run this command from the project directory and open [localhost:8000](http://localhost:8000/).
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
@@ -58,6 +62,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## GitHub Pages
 
-[`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, iki demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
+On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, both demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
 
-Pages kaynağı **GitHub Actions**, özel alan adı **menu-design.oxog.dev** olarak ayarlanmıştır. DNS'teki `menu-design` CNAME kaydı `ersinkoc.github.io` hedefine gider. HTTPS zorunludur.
+GitHub Pages uses **GitHub Actions** as its deployment source and serves **menu-design.oxog.dev** over HTTPS. The DNS CNAME record for `menu-design` points to `ersinkoc.github.io`.
