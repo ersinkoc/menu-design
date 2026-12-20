@@ -38,13 +38,25 @@ Both options keep the last shared tree available under **Previous shared menu**.
 
 Sharing uses browser storage on the same site and browser profile. It does not sync across devices. Use the hosted demos or the same local server address for both files. Local files and the hosted site use different storage.
 
-## Transfer a menu between demos
+## Back up all three demos
 
-Orbit FAB and Stacked Rail share one JSON format for full and selective **Menu backup** exports. Each demo can also import older menu backups from either demo.
+Open **Menu backup** from **Edit shortcuts** in Orbit FAB, **Rail settings** in Stacked Rail or **Edit menu** in Stack Dock. In Stack Dock you can also use the chain icon.
 
-1. In Orbit FAB, open **Edit shortcuts → Menu backup**. In Stacked Rail, open **Rail settings → Menu backup**.
-2. Export a file from either demo. Open the other demo, select **Import** in its backup dialog, and choose that same file.
-3. Check the preview and profile assignments. Choose **Replace** to reproduce the complete menu or **Merge** to keep existing items. Confirm the import.
+1. Leave **Include all three menus** checked and select **Export**. The JSON file includes the current editor’s draft and the other demos’ last saved data from this browser profile and site. Save changes in other tabs first.
+2. Select **Import** in any demo. Review the counts and expand **Category assignments** to check linked profiles.
+3. **Restore all three menus** replaces the three private trees, the current or previous shared tree, sharing mode, profiles and settings. The demos reload. Export the current state first if you need to keep a copy.
+
+The file includes Orbit FAB’s position, theme and effects, Stacked Rail’s animation and folding settings, Stack Dock’s layout, pins, animation profiles, per-category overrides and assignments for both trees. Language and top bar preferences also travel with it. **A full backup can contain private links from menus you are not viewing.** Clear the checkbox or use a selective export to share only one tree or a subset.
+
+The top level remains a version 1 `menu-design` document for the exported tree. Its optional `workspace` section names that tree in `source`, contains the remaining trees in `menus`, and stores the Dock library, assignments and layout in `stackDock`. Single-tree exports and selections omit this section.
+
+## Transfer a single tree
+
+All three demos accept single-tree JSON files and older Orbit FAB or Stacked Rail menu backups. In Orbit FAB and Stacked Rail, **Open this tree only** opens the top-level tree from a complete backup for merging or selective import.
+
+1. Open **Menu backup** and clear **Include all three menus**, or choose a selection in Orbit FAB or Stacked Rail.
+2. Export a file. In the destination demo, select **Import** and choose the file.
+3. Check the preview and profile assignments. Orbit FAB and Stacked Rail offer **Replace** and **Merge**. Stack Dock replaces only the active tree for single-tree files.
 
 The file uses `format: "menu-design"` and `version: 1`. The ordered tree is in `menu.tree`. Each node has an ID, name and icon. Categories have `children` and links have `url`. A `profileId` points to an entry in `profiles`. Shared profiles stay linked.
 
@@ -77,7 +89,7 @@ Choose **Save as profile**, give it a name and select **Create and link**. Use *
 
 Editing a linked profile updates all its categories, including those in the other Stack Dock tree. Choose **Custom settings** before editing to change one category independently. Unlinking or deleting a profile leaves each category with a copy of its last settings.
 
-Stack Dock stores motion profiles in this browser. **My cards** and **Shared menu** have separate category assignments and use the same Stack Dock profile library. These settings do not change Orbit FAB or Stacked Rail profiles and are outside the shared JSON backup. Stack Dock respects your device’s reduced motion preference.
+Stack Dock stores motion profiles in this browser. **My cards** and **Shared menu** have separate category assignments and use the same Stack Dock profile library. The complete JSON backup includes both sets of assignments. Stack Dock respects your device’s reduced motion preference.
 
 ## Orbit FAB
 

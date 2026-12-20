@@ -9,9 +9,14 @@ function demo(file, iconTable) {
   const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replaceAll('\r\n','\n');
   const code = html.match(/const MenuExchange=[\s\S]*?\/\/ End shared Menu Design JSON v1\./)[0];
   const sync = html.match(/function connectMenus\([\s\S]*?\/\/ End shared menu mode\./)?.[0];
+  const archive = html.match(/const MenuArchive=[\s\S]*?\/\/ End complete backup v1\./)[0];
+  const factories = html.match(/function orbitExample\(\)[\s\S]*?\/\/ End shared menu mode\./)?.[0]
+    ?? html.slice(html.indexOf('function orbitExample(){'),html.indexOf('function dockExample(icons)'));
+  const cards = html.slice(html.indexOf('function dockExample(icons)'),html.indexOf('// Complete backup v1.'));
   const icons = html.split('const ' + iconTable + '={')[1].split('\n};')[0];
   return {
-    code, sync,
+    code, sync, archive,
+    backup:runInNewContext([code,factories,cards,archive,'MenuArchive'].join('\n'),{URL,crypto:{randomUUID},structuredClone}),
     icons: runInNewContext('({' + icons + '})'),
     codec: runInNewContext(code + '\nMenuExchange', {URL, structuredClone, crypto:{randomUUID}})
   };
@@ -77,6 +82,8 @@ test('Stack Dock profiles follow category IDs, inherit by path and detach with i
 test('all standalone demos use the same portable menu contract and icons', () => {
   assert.ok(orbit.sync);
   assert.equal(orbit.code, dock.code);
+  assert.equal(orbit.archive, dock.archive);
+  assert.equal(orbit.archive, rail.archive);
   assert.deepEqual(Object.keys(orbit.icons).sort(), Object.keys(dock.icons).sort());
   assert.equal(orbit.code, rail.code);
   assert.equal(orbit.sync, rail.sync);
@@ -108,6 +115,101 @@ const legacyRail = {
     {id:'n2', name:'Other', icon:'store', children:[{id:'n3',name:'Sample',icon:'ticket'}]}
   ]
 };
+
+function archiveFixture() {
+  const values=new Map();
+  const storage={
+    getItem:key=>values.get(key)??null,
+    setItem:(key,value)=>values.set(key,value),
+    removeItem:key=>values.delete(key)
+  };
+  const {keys}=dock.backup;
+  const motion=motionLibrary(null,{speed:1.2,motion:'slide'});
+  const settings=motionSet({enter:{style:'flip',speed:2},back:{style:'off',speed:0.6},sparkles:false});
+  motion.profiles.push({id:'mint',name:'Mint',settings},{id:'free',name:'Unused',settings:motionSet()});
+  motion.private.resources={profile:'mint'};
+  motion.private.studio={settings};
+  motion.private.deleted={profile:'free'};
+  motion.shared.n1={profile:'mint'};
+  const doc=read(rail,legacyRail);
+  storage.setItem(keys.shared,JSON.stringify({active:true,data:doc}));
+  storage.setItem(keys.motion,JSON.stringify(motion));
+  storage.setItem(keys.layout,JSON.stringify({right:true,closed:true,level:.32,pins:['resources','deleted'],sharedPins:['n1']}));
+  storage.setItem(keys.language,'de');
+  storage.setItem(keys.bar,'true');
+  const file=json(orbit.backup.snapshot(storage,orbit.icons,'orbit',doc,true));
+  return {file,storage,values,keys};
+}
+
+test('one file restores three private trees, sharing, layout, motion links and unused profiles in any demo',()=>{
+  const {file}=archiveFixture();
+  const {stackDock:sd}=file.workspace;
+  assert.deepEqual(sd.layout.pins,['resources']);
+  assert.deepEqual(sd.layout.sharedPins,['n1']);
+  assert.equal(sd.shared.n1.profile,sd.private.resources.profile);
+  assert.ok(!sd.private.deleted);
+  assert.equal(sd.profiles.length,2);
+  assert.deepEqual(read(dock,file),read(rail,legacyRail));
+  for(const demo of [orbit,rail,dock]){
+    const {storage,values,keys}=archiveFixture();
+    values.clear();
+    const {restore,snapshot,signature}=demo.backup;
+    restore(storage,file,demo.icons,signature(storage));
+    const shared=JSON.parse(values.get(keys.shared));
+    assert.ok(shared.active);
+    assert.equal(JSON.parse(values.get(keys.layout)).level,.32);
+    assert.equal(JSON.parse(values.get(keys.motion)).private.studio.settings.enter.style,'flip');
+    assert.equal(values.get(keys.language),'de');
+    assert.equal(values.get(keys.bar),'true');
+    assert.deepEqual(json(snapshot(storage,demo.icons,'dock',shared.data,true)),file);
+    assert.equal(read(orbit,JSON.parse(values.get(keys.dock))).menu.tree[0].id,'studio');
+  }
+});
+
+test('restore separate menus without retaining a previous shared tree on the destination',()=>{
+  const {storage,keys,values}=archiveFixture();
+  const {restore,snapshot,signature}=dock.backup;
+  values.clear();
+  const file=json(snapshot(storage,dock.icons,'dock',read(dock,legacyOrbit),false));
+  assert.equal(file.workspace.menus.shared,null);
+  storage.setItem(keys.shared,JSON.stringify({active:true,data:read(rail,legacyRail)}));
+  restore(storage,file,dock.icons,signature(storage));
+  assert.equal(storage.getItem(keys.shared),null);
+  assert.deepEqual(JSON.parse(values.get(keys.dock)),read(dock,legacyOrbit));
+  assert.equal(file.workspace.stackDock.private.root.settings.open.style,'spring');
+});
+
+test('invalid motion data, missing trees and stale confirmations cannot change saved menus',()=>{
+  const {storage,values,file}=archiveFixture();
+  const {restore,signature}=rail.backup;
+  const before=signature(storage);
+  for(const change of [
+    w=>{w.version=2},w=>{delete w.menus.orbit},w=>{w.menus.dock.menu.tree[0].icon='invalid'},
+    w=>{w.stackDock.shared.n1.profile='missing'},w=>{w.stackDock.shared.l2={profile:'mint'}},
+    w=>{w.stackDock.profiles[0].settings.enter.speed=5},w=>{w.stackDock.profiles[0].settings.close.style='unknown'},
+    w=>{w.stackDock.profiles[1].name='MINT'},w=>{w.stackDock.layout.sharedPins=['missing']},
+    w=>{w.stackDock.layout.level=-1},w=>{w.language='unknown'}
+  ]){
+    const invalid=json(file);change(invalid.workspace);
+    assert.throws(()=>restore(storage,invalid,rail.icons,before));
+    assert.equal(signature(storage),before);
+  }
+  values.clear();
+  assert.throws(()=>restore(storage,file,rail.icons,before));
+  assert.equal(values.size,0);
+});
+
+test('a storage error halfway through a complete restore rolls back every written key',()=>{
+  const {storage,values,file}=archiveFixture();
+  const previous=new Map(values);
+  let count=0;
+  const failing={...storage,setItem(key,value){
+    if(++count===4)throw Error('quota');
+    storage.setItem(key,value);
+  }};
+  assert.throws(()=>orbit.backup.restore(failing,file,orbit.icons,orbit.backup.signature(storage)),/quota/);
+  assert.deepEqual(values,previous);
+});
 
 test('legacy Orbit to Rail and back preserves four levels, profile links and overrides', () => {
   const file = read(rail, legacyOrbit);

@@ -36,13 +36,25 @@ Her iki seçenekte de son ortak ağaca **Önceki ortak menü** seçeneğiyle dö
 
 Paylaşım aynı tarayıcı profilinde ve aynı site adresinde çalışır. Cihazlar arasında eşitleme yapmaz. İki demoyu da canlı siteden veya aynı yerel sunucu adresinden açabilirsin. Yerel HTML dosyalarıyla canlı site farklı kayıt alanları kullanır.
 
-## İki demo arasında menü taşıma
+## Üç menüyü tek dosyada yedekleme
 
-Orbit FAB ve Stacked Rail, **Menü yedeği** ekranında hem tam hem seçili aktarım için ortak JSON biçimi kullanır. İki demo da diğerinin ve kendisinin eski menü yedeklerini okuyabilir.
+Orbit FAB’de **Kısayolları düzenle**, Stacked Rail’de **Kulakçık ayarları**, Stack Dock’ta **Menüyü düzenle** bölümünden **Menü yedeği** ekranını aç. Stack Dock’ta üstteki zincir simgesini de kullanabilirsin.
 
-1. Orbit FAB’de **Kısayolları düzenle → Menü yedeği**, Stacked Rail’de **Kulakçık ayarları → Menü yedeği** bölümünü aç.
-2. İstediğin demodan menüyü dışarı aktar. Diğer demoda **İçeri aktar** ile aynı dosyayı seç.
-3. Önizlemeyi ve profil eşleşmelerini kontrol et. Menüyü birebir taşımak için **Değiştir**, mevcut öğeleri korumak için **Birleştir** seçeneğini kullan ve işlemi onayla.
+1. **Üç menüyü de dahil et** işaretliyken **Dışarı aktar** düğmesine tıkla. Dosya, açık düzenleyicinin taslağını ve aynı tarayıcı profilinde aynı site adresindeki diğer demoların son kayıtlarını içerir. Diğer sekmelerdeki değişikliklerini önce kaydet.
+2. Herhangi bir demoda **İçeri aktar** ile dosyayı aç. Sayıları ve **Kategori bağlantıları** bölümündeki profil eşleşmelerini incele.
+3. **Üç menüyü geri yükle** ile üç ayrı ağacı, etkin veya önceki ortak ağacı, paylaşım durumunu, profilleri ve ayarları değiştir. Demolar yeniden yüklenir. Mevcut durumun bir kopyasını saklamak istiyorsan önce dışarı aktar.
+
+Yedek, Orbit FAB’in konumunu, temasını ve efektlerini, Stacked Rail’in animasyonlarını ve kulakçık ayarlarını, Stack Dock’un konumunu, sabit kartlarını, animasyon profillerini ve her iki ağacın kategoriye özel ayarlarıyla profil bağlantılarını içerir. Dil ve üst çubuk tercihleri de taşınır. **Tam yedekte o anda görmediğin menülerdeki özel bağlantılar da bulunabilir.** Tek ağaç veya belirli öğeleri paylaşmak için işareti kaldır veya seçili aktarımı kullan.
+
+Dosyanın üst düzeyinde dışarı aktardığın ağacın sürüm 1 `menu-design` belgesi bulunur. İsteğe bağlı `workspace` bölümünde `source` bu ağacı belirtir. Diğer ağaçlar `menus`, Stack Dock profilleri, bağlantıları ve görünümü `stackDock` içinde tutulur. Tek ağaç ve seçili öğe yedeklerinde bu bölüm yer almaz.
+
+## Tek bir ağacı taşıma
+
+Üç demo da tek ağaç içeren JSON dosyalarını ve eski Orbit FAB veya Stacked Rail menü yedeklerini açabilir. Orbit FAB ve Stacked Rail’de tam yedeğin üst düzeyindeki ağacı birleştirmek veya seçerek aktarmak için **Yalnızca bu ağacı aç** seçeneğini kullan.
+
+1. **Menü yedeği** ekranında **Üç menüyü de dahil et** işaretini kaldır veya Orbit FAB ya da Stacked Rail’de aktarılacak öğeleri seç.
+2. Menüyü dışarı aktar. Diğer demoda **İçeri aktar** ile aynı dosyayı seç.
+3. Önizlemeyi ve profil eşleşmelerini kontrol et. Orbit FAB ve Stacked Rail’de **Değiştir** veya **Birleştir** seçeneklerini kullanabilirsin. Stack Dock tek ağaç içeren dosyalar için yalnızca etkin ağacı değiştirir.
 
 Dosyada `format: "menu-design"` ve `version: 1` alanları bulunur. Sıralı menü ağacı `menu.tree` içinde tutulur. Her öğenin kimliği, adı ve simgesi vardır. Kategorilerde `children`, bağlantılarda `url` alanı bulunur. `profileId`, `profiles` listesindeki bir profile işaret eder. Ortak profil bağlantıları korunur.
 
@@ -75,7 +87,7 @@ Yan çubuktaki şimşek simgesine tıkla. **Kategori** listesinden ana menüyü 
 
 Bir profili düzenlediğinde diğer Stack Dock ağacındakiler dahil tüm bağlı kategoriler güncellenir. Tek bir kategoriyi bağımsız düzenlemek için önce **Özel ayarlar** seç. Profil bağlantısını kaldırdığında veya profili sildiğinde kategori son ayarlarının bir kopyasını korur.
 
-Stack Dock animasyon profillerini bu tarayıcıda saklar. **Kartlarım** ve **Ortak menü** aynı profil listesini kullanır, kategori bağlantıları ayrı tutulur. Bu ayarlar Orbit FAB ve Stacked Rail profillerini değiştirmez ve ortak JSON yedeğine dahil edilmez. Stack Dock cihazının hareketi azaltma tercihine uyar.
+Stack Dock animasyon profillerini bu tarayıcıda saklar. **Kartlarım** ve **Ortak menü** aynı profil listesini kullanır, kategori bağlantıları ayrı tutulur. Tam JSON yedeği her iki ağacın profil bağlantılarını da içerir. Stack Dock cihazının hareketi azaltma tercihine uyar.
 
 ## Orbit FAB
 
