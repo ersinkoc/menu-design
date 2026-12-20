@@ -15,12 +15,24 @@ Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyan
 | [<img src="assets/orbit.jpg" width="430" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="223" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
 | Taşınabilir kısayol menüsü | Çok seviyeli yan menü |
 
+## İki demo arasında menü taşıma
+
+Orbit FAB ve Stacked Rail, **Menü yedeği** ekranında hem tam hem seçili aktarım için ortak JSON biçimi kullanır. İki demo da diğerinin ve kendisinin eski menü yedeklerini okuyabilir.
+
+1. Orbit FAB’de **Kısayolları düzenle → Menü yedeği**, Stacked Rail’de **Kulakçık ayarları → Menü yedeği** bölümünü aç.
+2. İstediğin demodan menüyü dışarı aktar. Diğer demoda **İçeri aktar** ile aynı dosyayı seç.
+3. Önizlemeyi ve profil eşleşmelerini kontrol et. Menüyü birebir taşımak için **Değiştir**, mevcut öğeleri korumak için **Birleştir** seçeneğini kullan ve işlemi onayla.
+
+Dosyada `format: "menu-design"` ve `version: 1` alanları bulunur. Sıralı menü ağacı `menu.tree` içinde tutulur. Her öğenin kimliği, adı ve simgesi vardır. Kategorilerde `children`, bağlantılarda `url` alanı bulunur. `profileId`, `profiles` listesindeki bir profile işaret eder. Ortak profil bağlantıları korunur.
+
+Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail` alanında saklanır. Tam yedeği diğer demoya taşıyıp geri getirdiğinde iki menünün ayarları da korunur. Diğer demoda ilk kez kullanılan profiller o demonun varsayılan ayarlarıyla başlar. Orbit’in yalnızca profilleri dışarı aktaran seçeneği menü ağacını içermez.
+
 ## Orbit FAB
 
 Sağ alttaki düğmeye tıkla veya imleci üzerinde beklet. Düğmeyi sürükleyerek ekrandaki yerini değiştir. Klasör işaretli ikonlar alt menüleri, ok işaretli ikonlar bağlantıları açar. Ortadaki düğmeyle geri dön.
 
 - Bir ikonu tuttuğunda dönüş durur. Başka bir kategorinin üzerine bıraktığında o kategoriye taşınır.
-- **Kısayolları düzenle → Kısayollar** içinde ara, sonuçları seç ve topluca taşı, kopyala veya sil. Ağaçta dört kategori seviyesine ve her menüde sekiz öğeye kadar yer var.
+- **Kısayolları düzenle → Kısayollar** içinde ara, sonuçları seç ve topluca taşı, kopyala veya sil. İki demo da dört kategori seviyesini destekler. Sekizden fazla öğe olduğunda Orbit yedi kısayol ve sayfalar arasında geçiş için numaralı bir düğme gösterir. Adresi boş örnek öğelere daha sonra bağlantı ekleyebilirsin.
 - **Yörünge** ve **Efektler** sekmelerinde dönüş yönünü, hızı, yarıçapı, geçişleri ve ışıkları ayarla. Açılış, kapanış, alt menüye giriş ve geri dönüş için ayrı animasyonlar seçebilirsin.
 - **Profiller** sekmesinde bir ayar grubunu kaydet, birden çok kategoriye bağla ve bağlı kategorileri birlikte güncelle.
 
@@ -54,7 +66,7 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 ### Menü içeriğini düzenleme
 
-**Menüyü düzenle** ile menü ağacında arama yapabilir, kategori veya bağlantı ekleyebilirsin. Bir satıra tıklayarak adını, simgesini veya üst kategorisini değiştir. Aynı seviyedeki öğeleri oklarla sırala. Masaüstünde bir öğeyi kategorinin ortasına bırakarak içine taşıyabilir, satırın üst veya alt kenarına bırakarak sıralayabilirsin. Kategoriler üç seviyeye kadar iç içe açılır.
+**Menüyü düzenle** ile menü ağacında arama yapabilir, kategori veya bağlantı ekleyebilirsin. Bir satıra tıklayarak adını, simgesini veya üst kategorisini değiştir. Aynı seviyedeki öğeleri oklarla sırala. Masaüstünde bir öğeyi kategorinin ortasına bırakarak içine taşıyabilir, satırın üst veya alt kenarına bırakarak sıralayabilirsin. Kategoriler dört seviyeye kadar iç içe açılır.
 
 Bağlantıyı etkinleştirmek için HTTP veya HTTPS adresi gir. Örnek öğe için adresi boş bırakabilirsin. Bağlantının yeni sekmede açılıp açılmayacağını da seçebilirsin. Arayüz dilini değiştirdiğinde senin verdiğin adlar korunur. Adını değiştirmediğin örnek öğeler arayüz dilini izler.
 
@@ -79,7 +91,7 @@ Ortak bir profili düzenlediğinde bağlı tüm kategoriler güncellenir. **Öze
 
 Kısmi aktarım için **Kategori ve bağlantı seç** kutusunu işaretle. Ada veya adrese göre arayıp tek tek öğeleri ya da tüm sonuçları seçebilirsin. Üst kategoriler ve ilgili profiller otomatik eklenir. Kısmi içe aktarımda **Birleştir** seçili gelir.
 
-Stacked Rail ve Orbit FAB ayrı JSON biçimleri kullanır. Dosyalar tarayıcında işlenir. Kişisel bağlantılar içerebilecekleri için paylaşmadan önce yedeklerini kontrol et.
+Dosyalar tarayıcında işlenir. Kişisel bağlantılar içerebilecekleri için paylaşmadan önce yedeklerini kontrol et.
 
 ### Animasyonları önizleme ve ayarlama
 
@@ -119,6 +131,8 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 ## GitHub Pages
+
+Ortak biçimi, eski yedeklerle uyumluluğu ve çift yönlü aktarımı `node --test tests/menu-exchange.mjs` komutuyla kontrol edebilirsin. Pages iş akışı bu testleri her yayından önce çalıştırır.
 
 [`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, iki demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
 

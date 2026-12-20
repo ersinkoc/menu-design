@@ -100,6 +100,10 @@ body.open #orbit{pointer-events:auto}
 body.open #notice{top:calc(var(--bar-height) + 12px);bottom:auto;width:max-content;max-width:calc(100vw - 24px)}
 .kind{position:absolute;right:-2px;top:-3px;display:grid;place-items:center;width:20px;height:20px;border:2px solid white;border-radius:50%;background:#694ae3;color:white;box-shadow:0 2px 6px #22204635}
 a.point .kind{background:#08796f}
+.point.placeholder .kind{background:#64748b}
+.point.pager .ball{font-size:13px;font-weight:720;letter-spacing:-.4px}
+.point.pager .kind{background:#5542cb}
+.point .pill span{max-width:min(55vw,260px);overflow:hidden;text-overflow:ellipsis}
 .ball .kind .icon,.kind .icon{width:12px;height:12px;stroke-width:2.4}
 @media(max-width:420px),(max-height:420px){
  .kind{width:17px;height:17px;border-width:1.5px}
@@ -1113,6 +1117,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
    <button type="button" id="fullExport" aria-pressed="true">Tüm menü</button>
    <button type="button" id="pickExport" aria-pressed="false" aria-controls="branchPicker">Seçerek dışarı aktar</button>
   </div>
+  <p>Bu JSON dosyasını hem Orbit FAB hem Stacked Rail ile kullanabilirsin.</p>
   <p id="backupIntro">Menü ağacı, bağlantılar, tüm profiller ve kategori eşleşmeleri tek JSON dosyasına kaydedilir. Henüz kaydetmediğin değişiklikler de dahildir.</p>
   <strong id="backupFileName" hidden></strong>
   <div id="importModes" class="switcher" role="group" aria-label="İçe aktarma yöntemi" hidden>
@@ -1243,7 +1248,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   <h2 id="batchTitle"></h2>
   <p id="batchSummary"></p>
   <ul id="batchSelection"></ul>
-  <label class="tuning" id="duplicateNameLabel" hidden>Yeni kategori adı<input id="duplicateName" maxlength="24" autocomplete="off" disabled required></label>
+  <label class="tuning" id="duplicateNameLabel" hidden>Yeni kategori adı<input id="duplicateName" maxlength="80" autocomplete="off" disabled required></label>
   <label class="tuning" id="batchDestinationLabel">Hedef menü<select id="batchDestination" required></select></label>
   <fieldset id="copyProfileMode" hidden>
    <legend>Profil bağlantıları</legend>
@@ -1268,10 +1273,11 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   </div>
   <div class="tuning">
    <label for="nodeName">Ad ve simge</label>
-   <div class="row"><button id="picker" class="square" type="button" aria-label="Simge değiştir" aria-expanded="false"></button><input id="nodeName" maxlength="24" autocomplete="off" required></div>
+   <div class="row"><button id="picker" class="square" type="button" aria-label="Simge değiştir" aria-expanded="false"></button><input id="nodeName" maxlength="80" autocomplete="off" required></div>
    <div id="icons" hidden aria-label="Simge seç"></div>
   </div>
-  <label class="tuning" id="address">Bağlantı adresi<input id="nodeUrl" type="url" required placeholder="https://" autocomplete="off"></label>
+  <label class="tuning" id="address">Bağlantı adresi<input id="nodeUrl" type="url" placeholder="https://" autocomplete="off"></label>
+  <label class="tuning" id="linkTarget"><span>Bağlantıyı aç</span><select id="targetMode"><option value="default">Genel ayarı kullan</option><option value="new">Yeni sekme</option><option value="same">Aynı sekme</option></select></label>
   <div class="location">
    <label class="tuning">Üst kategori<select id="parentFolder"></select></label>
    <label class="tuning">Sıra<select id="nodeOrder"></select></label>
@@ -1290,6 +1296,79 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 const $=id=>document.getElementById(id);
 // Bind the original static copy once. User-created names are handled separately.
 const translations={
+ "Bağlantıyı aç":["Open link in","Link öffnen in"],
+ "Genel ayarı kullan":["Use global setting","Globale Einstellung"],
+ "Yeni sekme":["New tab","Neuer Tab"],
+ "Aynı sekme":["Same tab","Derselbe Tab"],
+ "Örnek bağlantı":["Sample link","Beispiellink"],
+ "Bu örnek öğeye henüz bir adres eklenmedi.":["This sample item has no address yet.","Dieser Beispieleintrag hat noch keine Adresse."],
+ "Sonraki sayfa ({0}/{1})":["Next page ({0}/{1})","Nächste Seite ({0}/{1})"],
+ "Bu JSON dosyasını hem Orbit FAB hem Stacked Rail ile kullanabilirsin.":["Use this JSON file with both Orbit FAB and Stacked Rail.","Diese JSON-Datei funktioniert in Orbit FAB und Stacked Rail."],
+ // Sample menu names imported from the other demo.
+ "Genel bakış":["Overview","Übersicht"],
+ "Katalog":["Catalog","Katalog"],
+ "Ürünler":["Products","Produkte"],
+ "Stok":["Inventory","Bestand"],
+ "Rozetler":["Badges","Abzeichen"],
+ "Etiketler":["Tags","Schlagwörter"],
+ "Koleksiyonlar":["Collections","Kollektionen"],
+ "Seçmeli Paketler":["Custom bundles","Wahlpakete"],
+ "Bilgi Bağlantıları":["Information links","Infolinks"],
+ "Özelleştirme":["Customization","Anpassung"],
+ "Varyasyon Şablonları":["Variant templates","Variantenvorlagen"],
+ "Açıklama Şablonları":["Description templates","Beschreibungsvorlagen"],
+ "Satış":["Sales","Verkauf"],
+ "Siparişler":["Orders","Bestellungen"],
+ "Ödemeler":["Payments","Zahlungen"],
+ "Kargo Takip":["Shipment tracking","Sendungsverfolgung"],
+ "Müşteriler":["Customers","Kunden"],
+ "Segmentler":["Segments","Segmente"],
+ "Kampanyalar":["Promotions","Aktionen"],
+ "Kuponlar":["Coupons","Gutscheine"],
+ "Değerlendirmeler":["Reviews","Bewertungen"],
+ "İade Talepleri":["Return requests","Rückgabeanfragen"],
+ "Alarm Raporu":["Alert report","Alarmbericht"],
+ "Sayfalar":["Pages","Seiten"],
+ "Blog Yazıları":["Blog posts","Blogbeiträge"],
+ "Blog Kategorileri":["Blog categories","Blogkategorien"],
+ "Menüler":["Menus","Menüs"],
+ "Formlar":["Forms","Formulare"],
+ "Dinamik Metinler":["Dynamic text","Dynamische Texte"],
+ "Açılır Pencereler":["Pop-ups","Pop-ups"],
+ "SEO Ayarları":["SEO settings","SEO-Einstellungen"],
+ "Yönlendirmeler":["Redirects","Weiterleitungen"],
+ "Ürün Akışı":["Product feed","Produktfeed"],
+ "Ölçümleme":["Analytics","Analyse"],
+ "Sistem":["System","System"],
+ "Ayarlar":["Settings","Einstellungen"],
+ "Mağaza":["Store","Shop"],
+ "Genel":["General","Allgemein"],
+ "Marka":["Brand","Marke"],
+ "Görünüm":["Appearance","Darstellung"],
+ "Sepet Kurtarma":["Cart recovery","Warenkorbrettung"],
+ "İade":["Returns","Rückgaben"],
+ "Kupon":["Coupon","Gutschein"],
+ "Kargo":["Shipping","Versand"],
+ "Şubeler":["Branches","Filialen"],
+ "Fatura":["Invoice","Rechnung"],
+ "Ödeme":["Payment","Zahlung"],
+ "İletişim":["Communication","Kommunikation"],
+ "E-posta":["Email","E-Mail"],
+ "Şablonlar":["Templates","Vorlagen"],
+ "Bildirimler":["Notifications","Benachrichtigungen"],
+ "Giriş ve Hesap":["Sign-in and account","Anmeldung und Konto"],
+ "Eklentiler":["Plugins","Erweiterungen"],
+ "Özel Kodlar":["Custom code","Eigener Code"],
+ "Doğrulama Dosyaları":["Verification files","Verifizierungsdateien"],
+ "Çerez Ayarları":["Cookie settings","Cookie-Einstellungen"],
+ "Bakım Modu":["Maintenance mode","Wartungsmodus"],
+ "Yedekleme":["Backup","Datensicherung"],
+ "Etkinlik":["Activity","Aktivität"],
+ "Bildirim Geçmişi":["Notification history","Benachrichtigungsverlauf"],
+ "Veri Aktarımı":["Data transfer","Datenübertragung"],
+ "Rehber":["Guide","Leitfaden"],
+ "Kuruluma özel":["Custom options","Eigene Optionen"],
+ "Vitrin Duyurusu":["Storefront announcement","Shop-Ankündigung"],
  "Üst çubuğu gizle":["Hide top bar","Leiste ausblenden"],
  "Üst çubuğu göster":["Show top bar","Leiste einblenden"],
  "Üst çubuğu sabitle":["Pin top bar","Leiste anheften"],
@@ -1320,7 +1399,7 @@ const translations={
  "Hedef seç":["Choose a destination","Ziel auswählen"],
  "Zaten burada":["Already here","Bereits hier"],
  "Yer yok":["Not enough space","Nicht genug Platz"],
- "Seçim için uygun hedef yok. Her menü en fazla 8 öğe ve 4 kategori seviyesi içerebilir.":["No destination can accept this selection. Each menu supports 8 items and up to 4 category levels.","Kein geeignetes Ziel. Pro Menü sind 8 Einträge und bis zu 4 Kategorieebenen möglich."],
+ "Seçim için uygun hedef yok. En fazla 4 kategori seviyesi olabilir.":["No destination can accept this selection. Menus support up to 4 category levels.","Kein geeignetes Ziel. Bis zu 4 Kategorieebenen sind möglich."],
  "Değişiklikler ana pencerede Kaydet’e bastığında kalıcı olur.":["Select Save in the main dialog to keep the changes.","Mit Speichern im Hauptfenster werden die Änderungen übernommen."],
  "Seçim taşındı. Değişiklikleri kaydet.":["Selection moved. Save to keep the changes.","Auswahl verschoben. Bitte speichern."],
  "Seçim silindi. Değişiklikleri kaydet.":["Selection deleted. Save to keep the changes.","Auswahl gelöscht. Bitte speichern."],
@@ -1330,7 +1409,6 @@ const translations={
  "{0} sonuç":["{0} results","{0} Treffer"],
  "1 sonuç":["1 result","1 Treffer"],
  "Kategori eşleştiğinde içeriği de seçilir. Diğer seçimlerin korunur.":["Matching categories include their contents. Other selections are kept.","Treffer bei Kategorien schließen deren Inhalte ein. Andere Auswahlen bleiben erhalten."],
- "Tek seviyede en fazla 8 bağlantı aktarabilirsin. Daha az bağlantı seç veya “Sadece bağlantılar” seçeneğini kapat.":["You can transfer up to 8 links at one level. Select fewer links or turn off “Links only”.","Pro Ebene sind bis zu 8 Links möglich. Wähle weniger Links oder deaktiviere „Nur Links“."],
  "Sadece bağlantılar":["Links only","Nur Links"],
  "{0} / {1} bağlantı":["{0} of {1} links","{0} von {1} Links"],
  "Kategoriyi açıp bağlantıları tek tek seçebilirsin. Her bağlantı, bulunduğu kategori ve o kategoriye bağlı profille aktarılır.":["Expand a category to select individual links. Each link keeps its category and the profile assigned to it.","Öffne eine Kategorie, um einzelne Links auszuwählen. Die Links behalten ihre Kategorie und das zugeordnete Profil."],
@@ -1343,7 +1421,6 @@ const translations={
  "Seçerek dışarı aktar":["Export selection","Auswahl exportieren"],
  "Seçilenler":["Selected","Auswahl"],
  "Seçilenleri indir":["Download selection","Auswahl herunterladen"],
- "Her menü en fazla 8 öğe içerebilir. Daha az öğe seç veya üst kategorileri de işaretle.":["Each menu supports up to 8 items. Select fewer items or include their parent categories.","Jedes Menü unterstützt bis zu 8 Einträge. Wähle weniger Einträge oder auch die übergeordneten Kategorien aus."],
  "İçe aktarma yöntemi":["Import mode","Importmodus"],
  "Birleştir":["Merge","Zusammenführen"],
  "Seçerek al":["Select items","Auswahl"],
@@ -1368,7 +1445,6 @@ const translations={
  "Mevcut profil kullanıldı: {0}":["Existing profile reused: {0}","Vorhandenes Profil verwendet: {0}"],
  "Mevcut ayar korundu: {0}":["Current settings kept: {0}","Bisherige Einstellungen beibehalten: {0}"],
  "Yedekteki profil uygulandı: {0}":["Backup profile applied: {0}","Profil aus Sicherung zugewiesen: {0}"],
- "“{0}” menüsünde 8 öğe sınırı aşılır. Daha az öğe veya başka bir hedef seç.":["“{0}” would exceed 8 items. Select fewer items or a different destination.","„{0}“ würde mehr als 8 Einträge enthalten. Wähle weniger Einträge oder ein anderes Ziel."],
  "“{0}” için 4 kategori seviyesi aşılır. Daha üst bir hedef seç.":["“{0}” would exceed 4 category levels. Choose a higher destination.","„{0}“ würde 4 Kategorieebenen überschreiten. Wähle ein höheres Ziel."],
  "Bu öğelerin tümü zaten menüde.":["All these items are already in the menu.","Alle ausgewählten Einträge sind bereits im Menü."],
  "Yeni öğe yok. Profil eşleşmesini değiştirmek için yedekteki profili kullanmayı seçebilirsin.":["No new items. To change the assignment, choose the backup profile above.","Keine neuen Einträge. Wähle oben das Profil aus der Sicherung, um die Zuordnung zu ändern."],
@@ -1615,7 +1691,7 @@ const translations={
  "Bu menüde en fazla {0} öğe olabilir":["This menu holds up to {0} items","Dieses Menü fasst maximal {0} Einträge"],
  "Satır arasına veya kategoriye bırak":["Drop between rows or on a category","Zwischen Zeilen oder auf einer Kategorie ablegen"],
  "Kategori taşındığında içindeki öğeler de taşınır.":["Moving a category also moves its contents.","Beim Verschieben einer Kategorie wird ihr Inhalt mitverschoben."],
- "Her menüye en fazla 8 öğe ekleyebilirsin. Kategoriler 4 seviye iç içe olabilir.":["Each menu holds up to 8 items. You can nest categories up to 4 levels deep.","Pro Menü sind bis zu 8 Einträge und bis zu 4 Kategorieebenen möglich."],
+ "Sekizden fazla öğe sayfalara ayrılır. Kategoriler 4 seviye iç içe olabilir.":["Menus with more than 8 items are paged. You can nest categories up to 4 levels deep.","Menüs mit mehr als 8 Einträgen werden aufgeteilt. Bis zu 4 Kategorieebenen sind möglich."],
  "Kategori adı":["Category name","Kategoriename"],
  "Bağlantı adı":["Link name","Linkname"],
  "Öğeyi düzenle":["Edit item","Eintrag bearbeiten"],
@@ -1739,6 +1815,45 @@ window.addEventListener('pageshow',()=>{
  lang=saved;applyLanguage();refreshLanguage();
 });
 const symbols={
+ link:"<path d=\"M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2\"/>",
+ up:"<path d=\"M12 20V4m-7 7 7-7 7 7\"/>",
+ down:"<path d=\"M12 4v16m-7-7 7 7 7-7\"/>",
+ layers:"<path d=\"m12 3 10 6-10 6L2 9l10-6ZM2 13l10 6 10-6M2 17l10 6 10-6\"/>",
+ tree:"<path d=\"M4 4v12a3 3 0 0 0 3 3h3M4 8h6\"/><rect x=\"10\" y=\"5\" width=\"10\" height=\"6\" rx=\"1\"/><rect x=\"10\" y=\"16\" width=\"10\" height=\"6\" rx=\"1\"/>",
+ tag:"<path d=\"M3 4h9l9 9-8 8-10-9V4Z\"/><circle cx=\"8\" cy=\"9\" r=\"1\"/>",
+ award:"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"m9 13-1 8 4-3 4 3-1-8\"/>",
+ shapes:"<circle cx=\"6\" cy=\"6\" r=\"3\"/><rect x=\"3\" y=\"14\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"m17 3 4 7h-8l4-7ZM14 14h7v6h-7Z\"/>",
+ cart:"<path d=\"M2 3h3l3 13h11l3-9H6\"/><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\"/>",
+ wallet:"<rect x=\"3\" y=\"5\" width=\"18\" height=\"15\" rx=\"2\"/><path d=\"M17 10h4v5h-4a2.5 2.5 0 1 1 0-5ZM4 5V3h14\"/>",
+ truck:"<path d=\"M3 5h12v13H3zM15 10h4l3 4v4h-7\"/><circle cx=\"7\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"19\" r=\"2\"/>",
+ megaphone:"<path d=\"m3 10 18-6v14L3 14v-4ZM6 15l2 6h4l-2-5\"/>",
+ ticket:"<path d=\"M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Z M13 5v3M13 11v2M13 16v3\"/>",
+ message:"<path d=\"M3 4h18v13H9l-6 4V4Z\"/>",
+ undo:"<path d=\"M9 5 3 11l6 6M3 11h13a5 5 0 0 1 0 10\"/>",
+ bell:"<path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20a2 2 0 0 0 4 0\"/>",
+ newspaper:"<rect x=\"5\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M5 7H2v11a3 3 0 0 0 3 3M9 7h8M9 11h8M9 15h4M16 15h1M9 18h8\"/>",
+ list:"<path d=\"M4 5h16M4 12h16M4 19h16\"/>",
+ clipboard:"<rect x=\"5\" y=\"5\" width=\"14\" height=\"17\" rx=\"2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"M9 12h6M9 16h6\"/>",
+ bot:"<rect x=\"4\" y=\"7\" width=\"16\" height=\"13\" rx=\"2\"/><path d=\"M12 3v4M2 12v4M22 12v4M9 16h6\"/><circle cx=\"9\" cy=\"11\" r=\".8\"/><circle cx=\"15\" cy=\"11\" r=\".8\"/>",
+ route:"<circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><circle cx=\"6\" cy=\"6\" r=\"2\"/><path d=\"M8 6h5a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h5M15 18l4-4-4-4\"/>",
+ rss:"<path d=\"M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9\"/><circle cx=\"5\" cy=\"19\" r=\"1.2\"/>",
+ bolt:"<path d=\"m13 2-9 12h7l-1 8 10-12h-8l1-8Z\"/>",
+ chart:"<path d=\"M3 3v18h18M7 17v-5M12 17V7M17 17v-8\"/>",
+ settings:"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m9 3-1 3-3 1-2 4 2 3v4l4 3 3-1 3 1 4-3v-4l2-3-2-4-3-1-1-3z\"/>",
+ activity:"<path d=\"M2 12h5l3-8 4 16 3-8h5\"/>",
+ history:"<path d=\"M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v6l3 2\"/>",
+ puzzle:"<path d=\"M3 3h7v4a3 3 0 1 1 6 0V3h5v7h-4a3 3 0 1 0 0 6h4v5h-7v-4a3 3 0 0 0-6 0v4H3v-7h3a3 3 0 1 0 0-6H3z\"/>",
+ store:"<path d=\"M3 10h18L19 3H5l-2 7ZM5 10v11h14V10M10 21v-6h4v6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0\"/>",
+ swatch:"<rect x=\"3\" y=\"3\" width=\"6\" height=\"18\" rx=\"1\"/><path d=\"m10 17 8-10 4 4-9 10H6\"/>",
+ card:"<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20M6 15h4\"/>",
+ key:"<circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 9 9M17 17l2-2M19 19l2-2\"/>",
+ cookie:"<path d=\"M21 12a9 9 0 1 1-9-9c-1 4 3 6 5 5 0 2 2 4 4 4Z\"/><path d=\"M7 12h.01M12 16h.01M7 7h.01\"/>",
+ wrench:"<path d=\"M14 6a6 6 0 0 0-8 8L2 18l4 4 7-7a6 6 0 0 0 8-8l-5 5-4-4 2-2Z\"/>",
+ home:"<path d=\"m3 10 9-7 9 7v11h-6v-7H9v7H3z\"/>",
+ left:"<path d=\"m15 18-6-6 6-6\"/>",
+ right:"<path d=\"m9 18 6-6-6-6\"/>",
+ close:"<path d=\"m6 6 12 12M18 6 6 18\"/>",
+ arrow:"<path d=\"M3 12h18M10 5l-7 7 7 7\"/>",
  database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
  duplicate:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>',
  download:'<path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v12m-5-5 5 5 5-5"/>',
@@ -1791,7 +1906,7 @@ const groups=[
 
 const key='menu-samples.orbit.v2';
 const profileKey='menu-samples.orbit.profiles.v1';
-const maxItems=8,maxFolders=4;
+const orbitSlots=8,maxFolders=4;
 const isFolder=node=>Array.isArray(node.children);
 const makeTree=lists=>groups.map(({name,symbol,color},i)=>({name,symbol,color,children:lists[i]}));
 function exampleTree(){
@@ -1828,10 +1943,11 @@ const transitions=['enter','drill','back','exit'];
 const menuDefaults={enterStyle:'spiral',exitStyle:'spiral',...defaultLight,spin:true,blank:true,lights:true,night:false,showDisc:false,speed:1,direction:1,radius:132};
 let prefs={tree:defaults,...menuDefaults};
 function valid(url){
- try{return ['http:','https:'].includes(new URL(url).protocol)}catch{return false}
+ if(url==='')return true;
+ try{return typeof url==='string'&&/^https?:\/\//i.test(url)&&!!new URL(url).hostname}catch{return false}
 }
 function validTree(nodes,depth=0){
- return Array.isArray(nodes)&&nodes.length<=maxItems&&nodes.every(node=>
+ return Array.isArray(nodes)&&nodes.every(node=>
   node&&typeof node.name==='string'&&node.name.trim()&&Object.hasOwn(symbols,node.symbol)&&
   (isFolder(node)?depth<maxFolders&&validTree(node.children,depth+1):valid(node.url)));
 }
@@ -2331,29 +2447,57 @@ function usePathSettings(){
  current=settingsFor(trail);
  applyOrbit();
 }
+// Paging affects only the view. Each category keeps its page while drilling down.
+let orbitPages=new WeakMap();
+function orbitPage(nodes){
+ if(nodes.length<=orbitSlots)return {items:nodes,offset:0};
+ const size=orbitSlots-1,count=Math.ceil(nodes.length/size);
+ const page=Math.min(orbitPages.get(nodes)||0,count-1);
+ const offset=page*size;
+ const items=nodes.slice(offset,offset+size);
+ items.push(null); // The last position advances the page, wrapping at the end.
+ return {items,offset,page,count};
+}
 function render(from,keyboard=false,animate=true,transition=transitionFor('enter')){
  hot=null;
  const category=trail.at(-1);
- const items=category?.children??prefs.tree;
+ const nodes=category?.children??prefs.tree;
+ const {items,page,count}=orbitPage(nodes);
  const buttons=items.map((item,i)=>{
-  const folder=isFolder(item);
-  const point=document.createElement(folder?'button':'a');
+  const folder=item&&isFolder(item);
+  const point=document.createElement(!folder&&item?.url?'a':'button');
   point.className='point';
   point.style.setProperty('--beam',beamColors[i%beamColors.length]);
+  point.onpointerenter=e=>{if(!orbitDrag&&e.pointerType==='mouse')highlight(point)};
+  point.onpointerleave=()=>{if(hot===point&&!point.matches(':focus-visible'))highlight(null)};
+  point.onfocus=()=>{if(point.matches(':focus-visible'))highlight(point)};
+  point.onblur=()=>{if(hot===point)highlight(null)};
+  if(!item){
+   const next=(page+1)%count,label=t('Sonraki sayfa ({0}/{1})',next+1,count);
+   point.classList.add('pager');point.style.setProperty('--tint','#5542cb');
+   point.setAttribute('aria-label',label);
+   point.innerHTML='<span class="pill"><span></span>'+icon('next')+'</span><span class="ball">'+(page+1)+'/'+count+'<span class="kind">'+icon('next')+'</span></span>';
+   point.querySelector('.pill span').textContent=label;
+   point.onclick=e=>{
+    pinned=true;orbitPages.set(nodes,next);
+    render(null,e.detail===0,true,transitionFor('drill'));
+   };
+   return point;
+  }
   point.style.setProperty('--tint',item.color||trail[0]?.color||(folder?'#6551e4':'#08796f'));
   point.setAttribute('aria-label',displayName(item));
   point.setAttribute('aria-description',folder?t('Kategori, {0} öğe',item.children.length):t('Doğrudan bağlantı'));
   point.innerHTML='<span class="pill"><span></span>'+icon(folder?'next':'out')+'</span><span class="ball">'+icon(item.symbol)+'<span class="kind">'+icon(folder?'folder':'out')+'</span></span><span class="mini"></span>';
   point.querySelector('.pill span').textContent=point.querySelector('.mini').textContent=displayName(item);
   point.draggable=false;
-  point.onpointerenter=e=>{if(!orbitDrag&&e.pointerType==='mouse')highlight(point)};
   point.onpointerdown=e=>holdPoint(e,point,item);
-  point.onpointerleave=()=>{if(hot===point&&!point.matches(':focus-visible'))highlight(null)};
-  point.onfocus=()=>{if(point.matches(':focus-visible'))highlight(point)};
-  point.onblur=()=>{if(hot===point)highlight(null)};
-  if(!folder){
+  if(!folder&&!item.url){
+   point.classList.add('placeholder');
+   point.setAttribute('aria-description',t('Örnek bağlantı'));
+   point.onclick=()=>notify(t('Bu örnek öğeye henüz bir adres eklenmedi.'));
+  }else if(!folder){
    point.href=item.url;
-   if(prefs.blank){point.target='_blank';point.rel='noopener noreferrer'}
+   if(item.newTab??prefs.blank){point.target='_blank';point.rel='noopener noreferrer'}
    point.onclick=()=>setTimeout(()=>closeOrbit(),0);
   }else point.onclick=e=>{
    pinned=true;
@@ -2404,7 +2548,7 @@ function holdPoint(e,point,item){
 }
 function orbitDrop(x,y){
  const {parent,item,index,point}=orbitDrag;
- const items=parent.children;
+ const {items,offset,count}=orbitPage(parent.children);
  const box=orbit.getBoundingClientRect();
  const dx=x-box.left-box.width/2,dy=y-box.top-box.height/2;
  const step=tau/items.length;
@@ -2414,7 +2558,7 @@ function orbitDrop(x,y){
  const distance=Math.hypot(dx-orbitRadius*Math.cos(angle),dy-orbitRadius*Math.sin(angle));
  const reach=Math.min(point.offsetWidth/2+8,orbitRadius*Math.sin(Math.PI/Math.max(2,items.length))*.86);
  if(distance<=reach){
-  if(target===item)return null;
+  if(!target||target===item)return null;
   const element=satellites.children[near];
   if(!isFolder(target))return {element,error:t('Bağlantının içine taşınamaz')};
   const limit=moveLimit(target,trail.length+1,parent,folderHeight(item));
@@ -2424,8 +2568,8 @@ function orbitDrop(x,y){
  // A gap represents an insertion slot in clockwise display order.
  if(items.length<2||Math.abs(Math.hypot(dx,dy)-orbitRadius)>point.offsetWidth*.65)return null;
  let slot=Math.floor(unit)+1;
- if(slot===items.length&&(index===items.length-1||index!==0&&unit>items.length-.5))slot=0;
- const at=slot>index?slot-1:slot;
+ if(slot===items.length&&(count||index===items.length-1||index!==0&&unit>items.length-.5))slot=0;
+ const at=slot+offset>index?slot+offset-1:slot+offset;
  if(at===index)return null;
  const gap=(slot-.5)*step+phase-Math.PI/2;
  return {node:parent,at,gap,label:t('{0}. sıraya taşı',at+1)};
@@ -2536,7 +2680,7 @@ function openOrbit(pin){
  clearTimeout(coolingTimer);
  document.body.classList.remove('cooling');
  $('afterglow').replaceChildren();particles.length=0;wake.clear();
- opened=true;pinned=pin;trail.length=parentAngles.length=0;phase=0;usePathSettings();
+ opened=true;pinned=pin;trail.length=parentAngles.length=0;phase=0;orbitPages=new WeakMap();usePathSettings();
  document.body.classList.add('open');
  render();
 }
@@ -2715,7 +2859,7 @@ function previewItems(){
  samples.replaceChildren();
  const example=editorExample||scope;
  $('preview').querySelector('.core').innerHTML=icon(example.symbol||'cross');
- for(const item of example.children){
+ for(const item of example.children.slice(0,orbitSlots)){
   const ball=document.createElement('span');
   ball.className='ball';ball.style.color=item.color||(isFolder(item)?'#6551e4':'#08796f');ball.innerHTML=icon(item.symbol);
   samples.append(ball);
@@ -2813,10 +2957,10 @@ function playEffects(mode='all'){
  const choices=readTransitions();
  const r=parseFloat(getComputedStyle(fxPreview).getPropertyValue('--span'));
  const example=editorExample||scope;
- const root=example.children.length?example.children:[{symbol:'plus'}];
+ const root=example.children.length?example.children.slice(0,orbitSlots):[{symbol:'plus'}];
  const centralSymbol=example.symbol||'cross';
  const category=root.find(node=>node.children?.length)||{symbol:'folder',children:groups[0].links};
- const sub=category.children;
+ const sub=category.children.slice(0,orbitSlots);
  const core=$('fxCore');
  const dir=Number(direction.value);
  function draw(items,symbol){
@@ -3114,7 +3258,7 @@ $('profileForm').onsubmit=e=>{
   }
   pendingProfile.name=name;
   pendingProfile.id=updated[index]?.id??crypto.randomUUID();
-  if(index>=0)updated[index]=pendingProfile;
+  if(index>=0)updated[index]={...updated[index],...pendingProfile};
   else updated.push(pendingProfile);
  }
  if(!persistLibrary(updated,pendingProfile,deleting)){
@@ -3337,6 +3481,199 @@ function renderProfiles(){
 const transferFormat='orbit-menu-profiles',transferDialog=$('transferDialog');
 // A full backup keeps profile IDs so assignments survive a round trip.
 // Parse into fresh objects containing only fields used by the menu.
+// Shared Menu Design JSON v1. Keep this codec identical in the two standalone demos.
+const MenuExchange=(()=>{
+ const format='menu-design',orbitFormat='orbit-menu-backup',railFormat='stacked-rail-backup';
+ const orbitDefaults={spin:true,speed:1,direction:1,radius:132,showDisc:false,
+  enterStyle:'spiral',enterSpeed:1,drillStyle:'spiral',drillSpeed:1,backStyle:'spiral',backSpeed:1,exitStyle:'spiral',exitSpeed:1,
+  lights:true,colors:['#8458ff','#56deff','#ff85e2'],intensity:100,lightSpeed:1};
+ const railDefaults={keepOpen:false,railOpenOrder:'out',railCloseOrder:'in',railOpenEffect:'slide',railCloseEffect:'slide',
+  railOpenDuration:260,railDuration:260,railInterval:100,railDelay:320,railDistance:48,railWidth:6};
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const text=v=>typeof v==='string'&&v.trim().length>0;
+ const color=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v);
+ function check(ok){if(!ok)throw new Error('Invalid menu-design JSON')}
+ function options(source,isOrbit,partial=false){
+  check(record(source));
+  const result={},defaults=isOrbit?orbitDefaults:railDefaults;
+  const ranges={speed:[.5,6,.25],radius:[1,212,2],intensity:[0,200,5],lightSpeed:[.25,3,.25],
+   railOpenDuration:[0,1000,20],railDuration:[0,1000,20],railInterval:[0,500,10],
+   railDelay:[0,3000,20],railDistance:[0,240,1],railWidth:[0,24,1]};
+  for(const key of Object.keys(defaults)){
+   if(partial&&!Object.hasOwn(source,key))continue;
+   const value=source[key];
+   if(typeof defaults[key]==='boolean')check(typeof value==='boolean');
+   else if(key==='direction')check(value===1||value===-1);
+   else if(key==='colors')check(Array.isArray(value)&&value.length===3&&value.every(color));
+   else if(key.endsWith('Style'))check(['spiral','radial','bounce','wave','fade','none'].includes(value));
+   else if(key.endsWith('Order'))check(['out','in','together'].includes(value));
+   else if(key.endsWith('Effect'))check(['slide','scale','fade','fold'].includes(value));
+   else{
+    const [min,max,step]=ranges[key]||[.25,3,.25];
+    check(Number.isFinite(value)&&value>=min&&value<=max&&Number.isInteger(value/step));
+   }
+   result[key]=value;
+  }
+  return result;
+ }
+ function fromOrbit(data,partial=false){
+  const used=new Set();
+  function branch(nodes,parent='o',depth=0){
+   check(Array.isArray(nodes)&&depth<=4);
+   return nodes.map((n,i)=>{
+    let id=n.id||parent+'-'+(i+1);
+    while(used.has(id))id=crypto.randomUUID();
+    used.add(id);
+    const node={id,name:n.name,icon:n.symbol,sample:n.sample??false,color:n.color};
+    if(n.children!==undefined){
+     check(n.url===undefined);
+     node.children=branch(n.children,id,depth+1);
+     if(n.profileId!==undefined)node.profileId=n.profileId;
+     else{node.orbit=n.appearance;node.rail=n.rail}
+    }else{
+     check(n.profileId===undefined&&n.appearance===undefined);
+     node.url=n.url;node.newTab=n.newTab;
+    }
+    return node;
+   });
+  }
+  const m=data.menu;
+  const menu={tree:branch(m.tree),profileId:m.profileId,orbit:m.appearance,rail:m.rail??railDefaults,
+   blank:m.blank,night:m.night,anchor:m.anchor};
+  const profiles=data.profiles.map(p=>({id:p.id,name:p.name,orbit:p.appearance,rail:p.rail??railDefaults}));
+  return {format,version:1,partial,menu,profiles};
+ }
+ function fromRail(data,partial=false){
+  const seen=new Set(),m=data.orbit||{};
+  function assign(node,id){
+   seen.add(id);
+   const entry=data.categories[id];
+   if(entry===undefined)return;
+   check(record(entry));
+   if(Object.hasOwn(entry,'profileId')){
+    check(entry.settings===undefined&&text(entry.profileId));
+    node.profileId=entry.profileId;
+   }else{check(record(entry.settings));node.rail=entry.settings}
+  }
+  function branch(nodes,depth=0){
+   check(Array.isArray(nodes)&&depth<=4);
+   return nodes.map(n=>{
+    check(n.custom===undefined||typeof n.custom==='boolean');
+    const node={id:n.id,name:n.name,icon:n.icon,sample:!n.custom,color:n.color};
+    if(n.children!==undefined){
+     check(n.url===undefined&&n.newTab===undefined);
+     node.children=branch(n.children,depth+1);
+     assign(node,n.id);
+     if(!node.profileId)node.orbit=n.orbit;
+    }else{
+     node.url=n.url===undefined?'':n.url;node.newTab=n.newTab;
+    }
+    return node;
+   });
+  }
+  check(record(data.categories)&&Object.hasOwn(data.categories,'root'));
+  const menu={tree:branch(data.menu),orbit:m.appearance??orbitDefaults,blank:m.blank??true,night:m.night??false,anchor:m.anchor};
+  assign(menu,'root');
+  check(Object.keys(data.categories).every(key=>seen.has(key)));
+  const profiles=data.profiles.map(p=>({id:p.id,name:p.name,orbit:p.orbit??orbitDefaults,rail:p.settings}));
+  return {format,version:1,partial,menu,profiles};
+ }
+ function validate(data,icons){
+  check(data?.format===format&&data.version===1&&record(data.menu)&&Array.isArray(data.profiles));
+  check(data.partial===undefined||typeof data.partial==='boolean');
+  const ids=new Set(['root']),names=new Set(),library=new Map();
+  const profiles=data.profiles.map(p=>{
+   check(record(p)&&text(p.id)&&!['custom','inherit'].includes(p.id)&&!library.has(p.id)&&text(p.name));
+   const name=p.name.trim().normalize('NFC');
+   check(!names.has(name.toLowerCase()));names.add(name.toLowerCase());
+   const profile={id:p.id,name,orbit:options(p.orbit,true),rail:options(p.rail,false)};
+   library.set(p.id,profile);
+   return profile;
+  });
+  function bind(node,source,root=false){
+   if(source.profileId!==undefined){
+    const profile=library.get(source.profileId);
+    check(profile);
+    node.profileId=profile.id;
+    if(root){node.orbit=profile.orbit;node.rail=profile.rail}
+   }else{
+    if(root||source.orbit!==undefined)node.orbit=options(source.orbit,true,!root);
+    if(root||source.rail!==undefined)node.rail=options(source.rail,false);
+   }
+  }
+  function branch(nodes,depth=0){
+   check(Array.isArray(nodes)&&depth<=4);
+   return nodes.map(n=>{
+    check(record(n)&&text(n.id)&&/^[a-z0-9-]+$/i.test(n.id)&&!Object.hasOwn(Object.prototype,n.id)&&n.id!=='prototype'&&!ids.has(n.id));
+    ids.add(n.id);
+    check(text(n.name)&&text(n.icon)&&Object.hasOwn(icons,n.icon)&&typeof n.sample==='boolean');
+    const node={id:n.id,name:n.name,icon:n.icon,sample:n.sample};
+    if(n.color!==undefined){check(color(n.color));node.color=n.color}
+    if(n.children!==undefined){
+     check(n.url===undefined&&n.newTab===undefined);
+     node.children=branch(n.children,depth+1);bind(node,n);
+    }else{
+     check(typeof n.url==='string'&&n.profileId===undefined&&n.orbit===undefined&&n.rail===undefined);
+     if(n.url)check(/^https?:\/\//i.test(n.url)&&new URL(n.url).hostname);
+     node.url=n.url;
+     if(n.newTab!==undefined){check(typeof n.newTab==='boolean');node.newTab=n.newTab}
+    }
+    return node;
+   });
+  }
+  const input=data.menu;
+  check(typeof input.blank==='boolean'&&typeof input.night==='boolean');
+  const menu={tree:branch(input.tree),blank:input.blank,night:input.night};
+  bind(menu,input,true);
+  if(input.anchor!==undefined){
+   check(record(input.anchor)&&[input.anchor.x,input.anchor.y].every(n=>Number.isFinite(n)&&n>=0&&n<=1));
+   menu.anchor={x:input.anchor.x,y:input.anchor.y};
+  }
+  return {format,version:1,partial:data.partial===true,menu,profiles};
+ }
+ function read(data,icons){
+  check(data?.version===1);
+  if(data.format===orbitFormat)data=fromOrbit(data,data.partial===true);
+  else if(data.format===railFormat)data=fromRail(data,data.partial===true);
+  return validate(data,icons);
+ }
+ function toOrbit(data){
+  function branch(n){
+   const item={id:n.id,name:n.name,symbol:n.icon,sample:n.sample,color:n.color};
+   if(n.children){
+    item.children=n.children.map(branch);
+    item.profileId=n.profileId;item.appearance=n.orbit;item.rail=n.rail;
+   }else{item.url=n.url;item.newTab=n.newTab}
+   return item;
+  }
+  const m=data.menu;
+  return {format:orbitFormat,version:1,partial:data.partial,
+   menu:{tree:m.tree.map(branch),profileId:m.profileId,appearance:m.orbit,rail:m.rail,blank:m.blank,night:m.night,anchor:m.anchor},
+   profiles:data.profiles.map(p=>({id:p.id,name:p.name,appearance:p.orbit,rail:p.rail}))};
+ }
+ function toRail(data){
+  const categories={};
+  function assign(id,node){
+   if(node.profileId)categories[id]={profileId:node.profileId};
+   else if(node.rail)categories[id]={settings:node.rail};
+  }
+  function branch(n){
+   const item={id:n.id,name:n.name,icon:n.icon,custom:!n.sample,color:n.color};
+   if(n.children){
+    item.children=n.children.map(branch);
+    item.orbit=n.orbit;assign(n.id,n);
+   }else if(n.url){item.url=n.url;item.newTab=n.newTab}
+   return item;
+  }
+  const m=data.menu;
+  assign('root',m);
+  return {format:railFormat,version:1,partial:data.partial,menu:m.tree.map(branch),categories,
+   orbit:{appearance:m.orbit,blank:m.blank,night:m.night,anchor:m.anchor},
+   profiles:data.profiles.map(p=>({id:p.id,name:p.name,settings:p.rail,orbit:p.orbit}))};
+ }
+ return {format,orbitDefaults,railDefaults,fromOrbit,fromRail,read,toOrbit,toRail};
+})();
+// End shared Menu Design JSON v1.
 const backupFormat='orbit-menu-backup',backupDialog=$('backupDialog');
 let restoreCandidate=null,backupRequest=0;
 function downloadJson(value,filename,container){
@@ -3358,7 +3695,7 @@ function decodeBackup(data){
   check(record(entry)&&validImport(entry));
   const name=entry.name.trim().normalize('NFC');
   check(label(entry.id)&&!byId.has(entry.id)&&!names.has(name.toLowerCase()),missing);
-  const profile={id:entry.id,name,appearance:appearanceOf(entry.appearance)};
+  const profile={id:entry.id,name,appearance:appearanceOf(entry.appearance),rail:entry.rail};
   byId.set(entry.id,profile);names.add(name.toLowerCase());
   return profile;
  });
@@ -3381,12 +3718,12 @@ function decodeBackup(data){
   target.appearance=structuredClone(profile.appearance);
  }
  function branch(items,depth){
-  check(Array.isArray(items)&&items.length<=maxItems);
+  check(Array.isArray(items));
   return items.map(item=>{
    check(record(item)&&label(item.name)&&typeof item.symbol==='string'&&Object.hasOwn(symbols,item.symbol));
-   const node={name:item.name,symbol:item.symbol};
+   const node={name:item.name,symbol:item.symbol,id:item.id};
    if(item.sample!==undefined){
-    check(typeof item.sample==='boolean'&&(!item.sample||samplesByName.has(item.name)));
+    check(typeof item.sample==='boolean');
     node.sample=item.sample;
    }
    if(item.color!==undefined){
@@ -3396,19 +3733,21 @@ function decodeBackup(data){
    if(item.children!==undefined){
     check(depth<maxFolders&&item.url===undefined);
     node.children=branch(item.children,depth+1);
+    if(item.rail)node.rail=item.rail;
     if(item.appearance!==undefined)node.appearance=appearance(item.appearance,true);
     binding(item,node);
    }else{
     check(typeof item.url==='string'&&valid(item.url)&&item.appearance===undefined);
     check(item.profileId===undefined,missing);
     node.url=item.url;
+    if(typeof item.newTab==='boolean')node.newTab=item.newTab;
    }
    return node;
   });
  }
  const input=data.menu;
  check(typeof input.blank==='boolean'&&typeof input.night==='boolean');
- const menu={tree:branch(input.tree,0),appearance:appearance(input.appearance),blank:input.blank,night:input.night};
+ const menu={tree:branch(input.tree,0),appearance:appearance(input.appearance),blank:input.blank,night:input.night,rail:input.rail};
  binding(input,menu);
  if(input.anchor!==undefined){
   const pos=input.anchor;
@@ -3421,7 +3760,7 @@ function menuSnapshot(){
  const library=draftProfiles();
  return decodeBackup({
   format:backupFormat,version:1,profiles:library,
-  menu:{tree:draft.children,appearance:draft.appearance,profileId:draft.profileId,
+  menu:{tree:draft.children,appearance:draft.appearance,profileId:draft.profileId,rail:prefs.rail,
    blank:$('blank').checked,night:prefs.night,anchor:prefs.anchor}
  });
 }
@@ -3698,7 +4037,7 @@ function mergeBackup(base,incoming,tree,options){
  function importProfile(id){
   if(remap.has(id))return remap.get(id);
   const source=sourceProfiles.get(id);
-  const sameSettings=p=>appearanceKeys.every(key=>JSON.stringify(p.appearance[key])===JSON.stringify(source.appearance[key]));
+  const sameSettings=p=>JSON.stringify(p.rail??MenuExchange.railDefaults)===JSON.stringify(source.rail??MenuExchange.railDefaults)&&appearanceKeys.every(key=>JSON.stringify(p.appearance[key])===JSON.stringify(source.appearance[key]));
   const available=p=>originalIds.has(p.id)&&!usedExisting.has(p.id);
   let profile=result.profiles.find(p=>available(p)&&nameKey(p.name)===nameKey(source.name)&&sameSettings(p));
   if(!profile&&taken.has(nameKey(source.name))){
@@ -3734,7 +4073,7 @@ function mergeBackup(base,incoming,tree,options){
     if(isFolder(other)!==folder)return false;
     const sameName=nameKey(displayName(other))===nameKey(name);
     if(folder)return options.combine&&sameName;
-    return other.url===item.url&&(sameName||titles.has(nameKey(name))&&
+    return other.url===item.url&&(!item.url||(other.newTab??base.menu.blank)===(item.newTab??incoming.menu.blank))&&(sameName||titles.has(nameKey(name))&&
      sameNumberedName(displayName(other),name,$('nodeName').maxLength));
    });
    if(match){
@@ -3754,12 +4093,13 @@ function mergeBackup(base,incoming,tree,options){
       }else notes.push(t('Mevcut ayar korundu: {0}',location));
      }
     }else if(item.appearance&&!match.appearance)match.appearance=structuredClone(item.appearance);
+    if(!match.profileId&&item.rail&&(!match.rail||options.prefer))match.rail=structuredClone(item.rail);
     combine(match.children,item.children,[...path,match]);
     continue;
    }
-   if(existing.length>=maxItems)throw new Error(t('“{0}” menüsünde 8 öğe sınırı aşılır. Daha az öğe veya başka bir hedef seç.',folderPath(path)));
    if(folder&&path.length>=maxFolders)throw new Error(t('“{0}” için 4 kategori seviyesi aşılır. Daha üst bir hedef seç.',name));
    const added={...item};
+   if(item.url&&item.newTab===undefined&&incoming.menu.blank!==base.menu.blank)added.newTab=incoming.menu.blank;
    if(titles.has(nameKey(name))){
     added.name=uniqueName(name,titles,$('nodeName').maxLength);
     added.sample=false;
@@ -3875,15 +4215,6 @@ function previewSelection(){
  $('exportMenu').disabled=true;
  $('backupError').hidden=true;
  if(!tree.length)return;
- function exceedsCapacity(nodes){
-  return nodes.length>maxItems||nodes.some(node=>isFolder(node)&&exceedsCapacity(node.children));
- }
- if(exceedsCapacity(tree)){
-  backupError($('linksOnly').checked?
-   'Tek seviyede en fazla 8 bağlantı aktarabilirsin. Daha az bağlantı seç veya “Sadece bağlantılar” seçeneğini kapat.':
-   'Her menü en fazla 8 öğe içerebilir. Daha az öğe seç veya üst kategorileri de işaretle.');
-  return;
- }
  try{
   exportSelection=decodeBackup(partial);
   $('exportMenu').disabled=false;
@@ -3951,7 +4282,7 @@ async function inspectBackup(file){
   if(data?.format===transferFormat){
    backupError('Bu dosya yalnızca profilleri içeriyor. Profiller sekmesinden içeri aktarabilirsin.');return;
   }
-  previewBackup(decodeBackup(data),file.name);
+  previewBackup(decodeBackup(MenuExchange.toOrbit(MenuExchange.read(data,symbols))),file.name);
  }catch(error){
   if(request!==backupRequest||!backupDialog.open)return;
   backupError(error.message==='Yedekteki profil eşleşmeleri eksik veya çakışıyor.'?error.message:'Geçerli bir menü yedeği seç. Mevcut menü değiştirilmedi.');
@@ -3974,8 +4305,8 @@ $('exportMenu').onclick=()=>{
  try{
   const stamp=new Date().toISOString().slice(0,19).replaceAll(':','-');
   if($('backupForm').classList.contains('exporting')){
-   if(exportSelection)downloadJson(exportSelection,'orbit-selection-'+stamp+'.json',backupDialog);
-  }else downloadJson(menuSnapshot(),'orbit-menu-'+stamp+'.json',backupDialog);
+   if(exportSelection)downloadJson(MenuExchange.read(MenuExchange.fromOrbit(exportSelection,true),symbols),'orbit-selection-'+stamp+'.json',backupDialog);
+  }else downloadJson(MenuExchange.read(MenuExchange.fromOrbit(menuSnapshot()),symbols),'orbit-menu-'+stamp+'.json',backupDialog);
  }catch{backupError('Menü yedeği oluşturulamadı.')}
 };
 $('importMenu').onclick=()=>$('backupFile').click();
@@ -4041,10 +4372,10 @@ function uniqueName(name,taken,limit=$('editorName').maxLength){
  return candidate;
 }
 function portableProfile(profile){
- return {name:profile.name,appearance:structuredClone(appearanceOf(profile.appearance))};
+ return {name:profile.name,appearance:structuredClone(appearanceOf(profile.appearance)),rail:profile.rail};
 }
 function validImport(profile){
- if(!validProfile(profile)||profile.name.length>$('editorName').maxLength)return false;
+ if(!validProfile(profile)||!profile.name.trim())return false;
  const a=profile.appearance;
  const inRange=(n,min,max,step)=>n>=min&&n<=max&&Number.isInteger(n/step);
  return inRange(a.speed,.5,6,.25)&&inRange(a.radius,1,212,2)&&
@@ -4111,8 +4442,8 @@ $('importFile').onchange=async e=>{
  $('importError').hidden=$('copyStatus').hidden=true;
  try{
   const data=JSON.parse(await file.text());
-  if(data?.format===backupFormat&&settings.open&&!$('profilesPanel').hidden){
-   previewBackup(decodeBackup(data),file.name);return;
+  if([backupFormat,MenuExchange.format,'stacked-rail-backup'].includes(data?.format)&&settings.open&&!$('profilesPanel').hidden){
+   previewBackup(decodeBackup(MenuExchange.toOrbit(MenuExchange.read(data,symbols))),file.name);return;
   }
   if(data?.format!==transferFormat||data.version!==1||!Array.isArray(data.profiles)||
      !data.profiles.length||!data.profiles.every(validImport))throw new Error('Invalid profile data');
@@ -4205,7 +4536,7 @@ $('profileEditorForm').onsubmit=e=>{
  }
  const entry={id:editorId??crypto.randomUUID(),name,appearance:readAppearance()};
  const i=library.findIndex(item=>item.id===editorId);
- if(i>=0)library[i]=entry;
+ if(i>=0)library[i]={...library[i],...entry};
  else library.push(entry);
  if(!persistLibrary(library,entry))return showLibraryError('Profiller bu tarayıcıya kaydedilemedi.');
  profileEditor.close();
@@ -4342,7 +4673,6 @@ function batchLimit(roots,node,path,mode='move'){
  const copying=mode==='copy'||mode==='duplicate';
  const incoming=copying?roots:roots.filter(record=>record.parent!==node);
  if(!incoming.length&&mode==='move')return 'Zaten burada';
- if(node.children.length+incoming.length>maxItems)return 'Yer yok';
  if(incoming.some(({item})=>path.length+folderHeight(item)>maxFolders))return 'derinlik sınırı';
  return '';
 }
@@ -4455,7 +4785,7 @@ function openBatch(mode,item=null){
    if(index>=0){batchDestination.value=String(index);$('batchSubmit').disabled=false}
   }
   $('batchWarning').hidden=batchTargets.some(target=>!target.limit);
-  $('batchWarning').textContent=t('Seçim için uygun hedef yok. Her menü en fazla 8 öğe ve 4 kategori seviyesi içerebilir.');
+  $('batchWarning').textContent=t('Seçim için uygun hedef yok. En fazla 4 kategori seviyesi olabilir.');
  }
  batchDialog.showModal();
  $('batchSelection').scrollTop=0;
@@ -4511,9 +4841,8 @@ function editRows(focusItem){
  $('treeMatches').textContent=treeResults.length===1?t('1 sonuç'):t('{0} sonuç',treeResults.length);
  $('treeEmpty').hidden=!filtering||treeResults.length>0;
  fields.replaceChildren();
- $('total').textContent=draft.children.length+' / '+maxItems;
- $('add').disabled=draft.children.length>=maxItems;
- $('add').title=$('add').disabled?t('Ana menü dolu'):t('Ana menüye ekle');
+ $('total').textContent=draft.children.length;
+ $('add').title=t('Ana menüye ekle');
  function action(label,key,onClick){
   const button=document.createElement('button');
   button.type='button';button.className='square';
@@ -4550,9 +4879,9 @@ function editRows(focusItem){
    markMatches(entry.querySelector('.entry-name'),displayName(item),treeWords);
    if(filtering&&!folder){
     const url=document.createElement('span');url.className='entry-url';
-    markMatches(url,item.url,treeWords);entry.lastElementChild.append(url);
+    markMatches(url,item.url||t('Örnek bağlantı'),treeWords);entry.lastElementChild.append(url);
    }
-   entry.title=folder?displayName(item):item.url;
+   entry.title=folder?displayName(item):item.url||t('Örnek bağlantı');
    const type=document.createElement(folder?'button':'span');
    type.className='type-label';
    type.innerHTML=icon(folder?'folder':'out')+'<span>'+(folder?t('Kategori')+' · '+item.children.length:t('Bağlantı'))+'</span>';
@@ -4580,8 +4909,6 @@ function editRows(focusItem){
    if(folder){
     actions.append(action(t('{0} çoğalt',displayName(item)),'duplicate',()=>openBatch('duplicate',item)));
     const add=action(t('{0} içine ekle',displayName(item)),'plus',()=>editNode(item));
-    add.disabled=item.children.length>=maxItems;
-    if(add.disabled)add.title=t('Kategori dolu');
     actions.append(add);
     const branch=document.createElement('div');branch.className='branch';
     container.append(branch);
@@ -4631,7 +4958,6 @@ function folderHeight(item){
  return isFolder(item)?1+Math.max(0,...item.children.map(folderHeight)):0;
 }
 function moveLimit(parent,depth,source,height){
- if(parent!==source&&parent.children.length>=maxItems)return 'dolu';
  if(depth+height>maxFolders)return 'derinlik sınırı';
  return '';
 }
@@ -4673,7 +4999,6 @@ function dropAt(x,y){
  }
  const limit=moveLimit(node,path.length,drag.parent,drag.height);
  const error=path.includes(drag.item)?t('Kendi altına taşınamaz'):
-  limit==='dolu'?t('Bu menüde en fazla {0} öğe olabilir',maxItems):
   limit?t('En fazla {0} kategori seviyesi olabilir',maxFolders):'';
  if(node===drag.parent&&drag.startIndex<index)index--;
  return {row,node,path,index,mode,error,message};
@@ -4826,14 +5151,14 @@ function resetDelete(){
  $('nodeHint').classList.remove('warning');
  $('nodeHint').textContent=editing?.children?.length?
   t('Kategori taşındığında içindeki öğeler de taşınır.'):
-  t('Her menüye en fazla 8 öğe ekleyebilirsin. Kategoriler 4 seviye iç içe olabilir.');
+  t('Sekizden fazla öğe sayfalara ayrılır. Kategoriler 4 seviye iç içe olabilir.');
 }
 function setKind(folder){
  folderMode=folder;
  resetDelete();
  $('asFolder').setAttribute('aria-pressed',String(folder));
  $('asLink').setAttribute('aria-pressed',String(!folder));
- $('address').hidden=folder;nodeUrl.disabled=folder;
+ $('linkTarget').hidden=$('address').hidden=folder;nodeUrl.disabled=folder;
  nodeName.placeholder=folder?t('Kategori adı'):t('Bağlantı adı');
  if(!editing&&(symbol==='folder'||symbol==='star'))chooseSymbol(folder?'folder':'star');
  fillDestinations();
@@ -4846,9 +5171,10 @@ function editNode(parent,item=null){
  $('asLink').title=$('asLink').disabled?t('Önce alt öğeleri taşı veya sil'):'';
  nodeName.value=item?displayName(item):'';nodeName.setCustomValidity('');
  nodeUrl.value=item?.url||'';nodeUrl.setCustomValidity('');
+ $('targetMode').value=item?.newTab===undefined?'default':item.newTab?'new':'same';
  chooseSymbol(item?.symbol||'star');
  setKind(!!item&&isFolder(item));
- $('asFolder').disabled=!destinations.some(({node,path})=>path.length<maxFolders&&(node===origin||node.children.length<maxItems));
+ $('asFolder').disabled=!destinations.some(({node,path})=>path.length<maxFolders);
  nodeDialog.showModal();nodeName.focus();nodeName.select();
 }
 $('asFolder').insertAdjacentHTML('afterbegin',icon('folder'));
@@ -4875,8 +5201,12 @@ $('nodeForm').onsubmit=e=>{
   item.name=enteredName;item.sample=false;
  }
  item.symbol=symbol;
- if(folderMode){item.children??=[];delete item.url}
- else{item.url=nodeUrl.value.trim();delete item.children;delete item.appearance;delete item.profileId}
+ if(folderMode){item.children??=[];delete item.url;delete item.newTab}
+ else{
+  item.url=nodeUrl.value.trim();delete item.children;delete item.appearance;delete item.rail;delete item.profileId;
+  if($('targetMode').value==='default'||!item.url)delete item.newTab;
+  else item.newTab=$('targetMode').value==='new';
+ }
  placeNode(item,editing?origin:null,destination,$('nodeOrder').selectedIndex);
  nodeDialog.close();editRows(item);
 };

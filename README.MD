@@ -17,12 +17,24 @@ Click the small arrow below the bar to hide it. Hover over the tab at the top of
 | [<img src="assets/orbit.jpg" width="430" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="223" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
 | Floating shortcut menu | Multilevel sidebar |
 
+## Transfer a menu between demos
+
+Orbit FAB and Stacked Rail share one JSON format for full and selective **Menu backup** exports. Each demo can also import older menu backups from either demo.
+
+1. In Orbit FAB, open **Edit shortcuts → Menu backup**. In Stacked Rail, open **Rail settings → Menu backup**.
+2. Export a file from either demo. Open the other demo, select **Import** in its backup dialog, and choose that same file.
+3. Check the preview and profile assignments. Choose **Replace** to reproduce the complete menu or **Merge** to keep existing items. Confirm the import.
+
+The file uses `format: "menu-design"` and `version: 1`. The ordered tree is in `menu.tree`. Each node has an ID, name and icon. Categories have `children` and links have `url`. A `profileId` points to an entry in `profiles`. Shared profiles stay linked.
+
+Orbit motion and lighting settings live in `orbit`, and rail effects and timing live in `rail`. Each demo preserves the other demo’s settings on a full round trip. A profile that has never been used in the other demo starts with that demo’s defaults. Orbit’s separate profile-only export does not include a tree.
+
 ## Orbit FAB
 
 Click or hover over the button in the lower-right corner to open the menu. Drag the button to reposition it. A folder badge marks a submenu and an arrow badge marks a link. Click the center button to go back.
 
 - **Reorganize shortcuts.** Grab an icon to pause rotation, then drop it onto a category to move it there.
-- **Edit in bulk.** Open **Edit shortcuts → Shortcuts**, search the tree, and select results to move, copy, or delete together. The tree supports up to four category levels and eight items per menu.
+- **Edit in bulk.** Open **Edit shortcuts → Shortcuts**, search the tree, and select results to move, copy, or delete together. Both demos support four category levels. For more than eight items, Orbit shows seven shortcuts and a numbered button to cycle through pages. Sample links without a URL stay visible until you assign an address.
 - **Customize motion.** Use **Orbit** and **Effects** to adjust rotation speed, direction, radius, and lighting. Choose separate animations for opening, closing, entering a category, and going back.
 - **Share settings.** Save a set of settings under **Profiles** and link it to several categories. Editing the profile updates all linked categories.
 
@@ -56,7 +68,7 @@ Select the sliders icon beside **Stacked menu** to open **Rail settings**.
 
 ### Edit the menu
 
-Select **Edit menu** to search the tree, add a category or link, or edit an existing item. Click a row to change its name, icon, or parent category. Use the arrows to reorder siblings. On desktop, drag an item onto a category to move it inside, or drop it near the top or bottom of a row to reorder it. Categories can be nested three levels deep.
+Select **Edit menu** to search the tree, add a category or link, or edit an existing item. Click a row to change its name, icon, or parent category. Use the arrows to reorder siblings. On desktop, drag an item onto a category to move it inside, or drop it near the top or bottom of a row to reorder it. Categories can be nested four levels deep.
 
 Enter an HTTP or HTTPS address for a working link, or leave the URL blank for a sample item. You can choose whether to open it in a new tab. Your own labels stay as entered when you switch languages. Unedited sample labels follow the interface language.
 
@@ -81,7 +93,7 @@ Open **Rail settings → Menu backup**. On a small screen, look for the database
 
 For a partial transfer, enable **Choose categories and links**. Search by name or URL, then select individual items or all results. Parent categories and the profiles they need are included automatically. Partial imports default to **Merge**.
 
-Stacked Rail uses its own JSON format. Orbit FAB backups are separate. Files are read in your browser and may contain private links, so review them before sharing.
+Files are read in your browser and may contain private links, so review them before sharing.
 
 ### Preview and adjust animations
 
@@ -121,6 +133,8 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 ## GitHub Pages
+
+Run `node --test tests/menu-exchange.mjs` to check the shared format, backward compatibility, and round trips. The Pages workflow runs these tests before publishing.
 
 On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, both demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
 

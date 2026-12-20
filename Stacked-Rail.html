@@ -77,7 +77,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  --distance:calc(var(--depth) - var(--level) - 1);
  display:flex;flex:none;width:var(--slot);flex-direction:column;align-items:center;min-width:0;
  min-height:0;gap:4px;padding:7px 0;
- margin-top:calc(max(46px + 2 * var(--step),min(177px,max(18dvh,100dvh - var(--bar-height) - 390px))) - var(--level) * var(--step));
+ margin-top:calc(max(46px + 3 * var(--step),min(223px,max(18dvh,100dvh - var(--bar-height) - 390px))) - var(--level) * var(--step));
  margin-bottom:max(0px,calc(var(--distance) * min(18px,2dvh)));
  background:#f0f4f9;color:#435b77;border-radius:16px 0 0 16px;
  box-shadow:inset 1px 0 0 #192b4809,inset 0 1px 0 #192b4809,inset 0 -1px 0 #192b4809;
@@ -94,6 +94,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .stack-level::-webkit-scrollbar{display:none}
 .stack-level[data-distance="1"]{background:#e5edf6}
 .stack-level[data-distance="2"]{background:#dae5f1}
+.stack-level[data-distance="3"]{background:#cedded}
 .stack-tab{
  display:grid;place-items:center;flex:none;position:relative;
  width:calc(var(--rail-size) - 10px);height:42px;padding:0;
@@ -157,8 +158,12 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 @media(max-width:767px){
 .sidebar-shell{
  --rail-size:clamp(34px,10vw,50px);
- /* Leave room for all three levels on the page side of the panel. */
+ /* Reserve space for the fourth column when visiting a fourth level. */
  --side-width:min(306px,calc(100vw - 3 * var(--rail-size) - 12px))
+}
+.sidebar-shell:has(.stack-level:nth-child(4):not([inert])){
+ --rail-size:clamp(31px,9vw,50px);
+ --side-width:min(306px,calc(100vw - 4 * var(--rail-size) - 8px))
 }
 .stack-tab{width:calc(var(--rail-size) - 6px)}
 .stack-tab[aria-current="true"]::after{right:-2px}
@@ -692,6 +697,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
    <h3 id="backupTitle">Menü yedeği</h3>
    <button type="button" id="closeBackup" aria-label="Kapat">✕</button>
   </div>
+  <p class="profile-note">Bu JSON dosyasını hem Orbit FAB hem Stacked Rail ile kullanabilirsin.</p>
   <p class="profile-note" id="backupIntro">Menü ağacı, bağlantılar, tüm profiller ve kategori ayarları tek JSON dosyasına kaydedilir. Kaydedilmemiş değişiklikler de dahildir.</p>
   <div class="backup-tools">
    <button id="exportMenu" type="button"><span>Dışarı aktar</span></button>
@@ -776,6 +782,20 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 'use strict';
 // Bind the original static copy once. User-created names are handled separately.
 const translations={
+ "Bu JSON dosyasını hem Orbit FAB hem Stacked Rail ile kullanabilirsin.":["Use this JSON file with both Orbit FAB and Stacked Rail.","Diese JSON-Datei funktioniert in Orbit FAB und Stacked Rail."],
+ // Sample menu names imported from the other demo.
+ "İş":["Work","Arbeit"],
+ "Takvim":["Calendar","Kalender"],
+ "Sosyal":["Social","Soziales"],
+ "Medya":["Media","Medien"],
+ "Tasarım":["Design","Design"],
+ "Geliştirme":["Development","Entwicklung"],
+ "Araçlar":["Tools","Werkzeuge"],
+ "Haritalar":["Maps","Karten"],
+ "Çeviri":["Translate","Übersetzen"],
+ "Arama":["Search","Suche"],
+ "Dosyalar":["Files","Dateien"],
+ "Dokümanlar":["Documents","Dokumente"],
  "Menü yedeği":["Menu backup","Menüsicherung"],
  "Menü ağacı, bağlantılar, tüm profiller ve kategori ayarları tek JSON dosyasına kaydedilir. Kaydedilmemiş değişiklikler de dahildir.":["Save the tree, links, all profiles, and category settings in one JSON file. Unsaved changes are included.","Menübaum, Links, alle Profile und Kategorieeinstellungen werden zusammen mit ungespeicherten Änderungen in einer JSON-Datei gesichert."],
  "Dışarı aktar":["Export","Exportieren"],
@@ -800,7 +820,7 @@ const translations={
  "Birleştir ve kaydet":["Merge and save","Zusammenführen und speichern"],
  "Mevcut menü, profiller ve kaydedilmemiş değişiklikler bu yedekle değiştirilecek.":["This backup will replace your menu, profiles, and unsaved edits.","Diese Sicherung ersetzt das Menü, die Profile und ungespeicherte Änderungen."],
  "Aynı adlı kategoriler birleşir. Aynı bağlantılar atlanır. Farklı ayarları olan aynı adlı profiller numaralandırılır.":["Categories with the same name are combined. Duplicate links are skipped. Profiles with the same name but different settings get numbered names.","Gleichnamige Kategorien werden zusammengeführt. Doppelte Links werden übersprungen. Gleichnamige Profile mit anderen Einstellungen erhalten eine Nummer."],
- "Geçerli bir Stacked Rail yedeği seç. Menü değiştirilmedi.":["Choose a valid Stacked Rail backup. The menu was not changed.","Wähle eine gültige Stacked Rail-Sicherung. Das Menü wurde nicht geändert."],
+ "Geçerli bir Menu Design yedeği seç. Menü değiştirilmedi.":["Choose a valid Menu Design backup. The menu was not changed.","Wähle eine gültige Menu Design-Sicherung. Das Menü wurde nicht geändert."],
  "Profil veya kategori eşleşmeleri eksik ya da çakışıyor.":["Profile or category assignments are missing or inconsistent.","Profil- oder Kategoriezuweisungen fehlen oder sind widersprüchlich."],
  "Yedek oluşturulamadı.":["Could not create the backup.","Die Sicherung konnte nicht erstellt werden."],
  "Menüyü düzenle":["Edit menu","Menü bearbeiten"],
@@ -833,7 +853,7 @@ const translations={
  "Bu menüde aynı adla bir öğe var.":["An item with that name already exists in this menu.","In diesem Menü gibt es bereits einen Eintrag mit diesem Namen."],
  "Bir ad gir.":["Enter a name.","Gib einen Namen ein."],
  "http:// veya https:// ile başlayan bir adres gir.":["Enter an address starting with http:// or https://.","Gib eine Adresse mit http:// oder https:// ein."],
- "En fazla üç kategori seviyesi kullanılabilir.":["You can nest up to three category levels.","Bis zu drei Kategorieebenen sind möglich."],
+ "En fazla dört kategori seviyesi kullanılabilir.":["You can nest up to four category levels.","Bis zu vier Kategorieebenen sind möglich."],
  "Bu öğe buraya taşınamaz.":["You can’t move this item here.","Dieser Eintrag kann hier nicht abgelegt werden."],
  "Profil":["Profile","Profil"],
  "Profiller":["Profiles","Profile"],
@@ -1098,6 +1118,32 @@ window.addEventListener('pageshow',()=>{
  lang=saved;applyLanguage();refreshLanguage();
 });
 const paths={
+ duplicate:"<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"3\"/><path d=\"M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2\"/>",
+ download:"<path d=\"M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v12m-5-5 5 5 5-5\"/>",
+ upload:"<path d=\"M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5\"/>",
+ pencil:"<path d=\"m3 21 5-1 13-13-4-4L4 16ZM14 6l4 4\"/>",
+ moon:"<path d=\"M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z\"/>",
+ sun:"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5\"/>",
+ cross:"<path d=\"m6 6 12 12M6 18 18 6\"/>",
+ back:"<path d=\"M20 12H4m7-7-7 7 7 7\"/>",
+ plus:"<path d=\"M12 5v14M5 12h14\"/>",
+ out:"<path d=\"M6 18 18 6H7m11 0v11\"/>",
+ next:"<path d=\"m9 6 6 6-6 6\"/>",
+ work:"<rect x=\"2.5\" y=\"7\" width=\"19\" height=\"14\" rx=\"3\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12q9 4 18 0m-9 1v3\"/>",
+ calendar:"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2\"/>",
+ cloud:"<path d=\"M7 19a5 5 0 1 1 0-10 7 7 0 0 1 13 3 3.6 3.6 0 0 1-1 7Z\"/>",
+ chat:"<path d=\"M21 11.5a9 8.5 0 0 1-13 7.6L3 21l1.3-5A9 8.5 0 1 1 21 11.5Z\"/><path d=\"M8 10h8m-8 4h5\"/>",
+ lens:"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\".45\"/>",
+ video:"<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"/><path d=\"m10 9 5 3-5 3Z\"/>",
+ play:"<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"m10 8 6 4-6 4Z\"/>",
+ music:"<path d=\"M9 18V5l11-2v13M9 9l11-2\"/><ellipse cx=\"6\" cy=\"18\" rx=\"3\" ry=\"2.5\"/><ellipse cx=\"17\" cy=\"16\" rx=\"3\" ry=\"2.5\"/>",
+ film:"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 12h18M3 7h4m10 0h4M3 17h4m10 0h4\"/>",
+ pen:"<path d=\"m3 21 4-14 8 2 2 8-14 4Zm0 0 7-7M14 7l4-4 3 3-4 4\"/><circle cx=\"11\" cy=\"13\" r=\"1.5\"/>",
+ photo:"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"8\" cy=\"8\" r=\"1.5\"/><path d=\"m3 18 5-5 3 3 5-6 5 5\"/>",
+ git:"<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M6 9v6m12-6q0 8-9 9\"/>",
+ tools:"<path d=\"M21 7a6 6 0 0 1-7.5 7.5L7 21a3 3 0 0 1-4-4l6.5-6.5A6 6 0 0 1 17 3l-4 4 4 4 4-4Z\"/>",
+ globe:"<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9.5\"/><path d=\"M3 12h18\"/>",
+ star:"<path d=\"m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z\"/>",
  folder:'<path d="M3 5h7l2 3h9v12H3Z"/>',
  link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
  grip:'<path stroke-width="3" d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"/>',
@@ -1180,7 +1226,7 @@ function validLink(value){
  try{return !!new URL(value).hostname}catch{return false}
 }
 function validMenu(items,depth=0,seen=new Set()){
- if(!Array.isArray(items)||depth>3)return false;
+ if(!Array.isArray(items)||depth>4)return false;
  return items.every(item=>{
   if(!item||typeof item.id!=='string'||!/^([a-z0-9-]+)$/i.test(item.id)||['root','constructor','prototype'].includes(item.id)||seen.has(item.id))return false;
   seen.add(item.id);
@@ -1205,6 +1251,8 @@ function menuSnapshot(children){
  return children.map(node=>{
   const item={id:node.id,name:node.originalName,icon:node.icon};
   if(node.custom)item.custom=true;
+  if(node.color)item.color=node.color;
+  if(node.orbit&&node.children)item.orbit=node.orbit;
   if(node.children)item.children=menuSnapshot(node.children);
   else if(node.url){item.url=node.url;item.newTab=node.newTab}
   return item;
@@ -1268,7 +1316,7 @@ function choose(node,keyboard=false){
   if(keyboard)menuContent.querySelector('button')?.focus();
  }else{
   if(node.url&&validLink(node.url)){
-   if(node.newTab)window.open(node.url,'_blank','noopener,noreferrer');
+   if(node.newTab??railState.orbit?.blank??true)window.open(node.url,'_blank','noopener,noreferrer');
    else{location.assign(node.url);return}
   }
   const reveal=!!query||!samePath(ancestors);
@@ -1484,11 +1532,12 @@ function readRailState(){
  // Earlier versions stored a single set of options for the entire tree.
  const state={profiles:[],categories:{root:{settings:normalizeRails(stored)}}};
  if(stored?.version!==2)return state;
+ if(stored.orbit)state.orbit=stored.orbit;
  if(Array.isArray(stored.profiles)){
   for(const item of stored.profiles){
    if(typeof item?.id!=='string'||!item.id||typeof item.name!=='string'||!item.name.trim())continue;
    if(state.profiles.some(p=>p.id===item.id))continue;
-   state.profiles.push({id:item.id,name:item.name,settings:normalizeRails(item.settings)});
+   state.profiles.push({id:item.id,name:item.name,settings:normalizeRails(item.settings),orbit:item.orbit});
   }
  }
  for(const key of railCategories.keys()){
@@ -1631,14 +1680,207 @@ railForm.onsubmit=event=>{
  applyEditedMenu();
  railDialog.close();
 };
-function persistRailState({profiles,categories},menu){
- localStorage.setItem(railKey,JSON.stringify({version:2,profiles,categories,menu}));
+function persistRailState({profiles,categories,orbit},menu){
+ localStorage.setItem(railKey,JSON.stringify({version:2,profiles,categories,menu,orbit}));
 }
 
 // The portable format is independent of the browser storage version.
+// Shared Menu Design JSON v1. Keep this codec identical in the two standalone demos.
+const MenuExchange=(()=>{
+ const format='menu-design',orbitFormat='orbit-menu-backup',railFormat='stacked-rail-backup';
+ const orbitDefaults={spin:true,speed:1,direction:1,radius:132,showDisc:false,
+  enterStyle:'spiral',enterSpeed:1,drillStyle:'spiral',drillSpeed:1,backStyle:'spiral',backSpeed:1,exitStyle:'spiral',exitSpeed:1,
+  lights:true,colors:['#8458ff','#56deff','#ff85e2'],intensity:100,lightSpeed:1};
+ const railDefaults={keepOpen:false,railOpenOrder:'out',railCloseOrder:'in',railOpenEffect:'slide',railCloseEffect:'slide',
+  railOpenDuration:260,railDuration:260,railInterval:100,railDelay:320,railDistance:48,railWidth:6};
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const text=v=>typeof v==='string'&&v.trim().length>0;
+ const color=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v);
+ function check(ok){if(!ok)throw new Error('Invalid menu-design JSON')}
+ function options(source,isOrbit,partial=false){
+  check(record(source));
+  const result={},defaults=isOrbit?orbitDefaults:railDefaults;
+  const ranges={speed:[.5,6,.25],radius:[1,212,2],intensity:[0,200,5],lightSpeed:[.25,3,.25],
+   railOpenDuration:[0,1000,20],railDuration:[0,1000,20],railInterval:[0,500,10],
+   railDelay:[0,3000,20],railDistance:[0,240,1],railWidth:[0,24,1]};
+  for(const key of Object.keys(defaults)){
+   if(partial&&!Object.hasOwn(source,key))continue;
+   const value=source[key];
+   if(typeof defaults[key]==='boolean')check(typeof value==='boolean');
+   else if(key==='direction')check(value===1||value===-1);
+   else if(key==='colors')check(Array.isArray(value)&&value.length===3&&value.every(color));
+   else if(key.endsWith('Style'))check(['spiral','radial','bounce','wave','fade','none'].includes(value));
+   else if(key.endsWith('Order'))check(['out','in','together'].includes(value));
+   else if(key.endsWith('Effect'))check(['slide','scale','fade','fold'].includes(value));
+   else{
+    const [min,max,step]=ranges[key]||[.25,3,.25];
+    check(Number.isFinite(value)&&value>=min&&value<=max&&Number.isInteger(value/step));
+   }
+   result[key]=value;
+  }
+  return result;
+ }
+ function fromOrbit(data,partial=false){
+  const used=new Set();
+  function branch(nodes,parent='o',depth=0){
+   check(Array.isArray(nodes)&&depth<=4);
+   return nodes.map((n,i)=>{
+    let id=n.id||parent+'-'+(i+1);
+    while(used.has(id))id=crypto.randomUUID();
+    used.add(id);
+    const node={id,name:n.name,icon:n.symbol,sample:n.sample??false,color:n.color};
+    if(n.children!==undefined){
+     check(n.url===undefined);
+     node.children=branch(n.children,id,depth+1);
+     if(n.profileId!==undefined)node.profileId=n.profileId;
+     else{node.orbit=n.appearance;node.rail=n.rail}
+    }else{
+     check(n.profileId===undefined&&n.appearance===undefined);
+     node.url=n.url;node.newTab=n.newTab;
+    }
+    return node;
+   });
+  }
+  const m=data.menu;
+  const menu={tree:branch(m.tree),profileId:m.profileId,orbit:m.appearance,rail:m.rail??railDefaults,
+   blank:m.blank,night:m.night,anchor:m.anchor};
+  const profiles=data.profiles.map(p=>({id:p.id,name:p.name,orbit:p.appearance,rail:p.rail??railDefaults}));
+  return {format,version:1,partial,menu,profiles};
+ }
+ function fromRail(data,partial=false){
+  const seen=new Set(),m=data.orbit||{};
+  function assign(node,id){
+   seen.add(id);
+   const entry=data.categories[id];
+   if(entry===undefined)return;
+   check(record(entry));
+   if(Object.hasOwn(entry,'profileId')){
+    check(entry.settings===undefined&&text(entry.profileId));
+    node.profileId=entry.profileId;
+   }else{check(record(entry.settings));node.rail=entry.settings}
+  }
+  function branch(nodes,depth=0){
+   check(Array.isArray(nodes)&&depth<=4);
+   return nodes.map(n=>{
+    check(n.custom===undefined||typeof n.custom==='boolean');
+    const node={id:n.id,name:n.name,icon:n.icon,sample:!n.custom,color:n.color};
+    if(n.children!==undefined){
+     check(n.url===undefined&&n.newTab===undefined);
+     node.children=branch(n.children,depth+1);
+     assign(node,n.id);
+     if(!node.profileId)node.orbit=n.orbit;
+    }else{
+     node.url=n.url===undefined?'':n.url;node.newTab=n.newTab;
+    }
+    return node;
+   });
+  }
+  check(record(data.categories)&&Object.hasOwn(data.categories,'root'));
+  const menu={tree:branch(data.menu),orbit:m.appearance??orbitDefaults,blank:m.blank??true,night:m.night??false,anchor:m.anchor};
+  assign(menu,'root');
+  check(Object.keys(data.categories).every(key=>seen.has(key)));
+  const profiles=data.profiles.map(p=>({id:p.id,name:p.name,orbit:p.orbit??orbitDefaults,rail:p.settings}));
+  return {format,version:1,partial,menu,profiles};
+ }
+ function validate(data,icons){
+  check(data?.format===format&&data.version===1&&record(data.menu)&&Array.isArray(data.profiles));
+  check(data.partial===undefined||typeof data.partial==='boolean');
+  const ids=new Set(['root']),names=new Set(),library=new Map();
+  const profiles=data.profiles.map(p=>{
+   check(record(p)&&text(p.id)&&!['custom','inherit'].includes(p.id)&&!library.has(p.id)&&text(p.name));
+   const name=p.name.trim().normalize('NFC');
+   check(!names.has(name.toLowerCase()));names.add(name.toLowerCase());
+   const profile={id:p.id,name,orbit:options(p.orbit,true),rail:options(p.rail,false)};
+   library.set(p.id,profile);
+   return profile;
+  });
+  function bind(node,source,root=false){
+   if(source.profileId!==undefined){
+    const profile=library.get(source.profileId);
+    check(profile);
+    node.profileId=profile.id;
+    if(root){node.orbit=profile.orbit;node.rail=profile.rail}
+   }else{
+    if(root||source.orbit!==undefined)node.orbit=options(source.orbit,true,!root);
+    if(root||source.rail!==undefined)node.rail=options(source.rail,false);
+   }
+  }
+  function branch(nodes,depth=0){
+   check(Array.isArray(nodes)&&depth<=4);
+   return nodes.map(n=>{
+    check(record(n)&&text(n.id)&&/^[a-z0-9-]+$/i.test(n.id)&&!Object.hasOwn(Object.prototype,n.id)&&n.id!=='prototype'&&!ids.has(n.id));
+    ids.add(n.id);
+    check(text(n.name)&&text(n.icon)&&Object.hasOwn(icons,n.icon)&&typeof n.sample==='boolean');
+    const node={id:n.id,name:n.name,icon:n.icon,sample:n.sample};
+    if(n.color!==undefined){check(color(n.color));node.color=n.color}
+    if(n.children!==undefined){
+     check(n.url===undefined&&n.newTab===undefined);
+     node.children=branch(n.children,depth+1);bind(node,n);
+    }else{
+     check(typeof n.url==='string'&&n.profileId===undefined&&n.orbit===undefined&&n.rail===undefined);
+     if(n.url)check(/^https?:\/\//i.test(n.url)&&new URL(n.url).hostname);
+     node.url=n.url;
+     if(n.newTab!==undefined){check(typeof n.newTab==='boolean');node.newTab=n.newTab}
+    }
+    return node;
+   });
+  }
+  const input=data.menu;
+  check(typeof input.blank==='boolean'&&typeof input.night==='boolean');
+  const menu={tree:branch(input.tree),blank:input.blank,night:input.night};
+  bind(menu,input,true);
+  if(input.anchor!==undefined){
+   check(record(input.anchor)&&[input.anchor.x,input.anchor.y].every(n=>Number.isFinite(n)&&n>=0&&n<=1));
+   menu.anchor={x:input.anchor.x,y:input.anchor.y};
+  }
+  return {format,version:1,partial:data.partial===true,menu,profiles};
+ }
+ function read(data,icons){
+  check(data?.version===1);
+  if(data.format===orbitFormat)data=fromOrbit(data,data.partial===true);
+  else if(data.format===railFormat)data=fromRail(data,data.partial===true);
+  return validate(data,icons);
+ }
+ function toOrbit(data){
+  function branch(n){
+   const item={id:n.id,name:n.name,symbol:n.icon,sample:n.sample,color:n.color};
+   if(n.children){
+    item.children=n.children.map(branch);
+    item.profileId=n.profileId;item.appearance=n.orbit;item.rail=n.rail;
+   }else{item.url=n.url;item.newTab=n.newTab}
+   return item;
+  }
+  const m=data.menu;
+  return {format:orbitFormat,version:1,partial:data.partial,
+   menu:{tree:m.tree.map(branch),profileId:m.profileId,appearance:m.orbit,rail:m.rail,blank:m.blank,night:m.night,anchor:m.anchor},
+   profiles:data.profiles.map(p=>({id:p.id,name:p.name,appearance:p.orbit,rail:p.rail}))};
+ }
+ function toRail(data){
+  const categories={};
+  function assign(id,node){
+   if(node.profileId)categories[id]={profileId:node.profileId};
+   else if(node.rail)categories[id]={settings:node.rail};
+  }
+  function branch(n){
+   const item={id:n.id,name:n.name,icon:n.icon,custom:!n.sample,color:n.color};
+   if(n.children){
+    item.children=n.children.map(branch);
+    item.orbit=n.orbit;assign(n.id,n);
+   }else if(n.url){item.url=n.url;item.newTab=n.newTab}
+   return item;
+  }
+  const m=data.menu;
+  assign('root',m);
+  return {format:railFormat,version:1,partial:data.partial,menu:m.tree.map(branch),categories,
+   orbit:{appearance:m.orbit,blank:m.blank,night:m.night,anchor:m.anchor},
+   profiles:data.profiles.map(p=>({id:p.id,name:p.name,settings:p.rail,orbit:p.orbit}))};
+ }
+ return {format,orbitDefaults,railDefaults,fromOrbit,fromRail,read,toOrbit,toRail};
+})();
+// End shared Menu Design JSON v1.
 const backupFormat='stacked-rail-backup';
 const backupDialog=$('backupDialog');
-const invalidBackup='Geçerli bir Stacked Rail yedeği seç. Menü değiştirilmedi.';
+const invalidBackup='Geçerli bir Menu Design yedeği seç. Menü değiştirilmedi.';
 const invalidAssignment='Profil veya kategori eşleşmeleri eksik ya da çakışıyor.';
 const backupLabel=node=>node.custom?node.name:t(node.name);
 const nameKey=name=>name.normalize('NFC').trim().toLowerCase();
@@ -1659,12 +1901,14 @@ function decodeBackup(data){
   const item={id:node.id,name:node.name,icon:node.icon};
   check(node.custom===undefined||typeof node.custom==='boolean');
   if(node.custom)item.custom=true;
+  if(node.color!==undefined){check(/^#[a-f0-9]{6}$/i.test(node.color));item.color=node.color}
   if(node.children){
+   if(node.orbit)item.orbit=node.orbit;
    check(node.url===undefined&&node.newTab===undefined);
    folders.add(node.id);
    item.children=node.children.map(cleanNode);
   }else if(node.url!==undefined){
-   check(validLink(node.url)&&typeof node.newTab==='boolean');
+   check(validLink(node.url)&&(typeof node.newTab==='boolean'||(data.orbit&&node.newTab===undefined)));
    item.url=node.url;item.newTab=node.newTab;
   }else check(node.newTab===undefined);
   return item;
@@ -1676,7 +1920,7 @@ function decodeBackup(data){
   const name=p.name.trim().normalize('NFC');
   check(!profileIds.has(p.id)&&!names.has(nameKey(name)),invalidAssignment);
   profileIds.add(p.id);names.add(nameKey(name));
-  return {id:p.id,name,settings:settings(p.settings)};
+  return {id:p.id,name,settings:settings(p.settings),orbit:p.orbit};
  });
  const categories={};
  check(Object.hasOwn(data.categories,'root'),invalidAssignment);
@@ -1687,7 +1931,7 @@ function decodeBackup(data){
    categories[id]={profileId:entry.profileId};
   }else categories[id]={settings:settings(entry.settings)};
  }
- return {format:backupFormat,version:1,menu,profiles,categories};
+ return {format:backupFormat,version:1,menu,profiles,categories,orbit:data.orbit};
 }
 function railBackupSnapshot(){
  const state=structuredClone(editorState);
@@ -1745,7 +1989,7 @@ function mergeRailBackup(base,source,prefer){
  const profiles=new Map(result.profiles.map(p=>[nameKey(p.name),p]));
  for(const p of source.profiles){
   let name=p.name,number=1,match=profiles.get(nameKey(name));
-  while(match&&JSON.stringify(match.settings)!==JSON.stringify(p.settings)){
+  while(match&&JSON.stringify([match.settings,match.orbit??MenuExchange.orbitDefaults])!==JSON.stringify([p.settings,p.orbit??MenuExchange.orbitDefaults])){
    name=p.name+' ('+(++number)+')';
    match=profiles.get(nameKey(name));
   }
@@ -1765,27 +2009,31 @@ function mergeRailBackup(base,source,prefer){
   const existing=new Map(dest.map(n=>[nameKey(backupLabel(n)),n]));
   for(const node of items){
    const label=backupLabel(node);
+   const incomingTab=node.newTab??source.orbit?.blank??true;
    let name=label,number=1,match=existing.get(nameKey(label));
    while(match){
     if(node.children&&match.children)break;
-    if(!node.children&&!match.children&&node.url===match.url&&node.newTab===match.newTab)break;
+    if(!node.children&&!match.children&&node.url===match.url&&(!node.url||(match.newTab??result.orbit?.blank??true)===incomingTab))break;
     name=label+' ('+(++number)+')';
     match=existing.get(nameKey(name));
    }
    const reused=!!match;
    if(!match){
     match={...node,id:allocate(node.id,usedNodes)};
+    if(node.url)match.newTab=incomingTab;
     if(name!==label){match.name=name;match.custom=true}
     if(node.children)match.children=[];
     dest.push(match);existing.set(nameKey(name),match);
    }
    if(node.children){
     assign(node.id,match.id,reused);
+    if(reused&&prefer)match.orbit=node.orbit;
     combine(match.children,node.children);
    }
   }
  }
  assign('root','root',true);
+ if(prefer)result.orbit=source.orbit;
  combine(result.menu,source.menu);
  return result;
 }
@@ -1937,7 +2185,7 @@ $('exportMenu').onclick=()=>{
  try{
   const value=incomingBackup?backupBase:backupCandidate;
   const partial=!incomingBackup&&pickBackup.checked;
-  const json=JSON.stringify({...value,partial},null,2);
+  const json=JSON.stringify(MenuExchange.read(MenuExchange.fromRail(value,partial),paths),null,2);
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
   link.download='stacked-rail-'+(partial?'selection-':'')+new Date().toISOString().slice(0,19).replaceAll(':','-')+'.json';
@@ -1954,7 +2202,7 @@ $('backupFile').onchange=async event=>{
  try{
   const raw=JSON.parse(await file.text());
   if(request!==backupRequest||!backupDialog.open)return;
-  const data=decodeBackup(raw);
+  const data=decodeBackup(MenuExchange.toRail(MenuExchange.read(raw,paths)));
   data.partial=raw.partial===true;
   resetBackupView(data,file.name);
  }catch(error){
@@ -1970,8 +2218,8 @@ $('backupForm').onsubmit=event=>{
  let data;
  try{data=decodeBackup(backupCandidate)}
  catch{showBackupError(invalidBackup);return}
- const {menu,profiles,categories}=data;
- const state={profiles,categories};
+ const {menu,profiles,categories,orbit}=data;
+ const state={profiles,categories,orbit};
  try{persistRailState(state,menu)}
  catch{showBackupError('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.');return}
  const restored={...root,children:menu};
@@ -2132,7 +2380,7 @@ function canContain(item,parent){
   if(!node.children)return 0;
   return 1+node.children.reduce((max,child)=>Math.max(max,levels(child)),0);
  }
- return parent.parents.length+levels(item)<=3;
+ return parent.parents.length+levels(item)<=4;
 }
 function sameName(parent,name,item){
  const key=text=>text.trim().normalize('NFC').toLocaleLowerCase(lang);
@@ -2233,7 +2481,7 @@ function editItem(node,folder){
  $('itemUrlRow').hidden=$('itemTabRow').hidden=$('itemUrl').disabled=folder;
  $('itemProfileRow').hidden=!folder;
  $('itemUrl').value=node?.url||'';
- $('itemTab').checked=node?.newTab!==false;
+ $('itemTab').checked=node?.newTab??editorState.orbit?.blank??true;
  itemParent.replaceChildren();
  const currentParent=node?editorIndex.get(node.id).parents.at(-1).id:editingCategory;
  const moving=node||(folder?{children:[]}:{});
@@ -2258,7 +2506,7 @@ function editItem(node,folder){
   };
   icons.append(option);
  }
- $('itemNote').hidden=!folder;$('itemNote').textContent=t('En fazla üç kategori seviyesi kullanılabilir.');
+ $('itemNote').hidden=!folder;$('itemNote').textContent=t('En fazla dört kategori seviyesi kullanılabilir.');
  itemDialog.showModal();
  itemDialog.scrollTop=0;icons.scrollTop=0;
  icons.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
