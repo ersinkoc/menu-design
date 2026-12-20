@@ -13,7 +13,7 @@ function demo(file, iconTable) {
   return {
     code, sync,
     icons: runInNewContext('({' + icons + '})'),
-    codec: runInNewContext(code + '\nMenuExchange', {URL, crypto:{randomUUID}})
+    codec: runInNewContext(code + '\nMenuExchange', {URL, structuredClone, crypto:{randomUUID}})
   };
 }
 const orbit = demo('Orbit-FAB.html', 'symbols');
@@ -89,11 +89,41 @@ test('reject invalid links, settings, duplicate IDs and missing profiles in both
   }
 });
 
-test('shared changes propagate, guard a draft, and leave the separate menus intact', () => {
+test('merge combines names within a parent, remaps collisions and preserves native settings', () => {
+  const a=read(orbit,legacyOrbit), b=read(rail,legacyRail);
+  const folder=a.menu.tree[0];
+  const item={id:'link',name:'Docs',sample:false,icon:'link',url:'https://example.org/a'};
+  folder.children.push(item);
+  b.menu.tree[0].name=folder.name;
+  b.menu.tree[0].children=[item,{...item,id:'link2',url:'https://example.org/b'}];
+  b.menu.tree[1].id=folder.id;
+  const original=json([a,b]);
+  const merge=(first,second)=>json(orbit.codec.mergeMenus(first,second,'orbit',orbit.icons,s=>s));
+  const result=merge(a,b);
+  assert.equal(result.menu.tree.length,2);
+  const [combined,other]=result.menu.tree;
+  assert.deepEqual(combined.children.map(n=>n.name),['Two','Docs','Docs (2)']);
+  assert.equal(combined.profileId,'p1');
+  assert.notEqual(other.id,folder.id);
+  assert.equal(result.profiles.find(p=>p.id===other.profileId).name,'Shared (2)');
+  assert.deepEqual(json([a,b]),original);
+  assert.deepEqual(merge(result,b),result);
+
+  const split=json(a);
+  split.profiles[0].rail.railWidth=18;
+  a.profiles[0].orbit.radius=182;
+  const rejoined=merge(a,split);
+  assert.equal(rejoined.profiles.length,1);
+  assert.equal(rejoined.profiles[0].rail.railWidth,18);
+  assert.equal(rejoined.profiles[0].orbit.radius,182);
+});
+
+function sharingFixture() {
   const store = new Map();
   const localStorage = {
     getItem:key=>store.get(key)??null,
-    setItem:(key,value)=>store.set(key,value)
+    setItem:(key,value)=>store.set(key,value),
+    removeItem:key=>store.delete(key)
   };
   function tab(app,demo,original) {
     const controls = new Map();
@@ -115,15 +145,25 @@ test('shared changes propagate, guard a draft, and leave the separate menus inta
     const state = {current:original,draft:null};
     const sync=make(app,demo.icons,editor,()=>state.current,
       doc=>{state.current=doc},()=>state.draft);
-    const toggle=enabled=>{
+    const toggle=(enabled,choice)=>{
       $('sharingButton').onclick();
       $(enabled?'modeShared':'modeSeparate').onclick();
+      if(choice){
+        const select=$(enabled?'sharingSource':'sharingSplit');
+        select.value=choice;
+        select.onchange();
+      }
       $('sharingForm').onsubmit({preventDefault(){}});
     };
     return {state,editor,sync,toggle,$};
   }
   const a=read(orbit,legacyOrbit), b=read(rail,legacyRail);
   const first=tab('orbit',orbit,a), second=tab('rail',rail,b);
+  return {a,b,first,second,store,localStorage};
+}
+
+test('shared changes propagate, guard a draft, and leave the separate menus intact', () => {
+  const {a,b,first,second,store}=sharingFixture();
   first.toggle(true);
   second.sync.checkRemote();
   assert.deepEqual(json(second.state.current),a);
@@ -147,4 +187,31 @@ test('shared changes propagate, guard a draft, and leave the separate menus inta
   first.sync.checkRemote();
   assert.deepEqual(json(first.state.current),updated);
   assert.deepEqual([...store.keys()],['menu-samples.shared.v1']);
+});
+
+test('merge and separate into two persistent copies, rolling back a failed write', () => {
+  const {first,second,store,localStorage}=sharingFixture();
+  first.toggle(true,'merge');
+  second.sync.checkRemote();
+  const merged=json(second.state.current);
+  assert.equal(merged.menu.tree.length,8);
+  const previous=new Map(store);
+  const write=localStorage.setItem;
+  localStorage.setItem=(key,value)=>{
+    if(key==='menu-samples.stacked-rail.v1')throw new Error('Storage full');
+    write(key,value);
+  };
+  second.toggle(false,'copy');
+  assert.equal(second.sync.active,true);
+  assert.deepEqual(store,previous);
+  assert.equal(second.$('sharingError').hidden,false);
+  localStorage.setItem=write;
+  second.toggle(false,'copy');
+  first.sync.checkRemote();
+  assert.equal(first.sync.active,false);
+  assert.deepEqual(json(first.state.current),merged);
+  assert.deepEqual(json(second.state.current),merged);
+  first.state.current.menu.tree[0].name='Changed in Orbit';
+  assert.deepEqual(json(second.state.current),merged);
+  assert.equal(store.size,4);
 });

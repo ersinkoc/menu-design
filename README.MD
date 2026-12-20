@@ -19,11 +19,18 @@ Click the small arrow below the bar to hide it. Hover over the tab at the top of
 
 ## Use a shared menu
 
-The demos start with **Separate menus**. To keep them in sync, open the chain icon beside the language picker, choose **Shared menu**, pick the starting menu, and select **Apply**. The current demo is always available. The other demo appears if it has a saved menu. To start from an untouched example, turn on sharing from that demo.
+The demos start with **Separate menus**. Open the chain icon beside the language picker and choose **Shared menu**. You can start with either demo, resume the previous shared menu, or choose **Merge both menus**. A demo without a saved tree contributes its built-in example.
+
+**Merge and share** combines categories with the same name under the same parent. A link with the same name and URL appears once. Different links or profiles with the same name receive numbered names. If a category has conflicting profile assignments, the demo where you started the merge takes priority. The preview shows the resulting category, link, and profile counts before you confirm.
 
 Both demos now use the same categories, links, order, and profile assignments. Each keeps its own animation settings within the shared profiles. Save a change in either demo to update the other, including tabs that are already open. If another tab has unsaved edits, it keeps its draft and offers to load the latest version. Export the draft first if you want to keep it.
 
-Switch back to **Separate menus** to restore each demo’s independent tree. The shared tree is kept separately. Pick **Previous shared menu** next time to resume it. Choosing a different starting menu replaces the previous shared tree.
+When you switch back to **Separate menus**, choose how to continue.
+
+- **Restore previous menus** (default) brings back the two trees you had before sharing.
+- **Start with two independent copies** replaces both previous menus with copies of the shared tree and its profiles. Each demo saves future edits independently. If you merge the copies again, profiles with the same ID and name keep each demo’s own settings.
+
+Both options keep the last shared tree available under **Previous shared menu**. Starting from a different tree or a new merge replaces that shared version.
 
 Sharing uses browser storage on the same site and browser profile. It does not sync across devices. Use the hosted demos or the same local server address for both files. Local files and the hosted site use different storage.
 

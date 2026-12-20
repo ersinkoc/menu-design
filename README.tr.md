@@ -17,11 +17,18 @@ Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyan
 
 ## Ortak menü kullanma
 
-Demolar **Ayrı menüler** modunda açılır. Birlikte kullanmak için üst çubukta dil seçicinin yanındaki zincir simgesine tıkla. **Ortak menü** seçeneğini işaretle, başlangıç ağacını seç ve **Uygula** düğmesine bas. Açık olan demo her zaman listelenir. Diğer demoda kayıtlı bir menü varsa onu da seçebilirsin. Henüz kaydetmediğin bir örnekle başlamak için paylaşımı o demodan aç.
+Demolar **Ayrı menüler** modunda açılır. Üst çubukta dil seçicinin yanındaki zincir simgesine tıkla ve **Ortak menü** seçeneğini işaretle. Başlangıç ağacı olarak iki demodan birini, önceki ortak menüyü veya **İki menüyü birleştir** seçeneğini kullanabilirsin. Kayıtlı ağacı olmayan demo için örnek menü kullanılır.
+
+**Birleştir ve paylaş** aynı üst menüdeki aynı adlı kategorileri bir araya getirir. Adı ve adresi aynı olan bağlantı bir kez eklenir. Adı aynı, içeriği farklı bağlantı ve profillere numara eklenir. Aynı kategorinin profil bağlantıları çakışırsa birleştirmeyi başlattığın demo önceliklidir. Onaylamadan önce oluşacak kategori, bağlantı ve profil sayılarını görebilirsin.
 
 İki demo artık aynı kategorileri, bağlantıları, sıralamayı ve profil eşleşmelerini kullanır. Ortak profillerde her demonun animasyon ayarları ayrı tutulur. Bir demoda kaydettiğin değişiklikler açık sekmeler dahil diğerine de yansır. Diğer sekmede kaydedilmemiş değişiklik varsa taslak korunur ve yeni sürümü yükleme seçeneği görünür. Taslağını saklamak istiyorsan yeni sürümü yüklemeden önce dışarı aktar.
 
-**Ayrı menüler** moduna dönünce iki demo kendi bağımsız ağacını geri yükler. Ortak ağaç ayrıca saklanır. Paylaşımı tekrar açarken **Önceki ortak menü** seçeneğiyle kaldığın yerden devam edebilirsin. Farklı bir başlangıç ağacı seçersen önceki ortak menünün yerini alır.
+**Ayrı menüler** moduna dönerken iki seçeneğin var.
+
+- **Önceki ayrı menüleri geri getir** (varsayılan) paylaşım öncesindeki iki ağacı geri yükler.
+- **Ortak menünün iki kopyasıyla devam et** önceki iki menünün yerine ortak ağacın ve profillerin bağımsız kopyalarını kaydeder. Sonraki düzenlemeler yalnızca ilgili demoya yansır. Kopyaları yeniden birleştirirsen kimliği ve adı aynı kalan profiller her demonun kendi ayarlarını korur.
+
+Her iki seçenekte de son ortak ağaca **Önceki ortak menü** seçeneğiyle dönebilirsin. Yeni bir ağaç seçtiğinde veya yeni bir birleştirme yaptığında önceki ortak sürümün yerini alır.
 
 Paylaşım aynı tarayıcı profilinde ve aynı site adresinde çalışır. Cihazlar arasında eşitleme yapmaz. İki demoyu da canlı siteden veya aynı yerel sunucu adresinden açabilirsin. Yerel HTML dosyalarıyla canlı site farklı kayıt alanları kullanır.
 
