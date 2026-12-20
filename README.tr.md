@@ -50,7 +50,17 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 İmleci menüden uzaklaştırdığında ikon sütunları ince kulakçıklara dönüşür. Menüye yaklaştığında tekrar açılırlar. Dokunmatik ekranda sütunları katlamak için menünün dışına, geri açmak için bir kulakçığa dokun.
 
-**Katmanlı menü** başlığının yanındaki ayar simgesinden **Kulakçık ayarları** penceresini aç. Kapanma gecikmesini (varsayılan 320 ms), kapanma animasyonunun süresini (260 ms) ve panelin sol kenarından ölçülen açılma mesafesini (48 px) ayarlayabilirsin. **Sürekli açık tut** otomatik kapanmayı durdurur ve seçtiğin değerleri korur. Tercihlerini bu tarayıcıda saklamak için **Kaydet** düğmesine bas.
+**Katmanlı menü** başlığının yanındaki ayar simgesinden **Kulakçık ayarları** penceresini aç.
+
+| Ayar | Varsayılan | İşlevi |
+| --- | --- | --- |
+| Açılma animasyonu | 260 ms | İkonların açılma süresini belirler. Anında açılması için 0 seç. |
+| Kapanma gecikmesi | 320 ms | Fare uzaklaşınca kapanmadan önce beklenecek süredir. |
+| Kapanma animasyonu | 260 ms | Açılmadan bağımsız olarak kapanma süresini belirler. |
+| Açılma mesafesi | 48 px | Farenin panelin sol kenarına ne kadar yaklaşması gerektiğini belirler. |
+| Kapalı kulakçık genişliği | 6 px | Her kulakçığın görünür kalan kısmını 0–24 px arasında ayarlar. |
+
+Kulakçıkları tamamen gizlemek için **Kapalı kulakçık genişliği** ayarını **0 px** yap. İkonları geri açmak için imleci panele yaklaştır veya panele dokun. **Sürekli açık tut** otomatik kapanmayı durdurur ve seçtiğin değerleri korur. Tercihlerini bu tarayıcıda saklamak için **Kaydet** düğmesine bas.
 
 - **Ctrl + K** veya **⌘ + K** ile aramayı aç.
 - **Esc** ile geri dön.

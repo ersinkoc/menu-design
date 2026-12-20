@@ -52,7 +52,17 @@ Follow **System → Settings → Sales → Shipping**. The main panel stays at t
 
 Move the pointer away from the menu and the columns fold into narrow tabs. Move back toward the panel to reopen them. On a touchscreen, tap outside the menu to fold the columns and tap a tab to bring them back.
 
-Select the sliders icon beside **Stacked menu** to open **Rail settings**. Adjust the close delay (default 320 ms), closing animation duration (260 ms), and opening distance from the left edge of the panel (48 px). **Keep rails open** disables automatic folding and preserves these values. Click **Save** to remember your choices in this browser.
+Select the sliders icon beside **Stacked menu** to open **Rail settings**.
+
+| Setting | Default | What it controls |
+| --- | --- | --- |
+| Opening animation | 260 ms | How long the rails take to open. Set to 0 for instant opening. |
+| Close delay | 320 ms | How long the rails wait after the pointer moves away. |
+| Closing animation | 260 ms | How long the rails take to fold, independently of opening. |
+| Opening distance | 48 px | How close the pointer must come to the panel’s left edge. |
+| Folded tab width | 6 px | How much of each tab remains visible, from 0 to 24 px. |
+
+Set **Folded tab width** to **0 px** to hide the tabs completely. Move the pointer toward the panel or tap the panel to reopen them. **Keep rails open** disables automatic folding and preserves your settings. Select **Save** to remember your choices in this browser.
 
 - Press **Ctrl + K** or **⌘ + K** to search.
 - Press **Esc** to go back.

@@ -14,10 +14,11 @@ button:focus-visible,input:focus-visible{outline:2px solid #287eb9;outline-offse
 svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .sidebar-shell{
  --depth:0;--slot:var(--rail-size);--stack-width:calc(var(--depth) * var(--slot));
+ --rail-time:var(--collapse-duration);
  position:fixed;right:0;bottom:0;display:flex;
  width:calc(var(--side-width) + var(--stack-width));max-width:100%;
  height:calc(100vh - var(--bar-height));height:calc(100dvh - var(--bar-height));
- transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1)
+ transition:width var(--rail-time) cubic-bezier(.22,.8,.26,1)
 }
 .sidebar-shell{pointer-events:none}
 .sidebar-panel,.stack-level,.collapse-toggle{pointer-events:auto}
@@ -70,7 +71,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  --step:min(46px,8dvh);
  display:flex;flex:none;align-items:stretch;align-self:flex-start;
  width:var(--stack-width);max-height:100%;padding-bottom:12px;overflow:hidden;
- transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1)
+ transition:width var(--rail-time) cubic-bezier(.22,.8,.26,1)
 }
 .stack-level{
  --distance:calc(var(--depth) - var(--level) - 1);
@@ -81,7 +82,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  background:#f0f4f9;color:#435b77;border-radius:16px 0 0 16px;
  box-shadow:inset 1px 0 0 #192b4809,inset 0 1px 0 #192b4809,inset 0 -1px 0 #192b4809;
  overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;
- transition:margin-bottom var(--collapse-duration) ease,flex-basis var(--collapse-duration) cubic-bezier(.22,.8,.26,1)
+ transition:margin-bottom var(--collapse-duration) ease,flex-basis var(--rail-time) cubic-bezier(.22,.8,.26,1)
 }
 .stack-level::-webkit-scrollbar{display:none}
 .stack-level[data-distance="1"]{background:#e5edf6}
@@ -90,12 +91,12 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  display:grid;place-items:center;flex:none;position:relative;
  width:calc(var(--rail-size) - 10px);height:42px;padding:0;
  background:transparent;border:0;border-radius:11px;color:inherit;
- transition:background 140ms,color 140ms,opacity 120ms 80ms
+ transition:background 140ms,color 140ms,opacity min(120ms,calc(var(--rail-time) * .6)) min(80ms,calc(var(--rail-time) * .4))
 }
 /* Shrink the actual hit area as well as the visible columns. */
-.sidebar-shell.rails-tucked{--slot:6px;--collapse-duration:var(--tuck-duration,260ms)}
+.sidebar-shell.rails-tucked{--slot:var(--tucked-width,6px)}
 .rails-tucked .stack-level{border-radius:6px 0 0 6px;cursor:pointer}
-.rails-tucked .stack-tab{opacity:0;pointer-events:none;transition:opacity min(120ms,var(--collapse-duration))}
+.rails-tucked .stack-tab{opacity:0;pointer-events:none;transition:opacity min(120ms,var(--rail-time))}
 .stack-tab svg{width:19px;height:19px}
 .stack-tab:hover{background:#ffffffb8;color:var(--navy)}
 .stack-tab:focus-visible{outline-offset:-2px}
@@ -239,7 +240,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 }
 @media(prefers-reduced-motion:no-preference){
  .bar-ready #demoDock{transition:height var(--bar-motion)}
- .bar-ready .sidebar-shell{transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1),height var(--bar-motion)}
+ .bar-ready .sidebar-shell{transition:width var(--rail-time) cubic-bezier(.22,.8,.26,1),height var(--bar-motion)}
 }
 /* Staircase preferences */
 #railOptions{margin-left:4px;background:#f2f4fa;color:#435778;border-radius:10px}
@@ -252,7 +253,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  color:var(--navy);font:14px/1.45 system-ui,sans-serif
 }
 #railDialog::backdrop{background:#14213942;backdrop-filter:blur(3px)}
-#railForm{padding:22px;display:grid;gap:20px}
+#railForm{padding:20px 22px 0;display:grid;gap:16px}
 #railForm h2{margin:0;font-size:19px;letter-spacing:-.4px}
 .rail-switch,.rail-setting label,.rail-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
 .rail-switch{cursor:pointer;background:#f1effe;border-radius:12px;padding:13px;color:#43328b}
@@ -260,24 +261,29 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 .rail-switch input::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 4px #17204430}
 .rail-switch input:checked{background:#6046e9}
 .rail-switch input:checked::before{transform:translateX(16px)}
-#railForm fieldset{margin:0;min-width:0;border:0;padding:0;display:grid;gap:16px}
+#railForm fieldset{margin:0;min-width:0;border:0;padding:0;display:grid;gap:12px}
 #railForm fieldset:disabled{opacity:.52}
 .rail-setting output{font-variant-numeric:tabular-nums;color:#5139c6;background:#f3f1fe;padding:3px 8px;border-radius:7px;white-space:nowrap;font-size:13px}
 .rail-setting input{display:block;width:100%;margin:5px 0 0;height:22px;accent-color:#6046e9;cursor:pointer}
 .rail-setting small{display:block;color:#57667e;font-size:12px;margin-top:3px}
-.rail-actions{border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.rail-actions{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);padding:14px 0;flex-wrap:wrap}
+#railDialog{scroll-padding-bottom:85px}
 .rail-actions button{border:0;border-radius:10px;background:#eff2f8;color:#354965;padding:10px 12px;font-size:13px}
 .rail-actions button:first-child{margin-right:auto;background:none;padding-inline:0;color:#6046cc}
 .rail-actions button:last-child{background:#6046e9;color:white;padding-inline:18px}
 .rail-actions button:hover{filter:brightness(.93)}
 @media(max-width:385px),(max-height:500px){
- #railForm{padding:15px;gap:12px}
+ #railForm{padding:15px 15px 0;gap:12px}
  #railForm fieldset{gap:10px}
  .rail-actions button{padding:9px;font-size:12px}
 }
 @media(max-width:360px){
  .rail-actions button:first-child{width:100%;padding-block:0 6px}
  .rail-actions button:not(:first-child){flex:1}
+}
+@media(max-height:650px){
+ .rail-actions{position:static}
+ #railDialog{scroll-padding-bottom:12px}
 }
 </style>
 </head>
@@ -330,6 +336,10 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   <label class="rail-switch"><span>Sürekli açık tut</span><input id="keepRails" type="checkbox" role="switch"></label>
   <fieldset id="railAuto">
    <div class="rail-setting">
+    <label for="railOpenDuration"><span>Açılma animasyonu</span><output for="railOpenDuration" aria-hidden="true"></output></label>
+    <input id="railOpenDuration" type="range" min="0" max="1000" step="20" value="260">
+   </div>
+   <div class="rail-setting">
     <label for="railDelay"><span>Kapanma gecikmesi</span><output for="railDelay" aria-hidden="true"></output></label>
     <input id="railDelay" type="range" min="0" max="3000" step="20" value="320" aria-describedby="railDelayHelp">
     <small id="railDelayHelp">Fare uzaklaşınca kapanmadan önce beklenecek süre.</small>
@@ -342,6 +352,11 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
     <label for="railDistance"><span>Açılma mesafesi</span><output for="railDistance" aria-hidden="true"></output></label>
     <input id="railDistance" type="range" min="0" max="240" step="1" value="48" aria-describedby="railDistanceHelp">
     <small id="railDistanceHelp">Panelin sol kenarından ölçülür. Değer arttıkça ikonlar daha uzaktan açılır.</small>
+   </div>
+   <div class="rail-setting">
+    <label for="railWidth"><span>Kapalı kulakçık genişliği</span><output for="railWidth" aria-hidden="true"></output></label>
+    <input id="railWidth" type="range" min="0" max="24" step="1" value="6" aria-describedby="railWidthHelp">
+    <small id="railWidthHelp">Her kulakçık için geçerlidir. Tamamen gizlemek için 0 px seç.</small>
    </div>
   </fieldset>
   <div class="rail-actions">
@@ -358,6 +373,10 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 const translations={
  "Kulakçık ayarları":["Rail settings","Leisteneinstellungen"],
  "Sürekli açık tut":["Keep rails open","Leisten offen halten"],
+ "Açılma animasyonu":["Opening animation","Öffnungsanimation"],
+ "Kapalı kulakçık genişliği":["Folded tab width","Eingeklappte Breite"],
+ "Her kulakçık için geçerlidir. Tamamen gizlemek için 0 px seç.":["Width per tab. Set to 0 px to hide the tabs completely.","Breite pro Leiste. Bei 0 px sind die Leisten vollständig ausgeblendet."],
+ "Gizli":["Hidden","Ausgeblendet"],
  "Kapanma gecikmesi":["Close delay","Schließverzögerung"],
  "Fare uzaklaşınca kapanmadan önce beklenecek süre.":["How long to wait after the pointer moves away.","Wartezeit, nachdem der Mauszeiger das Menü verlassen hat."],
  "Kapanma animasyonu":["Closing animation","Schließanimation"],
@@ -734,6 +753,7 @@ function syncStack(){
  hideTip();
  const depth=navPath.length;
  if(!depth)revealRails();
+ railShell.style.removeProperty('--rail-time');
  $('sidebarShell').style.setProperty('--depth',depth);
  $('sidebar').classList.toggle('has-path',depth>0);
  navPath.forEach((active,index)=>{
@@ -850,6 +870,7 @@ function renderMenu(dir='',restoreScroll=0){
 }
 function applyCollapsePresentation(){
  const shell=$('sidebarShell'),compact=iconMode();
+ shell.style.removeProperty('--rail-time');
  clearTransition();hideTip();
  if(modeTimer)clearTimeout(modeTimer);
  shell.classList.add('is-mode-transition');
@@ -877,7 +898,7 @@ $('collapseToggle').onclick=()=>setCollapsed(!collapsed);
 $('collapseToggle').addEventListener('pointerenter',cancelHoverTimer);
 const railShell=$('sidebarShell'),railPanel=railShell.querySelector('.sidebar-panel');
 const railDialog=$('railDialog'),railForm=$('railForm'),railKey='menu-samples.stacked-rail.v1';
-const railInputs=[$('railDelay'),$('railDuration'),$('railDistance')];
+const railInputs=Array.from(railForm.querySelectorAll('input[type="range"]'));
 function readRailOptions(){
  let stored;
  try{stored=JSON.parse(localStorage.getItem(railKey))}catch{}
@@ -893,7 +914,8 @@ let railOptions=readRailOptions();
 function showRailValues(){
  $('railAuto').disabled=$('keepRails').checked;
  for(const input of railInputs){
-  const text=input.value+(input.id==='railDistance'?' px':' ms');
+  const pixels=input.id==='railDistance'||input.id==='railWidth';
+  const text=input.id==='railWidth'&&!input.valueAsNumber?t('Gizli'):input.value+(pixels?' px':' ms');
   input.parentElement.querySelector('output').value=text;
   input.setAttribute('aria-valuetext',text);
  }
@@ -918,13 +940,16 @@ railForm.onsubmit=event=>{
 let tuckTimer;
 function revealRails(){
  clearTimeout(tuckTimer);tuckTimer=null;
+ if(!railShell.classList.contains('rails-tucked'))return;
+ railShell.style.setProperty('--rail-time',railOptions.railOpenDuration+'ms');
  railShell.classList.remove('rails-tucked');
 }
 function tuckRails(){
  tuckTimer=null;
  if(railOptions.keepOpen||railDialog.open||!navPath.length||stack.querySelector(':focus-visible'))return;
  hideTip();
- railShell.style.setProperty('--tuck-duration',railOptions.railDuration+'ms');
+ railShell.style.setProperty('--rail-time',railOptions.railDuration+'ms');
+ railShell.style.setProperty('--tucked-width',railOptions.railWidth+'px');
  railShell.classList.add('rails-tucked');
 }
 function scheduleTuck(){
