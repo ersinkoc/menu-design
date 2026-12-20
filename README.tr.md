@@ -93,6 +93,8 @@ Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail`
 
 ## Infinity Dock
 
+Bir simgeyi sürükleyip ışıklı çizginin olduğu yere bırakarak sırayı değiştir. Kategori ortasına bırakırsan öğe içine taşınır. **Geri** simgesine bırakırsan bir üst menüye, **Ana menü** simgesine bırakırsan en başa taşınır. Sürüklerken sayfa okunun üzerinde bekleyerek sayfa değiştirebilirsin. **Esc** işlemi iptal eder. Değişiklik bıraktığın anda kaydedilir ve ortak menüyü kullanan diğer demolara yansır.
+
 Alt kenardaki sonsuzluk düğmesi menüyü açar veya kapatır. Simgeye yaklaştıkça komşuları da büyüyüp yer açar. Her kategori aynı dock içinde açılır. Önceki menüye ve kaldığın sayfaya dönmek için ilk simge olan **Geri** düğmesine dokun veya **Esc** tuşuna bas. İkinci seviyeden itibaren yanındaki ev simgesi doğrudan ana menüye döner. **Tasarım → Renk araçları → Renk paletleri → Renk geçişleri** yolunu deneyebilirsin.
 
 **Dock ayarları** ile manzarayı, büyütme oranını ve ışık parçacıklarını ayarla. **Ana menüye otomatik dön** varsayılan olarak 30 saniyedir. Beş saniyeden beş dakikaya kadar bir süre seçebilir veya kapatabilirsin. Son beş saniyede geri sayıma dokunmak süreyi baştan başlatır. Bir pencere açıkken, sekme görünmezken veya dock kapalıyken sayaç durur.
@@ -112,6 +114,8 @@ Işıklı dalları izleyerek kategorileri ve bağlantıları aç. Bir seviye ger
 **Menüm** düğmesiyle paylaşımı başlat veya önceki ortak menüye dön. **Ortak menü** üzerinde kaydedilen değişiklikler aynı site ve tarayıcı profilindeki Orbit FAB, Stacked Rail, Stack Dock ve Infinity Dock’a yansır. Kişisel ağacına dönmek için **Ortak menü** düğmesine tıkla. Palet ve duraklatma düğmeleri ışık efektlerini yönetir.
 
 ## Stack Dock
+
+Karttaki satırları simgelerinden sürükleyerek sırala. Öğeyi bir kategorinin ortasına, sabitlenmiş kategoriye, önceki kartın başlığına, **Geri** veya **Ana menü** simgesine bırakarak oraya taşıyabilirsin. Kenar çubuğundaki sabit simgeleri ayrıca sürükleyip sıralayabilirsin. **Esc** işlemi iptal eder. Değişiklik bıraktığın anda kaydedilir. Sıralamadan önce aramayı kapat. Dokunmatik ekranda listeyi kaydırmak için metinlerin üzerinden sürükle.
 
 Noktalı tutamacı veya kart başlığını sürükle. Bıraktığında menü aydınlanan kenara yapışır. Tutamaç odaktayken yön tuşlarıyla konumu değiştirebilirsin. Tarayıcı seçtiğin kenarı ve yüksekliği hatırlar.
 

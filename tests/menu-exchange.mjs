@@ -703,6 +703,21 @@ test('identical items are skipped and a folder colliding with a link can be kept
   assert.equal(merge().menu.tree[0].url,'https://example.net/');
 });
 
+test('both live docks distinguish insertion edges, folder centers and link order',()=>{
+  const script=dockHtml.replaceAll('\r\n','\n').match(/function dockDrop\([\s\S]*?\n\}/)[0];
+  assert.ok(readFileSync(new URL('../Infinity-Dock.html',import.meta.url),'utf8').replaceAll('\r\n','\n').includes(script));
+  const drop=runInNewContext(script+'\ndockDrop');
+  const {tree}=read(dock,legacyRail).menu;
+  const index=indexDockTree(tree);
+  assert.equal(drop(index,'n1','n1',.5),null);
+  assert.equal(drop(index,'n1','missing',.5),null);
+  assert.deepEqual(json(drop(index,'n1','n2',.5)),{parent:'n2'});
+  assert.deepEqual(json(drop(index,'n1','n2',.13)),{parent:'root',anchor:'n2',after:false});
+  assert.deepEqual(json(drop(index,'n1','n2',.85)),{parent:'root',anchor:'n2',after:true});
+  assert.equal(drop(index,'l0','l1',.5).after,true);
+  assert.equal(drop(index,'l1','l0',.5).after,false);
+});
+
 test('Stack Dock reorders siblings and reparents branches without losing IDs, settings or profiles',()=>{
   const doc=read(dock,legacyRail);
   const {tree}=doc.menu;

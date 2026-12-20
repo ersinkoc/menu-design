@@ -541,6 +541,17 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 .tile>.notify-badge{position:absolute;top:-7%;right:-10%}
 .tile>.notify-badge[data-type=text]{max-width:calc(var(--size) + 10px);font-size:clamp(8px,1vw,10px)}
 #itemForm .notice-config #badgeOptions label{display:flex}
+.sorting-dock,.sorting-dock *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.sort-ghost.direct{position:fixed;z-index:500;pointer-events:none;white-space:nowrap;box-shadow:0 12px 30px #130a3e50}
+.sort-ghost.direct svg{width:21px;height:21px;flex:none}
+.sort-ghost.direct span{overflow:hidden;text-overflow:ellipsis}
+.dock-drop-marker{position:fixed;z-index:490;pointer-events:none;border-radius:4px;background:var(--drop);box-shadow:0 0 0 1px #fff9,0 0 12px var(--drop)}
+.dock-drop-marker.inside{border-radius:14px;background:color-mix(in srgb,var(--drop) 16%,transparent);box-shadow:0 0 0 3px var(--drop),0 0 18px var(--drop)}
+.dock-drop-marker.invalid{--drop:#f74363}
+.direct-lift{opacity:.32!important}
+.dock-drop-marker[hidden]{display:none}
+#shelf .tile[data-id]{touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.dock-drop-marker{--drop:#72fff0}
 </style>
 </head>
 <body>
@@ -772,6 +783,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Sıralamak için sürükle veya kategori ortasına bırak.":["Drag to reorder or drop in the center of a folder.","Zum Sortieren ziehen oder in der Ordnermitte ablegen."],
  "Bu tarayıcı Web Audio desteği sunmuyor.":["This browser does not support Web Audio.","Dieser Browser unterstützt Web Audio nicht."],
  "Sayı arttığında":["When the count rises","Bei höherem Zählerstand"],
  "Uyarıyı dene":["Test alert","Alarm testen"],
@@ -1850,7 +1862,7 @@ function armReturn(restart=false){
  message.hidden=true;line.hidden=true;
  if(restart){remaining=options.idle*1000;deadline=0}
  if(!trail.length||!options.idle){remaining=0;deadline=0;return}
- if(document.hidden||collapsed||document.querySelector('dialog[open]')){
+ if(document.hidden||collapsed||document.body.classList.contains('sorting-dock')||document.querySelector('dialog[open]')){
   if(deadline)remaining=Math.max(1,deadline-performance.now());
   deadline=0;return;
  }
@@ -1978,7 +1990,7 @@ function render(direction=1,playback=true,origin,timing){
   $('dockName').textContent=name;
   if(!stopped&&playback)$('dockName').animate([{opacity:0,transform:'translateX('+direction*22+'px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:330/timing.speed});
  }
- $('dockHelp').textContent=t(collapsed?'Menüyü açmak için sonsuzluk simgesine dokun.':trail.length>1?'İlk simge bir üst menüye, ev simgesi ana menüye döner.':trail.length?'İlk simgeyle önceki menüye dön.':'Bir kategori seç. Kısayollar aynı dock içinde açılır.');
+ $('dockHelp').textContent=t(collapsed?'Menüyü açmak için sonsuzluk simgesine dokun.':trail.length>1?'İlk simge bir üst menüye, ev simgesi ana menüye döner.':trail.length?'İlk simgeyle önceki menüye dön.':'Sıralamak için sürükle veya kategori ortasına bırak.');
  $('pageMark').textContent=pageCount()>1?(page+1)+' / '+pageCount():'';
  rows=[];
  if(collapsed){
@@ -2027,7 +2039,7 @@ function rememberBranch(pathIds){
  }
  page=Math.min(page,pageCount()-1);
 }
-function refreshTree(force=false,reveal=null){
+function refreshTree(force=false,reveal=null,playback=true){
  let own=null,raw=null,personal=false;
  try{
   own=localStorage.getItem(privateKey);raw=localStorage.getItem(sharedKey);
@@ -2060,7 +2072,7 @@ function refreshTree(force=false,reveal=null){
   const at=currentItems().findIndex(n=>n.id===reveal);
   if(at>=0){page=Math.floor(at/capacity);collapsed=false}
  }
- render();
+ render(1,playback);
 }
 function usePrivate(value){
  try{localStorage.setItem(modeKey,String(value))}
@@ -2281,7 +2293,7 @@ function updateZoom(instant=false){
  if(unsettled)drive();
 }
 document.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch'||document.querySelector('dialog[open]'))return;
+ if(document.body.classList.contains('sorting-dock')||e.pointerType==='touch'||document.querySelector('dialog[open]'))return;
  const x=e.clientX,y=e.clientY;
  let closest=null,best=Infinity;
  for(const row of rows){
@@ -4094,6 +4106,174 @@ function initBadgeEditor(){
 liveBadges??=createLiveBadges();
 const badgeEditor=initBadgeEditor();
 liveBadges.start(editor);
+// Direct manipulation edits one snapshot. A cancelled drag never changes the menu.
+function dockDrop(index,id,target,fraction){
+ const from=index.get(id),dest=index.get(target);
+ if(!from||!dest||id===target)return null;
+ if(dest.node.children&&fraction>.25&&fraction<.75)return {parent:target};
+ const forward=dest.nodes.indexOf(dest.node)>dest.nodes.indexOf(from.node);
+ return {parent:dest.parent,anchor:target,after:Math.abs(fraction-.5)<.1?forward:fraction>=.5};
+}
+function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,write,redraw,report,pause,turn,reorderPins}){
+ let grab=null,blockClick=false;
+ const items=()=>[...list.querySelectorAll(selector)];
+ const marker=document.createElement('div');
+ marker.className='dock-drop-marker';marker.hidden=true;
+ document.body.append(marker);
+ list.addEventListener('dragstart',e=>e.preventDefault());
+ list.addEventListener('pointerdown',e=>{
+  const el=e.target.closest(selector);
+  if(!el||grab||!e.isPrimary||e.button!==0||$('editMenu').disabled)return;
+  if(!horizontal&&!reorderPins&&e.pointerType==='touch'&&!e.target.closest('.glyph'))return;
+  const data=snapshot();
+  if(!data)return;
+  grab={...data,id:el.dataset.id,pointer:e.pointerId,x:e.clientX,y:e.clientY,el};
+ });
+ function lift(){
+  const g=grab;
+  g.index=indexTree(g.data.menu.tree);
+  const item=g.index.get(g.id).node;
+  list.setPointerCapture(g.pointer);
+  document.body.classList.add('sorting-dock');pause(true);
+  g.el.classList.add('direct-lift');
+  const ghost=g.ghost=document.createElement('div');
+  ghost.className='sort-ghost direct';ghost.setAttribute('aria-hidden','true');
+  ghost.innerHTML=icon(item.icon)+'<span></span>';ghost.lastChild.textContent=text(item);
+  document.body.append(ghost);
+ }
+ function mark(r,inside,after,error){
+  marker.hidden=false;
+  marker.classList.toggle('inside',inside);
+  marker.classList.toggle('invalid',!!error);
+  const x=inside||!horizontal?r.left:(after?r.right+2:r.left-5);
+  const y=inside||horizontal?r.top:(after?r.bottom:r.top)-1.5;
+  Object.assign(marker.style,{left:x+'px',top:y+'px',width:(inside||!horizontal?r.width:3)+'px',height:(inside||horizontal?r.height:3)+'px'});
+ }
+ function update(){
+  const g=grab,{x,y,ghost,index}=g;
+  g.move=null;marker.hidden=true;
+  ghost.style.left=Math.max(6,Math.min(innerWidth-ghost.offsetWidth-6,x+12))+'px';
+  ghost.style.top=Math.max(5,y-ghost.offsetHeight-25)+'px';
+  const hit=document.elementFromPoint(x,y);
+  const step=horizontal&&hit?.closest('#shelf .step');
+  if(step!==g.step){
+   clearTimeout(g.turnTimer);g.step=step;
+   if(step)g.turnTimer=setTimeout(()=>{
+    turn(step);g.step=null;
+    items().find(el=>el.dataset.id===g.id)?.classList.add('direct-lift');
+    update();
+   },600);
+  }
+  clearTimeout(g.scrollTimer);
+  const bounds=list.getBoundingClientRect();
+  if(!horizontal&&list.contains(hit)){
+   const delta=y<bounds.top+16?-8:y>bounds.bottom-16?8:0;
+   if(delta)g.scrollTimer=setTimeout(()=>{
+    const before=list.scrollTop;list.scrollTop+=delta;
+    if(list.scrollTop!==before)update();
+   },35);
+  }
+  if(!hit||step)return;
+  if(reorderPins){
+   const pin=hit.closest(selector);
+   if(!pin||!list.contains(pin)||pin.dataset.id===g.id)return;
+   const r=pin.getBoundingClientRect();
+   const after=Math.abs(y-r.top-r.height/2)<4?items().indexOf(pin)>items().indexOf(g.el):y>=r.top+r.height/2;
+   mark(r,false,after,false);g.move={anchor:pin.dataset.id,after};
+   return;
+  }
+  let target=hit.closest('#back,#homeDock,[data-dock-parent]');
+  let parent,anchor,after=false;
+  if(target){
+   parent=target.id==='back'?g.up:target.id==='homeDock'?'root':target.dataset.dockParent;
+   if(parent===g.parent)return;
+  }else{
+   if(!list.contains(hit))return;
+   target=hit.closest(selector);
+   if(!target&&horizontal){
+    target=items().find(el=>{
+     const r=el.getBoundingClientRect();
+     return x>=r.left-10&&x<=r.right+10&&y>=r.top-8&&y<=r.bottom+8;
+    });
+   }
+   if(!target)return;
+   const r=target.getBoundingClientRect();
+   const fraction=horizontal?(x-r.left)/r.width:(y-r.top)/r.height;
+   const drop=dockDrop(index,g.id,target.dataset.id,fraction);
+   if(!drop)return;
+   ({parent,anchor,after}=drop);
+  }
+  const error=destinationError(index,index.get(g.id).node,parent);
+  mark(target.getBoundingClientRect(),!anchor,after,error);
+  g.move={parent,anchor,after,error};
+ }
+ document.addEventListener('pointermove',e=>{
+  if(!grab||e.pointerId!==grab.pointer)return;
+  if(!grab.ghost){
+   if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)<7)return;
+   if(!grab.el.isConnected){finish(false);return}
+   lift();
+  }
+  grab.x=e.clientX;grab.y=e.clientY;update();
+ });
+ function finish(commit){
+  const g=grab;if(!g)return;
+  grab=null;
+  if(!g.ghost)return;
+  clearTimeout(g.scrollTimer);clearTimeout(g.turnTimer);
+  if(list.hasPointerCapture(g.pointer))list.releasePointerCapture(g.pointer);
+  document.body.classList.remove('sorting-dock');
+  items().forEach(el=>el.classList.remove('direct-lift'));
+  g.ghost.remove();marker.hidden=true;pause(false);
+  blockClick=true;
+  const move=g.move;
+  if(!commit||!move)return;
+  if(move.error){report(t(move.error));return}
+  const current=snapshot();
+  if(current?.data!==g.data||current.parent!==g.parent){report(t('Menü değişti. Tekrar dene.'));return}
+  if(reorderPins){reorderPins(g.id,move.anchor,move.after);return}
+  const next=structuredClone(g.data),tree=next.menu.tree;
+  if(!moveItem(tree,indexTree(tree),g.id,move.parent,move.anchor,move.after))return;
+  if(JSON.stringify(tree)===JSON.stringify(g.data.menu.tree))return;
+  const before=flipPositions(items()),scroll=list.scrollTop;
+  try{
+   archive.current();
+   if(!write(localStorage,g.shared?sharedKey:privateKey,g.original,next,g.shared)){
+    redraw();report(t('Menü değişti. Tekrar dene.'));return;
+   }
+  }catch{report(t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.'));return}
+  redraw(move.anchor?g.id:move.parent);
+  if(!horizontal)list.scrollTop=scroll;
+  settlePositions(before,items());report(t('Menü kaydedildi'));
+ }
+ document.addEventListener('pointerup',e=>{
+  if(grab?.pointer!==e.pointerId)return;
+  if(grab.ghost){grab.x=e.clientX;grab.y=e.clientY;update()}
+  finish(true);
+ });
+ document.addEventListener('pointercancel',e=>{if(grab?.pointer===e.pointerId)finish(false)});
+ list.addEventListener('lostpointercapture',e=>{if(e.target===list&&grab?.pointer===e.pointerId)finish(false)});
+ window.addEventListener('blur',()=>finish(false));
+ window.addEventListener('resize',()=>finish(false));
+ document.addEventListener('pointerdown',()=>{blockClick=false},true);
+ document.addEventListener('click',e=>{
+  if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}
+ },true);
+ document.addEventListener('keydown',e=>{
+  if(grab&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(false)}
+ },true);
+}
+installDockSort({
+ list:$('shelf'),selector:'.tile[data-id]',horizontal:true,
+ snapshot:()=>collapsed?null:{data:doc,shared,original:shared?lastShared:lastPrivate,parent:trail.at(-1)?.node.id||'root',up:trail.at(-2)?.node.id||'root'},
+ indexTree:indexMenuTree,moveItem:moveMenuItem,write:writeMenuDocument,
+ redraw:id=>refreshTree(true,id,false),report:notifyUser,
+ pause:active=>{if(active)relax(true);armReturn(!active)},
+ turn:step=>{
+  const by=step===$('shelf').querySelector('.step')?-1:1;
+  page=(page+by+pageCount())%pageCount();render(by,false);
+ }
+});
 </script>
 </body>
 </html>
