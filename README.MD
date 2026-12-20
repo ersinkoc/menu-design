@@ -1,0 +1,63 @@
+# Menu Design
+
+[Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html)
+
+İki etkileşimli menü örneği. Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyanın içindedir. Arayüz Türkçe, İngilizce ve Almanca kullanılabilir.
+
+| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) |
+| --- | --- |
+| [<img src="assets/orbit.jpg" width="430" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="223" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
+| Taşınabilir kısayol menüsü | Çok seviyeli yan menü |
+
+## Orbit FAB
+
+Sağ alttaki düğmeye tıkla veya imleci üzerinde beklet. Düğmeyi sürükleyerek ekrandaki yerini değiştir. Klasör işaretli ikonlar alt menüleri, ok işaretli ikonlar bağlantıları açar. Ortadaki düğmeyle geri dön.
+
+- Bir ikonu tuttuğunda dönüş durur. Başka bir kategorinin üzerine bıraktığında o kategoriye taşınır.
+- **Kısayolları düzenle → Kısayollar** içinde ara, sonuçları seç ve topluca taşı, kopyala veya sil. Ağaçta dört kategori seviyesine ve her menüde sekiz öğeye kadar yer var.
+- **Yörünge** ve **Efektler** sekmelerinde dönüş yönünü, hızı, yarıçapı, geçişleri ve ışıkları ayarla. Açılış, kapanış, alt menüye giriş ve geri dönüş için ayrı animasyonlar seçebilirsin.
+- **Profiller** sekmesinde bir ayar grubunu kaydet, birden çok kategoriye bağla ve bağlı kategorileri birlikte güncelle.
+
+### Kategoriyi profilleriyle çoğaltma
+
+1. **Kısayollar** sekmesinde kategorinin yanındaki **Çoğalt** düğmesini kullan. Birden çok öğe için kutuları işaretleyip **Kopyala** düğmesine bas.
+2. Hedef menüyü seç. Seçtiğin kategorilere veya alt kategorilerine profil bağlıysa **Profil bağlantıları** bölümünde iki seçenek görünür.
+
+   | Seçenek | Sonuç |
+   | --- | --- |
+   | **Aynı profilleri kullan** (varsayılan) | Aynı profilde yapılan değişiklikler hem asıl kategorilere hem de kopyalarına yansır. |
+   | **Profilleri de çoğalt** | Her farklı profil için bağımsız bir kopya oluşturulur. Aynı işlemde çoğalttığın kategoriler ortak bir profil kullanıyorsa yeni profili de paylaşır. |
+
+3. İşlemi onayla ve ana düzenleme penceresinde **Kaydet** düğmesine bas. **İptal** ile kategori kopyaları ve onlar için oluşturulan yeni profiller birlikte atılır.
+
+Örneğin **İş** ve **İş → Ekip** aynı **Hızlı** profiline bağlıysa, **İş** kategorisini profilleriyle çoğalttığında her iki kopya da **Hızlı (2)** profiline bağlanır. Bu profilin hızını değiştirdiğinde ilk iki kategorinin hızı aynı kalır.
+
+### Yedekleme
+
+Menüyü JSON olarak dışarı aktarabilir, içeri alırken mevcut menüyle birleştirebilir veya yedeği geri yükleyebilirsin. İki yönde de arama yapabilir, tek tek bağlantıları veya tüm dalları seçebilirsin. İlgili profiller ve bağlantıları yedeğe dahil edilir. Yalnızca profilleri taşımak için **Profiller** sekmesindeki aktarım seçeneklerini kullan.
+
+Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel HTML dosyasıyla canlı site ayrı kayıt alanları kullanır. Başka bir tarayıcıya veya canlı siteye geçerken JSON yedeğini kullan. Yedekler kişisel bağlantılarını içerebilir.
+
+## Stacked Rail
+
+**Sistem → Ayarlar → Satış → Kargo** yolunu izle. Her seviyede solda bir ikon sütunu belirir. Bu sütunlardan bir ikona tıklayarak önceki seviyedeki başka bir dala geçebilirsin. Menüdeki mağaza işlemleri örnek gezinme hedefleridir.
+
+- **Ctrl + K** veya **⌘ + K** ile aramayı aç.
+- **Esc** ile geri dön.
+- Üstteki okla yan menüyü daralt veya genişlet.
+
+## Yerel kullanım
+
+`index.html` dosyasını tarayıcıda aç. Galeri önizlemeleri için `assets/` klasörünü aynı dizinde tut. İki demoyu ayrı ayrı açmak için yalnızca ilgili HTML dosyası yeterli.
+
+Yerel bir sunucuda denemek istersen proje dizininde şu komutu çalıştır ve [localhost:8000](http://localhost:8000/) adresini aç.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+## GitHub Pages
+
+[`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, iki demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
+
+Pages kaynağı **GitHub Actions**, özel alan adı **menu-design.oxog.dev** olarak ayarlanmıştır. DNS'teki `menu-design` CNAME kaydı `ersinkoc.github.io` hedefine gider. HTTPS zorunludur.

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menü tasarımları · Menu Design</title>
+<meta name="description" content="Orbit FAB ve Stacked Rail ile iki farklı menü tasarımını tarayıcında dene.">
+<meta name="theme-color" content="#f8f9fd">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#181931;background:#f8f9fd;--violet:#5b42db}
+body{margin:auto;width:min(1100px,91%)}
+header,.brand,nav,a,footer,label,.title{display:flex;align-items:center}
+header,footer,.title{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #e0e3ef}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.brand{gap:10px;font-size:20px;font-weight:730;letter-spacing:-.8px}
+.brand svg{width:36px;height:36px;color:white;background:linear-gradient(140deg,#8568fa,#5238d7);border-radius:11px;box-shadow:0 4px 10px #4732bc25}
+nav{gap:20px}
+a,label{color:inherit;text-decoration:none;gap:8px;font-size:14px;font-weight:600}
+nav a:hover,footer a:hover,label:hover{color:var(--violet)}
+label{position:relative;padding:7px 10px;background:white;border-radius:10px;border:1px solid #dfe1ed;gap:6px}
+label svg{width:17px}
+label svg:last-of-type{width:13px}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+label:focus-within,a:focus-visible{outline:3px solid #7054f8;outline-offset:4px}
+main{padding:clamp(30px,5.4vh,74px) 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(35px,5vw,58px);letter-spacing:-.055em;line-height:1.12;font-weight:740}
+main>p{margin:12px 0 32px;font-size:clamp(16px,1.5vw,19px);color:#545972}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.demo{display:block;overflow:hidden;border-radius:23px;background:white;box-shadow:0 0 0 1px #23295910,0 8px 26px #23295909;transition:box-shadow .25s,transform .25s}
+.image{overflow:hidden;position:relative;aspect-ratio:5/3;background:#32295e}
+.rail{background:radial-gradient(#466ba324 1px,transparent 1.25px) 0 0/16px 16px,linear-gradient(125deg,#dceaff,#c8d6f1)}
+img{display:block;width:100%;height:auto;transition:transform .45s}
+.rail img{width:57%;margin:4.5% auto 0;filter:drop-shadow(0 10px 12px #26426824)}
+.text{padding:21px 26px 26px}
+h2{font-size:28px;letter-spacing:-1px;line-height:1.25}
+.open{display:flex;align-items:center;gap:6px;color:var(--violet)}
+.open svg{width:18px;transition:transform .25s}
+.demo p{font-size:16px;line-height:1.55;font-weight:400;color:#565c76;margin-top:10px}
+.demo:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #23295910,0 14px 36px #23295917}
+.demo:hover img{transform:scale(1.035)}
+.demo:hover .open svg{transform:translate(2px,-2px)}
+footer{border-top:1px solid #e0e3ef;padding:20px 0 28px;color:#646983;font-size:14px;gap:12px;flex-wrap:wrap}
+footer svg{width:16px}
+@media(max-width:850px){
+ .text{padding:18px}
+ .gallery{gap:18px}
+ h2{font-size:23px}
+ .open{font-size:13px}
+}
+@media(max-width:730px){
+ body{max-width:535px}
+ header{padding:16px 0}
+ nav{gap:14px}
+ nav a span{display:none}
+ .gallery{grid-template-columns:1fr;gap:26px}
+ main>p{margin-bottom:24px}
+ .demo p{font-size:15px}
+ .brand{font-size:18px}
+ .demo{border-radius:18px}
+}
+@media(max-width:360px){.title{flex-wrap:wrap;gap:5px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.demo:hover,.demo:hover img,.demo:hover .open svg{transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path stroke-width="2.6" d="M9 11h11M9 18h18M16 25h11"/><circle cx="26" cy="11" r="2" fill="currentColor"/><circle cx="10" cy="25" r="2" fill="currentColor"/></svg>Menu Design</div>
+ <nav>
+  <label>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+   <span id="code">TR</span>
+   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+   <select id="language" aria-label="Dil"><option value="tr" lang="tr">Türkçe</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select>
+  </label>
+  <a aria-label="GitHub" href="https://github.com/ersinkoc/menu-design">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3c-3.5 1-3.5-2-5-2.5M15 22v-4c0-1-.3-1.6-.9-2 3.8-.5 6.9-1.8 6.9-7 0-1.3-.5-2.6-1.5-3.6.4-1.2.3-2.6-.1-3.8-1.3 0-3 .8-4 1.6a14 14 0 0 0-6.8 0c-1-.8-2.7-1.6-4-1.6-.4 1.2-.5 2.6-.1 3.8C3.5 6.4 3 7.7 3 9c0 5.2 3.1 6.5 6.9 7-.6.4-.9 1-.9 2v1"/></svg><span>GitHub</span>
+  </a>
+ </nav>
+</header>
+<main>
+ <h1 data-text="title">Menü tasarımları</h1>
+ <p data-text="intro">Kısayollarını yörüngede düzenle veya katmanlı bir yan menüde gezin.</p>
+ <div class="gallery">
+  <a class="demo" href="Orbit-FAB.html">
+   <div class="image"><img src="assets/orbit.jpg" width="1260" height="756" alt=""></div>
+   <div class="text">
+    <div class="title"><h2>Orbit FAB</h2><span class="open"><span data-text="open">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+    <p data-text="orbit">Ortadaki düğmeyi sürükle, ikonları kategorilere taşı. Her kategoriye kendi dönüş hızını ve ışık efektlerini ver.</p>
+   </div>
+  </a>
+  <a class="demo" href="Stacked-Rail.html">
+   <div class="image rail"><img id="preview" src="assets/rail-tr.png" width="847" height="980" alt=""></div>
+   <div class="text">
+    <div class="title"><h2>Stacked Rail</h2><span class="open"><span data-text="open">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+    <p data-text="rail">Alt menüleri açtıkça önceki seviyeler solda birer ikon sütununa dönüşür. Bir ikona tıklayarak başka bir dala geç.</p>
+   </div>
+  </a>
+ </div>
+</main>
+<footer><span>HTML · CSS · JavaScript</span><a href="https://github.com/ersinkoc/menu-design#readme"><span data-text="guide">Kullanım kılavuzu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<script>
+const picker=document.querySelector('#language');
+const labels={
+ tr:Object.fromEntries([...document.querySelectorAll('[data-text]')].map(el=>[el.dataset.text,el.textContent])),
+ en:{title:'Menu designs',intro:'Organize shortcuts in orbit or explore a layered sidebar.',open:'Open demo',guide:'User guide',
+     orbit:'Drag the central button and move icons into categories. Choose a rotation speed and light effects for each category.',
+     rail:'As you open submenus, earlier levels become columns of icons on the left. Click an icon to jump to another branch.'},
+ de:{title:'Menüdesigns',intro:'Ordne Verknüpfungen im Kreis an oder erkunde eine mehrstufige Seitenleiste.',open:'Demo öffnen',guide:'Anleitung',
+     orbit:'Verschiebe die mittlere Schaltfläche und ziehe Symbole in Kategorien. Wähle für jede Kategorie Drehtempo und Lichteffekte.',
+     rail:'Beim Öffnen eines Untermenüs erscheinen die vorherigen Ebenen links als Symbolleisten. Klicke auf ein Symbol, um den Zweig zu wechseln.'}
+};
+function display(lang){
+ if(!Object.hasOwn(labels,lang))lang='tr';
+ picker.value=document.documentElement.lang=lang;
+ picker.setAttribute('aria-label',({tr:'Dil',en:'Language',de:'Sprache'})[lang]);
+ document.title=labels[lang].title+' · Menu Design';
+ document.querySelector('#code').textContent=lang.toUpperCase();
+ document.querySelector('#preview').src='assets/rail-'+lang+'.png';
+ document.querySelectorAll('[data-text]').forEach(el=>el.textContent=labels[lang][el.dataset.text]);
+}
+const key='menu-samples.language';
+picker.onchange=()=>{
+ display(picker.value);
+ try{localStorage.setItem(key,picker.value)}catch{}
+};
+window.addEventListener('pageshow',()=>{
+ try{display(localStorage.getItem(key))}catch{display(picker.value)}
+});
+</script>
+</body>
+</html>
