@@ -50,6 +50,8 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 İmleci menüden uzaklaştırdığında ikon sütunları ince kulakçıklara dönüşür. Menüye yaklaştığında tekrar açılırlar. Dokunmatik ekranda sütunları katlamak için menünün dışına, geri açmak için bir kulakçığa dokun.
 
+**Katmanlı menü** başlığının yanındaki ayar simgesinden **Kulakçık ayarları** penceresini aç. Kapanma gecikmesini (varsayılan 320 ms), kapanma animasyonunun süresini (260 ms) ve panelin sol kenarından ölçülen açılma mesafesini (48 px) ayarlayabilirsin. **Sürekli açık tut** otomatik kapanmayı durdurur ve seçtiğin değerleri korur. Tercihlerini bu tarayıcıda saklamak için **Kaydet** düğmesine bas.
+
 - **Ctrl + K** veya **⌘ + K** ile aramayı aç.
 - **Esc** ile geri dön.
 - Üstteki okla yan menüyü daralt veya genişlet.
