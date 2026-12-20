@@ -22,6 +22,13 @@ const dock = demo('Stack-Dock.html', 'paths');
 const json = value => JSON.parse(JSON.stringify(value));
 const read = (demo, value) => json(demo.codec.read(json(value), demo.icons));
 
+const dockHtml=readFileSync(new URL('../Stack-Dock.html',import.meta.url),'utf8');
+const operations=dockHtml.match(/function indexDockTree\([\s\S]*?\/\/ End Stack Dock tree operations\./)[0];
+const {indexDockTree,moveDockItem,writeDockMenu}=runInNewContext(
+  operations+'\n({indexDockTree,moveDockItem,writeDockMenu})',
+  {MenuExchange:dock.codec,paths:dock.icons}
+);
+
 test('all standalone demos use the same portable menu contract and icons', () => {
   assert.ok(orbit.sync);
   assert.equal(orbit.code, dock.code);
@@ -175,6 +182,53 @@ test('identical items are skipped and a folder colliding with a link can be kept
   assert.equal(rows[0].kind,'mixed');
   decisions.set(rows[0].id,'orbit');
   assert.equal(merge().menu.tree[0].url,'https://example.net/');
+});
+
+test('Stack Dock reorders siblings and reparents branches without losing IDs, settings or profiles',()=>{
+  const doc=read(dock,legacyRail);
+  const {tree}=doc.menu;
+  const move=(...args)=>moveDockItem(tree,indexDockTree(tree),...args);
+  const initial=json(tree);
+  assert.equal(move('n1','n1'),false);
+  assert.equal(move('n1','root','missing',true),false);
+  assert.deepEqual(tree,initial);
+  assert.ok(move('n2','root','n1',false));
+  assert.equal(tree[0].id,'n2');
+  assert.ok(move('l0','n1','l2',true));
+  assert.deepEqual(tree[1].children.slice(0,3).map(n=>n.id),['l1','l2','l0']);
+  assert.ok(move('n1','n2'));
+  assert.equal(move('n2','n1'),false);
+  assert.equal(tree[0].children[1].profileId,'p2');
+  assert.deepEqual(read(orbit,dock.codec.toOrbit(doc)),doc);
+  assert.deepEqual(read(rail,dock.codec.toRail(doc)),doc);
+});
+
+test('Stack Dock allows links in level four but rejects deeper categories',()=>{
+  const {tree}=read(dock,legacyOrbit).menu;
+  const fourth=tree[0].children[0].children[0].children[0];
+  tree.push({id:'extra',children:[]},{id:'link'});
+  const move=id=>moveDockItem(tree,indexDockTree(tree),id,fourth.id);
+  assert.equal(move('extra'),false);
+  assert.ok(move('link'));
+  assert.equal(fourth.children.at(-1).id,'link');
+});
+
+test('Stack Dock keeps private edits separate and rejects stale or invalid shared saves',()=>{
+  const store=new Map();
+  const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+  const doc=read(dock,legacyOrbit);
+  assert.ok(writeDockMenu(storage,'own',null,doc,false));
+  assert.ok(writeDockMenu(storage,'shared',null,doc,true));
+  const initial=store.get('shared');
+  doc.menu.tree[0].name='Updated';
+  assert.ok(writeDockMenu(storage,'shared',initial,doc,true));
+  assert.equal(JSON.parse(store.get('own')).menu.tree[0].name,'One');
+  assert.deepEqual(JSON.parse(store.get('shared')),{active:true,copied:false,data:doc});
+  const current=store.get('shared');
+  assert.equal(writeDockMenu(storage,'shared',initial,doc,true),false);
+  doc.menu.tree.push({id:'bad',sample:false,name:'Broken',icon:'link',url:'file:///example'});
+  assert.throws(()=>writeDockMenu(storage,'shared',current,doc,true));
+  assert.equal(store.get('shared'),current);
 });
 
 function sharingFixture() {

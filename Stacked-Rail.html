@@ -963,7 +963,7 @@ const translations={
  "Birleştir ve paylaş":["Merge and share","Zusammenführen und teilen"],
  "Başlangıç ağacı":["Starting menu","Ausgangsmenü"],
  "Önceki ortak menü":["Previous shared menu","Letztes gemeinsames Menü"],
- "İki demo bu tarayıcıda aynı menü ağacını ve profilleri kullanır. Kaydettiğin değişiklikler açık sekmelere de yansır.":["Both demos use the same tree and profiles in this browser. Saved changes appear in open tabs too.","Beide Demos verwenden in diesem Browser denselben Menübaum und dieselben Profile. Gespeicherte Änderungen erscheinen auch in offenen Tabs."],
+ "Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock’ta da düzenleyebilirsin.":["Orbit FAB and Stacked Rail share a menu and profiles. You can also edit the shared menu in Stack Dock.","Orbit FAB und Stacked Rail teilen sich Menü und Profile. Du kannst das gemeinsame Menü auch in Stack Dock bearbeiten."],
  "Her demo kendi menüsünü ve profillerini kullanır. Birindeki değişiklikler diğerini etkilemez.":["Each demo uses its own menu and profiles. Changes in one stay separate from the other.","Jede Demo verwendet ihr eigenes Menü und ihre eigenen Profile. Änderungen betreffen nur die jeweilige Demo."],
  "Paylaşımı kapatınca iki demo kendi menülerine döner. Ortak menü daha sonra kullanılmak üzere saklanır.":["Turning sharing off restores each demo’s separate menu. The shared menu is saved for later.","Beim Deaktivieren erhält jede Demo ihr eigenes Menü zurück. Das gemeinsame Menü bleibt für später gespeichert."],
  "Bu seçim önceki ortak menünün yerini alır. Ayrı menülerin korunur.":["This choice replaces the previous shared menu. Your separate menus are preserved.","Diese Auswahl ersetzt das bisherige gemeinsame Menü. Getrennte Menüs bleiben erhalten."],
@@ -3235,7 +3235,7 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
   reviewConflicts();
   $('sharingApply').textContent=t(copy?'Kopyaları oluştur':merge?'Birleştir ve paylaş':'Uygula');
   $('sharingDescription').textContent=t(requested?
-   'İki demo bu tarayıcıda aynı menü ağacını ve profilleri kullanır. Kaydettiğin değişiklikler açık sekmelere de yansır.':
+   'Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock’ta da düzenleyebilirsin.':
    'Her demo kendi menüsünü ve profillerini kullanır. Birindeki değişiklikler diğerini etkilemez.');
   const doc=active?data:choices.get(source.value);
   const info=$('sharingInfo');

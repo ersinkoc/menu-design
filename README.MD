@@ -56,7 +56,18 @@ Drag the dotted grip or the card heading. Release to snap to the highlighted edg
 
 Open a category to stack a card. Click an earlier colored heading to jump back. Pin any category to the side strip for quick access. Search the tree with **Ctrl + K** or **⌘ + K** and go back with **Esc**.
 
-Stack Dock follows the shared menu when sharing is enabled. Edit the tree in Orbit FAB or Stacked Rail. Use the chain icon to switch to sample cards without changing the shared tree.
+### Edit and share the cards
+
+1. Select **Edit menu** at the bottom of a card. The badge shows whether you’re editing Stack Dock’s own cards or the **Shared menu**.
+2. Choose **Add category** or **Add link**. Set a name, icon and parent category. For a link, enter an HTTP or HTTPS address and choose where it opens. Select **Add**. Click an existing item to edit or delete it.
+3. Drag the dotted handle to the line above or below a row to change the order. Drop in the center of a category to move the item inside, including any children. The arrows reorder siblings. You can nest up to four levels of categories.
+4. Choose **Save** to commit the whole tree or **Cancel** to discard the draft. Shared edits appear in Orbit FAB and Stacked Rail, including open tabs on the same site and browser profile. If another tab changes the tree, download your draft before loading the latest version.
+
+Use the chain icon to select **My cards** for independent edits or **Shared menu** to join an active tree. When sharing is off, **Share my cards** starts a shared copy if no previous shared menu exists. Otherwise, **Resume shared menu** restores the last shared version. To merge or separate the Orbit FAB and Stacked Rail trees, use their sharing controls.
+
+### Animate Stack Dock
+
+Open the lightning bolt in the side strip. Preview **Spring**, **Fan** or **Slide**, set the speed from 0.5× to 2× and toggle light particles. Choose **Off** to disable movement. Stack Dock remembers these settings separately from the other menus and respects your device’s reduced motion preference.
 
 ## Orbit FAB
 

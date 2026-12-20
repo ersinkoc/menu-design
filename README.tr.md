@@ -54,7 +54,18 @@ Noktalı tutamacı veya kart başlığını sürükle. Bıraktığında menü ay
 
 Bir kategori açınca önceki kartın renkli başlığı görünür kalır. O seviyeye dönmek için başlığa tıkla. Konum iğnesiyle kartı kenar çubuğuna sabitle. **Ctrl + K** veya **⌘ + K** ile tüm ağaçta ara. **Esc** ile geri dön.
 
-Paylaşımı açtığında Stack Dock ortak menüyü gösterir. Düzenlemeleri Orbit FAB veya Stacked Rail üzerinden yap. Üstteki zincir simgesinden ortak menüyü değiştirmeden örnek kartlara geçebilirsin.
+### Kartları düzenleme ve paylaşma
+
+1. Kartın altındaki **Menüyü düzenle** düğmesine tıkla. Sağ üstteki etiket Stack Dock’un kendi kartlarını mı yoksa **Ortak menü** içeriğini mi düzenlediğini gösterir.
+2. **Kategori ekle** veya **Bağlantı ekle** düğmesine tıkla. Adı, simgeyi ve üst kategoriyi seç. Bağlantı için HTTP veya HTTPS adresini girip yeni sekmede açılıp açılmayacağını belirle. **Ekle** ile taslağa ekle. Mevcut bir öğeyi düzenlemek veya silmek için adına tıkla.
+3. Noktalı tutamacı satırın üstündeki veya altındaki çizgiye sürükleyerek sırayı değiştir. Bir kategorinin ortasına bıraktığında öğe tüm alt öğeleriyle o kategoriye taşınır. Aynı seviyede sıralamak için okları da kullanabilirsin. En fazla dört seviye kategori oluşturabilirsin.
+4. **Kaydet** ile tüm değişiklikleri uygula veya **İptal** ile taslağı bırak. Ortak menüde kaydedilen değişiklikler aynı tarayıcı profilinde ve aynı adreste açık olan Orbit FAB ve Stacked Rail sekmelerine de yansır. Başka bir sekme menüyü değiştirdiyse son sürümü yüklemeden önce taslağını indirebilirsin.
+
+Üstteki zincir simgesinden bağımsız düzenleme için **Kartlarım**, paylaşılan ağaca katılmak için **Ortak menü** seç. Paylaşım kapalıysa ve daha önce ortak menü oluşturmadıysan **Kartlarımı paylaş** ile kartlarının ortak bir kopyasını oluşturabilirsin. Daha önce oluşturduysan **Ortak menüye devam et** ile son ortak sürümü açabilirsin. Orbit FAB ve Stacked Rail ağaçlarını birleştirmek veya ayırmak için bu iki demonun paylaşım ayarlarını kullan.
+
+### Stack Dock animasyonları
+
+Yan çubuktaki şimşek simgesine tıkla. **Yaylanma**, **Yelpaze** veya **Kaydırma** efektini önizleyebilir, hızı 0,5× ile 2× arasında ayarlayabilir ve ışık parçacıklarını açıp kapatabilirsin. Hareketi durdurmak için **Kapalı** seçeneğini kullan. Stack Dock bu ayarları diğer menülerden ayrı saklar ve cihazın hareketi azaltma tercihine uyar.
 
 ## Orbit FAB
 
