@@ -36,6 +36,12 @@ Her iki seçenekte de son ortak ağaca **Önceki ortak menü** seçeneğiyle dö
 
 Paylaşım aynı tarayıcı profilinde ve aynı site adresinde çalışır. Cihazlar arasında eşitleme yapmaz. İki demoyu da canlı siteden veya aynı yerel sunucu adresinden açabilirsin. Yerel HTML dosyalarıyla canlı site farklı kayıt alanları kullanır.
 
+## Bildirim rozetleri
+
+Herhangi bir demoda bağlantıyı veya kategoriyi düzenlerken **Bildirim rozeti** bölümünden **Sayı**, **Nokta** veya **Etiket** seç. Rengi belirle, istersen **Nabız** efektini aç. Önizlemeyi kontrol edip menüyü kaydet. 99’u aşan sayılar **99+** olarak görünür. Etiket en fazla sekiz karakter alır.
+
+**Otomatik** seçeneği alt öğelerdeki bildirim sayılarını toplar. Yalnızca nokta veya etiket varsa kategoride bir nokta gösterir. Kategoriye elle verdiğin rozet önceliklidir. **Kapalı** seçeneği rozeti gizler ve o dalı toplama dahil etmez. Rozetler örnek veya elle girilmiş değerlerdir. Menüyle birlikte eşitlenir ve JSON yedeğine dahil edilir. Harici gelen kutularına bağlanmaz.
+
 ## Beş menüyü tek dosyada yedekleme
 
 Orbit FAB’de **Kısayolları düzenle**, Stacked Rail’de **Kulakçık ayarları**, Stack Dock, Aurora Loom ve Infinity Dock’ta **Menüyü düzenle** bölümünden **Menü yedeği** ekranını aç. Stack Dock’ta üstteki zincir simgesini de kullanabilirsin.
@@ -71,9 +77,13 @@ Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail`
 
 ## Infinity Dock
 
-Alt kenardaki sonsuzluk düğmesi menüyü açar veya kapatır. Simgeye yaklaştıkça komşuları da büyüyüp yer açar. Her kategori aynı dock içinde açılır. İlk simge **Geri** düğmesidir. Önceki menüye ve kaldığın sayfaya dönmek için bu simgeye dokun veya **Esc** tuşuna bas. Uzun listelerde yan oklarla sayfa değiştir.
+Alt kenardaki sonsuzluk düğmesi menüyü açar veya kapatır. Simgeye yaklaştıkça komşuları da büyüyüp yer açar. Her kategori aynı dock içinde açılır. Önceki menüye ve kaldığın sayfaya dönmek için ilk simge olan **Geri** düğmesine dokun veya **Esc** tuşuna bas. İkinci seviyeden itibaren yanındaki ev simgesi doğrudan ana menüye döner. **Tasarım → Renk araçları → Renk paletleri → Renk geçişleri** yolunu deneyebilirsin.
 
-Sağ üstteki **Dock ayarları** ile manzarayı, büyütme oranını, geçiş hızını, ışık parçacıklarını ve **Dalga**, **Yelpaze** veya **Takla** animasyonunu seç. **Menüyü düzenle** ile kategori ve bağlantı ekle, sürükleyerek sırala ve kaydet.
+**Dock ayarları** ile manzarayı, büyütme oranını ve ışık parçacıklarını ayarla. **Ana menüye otomatik dön** varsayılan olarak 30 saniyedir. Beş saniyeden beş dakikaya kadar bir süre seçebilir veya kapatabilirsin. Son beş saniyede geri sayıma dokunmak süreyi baştan başlatır. Bir pencere açıkken, sekme görünmezken veya dock kapalıyken sayaç durur.
+
+Şimşek simgesinden **Animasyonlar ve profiller** bölümünü aç. Kategoriyi seçip **Açılış**, **Kapanış**, **Alt kategoriye giriş** ve **Geri dönüş** için efekt ve hızları ayrı ayrı belirle. Her satırda önizleme düğmesi bulunur. Girişte gittiğin kategorinin, dönüşte çıktığın kategorinin ayarları kullanılır. Dock cihazının hareketi azaltma tercihine uyar.
+
+**Profil olarak kaydet → Oluştur ve bağla** ile profil oluştur. **Bağlı kategoriler** bölümünde birden çok kategoriyi işaretle ve **Kaydet** düğmesine tıkla. Profildeki değişiklikler tüm bağlı kategorilere uygulanır. Tek bir kategoriyi bağımsız düzenlemek için **Özel ayarlar**, en yakın üst kategoriyi izlemek için **Üst kategoriden devral** seç. Kişisel ve ortak ağaçların bağlantıları ayrı tutulur. Tam yedekte ikisi de `workspace.infinityMotion` alanına kaydedilir. Seçmeli geri yüklerken **Infinity Dock animasyonları** altında profilleri, ilgili ağaçta **Infinity Dock geçişleri ve atamaları** seçeneğini işaretle.
 
 **Menüm** düğmesi paylaşımı başlatır veya mevcut ortak ağaca geçer. Ortak menüde kaydedilen değişiklikler aynı tarayıcı ve site üzerindeki diğer dört demoya yansır. **Ortak menü** düğmesiyle kişisel ağacına dönebilirsin.
 

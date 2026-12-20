@@ -232,9 +232,54 @@ test('choose visual settings without replacing either new tree or unrelated disp
     loom:{tree:false,profiles:[],settings:['palette']},
     infinity:{tree:false,profiles:[],settings:['zoom']}});
   assert.deepEqual(JSON.parse(values.get(keys.loomVisual)),{palette:1,paused:false});
-  assert.deepEqual(JSON.parse(values.get(keys.infinityVisual)),{sky:0,motion:'wave',zoom:2,speed:1,lights:true,enabled:true});
+  assert.deepEqual(JSON.parse(values.get(keys.infinityVisual)),{sky:0,motion:'wave',zoom:2,speed:1,lights:true,enabled:true,idle:30});
   for(const key of [keys.revision,keys.loomVisual,keys.infinityVisual])values.delete(key);
   assert.deepEqual(values,before);
+});
+
+test('Infinity Dock migrates legacy preferences to four independent timings',()=>{
+  const {file}=archiveFixture();
+  const w=file.workspace;
+  delete w.infinityMotion;
+  delete w.infinityDock.idle;
+  w.infinityDock.motion='flip';w.infinityDock.speed=1.6;
+  const restored=infinity.backup.unpack(file,infinity.icons);
+  const {private:own,shared}=restored.infinityMotion;
+  for(const name of ['open','close','enter','back']){
+    assert.deepEqual(json(own.root.settings[name]),{style:'flip',speed:1.6});
+  }
+  own.root.settings.open.speed=2;
+  assert.equal(own.root.settings.close.speed,1.6);
+  assert.equal(shared.root.settings.open.speed,1.6);
+  assert.equal(restored.infinityDock.idle,30);
+});
+
+test('Infinity Dock motion profiles and idle preference round-trip independently of Stack Dock',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,snapshot,signature}=orbit.backup;
+  const w=file.workspace,library=w.infinityMotion;
+  const id=w.menus.infinity.menu.tree[0].id;
+  const settings={open:{style:'spring',speed:.5},close:{style:'comet',speed:.8},
+    enter:{style:'vortex',speed:1.4},back:{style:'bloom',speed:2}};
+  library.profiles.push({id:'mint',name:'Mint',settings});
+  library.private[id]={profile:'mint'};
+  library.shared.n1={profile:'mint'};
+  w.infinityDock.idle=60;
+  restore(storage,file,orbit.icons,signature(storage));
+  assert.deepEqual(JSON.parse(values.get(keys.infinityMotion)),library);
+  assert.equal(JSON.parse(values.get(keys.motion)).profiles[0].settings.enter.style,'flip');
+  const shared=JSON.parse(values.get(keys.shared)).data;
+  assert.deepEqual(json(snapshot(storage,infinity.icons,'infinity',shared,true)),file);
+  const local=json(library);local.profiles[0].settings.open.style='fade';
+  local.shared={root:local.shared.root};
+  storage.setItem(keys.infinityMotion,JSON.stringify(local));
+  restore(storage,file,dock.icons,signature(storage),{mode:'merge',infinityMotion:['mint'],settings:[],
+    shared:{tree:false,profiles:[],settings:['infinityBindings']}});
+  const merged=JSON.parse(values.get(keys.infinityMotion));
+  assert.equal(merged.profiles.length,2);
+  assert.equal(merged.profiles[1].name,'Mint (2)');
+  assert.equal(merged.shared.n1.profile,merged.profiles[1].id);
+  assert.equal(merged.private[id].profile,'mint');
 });
 
 test('both new trees merge without overwriting local shortcuts and settings',()=>{
@@ -254,6 +299,33 @@ test('both new trees merge without overwriting local shortcuts and settings',()=
     assert.equal(tree.length,file.workspace.menus[slot].menu.tree.length);
   }
   assert.equal(plan(storage,file,infinity.icons,pick).changed.size,0);
+});
+
+test('badges aggregate once across nested categories and round-trip in all five demos',()=>{
+  const doc=read(loom,legacyRail);
+  const [folder,other]=doc.menu.tree;
+  const count={type:'count',color:'rose',pulse:true,value:80};
+  folder.children[0].badge=count;
+  folder.children[1].badge={...count,value:35};
+  other.children[0].badge={type:'text',value:'Yeni',color:'green',pulse:false};
+  for(const demo of [orbit,rail,dock,loom,infinity]){
+    const root={children:doc.menu.tree};
+    assert.equal(demo.codec.badgeFor(root).value,115);
+    assert.equal(demo.codec.badgeFor(other).type,'dot');
+    assert.equal(demo.codec.badgeFor({...folder,badge:{type:'off'}}),null);
+    assert.equal(demo.codec.badgeFor({...folder,badge:count}).value,80);
+    assert.deepEqual(read(demo,doc),doc);
+  }
+  assert.deepEqual(read(orbit,orbit.codec.toOrbit(doc)),doc);
+  assert.deepEqual(read(rail,rail.codec.toRail(doc)),doc);
+  const {storage}=archiveFixture();
+  const full=loom.backup.snapshot(storage,loom.icons,'loom',doc,false);
+  assert.deepEqual(json(infinity.backup.unpack(full,infinity.icons).menus.loom),doc);
+  for(const invalid of [{...count,value:0},{...count,value:1.2},{...count,color:'other'},
+    {...count,type:'text',value:'123456789'},{...count,type:'html'},{...count,pulse:'true'}]){
+    folder.badge=invalid;
+    assert.throws(()=>read(dock,doc));
+  }
 });
 
 test('a settings-only restore leaves all unrelated keys untouched',()=>{
@@ -347,6 +419,8 @@ test('invalid motion data, missing trees and stale confirmations cannot change s
     w=>{delete w.menus.loom},w=>{delete w.menus.infinity},w=>{w.auroraLoom.palette=3},
     w=>{w.auroraLoom.paused='yes'},w=>{w.infinityDock.speed=3},w=>{w.infinityDock.zoom=0},
     w=>{w.infinityDock.sky=-1},w=>{w.infinityDock.motion='other'},w=>{w.infinityDock.privateOnly=null},
+    w=>{w.infinityDock.idle=-1},w=>{w.infinityMotion.private.root.settings.enter.style='bogus'},
+    w=>{w.infinityMotion.shared.n1={profile:'missing'}},w=>{w.infinityMotion.shared.root.settings.back.speed=4},
     w=>{w.stackDock.shared.n1.profile='missing'},w=>{w.stackDock.shared.l2={profile:'mint'}},
     w=>{w.stackDock.profiles[0].settings.enter.speed=5},w=>{w.stackDock.profiles[0].settings.close.style='unknown'},
     w=>{w.stackDock.profiles[1].name='MINT'},w=>{w.stackDock.layout.sharedPins=['missing']},

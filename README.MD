@@ -38,6 +38,12 @@ Both options keep the last shared tree available under **Previous shared menu**.
 
 Sharing uses browser storage on the same site and browser profile. It does not sync across devices. Use the hosted demos or the same local server address for both files. Local files and the hosted site use different storage.
 
+## Notification badges
+
+Edit a link or category in any demo and open **Notification badge**. Choose **Count**, **Dot** or **Label**, pick a color and optionally enable **Pulse**. Check the preview and save the menu. Counts above 99 display as **99+**. A label accepts up to eight characters.
+
+**Automatic** adds up notification counts from the children of a category. If there are only dots or labels, it displays a dot. A manual category badge takes precedence. **Off** hides the badge and excludes that branch from the total. These are sample or manually entered values. They travel with the menu and its JSON backup, and do not read external inboxes.
+
 ## Back up all five menus
 
 Open **Menu backup** from **Edit shortcuts** in Orbit FAB, **Rail settings** in Stacked Rail or **Edit menu** in Stack Dock, Aurora Loom or Infinity Dock. In Stack Dock you can also use the chain icon.
@@ -73,9 +79,13 @@ Orbit motion and lighting settings live in `orbit`, and rail effects and timing 
 
 ## Infinity Dock
 
-Use the infinity button at the bottom to show or hide the dock. Icons grow as you approach, and their neighbors shift aside. Each category opens inside the same dock. The first icon is **Back**. Click it or press **Esc** to return to the previous menu and page. Side arrows page through long lists.
+Use the infinity button at the bottom to show or hide the dock. Icons grow as you approach, and their neighbors shift aside. Each category opens inside the same dock. The first icon is **Back**. Click it or press **Esc** to return to the previous menu and page. From the second level, the adjacent **Home** icon returns directly to the main menu. Try **Design → Color tools → Color palettes → Gradients**.
 
-Use **Dock settings** at the top right to choose a landscape, magnification, speed, light particles and **Wave**, **Fan** or **Flip** motion. Use **Edit menu** to add links and categories, drag to reorder and save.
+Use **Dock settings** to choose a landscape, magnification and light particles. **Auto-return to main menu** defaults to 30 seconds. Choose a delay from five seconds to five minutes, or turn it off. Tap the countdown during the last five seconds to restart it. The timer pauses while a dialog is open, the tab is hidden or the dock is closed.
+
+Select the lightning bolt to open **Animations and profiles**. Pick a category and set the effect and speed for **Opening**, **Closing**, **Enter category** and **Go back** independently. Each row has a preview. Entry uses the destination category and return uses the category you leave. The dock respects reduced motion.
+
+Use **Save as profile → Create and link**, select **Linked categories** to assign more than one, then **Save**. Edits to a profile update every linked category. Choose **Custom settings** to edit a single category independently, or **Inherit from parent** to follow its nearest configured ancestor. The private and shared trees have separate assignments. Full backups keep both in `workspace.infinityMotion`. For a selective restore, select the profiles under **Infinity Dock animations** and **Infinity Dock transitions and assignments** in the relevant tree.
 
 Select **My menu** to start or resume sharing. Changes saved in the shared tree reach the other four demos on the same site and browser profile. Select **Shared menu** to return to the private tree.
 

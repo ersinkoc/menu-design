@@ -497,6 +497,46 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
  #demoNav{padding-inline:3px;column-gap:2px}
  #demoNav .tabs{gap:1px}
 }
+/* Notification badges */
+[data-color=rose]{--badge-color:#e11d48}
+[data-color=amber]{--badge-color:#ba5107}
+[data-color=green]{--badge-color:#008260}
+[data-color=blue]{--badge-color:#2361e8}
+[data-color=violet]{--badge-color:#7c3aed}
+.notify-badge{display:inline-flex!important;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-width:19px;height:19px;padding:0 5px;border:1.5px solid #fff;border-radius:20px;white-space:nowrap;letter-spacing:0;font:700 10.5px/1 system-ui,sans-serif;background:var(--badge-color);color:white;box-shadow:0 2px 6px #13112940;pointer-events:none;z-index:3;vertical-align:middle}
+.notify-badge[data-type=dot]{width:12px;min-width:12px;height:12px;padding:0}
+.notify-badge[data-type=text]{font-size:10px;max-width:76px;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) .notify-badge.pulse{animation:badgeBeat 2.2s ease-out infinite}
+ #stage.still .notify-badge.pulse{animation:none}
+}
+@keyframes badgeBeat{
+ 0%,35%{box-shadow:0 2px 6px #13112940,0 0 0 0 color-mix(in srgb,var(--badge-color) 60%,transparent)}
+ 75%,100%{box-shadow:0 2px 6px #13112940,0 0 0 7px transparent}
+}
+.notice-config{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;border:1px solid #9291b54d;padding:11px 12px;border-radius:13px;font:500 13px/1.35 system-ui}
+.notice-title,.notice-inputs,#badgeOptions,#badgeColors,.notice-config #badgeOptions label{display:flex;gap:8px;align-items:center}
+.notice-title,#badgeOptions{justify-content:space-between}
+#badgePreview{display:flex;align-items:center;min-height:20px}
+.notice-config [hidden]{display:none!important}
+.notice-config #badgeOptions label{font-size:12px;gap:5px;cursor:pointer}
+.notice-config .notice-inputs :is(select,input){width:100%;min-width:0;border-radius:9px;padding:7px 8px;border:1px solid #9396ba73;font:500 14px system-ui}
+.notice-config #badgePulse{width:16px;height:16px;accent-color:#7560e7;margin:0}
+#badgeColors{gap:7px}
+.notice-config #badgeColors button{display:block;width:21px;min-width:21px;min-height:21px;height:21px;border-radius:50%;border:0;padding:0;background:var(--badge-color);cursor:pointer}
+.notice-config #badgeColors button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
+#badgeHelp{font-size:11.5px;font-weight:400;line-height:1.4;opacity:.86}
+.edit-name>.notify-badge,.row-name>.notify-badge,.entry>.notify-badge{margin-left:auto}
+@media(max-width:440px){
+ .notice-config{padding:9px}
+ .notice-config #badgeColors button{min-width:18px;width:18px;min-height:18px;height:18px}
+ .edit-row .notify-badge[data-type=text]{max-width:48px}
+}
+#pins button{position:relative}
+#pins button>.notify-badge{position:absolute;right:0;top:0;max-width:40px;overflow:hidden}
+.dock-item>.notify-badge{margin-left:auto}
+#itemForm .notice-config #badgeOptions label{display:flex}
+#badgeColors button{color:#21313d}
 </style>
 </head>
 <body>
@@ -627,6 +667,19 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
    <label class="check"><input type="checkbox" id="itemBlank"><span>Yeni sekmede aç</span></label>
   </div>
   <fieldset><legend>Simge</legend><div id="icons"></div></fieldset>
+  <div class="notice-config">
+   <div class="notice-title"><strong>Bildirim rozeti</strong><span id="badgePreview" aria-live="polite"></span></div>
+   <div class="notice-inputs">
+    <select id="badgeType" aria-label="Rozet türü">
+     <option value="auto">Otomatik</option><option value="count">Sayı</option><option value="dot">Nokta</option>
+     <option value="text">Etiket</option><option value="off">Kapalı</option>
+    </select>
+    <input id="badgeNumber" type="number" aria-label="Bildirim sayısı" inputmode="numeric" min="1" max="999999" step="1" required hidden disabled>
+    <input id="badgeText" type="text" aria-label="Rozet metni" maxlength="8" autocomplete="off" required hidden disabled>
+   </div>
+   <div id="badgeOptions" hidden><div id="badgeColors"></div><label><input id="badgePulse" type="checkbox"><span>Nabız</span></label></div>
+   <small id="badgeHelp">Kategoriler alt öğelerin sayılarını toplar. Yalnızca etiket veya nokta varsa nokta gösterir.</small>
+  </div>
   <p id="itemError" role="alert" hidden></p>
   <footer><button type="button" id="deleteItem">Sil</button><button type="button" id="cancelItem">İptal</button><button class="primary" id="applyItem"></button></footer>
  </form>
@@ -702,6 +755,30 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Bildirim rozeti":["Notification badge","Benachrichtigungsabzeichen"],
+ "Rozet türü":["Badge type","Abzeichentyp"],
+ "Otomatik":["Automatic","Automatisch"],
+ "Sayı":["Count","Anzahl"],
+ "Nokta":["Dot","Punkt"],
+ "Etiket":["Label","Etikett"],
+ "Bildirim sayısı":["Notification count","Anzahl der Benachrichtigungen"],
+ "Rozet metni":["Badge text","Abzeichentext"],
+ "Nabız":["Pulse","Pulsieren"],
+ "Kategoriler alt öğelerin sayılarını toplar. Yalnızca etiket veya nokta varsa nokta gösterir.":["Categories total the counts below them. Labels and dots alone appear as a dot.","Kategorien summieren die Zahlen der Untereinträge. Bei reinen Etiketten oder Punkten erscheint ein Punkt."],
+ "Kırmızı":["Red","Rot"],
+ "Turuncu":["Orange","Orange"],
+ "Yeşil":["Green","Grün"],
+ "Mavi":["Blue","Blau"],
+ "Mor":["Purple","Lila"],
+ "Bildirim var":["Notification","Benachrichtigung"],
+ "{0} bildirim":["Notifications {0}","Benachrichtigungen {0}"],
+ "Bir etiket gir.":["Enter a label.","Etikett eingeben."],
+ "Renk paletleri":["Color palettes","Farbpaletten"],
+ "Renk geçişleri":["Gradients","Farbverläufe"],
+ "Ana menüye otomatik dön":["Auto-return to main menu","Automatisch zum Hauptmenü"],
+ "Infinity Dock geçişleri ve atamaları":["Infinity Dock transitions and assignments","Infinity-Dock-Übergänge und Zuordnungen"],
+ "Infinity Dock animasyonları":["Infinity Dock animations","Infinity-Dock-Animationen"],
+ "{0} profil · {1} kategori ataması":["Profiles {0} · Category assignments {1}","Profile {0} · Kategoriezuordnungen {1}"],
  "Renk paleti":["Color palette","Farbpalette"],
  "Hareketi duraklat":["Pause motion","Bewegung pausieren"],
  "Kişisel veya ortak menü tercihi":["Private or shared menu preference","Eigenes oder gemeinsames Menü"],
@@ -1063,6 +1140,37 @@ const MenuExchange=(()=>{
  const text=v=>typeof v==='string'&&v.trim().length>0;
  const color=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v);
  function check(ok){if(!ok)throw new Error('Invalid menu-design JSON')}
+ // Badges are optional per entry. A folder without a manual badge summarizes its children.
+ function readBadge(input){
+  if(input===undefined)return;
+  check(record(input)&&['count','dot','text','off'].includes(input.type));
+  if(input.type==='off')return {type:'off'};
+  check(['rose','amber','green','blue','violet'].includes(input.color)&&typeof input.pulse==='boolean');
+  const badge={type:input.type,color:input.color,pulse:input.pulse};
+  if(input.type==='count'){
+   check(Number.isInteger(input.value)&&input.value>=1&&input.value<=999999);
+   badge.value=input.value;
+  }
+  if(input.type==='text'){
+   check(text(input.value)&&input.value.trim().length<=8);
+   badge.value=input.value.trim();
+  }
+  return badge;
+ }
+ function badgeFor(node){
+  if(node.badge)return node.badge.type==='off'?null:node.badge;
+  if(!node.children)return null;
+  let count=0,first=null,pulse=false;
+  for(const child of node.children){
+   const b=badgeFor(child);
+   if(!b)continue;
+   if(!first||!count&&b.type==='count')first=b;
+   if(b.type==='count')count+=b.value;
+   pulse||=b.pulse;
+  }
+  if(!first)return null;
+  return {type:count?'count':'dot',value:count,color:first.color,pulse};
+ }
  function options(source,isOrbit,partial=false){
   check(record(source));
   const result={},defaults=isOrbit?orbitDefaults:railDefaults;
@@ -1095,6 +1203,7 @@ const MenuExchange=(()=>{
     while(used.has(id))id=crypto.randomUUID();
     used.add(id);
     const node={id,name:n.name,icon:n.symbol,sample:n.sample??false,color:n.color};
+    if(n.badge!==undefined)node.badge=readBadge(n.badge);
     if(n.children!==undefined){
      check(n.url===undefined);
      node.children=branch(n.children,id,depth+1);
@@ -1130,6 +1239,7 @@ const MenuExchange=(()=>{
    return nodes.map(n=>{
     check(n.custom===undefined||typeof n.custom==='boolean');
     const node={id:n.id,name:n.name,icon:n.icon,sample:!n.custom,color:n.color};
+    if(n.badge!==undefined)node.badge=readBadge(n.badge);
     if(n.children!==undefined){
      check(n.url===undefined&&n.newTab===undefined);
      node.children=branch(n.children,depth+1);
@@ -1178,6 +1288,7 @@ const MenuExchange=(()=>{
     ids.add(n.id);
     check(text(n.name)&&text(n.icon)&&Object.hasOwn(icons,n.icon)&&typeof n.sample==='boolean');
     const node={id:n.id,name:n.name,icon:n.icon,sample:n.sample};
+    if(n.badge!==undefined)node.badge=readBadge(n.badge);
     if(n.color!==undefined){check(color(n.color));node.color=n.color}
     if(n.children!==undefined){
      check(n.url===undefined&&n.newTab===undefined);
@@ -1210,6 +1321,7 @@ const MenuExchange=(()=>{
  function toOrbit(data){
   function branch(n){
    const item={id:n.id,name:n.name,symbol:n.icon,sample:n.sample,color:n.color};
+    if(n.badge!==undefined)item.badge=readBadge(n.badge);
    if(n.children){
     item.children=n.children.map(branch);
     item.profileId=n.profileId;item.appearance=n.orbit;item.rail=n.rail;
@@ -1229,6 +1341,7 @@ const MenuExchange=(()=>{
   }
   function branch(n){
    const item={id:n.id,name:n.name,icon:n.icon,custom:!n.sample,color:n.color};
+    if(n.badge!==undefined)item.badge=readBadge(n.badge);
    if(n.children){
     item.children=n.children.map(branch);
     item.orbit=n.orbit;assign(n.id,n);
@@ -1292,6 +1405,7 @@ const MenuExchange=(()=>{
    remap.set(incoming.id,match.id);
   }
   function combineSettings(target,source){
+   if(source.badge&&!target.badge)target.badge=source.badge;
    if(target.profileId)return;
    if(source.profileId){
     target.profileId=remap.get(source.profileId);
@@ -1306,7 +1420,7 @@ const MenuExchange=(()=>{
   function describe(node,incoming){
    const profile=incoming?remap.get(node.profileId):node.profileId;
    const target=node.url?(node.newTab??(incoming?second:first).menu.blank):null;
-   return [title(node),node.icon,node.color,profile,node.orbit,node.rail,node.url,target,
+   return [title(node),node.icon,node.color,node.badge,profile,node.orbit,node.rail,node.url,target,
     node.children?.map(child=>describe(child,incoming))];
   }
   function addBranch(item){
@@ -1367,7 +1481,7 @@ const MenuExchange=(()=>{
   combine(result.menu.tree,second.menu.tree);
   return validate(result,icons);
  }
- return {format,orbitDefaults,railDefaults,fromOrbit,fromRail,read,toOrbit,toRail,mergeMenus};
+ return {format,orbitDefaults,railDefaults,fromOrbit,fromRail,read,toOrbit,toRail,mergeMenus,readBadge,badgeFor};
 })();
 // End shared Menu Design JSON v1.
 const languagePicker=document.getElementById('language');
@@ -1536,7 +1650,7 @@ function drawPins(){
  for(const id of pins){
   const entry=entries.find(e=>e.node.id===id&&e.node.children);
   if(!entry)continue;
-  const b=document.createElement('button');b.innerHTML=icon(entry.node.icon);hint(b,text(entry.node));
+  const b=document.createElement('button');b.innerHTML=icon(entry.node.icon);hint(b,text(entry.node));showBadge(b,entry.node);
   b.setAttribute('aria-pressed',String(path.at(-1)?.id===id&&!closed));
   b.onclick=()=>navigate([...entry.parents,entry.node]);$('pins').append(b);
  }
@@ -1581,6 +1695,7 @@ function render(phase,settings=currentMotion()){
   if(searching&&parents.length){
    const sub=document.createElement('small');sub.textContent=parents.map(text).join(' › ');el.querySelector('.label').append(sub);
   }
+  showBadge(el,node);
   if(node.children){
    el.insertAdjacentHTML('beforeend','<span class="count">'+node.children.length+'</span>'+icon('right'));
    el.onclick=()=>navigate([...parents,node]);
@@ -1854,7 +1969,7 @@ function drawTree(reveal,opening=false){
   const main=button(node.children?'folder':'link',t('Düzenle')+' · '+name,()=>showItem(node), 'edit-name');
   const label=document.createElement('span');label.textContent=name;
   if(node.url){const url=document.createElement('small');url.textContent=node.url;label.append(url)}
-  main.append(label);main.insertAdjacentHTML('beforeend',icon('pencil'));row.append(main);
+  main.append(label);showBadge(main,node);main.insertAdjacentHTML('beforeend',icon('pencil'));row.append(main);
   for(const step of [-1,1]){
    const sibling=nodes[nodes.indexOf(node)+step];
    const arrow=button(step<0?'up':'down',t(step<0?'Yukarı taşı':'Aşağı taşı')+' · '+name,()=>{
@@ -1879,7 +1994,7 @@ function drawTree(reveal,opening=false){
 }
 function showItem(node,isFolder=!!node?.children){
  const item=node||{id:crypto.randomUUID(),sample:false,icon:isFolder?'folder':'link',...(isFolder?{children:[]}:{url:''})};
- editing={node,item,symbol:item.icon};
+ editing={node,item,symbol:item.icon};badgeEditor.load(node);
  const title=isFolder?(node?'Kategoriyi düzenle':'Kategori ekle'):(node?'Bağlantıyı düzenle':'Bağlantı ekle');
  $('itemTitle').textContent=t(title);
  $('applyItem').textContent=t(node?'Uygula':'Ekle');
@@ -1931,7 +2046,7 @@ $('itemForm').onsubmit=e=>{
  if(!node)(parent==='root'?draft.tree:draft.index.get(parent).node.children).push(item);
  else if(draft.index.get(item.id).parent!==parent)moveDockItem(draft.tree,draft.index,item.id,parent);
  if(!node||name!==text(item)){item.name=name;item.sample=false}
- item.icon=symbol;
+ item.icon=symbol;badgeEditor.apply(item);
  if(!item.children){
   item.url=url;
   if(!node||$('itemBlank').checked!==(item.newTab??draft.data.menu.blank))item.newTab=$('itemBlank').checked;
@@ -2401,10 +2516,19 @@ function orbitExample(){
    if(node.children)mark(node.children);
   }
  }
- mark(tree);
+ mark(tree);sampleBadges(tree);
  tree[0].appearance={direction:-1};
  tree[1].appearance={spin:false};
  return {groups,makeTree,tree};
+}
+function sampleBadges(nodes){
+ for(const node of nodes){
+  if(node.children)sampleBadges(node.children);
+  if(['Gmail','Siparişler','Figma Community'].includes(node.name))node.badge={type:'count',value:7,color:'rose',pulse:true};
+  if(['GitHub','Bildirimler','Coolors'].includes(node.name))node.badge={type:'count',value:3,color:'blue',pulse:false};
+  if(['Dribbble','Stok','Spotify'].includes(node.name))node.badge={type:'dot',color:'green',pulse:true};
+  if(['Kampanyalar','Keşif'].includes(node.name))node.badge={type:'text',value:'NEW',color:'violet',pulse:false};
+ }
 }
 function railExample(){
  let seq=0;
@@ -2427,6 +2551,7 @@ function railExample(){
   leaf('Ekip','users'),leaf('Etkinlik','activity'),leaf('Bildirim Geçmişi','history'),leaf('Veri Aktarımı','database'),leaf('Rehber','book')]),
   group('Kuruluma özel','puzzle',[leaf('Vitrin Duyurusu','megaphone')])
   ]};
+ sampleBadges(root.children);
  return root;
 }
 function dockExample(icons){
@@ -2447,6 +2572,7 @@ const examples=[
  folder('read','Okuma listesi','book',[shortcut('Wikipedia','globe','www.wikipedia.org/'),shortcut('A List Apart','newspaper','alistapart.com/'),shortcut('CSS-Tricks','code','css-tricks.com/')]),
  shortcut('Menu Design','git','github.com/ersinkoc/menu-design')
 ];
+ sampleBadges(examples);
  return MenuExchange.read({format:MenuExchange.format,version:1,profiles:[],
   menu:{tree:examples,blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}},icons);
 }
@@ -2471,7 +2597,14 @@ const examples=[
 examples.splice(3,0,examples.shift());
 examples.unshift(group('İş','work',[link('Gmail','mail','mail.google.com/'),link('Calendar','calendar','calendar.google.com/'),link('Drive','cloud','drive.google.com/'),link('Notion','file','www.notion.so/')]));
 examples.push(link('GitHub','git','github.com/'));
+// Add deeper samples after constructing the original tree to preserve existing IDs.
+const colors=examples.find(n=>n.name==='Tasarım').children.find(n=>n.name==='Renk araçları');
+colors.children.unshift(group('Renk paletleri','swatch',[
+ group('Renk geçişleri','layers',[link('CSS Gradient','code','cssgradient.io/'),link('uiGradients','palette','uigradients.com/')]),
+ link('ColorSpace','globe','mycolor.space/'),link('Happy Hues','star','www.happyhues.co/')
+]));
  }
+ sampleBadges(examples);
  return MenuExchange.read({format:MenuExchange.format,version:1,profiles:[],
   menu:{tree:examples,blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}},icons);
 }
@@ -2481,6 +2614,7 @@ const MenuArchive=(()=>{
   orbit:'menu-samples.orbit.v2',profiles:'menu-samples.orbit.profiles.v1',rail:'menu-samples.stacked-rail.v1',
   dock:'menu-samples.stack-dock.menu.v1',layout:'menu-samples.stack-dock.v1',motion:'menu-samples.stack-dock.motion.v1',
   loom:'menu-samples.aurora-loom.menu.v1',loomVisual:'menu-samples.aurora-loom.effects.v1',loomMode:'menu-samples.aurora-loom.private',
+  infinityMotion:'menu-samples.infinity-dock.motion.v1',
   infinity:'menu-samples.infinity-dock.menu.v1',infinityVisual:'menu-samples.infinity-dock.effects.v1',infinityMode:'menu-samples.infinity-dock.private',
   language:'menu-samples.language',bar:'menu-samples.hideBar',shared:'menu-samples.shared.v1',revision:'menu-samples.restore.v1'
  };
@@ -2496,22 +2630,27 @@ const MenuArchive=(()=>{
   if(doc){ids.add('root');visit(doc.menu.tree)}
   return ids;
  }
- function motionSettings(set){
-  check(record(set)&&typeof set.sparkles==='boolean');
-  const result={sparkles:set.sparkles};
+ function motionSettings(set,infinity){
+  check(record(set)&&(infinity||typeof set.sparkles==='boolean'));
+  const result=infinity?{}:{sparkles:set.sparkles};
+  const styles=infinity?['wave','bloom','flip','vortex','comet','spring','slide','fade','off']:['spring','fan','slide','flip','fade','off'];
   for(const name of ['open','close','enter','back']){
    const {style,speed}=set[name]||{};
-   check(['spring','fan','slide','flip','fade','off'].includes(style));
+   check(styles.includes(style));
    check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
    result[name]={style,speed};
   }
   return result;
  }
- function dockState(input,menus,exporting){
-  check(record(input)&&record(input.layout)&&Array.isArray(input.profiles));
-  const {right,closed,level,demoOnly}=input.layout;
-  check([right,closed,demoOnly].every(v=>typeof v==='boolean')&&Number.isFinite(level)&&level>=0&&level<=1);
-  const layout={right,closed,level,demoOnly};
+ function dockState(input,menus,exporting,infinity=false){
+  check(record(input)&&Array.isArray(input.profiles));
+  let layout;
+  if(!infinity){
+   check(record(input.layout));
+   const {right,closed,level,demoOnly}=input.layout;
+   check([right,closed,demoOnly].every(v=>typeof v==='boolean')&&Number.isFinite(level)&&level>=0&&level<=1);
+   layout={right,closed,level,demoOnly};
+  }
   const ids=new Set(),names=new Set();
   const profiles=input.profiles.map(p=>{
    check(record(p)&&typeof p.id==='string'&&/^[a-z0-9-]+$/i.test(p.id)&&!['inherit','custom'].includes(p.id)&&!ids.has(p.id));
@@ -2519,17 +2658,19 @@ const MenuArchive=(()=>{
    const name=p.name.trim().normalize('NFC');
    check(!names.has(name.toLowerCase()));
    ids.add(p.id);names.add(name.toLowerCase());
-   return {id:p.id,name,settings:motionSettings(p.settings)};
+   return {id:p.id,name,settings:motionSettings(p.settings,infinity)};
   });
-  const result={layout,profiles};
+  const result=infinity?{profiles}:{layout,profiles};
   for(const group of ['private','shared']){
-   const categories=folderIds(group==='private'?menus.dock:menus.shared);
-   const pins=group==='private'?'pins':'sharedPins';
-   const list=input.layout[pins];
-   check(Array.isArray(list));
-   // Deleted categories may leave stale keys in the browser. Never export those keys.
-   layout[pins]=exporting?list.filter(id=>categories.has(id)):list.slice();
-   check(layout[pins].every(id=>id!=='root'&&categories.has(id))&&new Set(layout[pins]).size===layout[pins].length);
+   const categories=folderIds(group==='private'?menus[infinity?'infinity':'dock']:menus.shared);
+   if(!infinity){
+    const pins=group==='private'?'pins':'sharedPins';
+    const list=input.layout[pins];
+    check(Array.isArray(list));
+    // Deleted categories may leave stale keys in the browser. Never export those keys.
+    layout[pins]=exporting?list.filter(id=>categories.has(id)):list.slice();
+    check(layout[pins].every(id=>id!=='root'&&categories.has(id))&&new Set(layout[pins]).size===layout[pins].length);
+   }
    const source=input[group],bindings=result[group]={};
    check(record(source));
    if(categories.size)check(Object.hasOwn(source,'root'));
@@ -2539,22 +2680,32 @@ const MenuArchive=(()=>{
     if(Object.hasOwn(binding,'profile')){
      check(!Object.hasOwn(binding,'settings')&&ids.has(binding.profile));
      bindings[id]={profile:binding.profile};
-    }else bindings[id]={settings:motionSettings(binding.settings)};
+    }else bindings[id]={settings:motionSettings(binding.settings,infinity)};
    }
   }
   return result;
  }
+ function infinityDefaults(visual){
+  const settings={};
+  for(const k of ['open','close','enter','back'])settings[k]={style:visual.motion,speed:visual.speed};
+  return {settings};
+ }
+ function infinityLibrary(visual,stored){
+  return {profiles:stored?.profiles??[],private:{root:infinityDefaults(visual),...stored?.private},
+   shared:{root:infinityDefaults(visual),...stored?.shared}};
+ }
  // A legacy archive has no private Loom or Infinity data. Omit those keys on restore.
  function visualState(loom,infinity){
   check(record(loom)&&record(infinity));
-  const {palette,paused}=loom,{sky,motion,zoom,speed,lights,enabled}=infinity;
+  const {palette,paused}=loom,{sky,motion,zoom,speed,lights,enabled,idle=30}=infinity;
+  check([0,5,10,15,30,60,120,300].includes(idle));
   check([0,1,2].includes(palette)&&[0,1,2].includes(sky));
   check([loom.privateOnly,infinity.privateOnly,paused,lights,enabled].every(v=>typeof v==='boolean'));
   check(['wave','bloom','flip'].includes(motion));
   check(Number.isFinite(zoom)&&zoom>=1&&zoom<=2.2&&Number.isInteger(zoom*10));
   check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
   return {auroraLoom:{privateOnly:loom.privateOnly,palette,paused},
-   infinityDock:{privateOnly:infinity.privateOnly,sky,motion,zoom,speed,lights,enabled}};
+   infinityDock:{privateOnly:infinity.privateOnly,sky,motion,zoom,speed,lights,enabled,idle}};
  }
  function unpack(raw,icons){
   const w=raw?.workspace;
@@ -2572,6 +2723,11 @@ const MenuArchive=(()=>{
   }
   check(w.source!=='shared'||w.active);
   const visuals=w.version===2?visualState(w.auroraLoom,w.infinityDock):{};
+  if(w.version===2){
+   // Earlier v2 documents carry a single style and speed, without a profile library.
+   const legacy=w.infinityMotion===undefined;
+   visuals.infinityMotion=dockState(legacy?infinityLibrary(visuals.infinityDock):w.infinityMotion,menus,legacy,true);
+  }
   return {menus,source:w.source,active:w.active,hideBar:w.hideBar,language:w.language,stackDock:dockState(w.stackDock,menus,false),...visuals};
  }
  function snapshot(storage,icons,app,doc,sharing){
@@ -2606,7 +2762,8 @@ const MenuArchive=(()=>{
   const visuals=visualState(
    {palette:0,paused:false,...read('loomVisual'),privateOnly:read('loomMode')??false},
    {sky:0,motion:'wave',zoom:1.8,speed:1,lights:true,enabled:true,...read('infinityVisual'),privateOnly:read('infinityMode')??false});
-  const workspace={version:2,...visuals,source,active,language:storage.getItem(keys.language)||'en',
+  const infinityMotion=dockState(infinityLibrary(visuals.infinityDock,read('infinityMotion')),menus,true,true);
+  const workspace={version:2,...visuals,infinityMotion,source,active,language:storage.getItem(keys.language)||'en',
    hideBar:read('bar')??false,stackDock,menus:{...menus}};
   delete workspace.menus[source];
   const result={...menus[source],workspace};
@@ -2653,7 +2810,8 @@ const MenuArchive=(()=>{
    return ids;
   }
   const sd=state.stackDock,from=incoming.stackDock;
-  const motionIds=addProfiles(sd.profiles,from.profiles,pick.motion);
+  const motionIds=addProfiles(sd.profiles,from.profiles,pick.motion||[]);
+  const infinityIds=addProfiles(state.infinityMotion.profiles,incoming.infinityMotion?.profiles||[],pick.infinityMotion||[]);
   for(const slot of slots){
    const source=incoming.menus[slot],choice=pick[slot];
    if(!source||!choice||!(choice.tree||choice.profiles.length||choice.settings.length))continue;
@@ -2713,11 +2871,13 @@ const MenuArchive=(()=>{
      }
      if(!match&&!choice.tree)continue;
      if(match)available.delete(match);
+     if(match&&choice.tree&&merge&&!match.badge&&item.badge)match.badge=item.badge;
      const node=match||{id:allocate(used,item.id)};
      if(!match||choice.tree&&!merge){
       const prev=node.children;
       Object.assign(node,{name:item.name,sample:item.sample,icon:item.icon});
       if(item.color)node.color=item.color;else delete node.color;
+      if(item.badge)node.badge=item.badge;else delete node.badge;
       if(display!==name){node.name=display;node.sample=false;renamed.push([name,display])}
       if(folder)node.children=prev||[];
       else{
@@ -2737,19 +2897,26 @@ const MenuArchive=(()=>{
    }
    root.tree=combine(root.tree,source.menu.tree);
    state.menus[slot]=MenuExchange.read(target,icons);
-   if(slot!=='shared'&&slot!=='dock')continue;
-   const group=slot==='dock'?'private':'shared',pins=slot==='dock'?'pins':'sharedPins';
-   const bindings=sd[group];
-   if(has('motion')){
-    for(const [old,id] of ids){
-     const binding=from[group][old];
-     if(merge&&existing.has(id)&&bindings[id])continue;
-     if(binding?.settings)bindings[id]={settings:binding.settings};
-     else if(binding?.profile&&motionIds.has(binding.profile))bindings[id]={profile:motionIds.get(binding.profile)};
-     else if(!binding&&!merge)delete bindings[id];
+   const group=slot==='shared'?'shared':'private';
+   function applyMotion(bindings,sourceBindings,map,flag,fallback){
+    if(has(flag)){
+     for(const [old,id] of ids){
+      const binding=sourceBindings[old];
+      if(merge&&existing.has(id)&&bindings[id])continue;
+      if(binding?.settings)bindings[id]={settings:binding.settings};
+      else if(binding?.profile&&map.has(binding.profile))bindings[id]={profile:map.get(binding.profile)};
+      else if(!binding&&!merge)delete bindings[id];
+     }
     }
+    bindings.root??=fallback;
    }
-   bindings.root??={settings:{sparkles:true,...Object.fromEntries(['open','close','enter','back'].map(k=>[k,{style:'spring',speed:1}]))}};
+   if(slot==='infinity'||slot==='shared'){
+    applyMotion(state.infinityMotion[group],incoming.infinityMotion?.[group]||{},infinityIds,'infinityBindings',infinityDefaults(state.infinityDock));
+   }
+   if(slot!=='shared'&&slot!=='dock')continue;
+   const pins=slot==='dock'?'pins':'sharedPins';
+   applyMotion(sd[group],from[group],motionIds,'motion',
+    {settings:{sparkles:true,...Object.fromEntries(['open','close','enter','back'].map(k=>[k,{style:'spring',speed:1}]))}});
    if(has('pins')){
     const next=from.layout[pins].map(id=>ids.get(id)).filter(Boolean);
     sd.layout[pins]=merge?[...new Set([...sd.layout[pins],...next])]:next;
@@ -2770,7 +2937,9 @@ const MenuArchive=(()=>{
    state.active=incoming.active;sd.layout.demoOnly=from.layout.demoOnly;
   }
   state.stackDock=dockState(sd,state.menus,true);
+  state.infinityMotion=dockState(state.infinityMotion,state.menus,true,true);
   const changed=new Set();
+  if(JSON.stringify(state.infinityMotion)!==JSON.stringify(base.infinityMotion))changed.add('infinityMotion');
   for(const k of slots)if(JSON.stringify(base.menus[k])!==JSON.stringify(state.menus[k]))changed.add(k);
   for(const [slot,name] of [['loom','auroraLoom'],['infinity','infinityDock']]){
    const {privateOnly,...effects}=state[name],{privateOnly:priorMode,...priorEffects}=base[name];
@@ -2801,6 +2970,7 @@ const MenuArchive=(()=>{
    const {privateOnly,...effects}=state[name];
    data[slot]=menus[slot];data[slot+'Visual']=effects;data[slot+'Mode']=privateOnly;
   }
+  if(state.infinityMotion)data.infinityMotion=state.infinityMotion;
   const writes=Object.entries(data).filter(([k])=>!changed||changed.has(k)||k==='revision').map(([field,value])=>{
    const key=keys[field],before=storage.getItem(key);
    const after=value===null?null:typeof value==='string'?value:JSON.stringify(value);
@@ -2855,7 +3025,7 @@ function archiveControls(icons,app){
   const groups=$('archiveGroups'),mode=$('archiveMerge'),replace=$('archiveReplace');
   groups.replaceChildren();groups.scrollTop=0;
   const inputs=[],masters=[];
-  const settings={palette:'Renk paleti',paused:'Hareketi duraklat',privateOnly:'Kişisel veya ortak menü tercihi',
+  const settings={idle:'Ana menüye otomatik dön',infinityBindings:'Infinity Dock geçişleri ve atamaları',palette:'Renk paleti',paused:'Hareketi duraklat',privateOnly:'Kişisel veya ortak menü tercihi',
    sky:'Manzara',motionStyle:'Geçiş efekti',zoom:'Büyütme oranı',speed:'Animasyon hızı',lights:'Işık parçacıkları',enabled:'Hareketi etkinleştir',orbit:'Yörünge ve efektler',rail:'Kulakçıklar',appearance:'Tema, konum ve sekmeler',
    bindings:'Profil atamaları',motion:'Kart animasyonları ve atamaları',pins:'Sabit kartlar',
    position:'Stack Dock konumu ve boyutu',language:'Dil',bar:'Üst çubuk',sharing:'Paylaşım modu'};
@@ -2896,13 +3066,15 @@ function archiveControls(icons,app){
   let i=0;
   for(const slot of ['orbit','rail','dock','loom','infinity','shared']){
    const doc=state.menus[slot];if(!doc)continue;
-   const flags=slot==='loom'?['palette','paused','privateOnly']:slot==='infinity'?['sky','motion','zoom','speed','lights','enabled','privateOnly']:['bindings','orbit','rail','appearance'];
+   const flags=slot==='loom'?['palette','paused','privateOnly']:slot==='infinity'?['sky','zoom','idle','lights','enabled','privateOnly']:['bindings','orbit','rail','appearance'];
    if((slot==='loom'||slot==='infinity')&&doc.profiles.length)flags.push('bindings');
    if(slot==='dock'||slot==='shared')flags.push('motion','pins');
+   if(state.infinityMotion&&(slot==='infinity'||slot==='shared'))flags.push('infinityBindings');
    group(slot,names[slot],list.children[i++].lastChild.textContent,doc.profiles,flags,true);
   }
   const motion=state.stackDock.profiles;
   if(motion.length)group('motion',t('Stack Dock animasyonları'),list.children[i].lastChild.textContent,motion,[],false);
+  if(state.infinityMotion?.profiles.length)group('infinityMotion',t('Infinity Dock animasyonları'),list.children[i+1].lastChild.textContent,state.infinityMotion.profiles,[],false);
   group('general',t('Genel tercihler'),'',[],['position','sharing','language','bar'],false);
   function refresh(){
    const selected=inputs.filter(input=>input.checked);
@@ -2910,9 +3082,9 @@ function archiveControls(icons,app){
     master.checked=children.every(c=>c.checked);master.indeterminate=!master.checked&&children.some(c=>c.checked);
    }
    const full=!merging&&selected.length===inputs.length;
-   selection=full?null:{mode:merging?'merge':'replace',motion:[],settings:[]};
+   selection=full?null:{mode:merging?'merge':'replace',motion:[],infinityMotion:[],settings:[]};
    if(!full)for(const {dataset:{slot,kind},value} of selected){
-    if(slot==='motion')selection.motion.push(value);
+    if(slot==='motion'||slot==='infinityMotion')selection[slot].push(value);
     else if(slot==='general')selection.settings.push(value);
     else{
      const target=selection[slot]??={tree:false,profiles:[],settings:[]};
@@ -2946,7 +3118,7 @@ function archiveControls(icons,app){
   let omitted=[];
   mode.onclick=()=>{
    if(!merging&&inputs.every(input=>input.checked)){
-    omitted=inputs.filter(input=>input.dataset.slot==='general'||input.value==='appearance'||(['loom','infinity'].includes(input.dataset.slot)&&input.dataset.kind==='setting'&&input.value!=='bindings'));
+    omitted=inputs.filter(input=>input.dataset.slot==='general'||input.value==='appearance'||(['loom','infinity'].includes(input.dataset.slot)&&input.dataset.kind==='setting'&&!['bindings','infinityBindings'].includes(input.value)));
     for(const input of omitted)input.checked=false;
    }
    merging=true;refresh();
@@ -2975,7 +3147,7 @@ function archiveControls(icons,app){
    const el=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');
    b.textContent=title;span.textContent=summary;el.append(b,span);list.append(el);
   }
-  function tree(title,value,bindings){
+  function tree(title,value,bindings,infinityBindings){
    if(!value)return;
    let folders=0,items=0;
    const nodeLabel=n=>n.sample?t(n.name):n.name;
@@ -2992,6 +3164,12 @@ function archiveControls(icons,app){
      const name=setting.profile?state.stackDock.profiles.find(p=>p.id===setting.profile).name:t('Kişisel ayarlar');
      append(path,(title==='Stack Dock'?'':'Stack Dock · ')+name);
     }
+    const effect=infinityBindings?.[id];
+    if(effect){
+     if(effect.profile)infinityLinked++;
+     const name=effect.profile?state.infinityMotion.profiles.find(p=>p.id===effect.profile).name:t('Kişisel ayarlar');
+     append(path,(title==='Infinity Dock'?'':'Infinity Dock · ')+name);
+    }
     for(const n of node.children){
      if(n.children){folders++;walk(n,n.id,[...path,nodeLabel(n)])}
      else items++;
@@ -3000,7 +3178,7 @@ function archiveControls(icons,app){
    walk({...value.menu,children:value.menu.tree},'root',[]);
    row(title,t('{0} kategori · {1} bağlantı · {2} profil',folders,items,profiles.size));
   }
-  let linked=0;
+  let linked=0,infinityLinked=0;
   list.replaceChildren();links.replaceChildren();
   $('archiveHeading').textContent=t(single?'İçe aktarılacak menü':'Yedekten geri yükle');
   $('archiveFilename').textContent=fileName;
@@ -3010,9 +3188,11 @@ function archiveControls(icons,app){
    if(!state.auroraLoom)$('archiveFilename').textContent+=' · '+t('Eski yedek: Aurora Loom ve Infinity Dock kişisel verileri korunur.');
    $('archiveFilename').textContent+=' · '+t(state.active?'Ortak menü':'Ayrı menüler')+' · '+state.language.toUpperCase();
    for(const key of ['orbit','rail','dock','loom','infinity','shared']){
-    tree(names[key],menus[key],key==='dock'?sd.private:key==='shared'?sd.shared:null);
+    tree(names[key],menus[key],key==='dock'?sd.private:key==='shared'?sd.shared:null,
+     key==='infinity'?state.infinityMotion.private:key==='shared'?state.infinityMotion?.shared:null);
    }
    row(t('Stack Dock animasyonları'),t('{0} profil · {1} bağlantı · {2} sabit kart',sd.profiles.length,linked,sd.layout.pins.length+sd.layout.sharedPins.length));
+   if(state.infinityMotion)row(t('Infinity Dock animasyonları'),t('{0} profil · {1} kategori ataması',state.infinityMotion.profiles.length,infinityLinked));
   }
   $('archiveDetails').hidden=!links.childElementCount;$('archiveDetails').open=false;
   $('archiveWarning').textContent=t(single?'Bu dosya tek bir ağaç içeriyor. Etkin menü ve profil bağlantıları değiştirilecek. Stack Dock animasyonları dosyada yok.':
@@ -3087,6 +3267,73 @@ $('backupFile').onchange=async e=>{
   });
  }catch{problem('backupError','Yedek geçersiz. Menüler değiştirilmedi.')}
 };
+// Badge UI. The displayed value is calculated from the tree, never written back to parents.
+function showBadge(host,node,owner=host){
+ const b=MenuExchange.badgeFor(node);
+ if(!b)return;
+ const el=document.createElement('span');
+ el.className='notify-badge'+(b.pulse?' pulse':'');
+ el.dataset.color=b.color;el.dataset.type=b.type;
+ el.textContent=b.type==='count'?(b.value>99?'99+':String(b.value)):b.type==='text'?b.value:'';
+ const description=b.type==='count'?t('{0} bildirim',b.value):b.type==='text'?b.value:t('Bildirim var');
+ el.title=description;el.setAttribute('aria-hidden','true');
+ host.append(el);
+ if(owner){
+  const before=owner.getAttribute('aria-description');
+  owner.setAttribute('aria-description',(before?before+' · ':'')+description);
+ }
+}
+function initBadgeEditor(){
+ const type=$('badgeType'),number=$('badgeNumber'),label=$('badgeText'),pulse=$('badgePulse');
+ const colors={rose:'Kırmızı',amber:'Turuncu',green:'Yeşil',blue:'Mavi',violet:'Mor'};
+ const kinds={auto:'Otomatik',count:'Sayı',dot:'Nokta',text:'Etiket',off:'Kapalı'};
+ let color='rose',target=null;
+ function value(){
+  if(type.value==='auto')return undefined;
+  if(type.value==='off')return {type:'off'};
+  const badge={type:type.value,color,pulse:pulse.checked};
+  if(type.value==='count')badge.value=number.valueAsNumber;
+  if(type.value==='text')badge.value=label.value.trim();
+  return badge;
+ }
+ function preview(){
+  const active=!['auto','off'].includes(type.value);
+  number.disabled=number.hidden=type.value!=='count';
+  label.disabled=label.hidden=type.value!=='text';
+  label.setCustomValidity(!label.disabled&&!label.value.trim()?t('Bir etiket gir.'):'');
+  $('badgeOptions').hidden=!active;$('badgeHelp').hidden=type.value!=='auto';
+  for(const b of $('badgeColors').children)b.setAttribute('aria-pressed',String(color===b.dataset.color));
+  const box=$('badgePreview');box.replaceChildren();
+  if(number.validity.valid&&label.validity.valid)showBadge(box,{children:target?.children,badge:value()},null);
+ }
+ for(const [key,name] of Object.entries(colors)){
+  const b=document.createElement('button');b.type='button';b.dataset.color=key;
+  b.onclick=()=>{color=key;preview()};$('badgeColors').append(b);
+ }
+ type.addEventListener('change',preview);
+ for(const input of [number,label,pulse])input.addEventListener('input',preview);
+ return {
+  load(node){
+   target=node;
+   for(const option of type.options)option.textContent=t(kinds[option.value]);
+   for(const b of $('badgeColors').children){
+    b.title=t(colors[b.dataset.color]);b.setAttribute('aria-label',b.title);
+   }
+   const badge=node?.badge;
+   color=badge?.color||'rose';type.value=badge?.type||'auto';
+   pulse.checked=badge?.pulse||false;
+   number.value=badge?.type==='count'?badge.value:1;
+   label.value=badge?.type==='text'?badge.value:'';
+   preview();
+  },
+  apply(node){
+   const badge=value();
+   if(badge)node.badge=MenuExchange.readBadge(badge);
+   else delete node.badge;
+  }
+ };
+}
+const badgeEditor=initBadgeEditor();
 </script>
 </body>
 </html>
