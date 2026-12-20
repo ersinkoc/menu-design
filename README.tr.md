@@ -46,7 +46,7 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 ## Stacked Rail
 
-**Sistem → Ayarlar → Satış → Kargo** yolunu izle. Menü sola doğru genişler ve önceki seviyelerin ikonları sağda basamaklar halinde görünür. Bu sütunlardan bir ikona tıklayarak önceki seviyedeki başka bir dala geçebilirsin. Menüdeki mağaza işlemleri örnek gezinme hedefleridir.
+**Sistem → Ayarlar → Satış → Kargo** yolunu izle. Ana panel sağ kenarda sabit kalır. Önceki seviyelerin ikonları panelin solunda basamaklar halinde açılır. Bu sütunlardan bir ikona tıklayarak önceki seviyedeki başka bir dala geçebilirsin. Menüdeki mağaza işlemleri örnek gezinme hedefleridir.
 
 - **Ctrl + K** veya **⌘ + K** ile aramayı aç.
 - **Esc** ile geri dön.

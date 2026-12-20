@@ -14,10 +14,11 @@ button:focus-visible,input:focus-visible{outline:2px solid #287eb9;outline-offse
 svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .sidebar-shell{--depth:0;margin-left:auto;--stack-width:calc(var(--depth) * var(--rail-size));position:relative;display:flex;flex:none;width:calc(var(--side-width) + var(--stack-width));max-width:100%;height:calc(100vh - var(--bar-height));height:calc(100dvh - var(--bar-height));transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1)}
 .sidebar-shell.is-collapsed{width:calc(var(--collapsed-width) + var(--stack-width))}
-.sidebar{display:flex;flex-direction:row-reverse;width:100%;min-width:0;height:100%;overflow:hidden}
+.sidebar{display:flex;width:100%;min-width:0;height:100%;overflow:hidden}
 .sidebar-panel{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;background:#fff;border-left:1px solid var(--line)}
-.sidebar.has-path .sidebar-panel{box-shadow:1px 0 #192b4810,4px 0 14px #192b4808}
-.collapse-toggle{position:absolute;z-index:5;top:19px;left:-13px;display:grid;place-items:center;width:26px;height:26px;border:1px solid #dfe5ed;border-radius:50%;background:#fff;color:#405570;padding:0;box-shadow:0 2px 7px #192b4812;transition:background 150ms,color 150ms}
+.sidebar.has-path .sidebar-panel{box-shadow:-1px 0 #192b4810,-4px 0 14px #192b4808}
+.collapse-toggle{position:absolute;z-index:5;top:19px;right:calc(var(--side-width) - 13px);display:grid;place-items:center;width:26px;height:26px;border:1px solid #dfe5ed;border-radius:50%;background:#fff;color:#405570;padding:0;box-shadow:0 2px 7px #192b4812;transition:background 150ms,color 150ms,right var(--collapse-duration) cubic-bezier(.22,.8,.26,1)}
+.sidebar-shell.is-collapsed .collapse-toggle{right:calc(var(--collapsed-width) - 13px)}
 .collapse-toggle:hover{background:#edf2f7;color:var(--navy)}
 .collapse-toggle svg{width:15px;height:15px;transition:transform var(--collapse-duration) cubic-bezier(.22,.8,.26,1)}
 .sidebar-shell.is-collapsed .collapse-toggle svg,.sidebar-shell.is-peeking .collapse-toggle svg{transform:rotate(180deg)}
@@ -45,7 +46,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 
 .back-row{display:flex;align-items:center;gap:9px;width:calc(100% - 2 * var(--panel-pad));height:40px;margin:0 var(--panel-pad) 6px;padding:0 9px;border:0;border-radius:7px;background:#f1f4f8;color:#32475f;text-align:left;font-size:13px;font-weight:650}
 .back-row:hover{background:#e5ebf3;color:var(--navy)}
-.back-row svg{width:18px;height:18px;transform:scaleX(-1)}
+.back-row svg{width:18px;height:18px}
 .back-row .back-parent{margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:11px;font-weight:530;color:#6d7e93}
 .back-row[hidden]{display:none}
 .search-box{position:relative;display:flex;align-items:center;height:39px;min-height:39px}
@@ -56,10 +57,10 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .collapsed-search:hover{background:#e6ecf4}
 .collapsed-search[data-has-query="true"]{background:#e2eaf5;color:var(--navy)}
 
-/* Each previous menu forms a tab on the right side of the open panel. */
+/* The panel stays on the right. Previous levels stack to its left. */
 .stack-history{
  --step:min(46px,8dvh);
- display:flex;flex-direction:row-reverse;flex:none;align-items:stretch;align-self:flex-start;
+ display:flex;flex:none;align-items:stretch;align-self:flex-start;
  width:var(--stack-width);max-height:100%;padding-bottom:12px;overflow:hidden;
  transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1)
 }
@@ -67,10 +68,10 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  --distance:calc(var(--depth) - var(--level) - 1);
  display:flex;flex:0 0 var(--rail-size);flex-direction:column;align-items:center;
  min-height:0;gap:4px;padding:7px 0;
- margin-top:max(4px,calc(min(177px,max(18dvh,100dvh - var(--bar-height) - 390px)) - var(--level) * var(--step)));
+ margin-top:calc(max(46px + 2 * var(--step),min(177px,max(18dvh,100dvh - var(--bar-height) - 390px))) - var(--level) * var(--step));
  margin-bottom:max(0px,calc(var(--distance) * min(18px,2dvh)));
- background:#f0f4f9;color:#435b77;border-radius:0 16px 16px 0;
- box-shadow:inset -1px 0 0 #192b4809,inset 0 1px 0 #192b4809,inset 0 -1px 0 #192b4809;
+ background:#f0f4f9;color:#435b77;border-radius:16px 0 0 16px;
+ box-shadow:inset 1px 0 0 #192b4809,inset 0 1px 0 #192b4809,inset 0 -1px 0 #192b4809;
  overflow:auto;overscroll-behavior:contain;scrollbar-width:none;
  transition:margin-bottom var(--collapse-duration) ease
 }
@@ -89,7 +90,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .stack-tab[aria-current="true"]{background:var(--navy);color:white;box-shadow:0 2px 5px #192b4826}
 .stack-tab[aria-current="true"]:hover{background:#2b466e}
 .stack-tab[aria-current="true"]::after{
- content:"";position:absolute;left:-3px;width:7px;height:7px;
+ content:"";position:absolute;right:-3px;width:7px;height:7px;
  transform:rotate(45deg);border-radius:1px;background:inherit
 }
 .stack-tab[aria-current="true"]:focus-visible{outline-color:white}
@@ -109,7 +110,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .menu-item .result-path{font-size:10px;line-height:1.3;margin-top:4px;font-weight:400;color:#748195;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .menu-item.selected .result-path{color:#d4dce8}
 .no-results{color:#718096;font-size:13px;padding:15px 8px}
-@media(max-width:420px){.brand-row{padding-right:6px}.brand{gap:6px}.brand-name{text-overflow:ellipsis}}
+@media(max-width:420px){.brand{gap:6px}.brand-name{text-overflow:ellipsis}}
 .tooltip{position:fixed;z-index:100;background:#101e32;color:#fff;border-radius:6px;padding:7px 11px;font-size:12px;box-shadow:0 4px 16px #18253822;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis}
 .tooltip[hidden]{display:none}
 /* Collapsing changes only the open panel. */
@@ -127,16 +128,15 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .sidebar-shell.is-collapsed .back-row span{opacity:0;visibility:hidden;overflow:hidden}
 .sidebar-shell.is-collapsed .no-results{font-size:10px;padding:8px 0;text-align:center;overflow-wrap:anywhere}
 .sidebar-shell.is-mode-transition .nav-scroll,.sidebar-shell.is-mode-transition .menu-item,.sidebar-shell.is-mode-transition .back-row{transition:padding var(--collapse-duration) cubic-bezier(.22,.8,.26,1)}
-@media(prefers-reduced-motion:reduce){.sidebar-shell,.collapse-toggle svg,.nav-title,.stack-history,.stack-level,.stack-tab,.sidebar-shell.is-mode-transition .nav-scroll,.sidebar-shell.is-mode-transition .menu-item,.sidebar-shell.is-mode-transition .back-row{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.sidebar-shell,.collapse-toggle,.collapse-toggle svg,.nav-title,.stack-history,.stack-level,.stack-tab,.sidebar-shell.is-mode-transition .nav-scroll,.sidebar-shell.is-mode-transition .menu-item,.sidebar-shell.is-mode-transition .back-row{transition:none!important}}
 @media(max-width:767px){
 .sidebar-shell{width:100%;--rail-size:clamp(36px,12vw,50px)}
 .sidebar-panel{border:0}
 .stack-tab{width:calc(var(--rail-size) - 6px)}
-.stack-tab[aria-current="true"]::after{left:-2px}
+.stack-tab[aria-current="true"]::after{right:-2px}
 .sidebar{padding-bottom:env(safe-area-inset-bottom)}
-.sidebar-shell:not(.is-collapsed) .collapse-toggle{left:13px}
-.brand-row{padding:0 10px 0 49px}
-.sidebar-shell.is-collapsed .brand-row{padding-left:16px}
+.sidebar-shell:not(.is-collapsed) .collapse-toggle{right:13px}
+.sidebar-shell:not(.is-collapsed) .brand-row{padding:0 46px 0 12px}
 .nav-head{padding-top:18px}
 .menu-item{min-height:49px;font-size:15px}
 .root-slot .menu-item,.back-row{height:44px;min-height:44px}
@@ -156,9 +156,9 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  .stack-level{gap:2px;padding-block:4px}
  .stack-tab{height:clamp(32px,9dvh,42px)}
 }
-/* Keep the collapse button clear of the centered tab as the panel moves. */
-@media(min-width:768px) and (max-width:1024px){
- .sidebar-shell:not(.is-collapsed) .collapse-toggle{top:31px}
+@media(max-width:767px){
+ .brand-row{padding-top:12px}
+ .collapse-toggle{margin-top:6px}
 }
 /* The demo switcher stays embedded so each file still works on its own. */
 :root{
@@ -678,13 +678,13 @@ function showFloatingTip(b,name){
  const rect=b.getBoundingClientRect(),tip=$('tooltip');
  tip.textContent=name;tip.hidden=false;
  const w=tip.offsetWidth,h=tip.offsetHeight;
- tip.style.left=Math.max(8,Math.min(innerWidth-w-8,rect.left-w-7))+'px';
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,rect.right+w+15<=innerWidth?rect.right+7:rect.left-w-7))+'px';
  tip.style.top=Math.max(4,Math.min(innerHeight-h-4,rect.top+(rect.height-h)/2))+'px';
 }
 function hideTip(){$('tooltip').hidden=true}
 function makeItem(node,resultPath){
  const b=document.createElement('button');b.type='button';b.dataset.id=node.id;b.className='menu-item';
- b.innerHTML=icon(node.icon)+'<span class="item-name"></span>'+(node.children?icon('left','chevron'):'');
+ b.innerHTML=icon(node.icon)+'<span class="item-name"></span>'+(node.children?icon('right','chevron'):'');
  const name=b.querySelector('.item-name');name.textContent=node.name;
  b.setAttribute('aria-label',node.name);
  b.dataset.branch=String(!!node.children);
@@ -714,7 +714,7 @@ function slideMenu(outgoing,dir,oldScroll){
  outgoing.style.top=(scroller.scrollTop-oldScroll)+'px';
  outgoing.style.willChange='transform';
  menuContent.style.willChange='transform';
- const sign=dir==='back'?1:-1;
+ const sign=dir==='back'?-1:1;
  const options={duration:SLIDE_DURATION,easing:SLIDE_EASE,fill:'both'};
  const leave=outgoing.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d('+(-sign*100)+'%,0,0)'}],options);
  const enter=menuContent.animate([{transform:'translate3d('+(sign*100)+'%,0,0)'},{transform:'translate3d(0,0,0)'}],options);

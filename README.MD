@@ -48,7 +48,7 @@ The browser stores your menu, profiles, and language preference in `localStorage
 
 ## Stacked Rail
 
-Follow **System → Settings → Sales → Shipping**. Each time you open a submenu, the previous level appears as a column of icons on the right. Click an icon to jump to another branch. The store menu items are sample navigation targets.
+Follow **System → Settings → Sales → Shipping**. The main panel stays at the right edge. Each time you open a submenu, the previous level appears as a column of icons to the left of the panel. Click an icon to jump to another branch. The store menu items are sample navigation targets.
 
 - Press **Ctrl + K** or **⌘ + K** to search.
 - Press **Esc** to go back.
