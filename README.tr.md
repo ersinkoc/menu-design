@@ -48,6 +48,8 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 **Sistem → Ayarlar → Satış → Kargo** yolunu izle. Ana panel sağ kenarda sabit kalır. Önceki seviyelerin ikonları panelin solunda basamaklar halinde açılır. Bu sütunlardan bir ikona tıklayarak önceki seviyedeki başka bir dala geçebilirsin. Menüdeki mağaza işlemleri örnek gezinme hedefleridir.
 
+İmleci menüden uzaklaştırdığında ikon sütunları ince kulakçıklara dönüşür. Menüye yaklaştığında tekrar açılırlar. Dokunmatik ekranda sütunları katlamak için menünün dışına, geri açmak için bir kulakçığa dokun.
+
 - **Ctrl + K** veya **⌘ + K** ile aramayı aç.
 - **Esc** ile geri dön.
 - Üstteki okla yan menüyü daralt veya genişlet.

@@ -12,7 +12,15 @@ button,input{font:inherit}
 button{cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible{outline:2px solid #287eb9;outline-offset:2px}
 svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.sidebar-shell{--depth:0;margin-left:auto;--stack-width:calc(var(--depth) * var(--rail-size));position:relative;display:flex;flex:none;width:calc(var(--side-width) + var(--stack-width));max-width:100%;height:calc(100vh - var(--bar-height));height:calc(100dvh - var(--bar-height));transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1)}
+.sidebar-shell{
+ --depth:0;--slot:var(--rail-size);--stack-width:calc(var(--depth) * var(--slot));
+ position:fixed;right:0;bottom:0;display:flex;
+ width:calc(var(--side-width) + var(--stack-width));max-width:100%;
+ height:calc(100vh - var(--bar-height));height:calc(100dvh - var(--bar-height));
+ transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1)
+}
+.sidebar-shell{pointer-events:none}
+.sidebar-panel,.stack-level,.collapse-toggle{pointer-events:auto}
 .sidebar-shell.is-collapsed{width:calc(var(--collapsed-width) + var(--stack-width))}
 .sidebar{display:flex;width:100%;min-width:0;height:100%;overflow:hidden}
 .sidebar-panel{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;background:#fff;border-left:1px solid var(--line)}
@@ -66,14 +74,14 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 }
 .stack-level{
  --distance:calc(var(--depth) - var(--level) - 1);
- display:flex;flex:0 0 var(--rail-size);flex-direction:column;align-items:center;
+ display:flex;flex:0 0 var(--slot);flex-direction:column;align-items:center;min-width:0;
  min-height:0;gap:4px;padding:7px 0;
  margin-top:calc(max(46px + 2 * var(--step),min(177px,max(18dvh,100dvh - var(--bar-height) - 390px))) - var(--level) * var(--step));
  margin-bottom:max(0px,calc(var(--distance) * min(18px,2dvh)));
  background:#f0f4f9;color:#435b77;border-radius:16px 0 0 16px;
  box-shadow:inset 1px 0 0 #192b4809,inset 0 1px 0 #192b4809,inset 0 -1px 0 #192b4809;
- overflow:auto;overscroll-behavior:contain;scrollbar-width:none;
- transition:margin-bottom var(--collapse-duration) ease
+ overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;
+ transition:margin-bottom var(--collapse-duration) ease,flex-basis var(--collapse-duration) cubic-bezier(.22,.8,.26,1)
 }
 .stack-level::-webkit-scrollbar{display:none}
 .stack-level[data-distance="1"]{background:#e5edf6}
@@ -82,8 +90,12 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  display:grid;place-items:center;flex:none;position:relative;
  width:calc(var(--rail-size) - 10px);height:42px;padding:0;
  background:transparent;border:0;border-radius:11px;color:inherit;
- transition:background 140ms,color 140ms
+ transition:background 140ms,color 140ms,opacity 120ms 80ms
 }
+/* Shrink the actual hit area as well as the visible columns. */
+.sidebar-shell.rails-tucked{--slot:6px}
+.rails-tucked .stack-level{border-radius:6px 0 0 6px;cursor:pointer}
+.rails-tucked .stack-tab{opacity:0;pointer-events:none;transition-delay:0ms}
 .stack-tab svg{width:19px;height:19px}
 .stack-tab:hover{background:#ffffffb8;color:var(--navy)}
 .stack-tab:focus-visible{outline-offset:-2px}
@@ -130,8 +142,11 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .sidebar-shell.is-mode-transition .nav-scroll,.sidebar-shell.is-mode-transition .menu-item,.sidebar-shell.is-mode-transition .back-row{transition:padding var(--collapse-duration) cubic-bezier(.22,.8,.26,1)}
 @media(prefers-reduced-motion:reduce){.sidebar-shell,.collapse-toggle,.collapse-toggle svg,.nav-title,.stack-history,.stack-level,.stack-tab,.sidebar-shell.is-mode-transition .nav-scroll,.sidebar-shell.is-mode-transition .menu-item,.sidebar-shell.is-mode-transition .back-row{transition:none!important}}
 @media(max-width:767px){
-.sidebar-shell{width:100%;--rail-size:clamp(36px,12vw,50px)}
-.sidebar-panel{border:0}
+.sidebar-shell{
+ --rail-size:clamp(34px,10vw,50px);
+ /* Leave room for all three levels on the page side of the panel. */
+ --side-width:min(306px,calc(100vw - 3 * var(--rail-size) - 12px))
+}
 .stack-tab{width:calc(var(--rail-size) - 6px)}
 .stack-tab[aria-current="true"]::after{right:-2px}
 .sidebar{padding-bottom:env(safe-area-inset-bottom)}
@@ -157,7 +172,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  .stack-tab{height:clamp(32px,9dvh,42px)}
 }
 @media(max-width:767px){
- .brand-row{padding-top:12px}
+ .sidebar-shell .brand-row{padding-top:12px}
  .collapse-toggle{margin-top:6px}
 }
 /* The demo switcher stays embedded so each file still works on its own. */
@@ -640,6 +655,7 @@ function makeLevel(parent,index){
 function syncStack(){
  hideTip();
  const depth=navPath.length;
+ if(!depth)revealRails();
  $('sidebarShell').style.setProperty('--depth',depth);
  $('sidebar').classList.toggle('has-path',depth>0);
  navPath.forEach((active,index)=>{
@@ -781,6 +797,38 @@ function openSearch(){
 }
 $('collapseToggle').onclick=()=>setCollapsed(!collapsed);
 $('collapseToggle').addEventListener('pointerenter',cancelHoverTimer);
+const railShell=$('sidebarShell'),railPanel=railShell.querySelector('.sidebar-panel');
+let tuckTimer;
+function revealRails(){
+ clearTimeout(tuckTimer);tuckTimer=null;
+ railShell.classList.remove('rails-tucked');
+}
+function tuckRails(){
+ tuckTimer=null;
+ if(!navPath.length||stack.querySelector(':focus-visible'))return;
+ hideTip();
+ railShell.classList.add('rails-tucked');
+}
+function scheduleTuck(){
+ if(!navPath.length||tuckTimer||railShell.classList.contains('rails-tucked'))return;
+ tuckTimer=setTimeout(tuckRails,320);
+}
+// Approach from the page side. Once open, the entire staircase is usable.
+document.addEventListener('pointermove',event=>{
+ if(!navPath.length||event.pointerType!=='mouse'||event.buttons)return;
+ const bounds=railShell.getBoundingClientRect();
+ const nearEdge=Math.min(bounds.left,railPanel.getBoundingClientRect().left-48);
+ if(event.clientY>=bounds.top&&event.clientX>=nearEdge)revealRails();
+ else scheduleTuck();
+});
+document.documentElement.addEventListener('pointerleave',event=>{
+ if(event.pointerType==='mouse')scheduleTuck();
+});
+document.addEventListener('pointerdown',event=>{
+ if(railShell.contains(event.target))revealRails();
+ else scheduleTuck();
+},true);
+railShell.addEventListener('focusin',revealRails);
 $('sidebar').addEventListener('pointerenter',e=>{
  if(!canPeek()||e.pointerType!=='mouse')return;
  cancelHoverTimer();

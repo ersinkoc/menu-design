@@ -50,6 +50,8 @@ The browser stores your menu, profiles, and language preference in `localStorage
 
 Follow **System → Settings → Sales → Shipping**. The main panel stays at the right edge. Each time you open a submenu, the previous level appears as a column of icons to the left of the panel. Click an icon to jump to another branch. The store menu items are sample navigation targets.
 
+Move the pointer away from the menu and the columns fold into narrow tabs. Move back toward the panel to reopen them. On a touchscreen, tap outside the menu to fold the columns and tap a tab to bring them back.
+
 - Press **Ctrl + K** or **⌘ + K** to search.
 - Press **Esc** to go back.
 - Use the arrow at the top to collapse or expand the sidebar.
