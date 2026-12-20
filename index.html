@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu designs · Menu Design</title>
-<meta name="description" content="Try Orbit FAB, Stacked Rail, Stack Dock and Aurora Loom, four interactive menu designs in your browser.">
+<meta name="description" content="Try Orbit FAB, Stacked Rail, Stack Dock, Aurora Loom and Infinity Dock in your browser.">
 <meta name="theme-color" content="#f8f9fd">
 <style>
 *{box-sizing:border-box}
 :root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#181931;background:#f8f9fd;--violet:#5b42db}
-body{margin:auto;width:min(1430px,94%)}
+body{margin:auto;width:min(1660px,94%)}
 header,.brand,nav,a,footer,label,.title{display:flex;align-items:center}
 header,footer,.title{justify-content:space-between}
 header{padding:22px 0;border-bottom:1px solid #e0e3ef}
@@ -28,7 +28,7 @@ main{padding:clamp(30px,5.4vh,74px) 0}
 h1,h2,p{margin:0}
 h1{font-size:clamp(35px,5vw,58px);letter-spacing:-.055em;line-height:1.12;font-weight:740}
 main>p{margin:12px 0 32px;font-size:clamp(16px,1.5vw,19px);color:#545972}
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
 .demo{display:block;overflow:hidden;border-radius:23px;background:white;box-shadow:0 0 0 1px #23295910,0 8px 26px #23295909;transition:box-shadow .25s,transform .25s}
 .image{overflow:hidden;position:relative;aspect-ratio:5/3;background:#32295e}
 .rail{background:radial-gradient(#466ba324 1px,transparent 1.25px) 0 0/16px 16px,linear-gradient(125deg,#dceaff,#c8d6f1)}
@@ -46,14 +46,22 @@ h2{font-size:clamp(21px,2vw,27px);letter-spacing:-1px;line-height:1.25}
 .demo:hover .open svg{transform:translate(2px,-2px)}
 footer{border-top:1px solid #e0e3ef;padding:20px 0 28px;color:#646983;font-size:14px;gap:12px;flex-wrap:wrap}
 footer svg{width:16px}
-@media(max-width:1500px){
+@media(max-width:1800px){
  .text{padding:18px}
  .gallery{gap:18px}
  h2{font-size:21px}
  .open{font-size:13px}
 }
-@media(max-width:1260px){
- body{max-width:940px}
+@media(min-width:1181px) and (max-width:1550px){
+ .open span{display:none}
+ .demo p{font-size:15px}
+ .text{padding:16px}
+}
+@media(max-width:1180px){
+ .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:950px){
+ body{max-width:920px}
  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
@@ -88,7 +96,7 @@ footer svg{width:16px}
 </header>
 <main>
  <h1 data-text="title">Menu designs</h1>
- <p data-text="intro">Explore four ways to navigate your shortcuts.</p>
+ <p data-text="intro">Explore five ways to navigate your shortcuts.</p>
  <div class="gallery">
   <a class="demo" href="Orbit-FAB.html">
    <div class="image"><img src="assets/orbit.jpg" width="1260" height="756" alt=""></div>
@@ -118,6 +126,13 @@ footer svg{width:16px}
     <p data-text="loom">Follow glowing threads to your shortcuts. Switch palettes, explore the shared menu and tap the center to return.</p>
    </div>
   </a>
+  <a class="demo" href="Infinity-Dock.html">
+   <div class="image"><img src="assets/infinity.jpg" width="1000" height="600" alt=""></div>
+   <div class="text">
+    <div class="title"><h2>Infinity Dock</h2><span class="open"><span data-text="open">Open demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+    <p data-text="infinity">Move closer to magnify icons. Open categories to stack glass shelves above the dock, then switch branches from any row.</p>
+   </div>
+  </a>
  </div>
 </main>
 <footer><span>HTML · CSS · JavaScript</span><a id="guide" href="https://github.com/ersinkoc/menu-design/blob/main/README.MD"><span data-text="guide">User guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
@@ -126,14 +141,16 @@ const picker=document.querySelector('#language');
 const labels={
  en:Object.fromEntries([...document.querySelectorAll('[data-text]')].map(el=>[el.dataset.text,el.textContent])),
  tr:{"title":"Menü tasarımları",
-     "intro":"Kısayollarında gezinmenin dört farklı yolunu dene.",
+     "intro":"Kısayollarında gezinmenin beş farklı yolunu dene.",
+     "infinity":"Yaklaştıkça simgeler büyür. Kategoriler alttan yukarıya doğru cam katmanlar halinde açılır. Her sıradan başka bir dala geçebilirsin.",
      "loom":"Işıklı dalları takip ederek kısayollarına ulaş. Renkleri değiştir, ortak menüyü keşfet ve merkeze dokunarak geri dön.",
      "dock":"Menüyü sağ veya sol kenara sürükle. Kategorileri üst üste aç, favorilerini sabitle ve tek tıkla önceki kartlara dön.",
      "open":"Demoyu aç",
      "orbit":"Ortadaki düğmeyi sürükle, ikonları kategorilere taşı. Her kategoriye kendi dönüş hızını ve ışık efektlerini ver.",
      "rail":"Menü sağda sabit kalır. Önceki seviyelerin ikonları menünün solunda basamaklar halinde açılır. Bir ikona tıklayarak başka bir dala geç.",
      "guide":"Kullanım kılavuzu"},
- de:{title:'Menüdesigns',intro:'Entdecke vier Wege zu deinen Verknüpfungen.',open:'Demo öffnen',guide:'Anleitung',
+ de:{title:'Menüdesigns',intro:'Entdecke fünf Wege zu deinen Verknüpfungen.',open:'Demo öffnen',guide:'Anleitung',
+     infinity:'Beim Annähern wachsen die Symbole. Öffne Kategorien als Glasleisten über dem Dock und wechsle von jeder Ebene aus den Zweig.',
      loom:'Folge leuchtenden Fäden zu deinen Links. Wechsle die Farben, erkunde das gemeinsame Menü und tippe auf die Mitte, um zurückzukehren.',
      dock:'Ziehe das Menü an den linken oder rechten Rand. Öffne Kategorien als Karten, hefte Favoriten an und springe mit einem Klick zurück.',
      orbit:'Verschiebe die mittlere Schaltfläche und ziehe Symbole in Kategorien. Wähle für jede Kategorie Drehtempo und Lichteffekte.',

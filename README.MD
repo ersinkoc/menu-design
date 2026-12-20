@@ -2,20 +2,20 @@
 
 **English** · [Türkçe](README.tr.md)
 
-[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html)
+[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html) · [Infinity Dock](https://menu-design.oxog.dev/Infinity-Dock.html)
 
-Try four ways to navigate a menu. Aurora Loom draws glowing paths to your shortcuts. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
+Try five ways to navigate a menu. Infinity Dock stacks rows of icons above the footer. Aurora Loom draws glowing paths to your shortcuts. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
 
 Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. The gallery and demos open in English by default. Choose Turkish or German in the upper-right corner and the site remembers your preference.
 
-Use the top bar to switch between **Orbit FAB**, **Stacked Rail**, **Stack Dock** and **Aurora Loom**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
+Use the top bar to switch between **Orbit FAB**, **Stacked Rail**, **Stack Dock**, **Aurora Loom** and **Infinity Dock**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
 
-Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. All four demos remember your choice.
+Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. All five demos remember your choice.
 
-| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) |
-| --- | --- | --- | --- |
-| [<img src="assets/orbit.jpg" width="305" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="165" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-en.png" width="172" alt="Stacked cards beside the dock">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-en.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) |
-| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |Light strands |
+| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) | [Infinity Dock](Infinity-Dock.html) |
+| --- | --- | --- | --- | --- |
+| [<img src="assets/orbit.jpg" width="305" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="165" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-en.png" width="172" alt="Stacked cards beside the dock">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-en.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) | [<img src="assets/infinity.jpg" width="240" alt="Infinity Dock">](https://menu-design.oxog.dev/Infinity-Dock.html) |
+| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |Light strands | Stacked dock |
 
 ## Use a shared menu
 
@@ -71,13 +71,21 @@ The file uses `format: "menu-design"` and `version: 1`. The ordered tree is in `
 
 Orbit motion and lighting settings live in `orbit`, and rail effects and timing live in `rail`. Each demo preserves the other demo’s settings on a full round trip. A profile that has never been used in the other demo starts with that demo’s defaults. Orbit’s separate profile-only export does not include a tree.
 
+## Infinity Dock
+
+Use the infinity button at the bottom to show or hide the dock. Icons grow as you approach, and their neighbors shift aside. Open a category marked with an up arrow to add a row. Switch branches from any lower row. Press **Esc** or use a row’s close button to go back. Side arrows page through long lists.
+
+Use **Dock settings** at the top right to choose a landscape, magnification, speed, light particles and **Wave**, **Fan** or **Flip** motion. Use **Edit menu** to add links and categories, drag to reorder and save.
+
+Select **My menu** to start or resume sharing. Changes saved in the shared tree reach the other four demos on the same site and browser profile. Select **Shared menu** to return to the private tree. The three-menu backup includes the shared tree. Infinity Dock’s private tree and visual preferences stay in this browser.
+
 ## Aurora Loom
 
 Follow a glowing strand to open a category or link. Tap the center to return one level or collapse the main menu. Use the breadcrumb to jump back. The arrow keys move between items or pages, and **Esc** goes back.
 
 Use **Edit menu** (the pencil on mobile) to add categories and links, change their names, icons and destinations, or delete items. Drag the dots to reorder the tree or drop onto a category to move inside it. Select **Save** to apply your draft. Dragging a glowing branch directly saves immediately. Drop near the top or bottom of a branch to reorder it, or in the center of a category to move inside.
 
-Use **My menu** to start or resume sharing. In **Shared menu**, saved changes reach Orbit FAB, Stacked Rail and Stack Dock on the same site and browser profile. Click **Shared menu** to return to your private tree. The three-menu backup includes the shared tree. Aurora Loom’s private tree stays in this browser. The palette and pause buttons control the lighting.
+Use **My menu** to start or resume sharing. In **Shared menu**, saved changes reach Orbit FAB, Stacked Rail, Stack Dock and Infinity Dock on the same site and browser profile. Click **Shared menu** to return to your private tree. The three-menu backup includes the shared tree. Aurora Loom’s private tree stays in this browser. The palette and pause buttons control the lighting.
 
 ## Stack Dock
 
@@ -215,6 +223,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Run `node --test tests/menu-exchange.mjs` to check the shared format, backward compatibility, and round trips. The Pages workflow runs these tests before publishing.
 
-On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, all four demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
+On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, all five demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
 
 GitHub Pages uses **GitHub Actions** as its deployment source and serves **menu-design.oxog.dev** over HTTPS. The DNS CNAME record for `menu-design` points to `ersinkoc.github.io`.

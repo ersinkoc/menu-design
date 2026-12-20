@@ -80,14 +80,16 @@ test('Stack Dock profiles follow category IDs, inherit by path and detach with i
 });
 
 test('all standalone demos use the same portable menu contract and icons', () => {
-  const loom=readFileSync(new URL('../Aurora-Loom.html',import.meta.url),'utf8').replaceAll('\r\n','\n');
-  assert.ok(loom.includes(dock.code));
-  const loomOperations=operations.replaceAll('indexDockTree','indexMenuTree')
+  const treeOperations=operations.replaceAll('indexDockTree','indexMenuTree')
     .replaceAll('moveDockItem','moveMenuItem').replaceAll('writeDockMenu','writeMenuDocument')
     .split('// End Stack Dock tree operations.')[0];
-  assert.ok(loom.includes(loomOperations));
-  const loomIcons=runInNewContext('({'+loom.split('const paths={')[1].split('\n};')[0]+'})');
-  assert.deepEqual(Object.keys(loomIcons).sort(),Object.keys(dock.icons).sort());
+  for(const name of ['Aurora-Loom','Infinity-Dock']){
+    const html=readFileSync(new URL('../'+name+'.html',import.meta.url),'utf8').replaceAll('\r\n','\n');
+    assert.ok(html.includes(dock.code));
+    assert.ok(html.includes(treeOperations));
+    const icons=runInNewContext('({'+html.split('const paths={')[1].split('\n};')[0]+'})');
+    assert.deepEqual(Object.keys(icons).sort(),Object.keys(dock.icons).sort());
+  }
   assert.ok(orbit.sync);
   assert.equal(orbit.code, dock.code);
   assert.equal(orbit.archive, dock.archive);

@@ -675,6 +675,28 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  #demoNav .tabs a{font-size:0;gap:0;min-width:36px;width:10vw;padding:0}
  #demoNav .tabs svg{display:block;width:19px;height:19px}
 }
+@media(max-width:1130px){
+ #demoNav .tabs a{padding-inline:7px;gap:5px;font-size:13px}
+}
+@media(max-width:1000px){
+ #demoNav .tabs svg{display:none}
+}
+@media(max-width:800px){
+ #demoNav .gallery-link span,#demoNav .caret{display:none}
+ #demoNav{padding-inline:7px;column-gap:4px}
+ #demoNav .tabs a{padding-inline:5px;font-size:12px}
+}
+@media(max-width:680px){
+ #demoNav .tabs{gap:2px;padding:3px}
+ #demoNav .tabs a{font-size:0;gap:0;min-width:32px;width:min(10vw,50px);padding:0}
+ #demoNav .tabs svg{display:block;width:19px;height:19px}
+ #demoNav .menu-tools{gap:3px}
+ #demoNav .gallery-link{margin:0;width:30px}
+}
+@media(max-width:385px){
+ #demoNav{padding-inline:3px;column-gap:2px}
+ #demoNav .tabs{gap:1px}
+}
 </style>
 </head>
 <body>
@@ -691,6 +713,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   <a aria-current="page" aria-label="Stacked Rail" title="Stacked Rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Stacked Rail</a>
   <a href="Stack-Dock.html" aria-label="Stack Dock" title="Stack Dock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="3"/><path d="M5 5h14M8 2h8"/></svg>Stack Dock</a>
   <a href="Aurora-Loom.html" aria-label="Aurora Loom" title="Aurora Loom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 6 3 8 9 10-6 1-8 3-9 10-1-7-3-9-9-10 6-2 8-4 9-10Z"/><path d="M18 3v4m-2-2h4"/></svg>Aurora Loom</a>
+  <a href="Infinity-Dock.html" aria-label="Infinity Dock" title="Infinity Dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C8 5 2 6 2 12s6 7 10 0 10-6 10 0-6 7-10 0Z"/></svg>Infinity Dock</a>
  </div>
  <div class="menu-tools">
   <button type="button" id="sharingButton" aria-haspopup="dialog" aria-controls="sharingDialog">
@@ -1115,7 +1138,7 @@ const translations={
  "Birleştir ve paylaş":["Merge and share","Zusammenführen und teilen"],
  "Başlangıç ağacı":["Starting menu","Ausgangsmenü"],
  "Önceki ortak menü":["Previous shared menu","Letztes gemeinsames Menü"],
- "Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock ve Aurora Loom’da da düzenleyebilirsin.":["Orbit FAB and Stacked Rail share a menu and profiles. You can also edit the shared menu in Stack Dock and Aurora Loom.","Orbit FAB und Stacked Rail teilen sich Menü und Profile. Du kannst das gemeinsame Menü auch in Stack Dock und Aurora Loom bearbeiten."],
+ "Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock, Aurora Loom ve Infinity Dock’ta da düzenleyebilirsin.":["Orbit FAB and Stacked Rail share a menu and profiles. You can also edit the shared menu in Stack Dock, Aurora Loom and Infinity Dock.","Orbit FAB und Stacked Rail teilen sich Menü und Profile. Du kannst das gemeinsame Menü auch in Stack Dock, Aurora Loom und Infinity Dock bearbeiten."],
  "Her demo kendi menüsünü ve profillerini kullanır. Birindeki değişiklikler diğerini etkilemez.":["Each demo uses its own menu and profiles. Changes in one stay separate from the other.","Jede Demo verwendet ihr eigenes Menü und ihre eigenen Profile. Änderungen betreffen nur die jeweilige Demo."],
  "Paylaşımı kapatınca demolar kendi menülerine döner. Ortak menü daha sonra kullanılmak üzere saklanır.":["Turning sharing off restores each demo’s separate menu. The shared menu is saved for later.","Beim Deaktivieren erhält jede Demo ihr eigenes Menü zurück. Das gemeinsame Menü bleibt für später gespeichert."],
  "Bu seçim önceki ortak menünün yerini alır. Ayrı menülerin korunur.":["This choice replaces the previous shared menu. Your separate menus are preserved.","Diese Auswahl ersetzt das bisherige gemeinsame Menü. Getrennte Menüs bleiben erhalten."],
@@ -3391,7 +3414,7 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
   reviewConflicts();
   $('sharingApply').textContent=t(copy?'Kopyaları oluştur':merge?'Birleştir ve paylaş':'Uygula');
   $('sharingDescription').textContent=t(requested?
-   'Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock ve Aurora Loom’da da düzenleyebilirsin.':
+   'Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock, Aurora Loom ve Infinity Dock’ta da düzenleyebilirsin.':
    'Her demo kendi menüsünü ve profillerini kullanır. Birindeki değişiklikler diğerini etkilemez.');
   const doc=active?data:choices.get(source.value);
   const info=$('sharingInfo');

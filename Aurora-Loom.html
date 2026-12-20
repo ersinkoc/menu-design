@@ -305,6 +305,28 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  .ray .grab{margin-inline:-4px}
  .ray .grab svg{width:13px}
 }
+@media(max-width:1130px){
+ #demoNav .tabs a{padding-inline:7px;gap:5px;font-size:13px}
+}
+@media(max-width:1000px){
+ #demoNav .tabs svg{display:none}
+}
+@media(max-width:800px){
+ #demoNav .gallery-link span,#demoNav .caret{display:none}
+ #demoNav{padding-inline:7px;column-gap:4px}
+ #demoNav .tabs a{padding-inline:5px;font-size:12px}
+}
+@media(max-width:680px){
+ #demoNav .tabs{gap:2px;padding:3px}
+ #demoNav .tabs a{font-size:0;gap:0;min-width:32px;width:min(10vw,50px);padding:0}
+ #demoNav .tabs svg{display:block;width:19px;height:19px}
+ #demoNav .menu-tools{gap:3px}
+ #demoNav .gallery-link{margin:0;width:30px}
+}
+@media(max-width:385px){
+ #demoNav{padding-inline:3px;column-gap:2px}
+ #demoNav .tabs{gap:1px}
+}
 </style>
 </head>
 <body>
@@ -321,6 +343,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   <a href="Stacked-Rail.html" aria-label="Stacked Rail" title="Stacked Rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Stacked Rail</a>
   <a href="Stack-Dock.html" aria-label="Stack Dock" title="Stack Dock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="3"/><path d="M5 5h14M8 2h8"/></svg>Stack Dock</a>
   <a aria-current="page" aria-label="Aurora Loom" title="Aurora Loom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 6 3 8 9 10-6 1-8 3-9 10-1-7-3-9-9-10 6-2 8-4 9-10Z"/><path d="M18 3v4m-2-2h4"/></svg>Aurora Loom</a>
+  <a href="Infinity-Dock.html" aria-label="Infinity Dock" title="Infinity Dock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C8 5 2 6 2 12s6 7 10 0 10-6 10 0-6 7-10 0Z"/></svg>Infinity Dock</a>
  </div>
  <div class="menu-tools">
 
@@ -524,10 +547,10 @@ const translations={
  "Menüm":["My menu","Mein Menü"],
  "Menüme geç":["Use my menu","Mein Menü verwenden"],
  "Menüyü paylaş":["Share menu","Menü teilen"],
- "Kaydedince ortak menüyü kullanan dört demo da güncellenir.":["Saving updates the shared menu across all four demos.","Beim Speichern wird das gemeinsame Menü in allen vier Demos aktualisiert."],
+ "Kaydedince ortak menüyü kullanan beş demo da güncellenir.":["Saving updates the shared menu across all five demos.","Beim Speichern wird das gemeinsame Menü in allen fünf Demos aktualisiert."],
  "Yalnızca Aurora Loom’da kaydedilir.":["Saved in Aurora Loom only.","Nur in Aurora Loom gespeichert."],
- "Önceki ortak menü dört demoda da açılsın mı? Kişisel menüler korunur.":["Resume the previous shared menu in all four demos? Your private menus will be kept.","Das letzte gemeinsame Menü in allen vier Demos fortsetzen? Deine eigenen Menüs bleiben erhalten."],
- "Bu menünün bir kopyası dört demoda paylaşılsın mı? Kişisel menüler korunur.":["Share a copy of this menu across all four demos? Your private menus will be kept.","Eine Kopie dieses Menüs in allen vier Demos teilen? Deine eigenen Menüs bleiben erhalten."],
+ "Önceki ortak menü beş demoda da açılsın mı? Kişisel menüler korunur.":["Resume the previous shared menu in all five demos? Your private menus will be kept.","Das letzte gemeinsame Menü in allen fünf Demos fortsetzen? Deine eigenen Menüs bleiben erhalten."],
+ "Bu menünün bir kopyası beş demoda paylaşılsın mı? Kişisel menüler korunur.":["Share a copy of this menu across all five demos? Your private menus will be kept.","Eine Kopie dieses Menüs in allen fünf Demos teilen? Deine eigenen Menüs bleiben erhalten."],
  "Kayıtlı menü okunamadı.":["Unable to read the saved menu.","Das gespeicherte Menü konnte nicht gelesen werden."],
  "Menü değişti. Tekrar dene.":["The menu changed. Try again.","Das Menü wurde geändert. Versuche es erneut."],
  "Sıralamak için kenara, içine taşımak için kategori ortasına bırak.":["Drop at the edge to reorder or in the center to move inside.","Am Rand ablegen zum Sortieren, in der Mitte zum Verschieben in die Kategorie."],
@@ -1233,7 +1256,7 @@ $('mode').onclick=()=>{
  if(previousMenu&&JSON.parse(lastShared).active){usePrivate(false);return}
  const original=lastShared,own=lastPrivate,menu=previousMenu||doc;
  if($('editMenu').disabled&&!previousMenu)return;
- confirmAction(t(previousMenu?'Önceki ortak menü dört demoda da açılsın mı? Kişisel menüler korunur.':'Bu menünün bir kopyası dört demoda paylaşılsın mı? Kişisel menüler korunur.'),
+ confirmAction(t(previousMenu?'Önceki ortak menü beş demoda da açılsın mı? Kişisel menüler korunur.':'Bu menünün bir kopyası beş demoda paylaşılsın mı? Kişisel menüler korunur.'),
   t(previousMenu?'Ortak menüye devam et':'Menüyü paylaş'),()=>{
    try{
     if(localStorage.getItem(privateKey)!==own||!writeMenuDocument(localStorage,sharedKey,original,menu,true)){
@@ -1478,7 +1501,7 @@ function beginEditing(){
  draft={data,tree,expanded,shared,original:shared?lastShared:lastPrivate};
  $('editingSource').textContent=shared?t('Ortak menü'):t('Menüm');
  $('editingSource').classList.toggle('private',!shared);
- $('saveHelp').textContent=t(shared?'Kaydedince ortak menüyü kullanan dört demo da güncellenir.':'Yalnızca Aurora Loom’da kaydedilir.');
+ $('saveHelp').textContent=t(shared?'Kaydedince ortak menüyü kullanan beş demo da güncellenir.':'Yalnızca Aurora Loom’da kaydedilir.');
  $('stale').hidden=true;$('saveMenu').disabled=false;
  problem('editError','');
  if(!editor.open)editor.showModal();

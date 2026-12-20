@@ -30,8 +30,8 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site/assets
-          cp index.html Orbit-FAB.html Stacked-Rail.html Stack-Dock.html Aurora-Loom.html CNAME _site/
-          cp assets/orbit.jpg assets/{rail,dock}-{tr,en,de}.png assets/loom-{tr,en,de}.jpg _site/assets/
+          cp index.html Orbit-FAB.html Stacked-Rail.html Stack-Dock.html Aurora-Loom.html Infinity-Dock.html CNAME _site/
+          cp assets/orbit.jpg assets/infinity.jpg assets/{rail,dock}-{tr,en,de}.png assets/loom-{tr,en,de}.jpg _site/assets/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
