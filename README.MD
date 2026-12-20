@@ -54,16 +54,20 @@ Move the pointer away from the menu and the columns fold into narrow tabs. Move 
 
 Select the sliders icon beside **Stacked menu** to open **Rail settings**.
 
+Pick different effects for opening and closing. The three columns in **Live preview** show your changes before you save. Use **Open** or **Close** to test one direction, or **Replay** to watch the rails close and reopen. **Cancel** discards your changes.
+
 Choose the opening and closing order independently. By default, the column next to the panel opens first and the outermost column closes first. Select **All at once** for either direction to move its columns together.
 
 | Setting | Default | What it controls |
 | --- | --- | --- |
+| Opening effect | Slide | Slide, Grow, Fade, or Fold. |
+| Closing effect | Slide | Slide, Shrink, Fade, or Fold. |
 | Opening order | Away from panel | Which column opens first. |
 | Closing order | Toward panel | Which column folds first. |
 | Delay between rails | 100 ms | Time between consecutive column starts, from 0 to 500 ms. |
-| Opening animation | 260 ms | How long the rails take to open. Set to 0 for instant opening. |
+| Opening duration | 260 ms | How long each column takes to open. |
 | Close delay | 320 ms | How long the rails wait after the pointer moves away. |
-| Closing animation | 260 ms | How long the rails take to fold, independently of opening. |
+| Closing duration | 260 ms | How long each column takes to close. |
 | Opening distance | 48 px | How close the pointer must come to the panel’s left edge. |
 | Folded tab width | 6 px | How much of each tab remains visible, from 0 to 24 px. |
 

@@ -52,16 +52,20 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 **Katmanlı menü** başlığının yanındaki ayar simgesinden **Kulakçık ayarları** penceresini aç.
 
+Açılış ve kapanış için farklı efektler seçebilirsin. **Canlı önizleme** değişiklikleri kaydetmeden önce üç sütun üzerinde gösterir. **Aç** ve **Kapat** düğmeleriyle iki yönü ayrı ayrı dene. **Tekrar oynat** ile kulakçıkların kapanıp yeniden açılmasını izle. **İptal** ile değişiklikleri geri al.
+
 Açılma ve kapanma sırasını ayrı ayrı seçebilirsin. Varsayılan olarak önce panele en yakın sütun açılır. Kapanış en dıştaki sütundan başlar. Tüm sütunların birlikte hareket etmesi için açılışta veya kapanışta **Aynı anda** seçeneğini kullan.
 
 | Ayar | Varsayılan | İşlevi |
 | --- | --- | --- |
+| Açılma efekti | Kayarak | Kayarak, büyüyerek, soluklaşarak veya katlanarak açılır. |
+| Kapanma efekti | Kayarak | Kayarak, küçülerek, soluklaşarak veya katlanarak kapanır. |
 | Açılma sırası | Panelden dışa | İlk açılacak sütunu belirler. |
 | Kapanma sırası | Panele doğru | İlk kapanacak sütunu belirler. |
 | Basamaklar arası gecikme | 100 ms | Ardışık iki sütunun harekete başlama anları arasındaki süreyi 0–500 ms arasında ayarlar. |
-| Açılma animasyonu | 260 ms | İkonların açılma süresini belirler. Anında açılması için 0 seç. |
+| Açılma süresi | 260 ms | Her sütunun açılma süresini belirler. |
 | Kapanma gecikmesi | 320 ms | Fare uzaklaşınca kapanmadan önce beklenecek süredir. |
-| Kapanma animasyonu | 260 ms | Açılmadan bağımsız olarak kapanma süresini belirler. |
+| Kapanma süresi | 260 ms | Her sütunun kapanma süresini belirler. |
 | Açılma mesafesi | 48 px | Farenin panelin sol kenarına ne kadar yaklaşması gerektiğini belirler. |
 | Kapalı kulakçık genişliği | 6 px | Her kulakçığın görünür kalan kısmını 0–24 px arasında ayarlar. |
 
