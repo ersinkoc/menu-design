@@ -1506,6 +1506,7 @@ const $=id=>document.getElementById(id);
 // Bind the original static copy once. User-created names are handled separately.
 let menuSync;
 const translations={
+ "Keşif":["Explore","Entdecken"],
  "Yedekten geri yükle":["Restore from backup","Sicherung wiederherstellen"],
  "Seçilenleri değiştir":["Replace selected","Auswahl ersetzen"],
  "Mevcutlarla birleştir":["Merge with existing","Mit Bestand verbinden"],
@@ -1616,9 +1617,9 @@ const translations={
  "Birleştir ve paylaş":["Merge and share","Zusammenführen und teilen"],
  "Başlangıç ağacı":["Starting menu","Ausgangsmenü"],
  "Önceki ortak menü":["Previous shared menu","Letztes gemeinsames Menü"],
- "Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock’ta da düzenleyebilirsin.":["Orbit FAB and Stacked Rail share a menu and profiles. You can also edit the shared menu in Stack Dock.","Orbit FAB und Stacked Rail teilen sich Menü und Profile. Du kannst das gemeinsame Menü auch in Stack Dock bearbeiten."],
+ "Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock ve Aurora Loom’da da düzenleyebilirsin.":["Orbit FAB and Stacked Rail share a menu and profiles. You can also edit the shared menu in Stack Dock and Aurora Loom.","Orbit FAB und Stacked Rail teilen sich Menü und Profile. Du kannst das gemeinsame Menü auch in Stack Dock und Aurora Loom bearbeiten."],
  "Her demo kendi menüsünü ve profillerini kullanır. Birindeki değişiklikler diğerini etkilemez.":["Each demo uses its own menu and profiles. Changes in one stay separate from the other.","Jede Demo verwendet ihr eigenes Menü und ihre eigenen Profile. Änderungen betreffen nur die jeweilige Demo."],
- "Paylaşımı kapatınca iki demo kendi menülerine döner. Ortak menü daha sonra kullanılmak üzere saklanır.":["Turning sharing off restores each demo’s separate menu. The shared menu is saved for later.","Beim Deaktivieren erhält jede Demo ihr eigenes Menü zurück. Das gemeinsame Menü bleibt für später gespeichert."],
+ "Paylaşımı kapatınca demolar kendi menülerine döner. Ortak menü daha sonra kullanılmak üzere saklanır.":["Turning sharing off restores each demo’s separate menu. The shared menu is saved for later.","Beim Deaktivieren erhält jede Demo ihr eigenes Menü zurück. Das gemeinsame Menü bleibt für später gespeichert."],
  "Bu seçim önceki ortak menünün yerini alır. Ayrı menülerin korunur.":["This choice replaces the previous shared menu. Your separate menus are preserved.","Diese Auswahl ersetzt das bisherige gemeinsame Menü. Getrennte Menüs bleiben erhalten."],
  "Yalnızca bu tarayıcıda ve aynı site adresinde çalışır.":["Sharing is local to this browser and site.","Die Freigabe gilt nur für diesen Browser und diese Website."],
  "{0} kategori · {1} bağlantı · {2} profil":["Categories {0} · Links {1} · Profiles {2}","Kategorien {0} · Links {1} · Profile {2}"],
@@ -6008,7 +6009,7 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
   reviewConflicts();
   $('sharingApply').textContent=t(copy?'Kopyaları oluştur':merge?'Birleştir ve paylaş':'Uygula');
   $('sharingDescription').textContent=t(requested?
-   'Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock’ta da düzenleyebilirsin.':
+   'Orbit FAB ve Stacked Rail aynı menüyü ve profilleri kullanır. Ortak menüyü Stack Dock ve Aurora Loom’da da düzenleyebilirsin.':
    'Her demo kendi menüsünü ve profillerini kullanır. Birindeki değişiklikler diğerini etkilemez.');
   const doc=active?data:choices.get(source.value);
   const info=$('sharingInfo');
@@ -6028,7 +6029,7 @@ function connectMenus(app,icons,editor,snapshot,install,readDraft){
   $('sharingHint').textContent=t(copy?
    'Her demoda ortak ağacın ve profillerin bağımsız bir kopyası önceki ayrı menünün yerini alır. Bundan sonraki değişiklikler yalnızca düzenlediğin demoda kalır.':
    active?
-   'Paylaşımı kapatınca iki demo kendi menülerine döner. Ortak menü daha sonra kullanılmak üzere saklanır.':
+   'Paylaşımı kapatınca demolar kendi menülerine döner. Ortak menü daha sonra kullanılmak üzere saklanır.':
    !requested?'Yalnızca bu tarayıcıda ve aynı site adresinde çalışır.':
    data&&source.value!=='shared'?'Bu seçim önceki ortak menünün yerini alır. Ayrı menülerin korunur.':
    'Ayrı menülerin korunur.');

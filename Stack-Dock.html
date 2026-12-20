@@ -570,7 +570,7 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 </dialog>
 <dialog id="sourceBox" aria-labelledby="sourceTitle">
  <h2 id="sourceTitle">Menü kaynağı</h2>
- <p>Kendi kartlarını veya üç demoda birlikte düzenleyebileceğin ortak menüyü seç.</p>
+ <p>Kendi kartlarını veya dört demoda birlikte düzenleyebileceğin ortak menüyü seç.</p>
  <p id="sourceError" hidden role="alert">Kaydedilemedi. Tarayıcı depolama alanını kontrol et.</p>
  <button id="demoSource">Kartlarım</button>
  <button id="sharedSource">Ortak menü</button>
@@ -679,6 +679,9 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Müzik":["Music","Musik"],
+ "Fotoğraf":["Photography","Fotografie"],
+ "Keşif":["Explore","Entdecken"],
  "Yedekten geri yükle":["Restore from backup","Sicherung wiederherstellen"],
  "Seçilenleri değiştir":["Replace selected","Auswahl ersetzen"],
  "Mevcutlarla birleştir":["Merge with existing","Mit Bestand verbinden"],
@@ -892,7 +895,7 @@ const translations={
  "Genişlet":["Expand","Aufklappen"],
  "Daralt":["Collapse","Zuklappen"],
  "Sıralamak için noktalardan sürükle. İçine taşımak için bir kategorinin ortasına bırak.":["Drag the dots to reorder. Drop on the center of a category to move inside.","Ziehe die Punkte zum Sortieren. Ziehe einen Eintrag in die Mitte einer Kategorie, um ihn dort abzulegen."],
- "Kaydedince üç demo da güncellenir.":["Saving updates all three demos.","Beim Speichern werden alle drei Demos aktualisiert."],
+ "Kaydedince ortak menüyü kullanan dört demo da güncellenir.":["Saving updates the shared menu across all four demos.","Beim Speichern wird das gemeinsame Menü in allen vier Demos aktualisiert."],
  "Yalnızca Stack Dock’ta kaydedilir.":["Saved in Stack Dock only.","Nur in Stack Dock gespeichert."],
  "Menü kaydedildi":["Menu saved","Menü gespeichert"],
  "Menü boş":["Empty menu","Leeres Menü"],
@@ -906,12 +909,12 @@ const translations={
  "Taslağı indir":["Download draft","Entwurf herunterladen"],
  "Son sürümü yükle":["Load latest","Neu laden"],
  "Kaydedilemedi. Tarayıcı depolama alanını kontrol et.":["Could not save. Check browser storage.","Speichern fehlgeschlagen. Prüfe den Browserspeicher."],
- "Kendi kartlarını veya üç demoda birlikte düzenleyebileceğin ortak menüyü seç.":["Use your own cards or edit the shared menu across all three demos.","Nutze deine eigenen Karten oder bearbeite das gemeinsame Menü in allen drei Demos."],
+ "Kendi kartlarını veya dört demoda birlikte düzenleyebileceğin ortak menüyü seç.":["Use your own cards or edit the shared menu across all four demos.","Nutze deine eigenen Karten oder bearbeite das gemeinsame Menü in allen vier Demos."],
  "Kartlarım":["My cards","Meine Karten"],
  "Ortak menüye devam et":["Resume shared menu","Gemeinsames Menü fortsetzen"],
  "Kartlarımı paylaş":["Share my cards","Meine Karten teilen"],
- "Üç demo da önceki ortak menüyü açsın mı? Ayrı menülerin korunur.":["Resume the previous shared menu in all three demos? Separate menus are preserved.","Das letzte gemeinsame Menü in allen drei Demos fortsetzen? Die getrennten Menüs bleiben erhalten."],
- "Üç demo da bu kartların ortak bir kopyasını kullansın mı? Ayrı menülerin korunur.":["Use a shared copy of these cards in all three demos? Separate menus are preserved.","Eine gemeinsame Kopie dieser Karten in allen drei Demos verwenden? Die getrennten Menüs bleiben erhalten."],
+ "Dört demo da önceki ortak menüyü açsın mı? Ayrı menülerin korunur.":["Resume the previous shared menu in all four demos? Separate menus are preserved.","Das letzte gemeinsame Menü in allen vier Demos fortsetzen? Die getrennten Menüs bleiben erhalten."],
+ "Dört demo da bu kartların ortak bir kopyasını kullansın mı? Ayrı menülerin korunur.":["Use a shared copy of these cards in all four demos? Separate menus are preserved.","Eine gemeinsame Kopie dieser Karten in allen vier Demos verwenden? Die getrennten Menüs bleiben erhalten."],
  "Örnek bağlantı için adresi boş bırakabilirsin.":["Leave the URL blank for a sample item.","Für einen Beispieleintrag kann die URL leer bleiben."],
  "Sabitle": ["Pin this card","Karte anheften"],
  "Sabitlemeyi kaldır": ["Unpin this card","Karte lösen"],
@@ -1648,7 +1651,7 @@ $('demoSource').onclick=()=>selectSource(true);
 $('sharedSource').onclick=()=>{
  if(documentData){selectSource(false);return}
  const original=lastShared,doc=previousShared||privateDoc;
- confirmAction(t(previousShared?'Üç demo da önceki ortak menüyü açsın mı? Ayrı menülerin korunur.':'Üç demo da bu kartların ortak bir kopyasını kullansın mı? Ayrı menülerin korunur.'),$('sharedSource').textContent,()=>{
+ confirmAction(t(previousShared?'Dört demo da önceki ortak menüyü açsın mı? Ayrı menülerin korunur.':'Dört demo da bu kartların ortak bir kopyasını kullansın mı? Ayrı menülerin korunur.'),$('sharedSource').textContent,()=>{
   try{
    archive.current();
    if(!writeDockMenu(localStorage,sharedKey,original,doc,true)){source();return}
@@ -1761,7 +1764,7 @@ function beginEditing(){
  draft={data,tree,expanded,shared:useShared,original:useShared?lastShared:lastPrivate};
  $('editingSource').textContent=useShared?t('Ortak menü'):'Stack Dock';
  $('editingSource').classList.toggle('private',!useShared);
- $('saveHelp').textContent=t(useShared?'Kaydedince üç demo da güncellenir.':'Yalnızca Stack Dock’ta kaydedilir.');
+ $('saveHelp').textContent=t(useShared?'Kaydedince ortak menüyü kullanan dört demo da güncellenir.':'Yalnızca Stack Dock’ta kaydedilir.');
  $('stale').hidden=true;$('saveMenu').disabled=false;
  problem('editError','');
  editor.returnValue='';if(!editor.open)editor.showModal();

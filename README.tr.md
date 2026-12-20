@@ -73,7 +73,9 @@ Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail`
 
 Işıklı dalları izleyerek kategorileri ve bağlantıları aç. Bir seviye geri dönmek veya ana menüyü kapatmak için merkeze dokun. Üstteki menü yolundan istediğin seviyeye geçebilirsin. Yön tuşlarıyla öğeler ve sayfalar arasında gezin, **Esc** ile geri dön.
 
-Palet düğmesi üç renk düzeni arasında geçiş yapar. Duraklatma düğmesi hareketi durdurur. Düzenleyicilerden birinde paylaşımı açtıktan sonra **Örnek menü** düğmesiyle ortak ağaca geçebilirsin. Aurora Loom, kaydedilen değişiklikleri izleyen salt okunur bir prototiptir. Yedekte ayrı bir ağacı veya profil listesi yoktur.
+**Menüyü düzenle** düğmesiyle (mobilde kalem simgesi) kategori ve bağlantı ekleyebilir, adlarını, simgelerini ve hedeflerini değiştirebilir veya öğeleri silebilirsin. Noktalardan sürükleyerek sırayı değiştir, kategori ortasına bırakarak içine taşı. Taslağını **Kaydet** ile uygula. Işıklı dalları doğrudan sürüklediğinde değişiklik hemen kaydedilir. Sıralamak için dalın üst veya alt kenarına, içine taşımak için kategori ortasına bırak.
+
+**Menüm** düğmesiyle paylaşımı başlat veya önceki ortak menüye dön. **Ortak menü** üzerinde kaydedilen değişiklikler aynı site ve tarayıcı profilindeki Orbit FAB, Stacked Rail ve Stack Dock’a yansır. Kişisel ağacına dönmek için **Ortak menü** düğmesine tıkla. Üç menünün yedeği ortak ağacı içerir. Aurora Loom’un kişisel ağacı bu tarayıcıda kalır. Palet ve duraklatma düğmeleri ışık efektlerini yönetir.
 
 ## Stack Dock
 

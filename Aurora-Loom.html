@@ -183,6 +183,128 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  #demoNav .tabs a{font-size:0;gap:0;min-width:36px;width:10vw;padding:0}
  #demoNav .tabs svg{display:block;width:19px;height:19px}
 }
+.editor{border:none;border-radius:22px;padding:20px;color:var(--ink);background:#fff;box-shadow:0 24px 80px #102d4345;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);font-size:14px}
+.editor::backdrop{background:#102d434a;backdrop-filter:blur(4px)}
+#menuEditor{width:620px;height:min(710px,100dvh - 24px)}
+#menuEditor[open],#itemForm{display:flex;flex-direction:column;gap:12px}
+.editor header,.editor footer,.edit-tools,.edit-row,.editor button{display:flex;align-items:center;gap:7px}
+.editor header{justify-content:space-between}
+.editor h2{margin:0;font-size:21px;letter-spacing:-.7px}
+#editingSource{color:#096450;background:#dcf7ee;border-radius:30px;font-weight:650;font-size:12px;padding:5px 11px;text-align:center}
+#editingSource.private{background:#fff0df;color:#885337}
+.editor button{justify-content:center;border-radius:10px;padding:9px 13px;background:#eff4f1;font-weight:600;line-height:1.3}
+.editor button:hover:enabled{background:#dcece4}
+.editor button.primary{background:var(--ink);color:#fff;padding-inline:20px}
+.editor button.primary:hover{background:#076c5f}
+.editor button:disabled{opacity:.32;cursor:default}
+.edit-tools button{flex:1;align-self:stretch;background:#d9f7ed;color:#096450}
+.edit-tools button+button{background:#e8efff;color:#365897}
+.edit-tools svg{width:18px;height:18px}
+.editor small,.editor p{font-size:12px;color:#4e6a71;margin:0}
+.editor footer{justify-content:flex-end;flex-wrap:wrap}
+.editor footer small,#deleteItem{margin-right:auto}
+#editTree{flex:1;min-height:145px;overflow:auto;overscroll-behavior:contain;border-block:1px solid #dfe9e4;scrollbar-width:thin;padding:5px 2px;user-select:none;touch-action:pan-y}
+.edit-row{position:relative;gap:2px;margin:2px 0 2px calc(var(--indent)*20px);border-radius:11px;min-height:48px}
+.edit-row:hover{background:#f3f8f6}
+.edit-row.folder{background:#eff8f4}
+.edit-row button,.edit-row .handle{display:grid;place-items:center;background:none;color:#50666b;height:36px;width:32px;padding:0;flex-shrink:0}
+.edit-row svg{width:17px;height:17px}
+.edit-row .handle{touch-action:none;cursor:grab;color:#7a9296}
+.handle svg{width:20px;height:20px}
+.edit-row .expander[aria-expanded=true]{transform:rotate(90deg)}
+.edit-row .edit-name{display:flex;justify-content:flex-start;flex:1;min-width:0;height:100%;padding:6px 5px;text-align:left;gap:9px;color:var(--ink)}
+.edit-name>svg:first-child{color:#556fa4}
+.folder .edit-name>svg:first-child{color:#107362}
+.edit-name>span,.edit-name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;min-width:0}
+.edit-name small{font-weight:400;font-size:11px}
+.edit-name>svg:last-child{margin-left:auto;color:#59716e;width:15px}
+.edit-row.dragging{opacity:.4}
+#editTree.sorting{cursor:grabbing}
+#editTree.sorting *{cursor:grabbing}
+.edit-row[data-drop=inside]{box-shadow:inset 0 0 0 2px #0f9f80;background:#c9f8e6}
+.edit-row[data-drop=before]:before,.edit-row[data-drop=after]:after{content:"";position:absolute;inset:-1px 0 auto;height:3px;background:#05896a;border-radius:3px}
+.edit-row[data-drop=after]:after{top:auto;bottom:-1px}
+.edit-row[data-drop=invalid]{outline:1px dashed #b23727;background:#ffede9}
+#itemEditor{width:425px}
+#itemForm label,#itemForm fieldset{display:grid;gap:5px;min-width:0;font-size:13px;font-weight:600}
+#itemForm :is(input:not([type=checkbox]),select){width:100%;min-width:0;height:40px;padding:0 10px;border:1px solid #c9d9d5;border-radius:10px;background:white;color:var(--ink);font:400 15px system-ui}
+#itemForm .check{display:flex;align-items:center;margin-top:8px;accent-color:#0b7960}
+#itemForm fieldset{margin:0;padding:0;border:0}
+#itemForm legend{padding:0 0 6px}
+#icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;max-height:118px;overflow:auto;scrollbar-width:thin;padding:4px}
+#icons button{padding:0;height:34px}
+#icons button[aria-pressed=true]{background:var(--ink);color:var(--mint)}
+#icons svg{width:18px;height:18px}
+#deleteItem,#editError,#itemError{color:#a5382a;background:#fff0ed}
+#stale,#editError,#itemError{padding:8px;border-radius:10px}
+#stale{background:#fff1cf}
+#stale button{display:inline-flex;font-size:12px;background:white;margin:6px 6px 0 0}
+@media(max-width:520px){
+ .editor{padding:14px;font-size:13px}
+ .editor h2{font-size:18px}
+ .edit-row{margin-left:calc(var(--indent)*10px);font-size:13px}
+ .edit-row button,.edit-row .handle{width:26px}
+ .edit-name>svg:last-child{display:none}
+ .edit-tools button{padding:9px 5px}
+ .editor footer small{width:100%}
+}
+@media(max-height:550px){#menuEditor[open]{gap:7px}.editor{padding:12px}#dragHelp{display:none}}
+/* Match the editor to the active constellation. */
+#tools #editMenu{padding:0 16px;gap:8px;font-size:13px;font-weight:650;border-radius:22px;border-color:#aca4ff8a;background:linear-gradient(120deg,#5d4fb6aa,#6c4aada3);box-shadow:inset 0 1px 5px #cbd9ff30,0 0 24px #754bff2a}
+#tools #editMenu:hover{background:#6155ba}
+#editMenu svg{width:16px}
+#tools button:disabled{opacity:.5;cursor:default}
+.ray{user-select:none;touch-action:none;-webkit-touch-callout:none}
+.ray .grab{display:grid;place-items:center;cursor:grab;height:100%;margin-inline:-6px;color:#c3cae0;opacity:.72}
+.ray .grab svg{height:18px;width:16px}
+.ray.lifting{opacity:.38;cursor:grabbing}
+.ray[data-drop=inside]{box-shadow:0 0 0 2px var(--color),0 0 34px var(--color)}
+.ray[data-drop=invalid]{outline:2px solid #ff7e80}
+.ray[data-drop=before]:before,.ray[data-drop=after]:after{content:"";position:absolute;inset:-5px 5% auto;height:3px;background:var(--color);box-shadow:0 0 12px var(--color);border-radius:8px}
+.ray[data-drop=after]:after{top:auto;bottom:-5px}
+.editor{--ink:#f2f1ff;--mint:#9ef9ff;background:linear-gradient(145deg,#222244,#101327 72%);box-shadow:0 24px 80px #020415a8,inset 0 0 0 1px #c9caff38;color-scheme:dark;scrollbar-width:thin}
+.editor::backdrop{background:#0606189c;backdrop-filter:blur(8px)}
+.editor h2{color:#fff}
+.editor header h2:before{content:'✧';display:inline-block;margin-right:8px;color:#b8afff}
+.editor button{color:#e3e5ff;background:#ffffff10}
+.editor button:hover:enabled{background:#b4adff29}
+.editor button.primary,#icons button[aria-pressed=true]{background:#7261d4;color:white}
+.editor button.primary:hover{background:#806ee8}
+.editor small,.editor p{color:#bec6e6}
+#editingSource{color:#91f9e3;background:#25414e}
+#editingSource.private{color:#d8ceff;background:#3a345f}
+#addCategory{background:#8073f438;color:#e3deff}
+#addLink{background:#42beb42e;color:#a0f4e3}
+#editTree{border-color:#b4c0ff26}
+.edit-row.folder{background:#9295ff14}
+.edit-row:hover{background:#9295ff21}
+.edit-row button,.edit-row .handle{background:none;color:#b4bcdb}
+.edit-row .edit-name{color:#f5f4ff}
+.edit-name>svg:first-child{color:#7eeed8}
+.folder .edit-name>svg:first-child{color:#b4a0ff}
+.edit-name>svg:last-child{color:#a7a5cc}
+.edit-row[data-drop=inside]{background:#214853;box-shadow:inset 0 0 0 2px #73dfd2}
+.edit-row[data-drop=before]:before,.edit-row[data-drop=after]:after{background:#94f9eb;box-shadow:0 0 10px #74e6ef}
+#itemForm :is(input:not([type=checkbox]),select){color:#fff;background:#12142c;border-color:#8f93c556}
+#itemForm .check{accent-color:#927bff}
+#deleteItem,#editError,#itemError,.edit-row[data-drop=invalid]{background:#542c47;color:#ffc2cb}
+#stale{background:#48334a}
+#stale p{color:#ffdcbb}
+#stale button{background:#493f70}
+#confirmBox{width:390px;overflow-wrap:anywhere}
+.sort-ghost{position:absolute;pointer-events:none;display:flex;align-items:center;gap:8px;z-index:2;max-width:210px;padding:8px 13px;background:#302751;color:white;border:1px solid #c0adff9c;border-radius:12px;font-weight:600;box-shadow:0 7px 19px #05061d6e;transform:rotate(-3deg)}
+.sort-ghost span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sort-ghost svg{width:16px;color:#b9acff}
+.sort-ghost.live{position:fixed;z-index:12}
+@media(max-width:750px){
+ #tools #editMenu{padding:0;font-size:0;gap:0}
+ #editMenu svg{width:18px}
+}
+@media(max-width:375px){
+ #tools{gap:4px}#tools button{min-width:32px;height:32px}
+ .ray .grab{margin-inline:-4px}
+ .ray .grab svg{width:13px}
+}
 </style>
 </head>
 <body>
@@ -218,6 +340,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   <header>
    <h1>Aurora <em>Loom</em></h1>
    <div id="tools">
+    <button id="editMenu" aria-label="Menüyü düzenle" title="Menüyü düzenle" aria-haspopup="dialog"><span>Menüyü düzenle</span></button>
     <button id="mode"></button>
     <button id="palette" title="Renkleri değiştir" aria-label="Renkleri değiştir"></button>
     <button id="pause"></button>
@@ -240,6 +363,40 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  </div>
  <div id="toast" role="status" hidden></div>
 </main>
+<dialog class="editor" id="menuEditor" aria-labelledby="editTitle">
+ <header><h2 id="editTitle">Menüyü düzenle</h2><span id="editingSource"></span></header>
+ <div class="edit-tools">
+  <button id="addCategory"><span>Kategori ekle</span></button>
+  <button id="addLink"><span>Bağlantı ekle</span></button>
+ </div>
+ <p id="dragHelp">Sıralamak için noktalardan sürükle. İçine taşımak için bir kategorinin ortasına bırak.</p>
+ <div id="editTree" aria-describedby="dragHelp"></div>
+ <div id="stale" hidden role="alert">
+  <p>Başka bir sekmede değişiklik yapıldı. Taslağını indirebilir veya son sürümü yükleyebilirsin.</p>
+  <button id="draftDownload">Taslağı indir</button><button id="reloadMenu">Son sürümü yükle</button>
+ </div>
+ <p id="editError" role="alert" hidden></p>
+ <footer><small id="saveHelp"></small><button id="cancelMenu">İptal</button><button class="primary" id="saveMenu">Kaydet</button></footer>
+</dialog>
+<dialog class="editor" id="itemEditor" aria-labelledby="itemTitle">
+ <form id="itemForm">
+  <h2 id="itemTitle"></h2>
+  <label><span>Ad</span><input id="itemName" maxlength="80" autocomplete="off" required autofocus></label>
+  <label><span>Üst kategori</span><select id="itemParent"></select></label>
+  <div id="linkOptions">
+   <label>URL<input id="itemUrl" type="url" placeholder="https://" autocomplete="off" aria-describedby="urlHelp"></label>
+   <small id="urlHelp">Örnek bağlantı için adresi boş bırakabilirsin.</small>
+   <label class="check"><input type="checkbox" id="itemBlank"><span>Yeni sekmede aç</span></label>
+  </div>
+  <fieldset><legend>Simge</legend><div id="icons"></div></fieldset>
+  <p id="itemError" role="alert" hidden></p>
+  <footer><button type="button" id="deleteItem">Sil</button><button type="button" id="cancelItem">İptal</button><button class="primary" id="applyItem"></button></footer>
+ </form>
+</dialog>
+<dialog class="editor" id="confirmBox" aria-labelledby="confirmText">
+ <h3 id="confirmText"></h3>
+ <footer><button id="confirmCancel">İptal</button><button id="confirmApply" class="primary"></button></footer>
+</dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -358,16 +515,57 @@ const translations={
  "Renkleri değiştir":["Change colors","Farben wechseln"],
  "Hareketi başlat":["Resume motion","Bewegung fortsetzen"],
  "Hareketi durdur":["Pause motion","Bewegung anhalten"],
- "Örnek menü":["Sample menu","Beispielmenü"],
- "Örnek menüye geç":["Use sample menu","Beispielmenü verwenden"],
  "Ortak menüye geç":["Use shared menu","Gemeinsames Menü verwenden"],
- "Önce diğer demolardan birinde ortak menüyü etkinleştir.":["Enable the shared menu in another demo first.","Aktiviere zuerst das gemeinsame Menü in einer anderen Demo."],
  "Işığa dokunarak menüyü aç.":["Tap the light to open the menu.","Tippe auf das Licht, um das Menü zu öffnen."],
  "Geri dönmek için merkeze dokun veya Esc tuşuna bas.":["Tap the center or press Esc to go back.","Tippe auf die Mitte oder drücke Esc, um zurückzugehen."],
- "Bir dal seç. Menüyü kapatmak için merkeze dokun.":["Choose a branch. Tap the center to close the menu.","Wähle einen Zweig. Tippe auf die Mitte, um das Menü zu schließen."],
  "Önceki":["Previous","Zurück"],
  "Sonraki":["Next","Weiter"],
- "Menü yolu":["Menu path","Menüpfad"]
+ "Menü yolu":["Menu path","Menüpfad"],
+ "Menüm":["My menu","Mein Menü"],
+ "Menüme geç":["Use my menu","Mein Menü verwenden"],
+ "Menüyü paylaş":["Share menu","Menü teilen"],
+ "Kaydedince ortak menüyü kullanan dört demo da güncellenir.":["Saving updates the shared menu across all four demos.","Beim Speichern wird das gemeinsame Menü in allen vier Demos aktualisiert."],
+ "Yalnızca Aurora Loom’da kaydedilir.":["Saved in Aurora Loom only.","Nur in Aurora Loom gespeichert."],
+ "Önceki ortak menü dört demoda da açılsın mı? Kişisel menüler korunur.":["Resume the previous shared menu in all four demos? Your private menus will be kept.","Das letzte gemeinsame Menü in allen vier Demos fortsetzen? Deine eigenen Menüs bleiben erhalten."],
+ "Bu menünün bir kopyası dört demoda paylaşılsın mı? Kişisel menüler korunur.":["Share a copy of this menu across all four demos? Your private menus will be kept.","Eine Kopie dieses Menüs in allen vier Demos teilen? Deine eigenen Menüs bleiben erhalten."],
+ "Kayıtlı menü okunamadı.":["Unable to read the saved menu.","Das gespeicherte Menü konnte nicht gelesen werden."],
+ "Menü değişti. Tekrar dene.":["The menu changed. Try again.","Das Menü wurde geändert. Versuche es erneut."],
+ "Sıralamak için kenara, içine taşımak için kategori ortasına bırak.":["Drop at the edge to reorder or in the center to move inside.","Am Rand ablegen zum Sortieren, in der Mitte zum Verschieben in die Kategorie."],
+ "Bir dal seç veya sıralamak için sürükle.":["Choose a branch or drag to reorder.","Wähle einen Zweig oder ziehe ihn zum Sortieren."],
+ "Profil":["Profile","Profil"],
+ "Menüyü düzenle":["Edit menu","Menü bearbeiten"],
+ "Düzenle":["Edit","Bearbeiten"],
+ "Kategori ekle":["Add category","Kategorie hinzufügen"],
+ "Bağlantı ekle":["Add link","Link hinzufügen"],
+ "Kategoriyi düzenle":["Edit category","Kategorie bearbeiten"],
+ "Bağlantıyı düzenle":["Edit link","Link bearbeiten"],
+ "Üst kategori":["Parent category","Übergeordnete Kategorie"],
+ "Yeni sekmede aç":["Open in a new tab","In neuem Tab öffnen"],
+ "Simge":["Icon","Symbol"],
+ "Kaydet":["Save","Speichern"],
+ "İptal":["Cancel","Abbrechen"],
+ "Sil":["Delete","Löschen"],
+ "Uygula":["Apply","Übernehmen"],
+ "Yukarı taşı":["Move up","Nach oben"],
+ "Aşağı taşı":["Move down","Nach unten"],
+ "Sürükle":["Drag to move","Zum Verschieben ziehen"],
+ "Genişlet":["Expand","Aufklappen"],
+ "Daralt":["Collapse","Zuklappen"],
+ "Sıralamak için noktalardan sürükle. İçine taşımak için bir kategorinin ortasına bırak.":["Drag the dots to reorder. Drop on the center of a category to move inside.","Ziehe die Punkte zum Sortieren. Ziehe einen Eintrag in die Mitte einer Kategorie, um ihn dort abzulegen."],
+ "Menü kaydedildi":["Menu saved","Menü gespeichert"],
+ "Menü boş":["Empty menu","Leeres Menü"],
+ "Ad gir.":["Enter a name.","Gib einen Namen ein."],
+ "Geçerli bir HTTP veya HTTPS adresi gir.":["Enter a valid HTTP or HTTPS address.","Gib eine gültige HTTP- oder HTTPS-Adresse ein."],
+ "“{0}” ve tüm alt öğeleri silinsin mi?":["Delete “{0}” and all its contents?","„{0}“ mit allen Inhalten löschen?"],
+ "“{0}” silinsin mi?":["Delete “{0}”?","„{0}“ löschen?"],
+ "En fazla dört seviye kategori ekleyebilirsin.":["You can nest up to four category levels.","Es sind bis zu vier Kategorieebenen möglich."],
+ "Bir kategoriyi kendi içine taşıyamazsın.":["A category cannot contain itself.","Eine Kategorie kann sich nicht selbst enthalten."],
+ "Başka bir sekmede değişiklik yapıldı. Taslağını indirebilir veya son sürümü yükleyebilirsin.":["Another tab changed this menu. Download your draft or load the latest version.","Das Menü wurde in einem anderen Tab geändert. Lade deinen Entwurf herunter oder öffne die neueste Version."],
+ "Taslağı indir":["Download draft","Entwurf herunterladen"],
+ "Son sürümü yükle":["Load latest","Neu laden"],
+ "Kaydedilemedi. Tarayıcı depolama alanını kontrol et.":["Could not save. Check browser storage.","Speichern fehlgeschlagen. Prüfe den Browserspeicher."],
+ "Ortak menüye devam et":["Resume shared menu","Gemeinsames Menü fortsetzen"],
+ "Örnek bağlantı için adresi boş bırakabilirsin.":["Leave the URL blank for a sample item.","Für einen Beispieleintrag kann die URL leer bleiben."]
 };
 const paths={
  duplicate:"<rect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"3\"/><path d=\"M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2\"/>",
@@ -880,8 +1078,9 @@ window.addEventListener('pageshow',()=>{
  if(!supported.includes(saved)||saved===lang)return;
  lang=saved;applyLanguage();refreshLanguage();
 });
-const group=(name,icon,children)=>({name,icon,children,sample:true});
-const link=(name,icon,url)=>({name,icon,url:'https://'+url});
+let exampleId=0;
+const group=(name,icon,children)=>({id:'loom-'+(++exampleId),name,icon,children,sample:true});
+const link=(name,icon,url)=>({id:'loom-'+(++exampleId),name,icon,sample:false,url:'https://'+url});
 const examples=[
  group('Tasarım','pen',[
   group('Renk araçları','palette',[link('Coolors','swatch','coolors.co/'),link('Adobe Color','lens','color.adobe.com/'),link('Color Hunt','palette','colorhunt.co/')]),
@@ -903,7 +1102,8 @@ const prefer=matchMedia('(prefers-reduced-motion: reduce)');
 let palette=0,stopped=prefer.matches,doc=null,shared=false,trail=[],page=0,collapsed=false,hover=-1,noticeTimer;
 const stage=$('loom'),sky=$('sky'),map=$('map'),branches=$('branches'),core=$('core'),ctx=sky.getContext('2d');
 const label=n=>n.sample?t(n.name):n.name;
-const rootItems=()=>shared?doc.menu.tree:examples;
+const text=label;
+const rootItems=()=>doc.menu.tree;
 const currentItems=()=>trail.at(-1)?.node.children||rootItems();
 const pageCount=()=>Math.max(1,Math.ceil(currentItems().length/6));
 function hint(el,key){el.setAttribute('aria-label',t(key));el.title=t(key)}
@@ -922,18 +1122,22 @@ function climb(depth){
  if(depth<trail.length)page=trail[depth].page;
  trail.length=depth;collapsed=false;render();
 }
+function showHint(){
+ $('hint').textContent=t(collapsed?'Işığa dokunarak menüyü aç.':trail.length?'Geri dönmek için merkeze dokun veya Esc tuşuna bas.':'Bir dal seç veya sıralamak için sürükle.');
+}
 function render(){
+ if(rayDrag)finishRay(false);
  hover=-1;branches.replaceChildren();$('trail').replaceChildren();crumb(null,0);
  trail.forEach(({node},i)=>crumb(node,i+1));$('trail').scrollLeft=$('trail').scrollWidth;
  $('mode').innerHTML=icon(shared?'link':'layers');
- $('mode').append(document.createTextNode(t(shared?'Ortak menü':'Örnek menü')));
- $('mode').setAttribute('aria-pressed',String(shared));hint($('mode'),shared?'Örnek menüye geç':'Ortak menüye geç');
+ $('mode').append(document.createTextNode(t(shared?'Ortak menü':'Menüm')));
+ $('mode').setAttribute('aria-pressed',String(shared));hint($('mode'),shared?'Menüme geç':'Ortak menüye geç');
  const folder=trail.at(-1)?.node;
  $('gem').innerHTML=icon(collapsed?'plus':folder?'back':'layers');
  const coreLabel=collapsed?'Menüyü aç':folder?'Geri':'Menüyü küçült';
  hint(core,coreLabel);core.setAttribute('aria-expanded',String(!collapsed));
  $('coreText').textContent=folder?t('Geri'):t(collapsed?'Menüyü aç':'Ana menü');
- $('hint').textContent=t(collapsed?'Işığa dokunarak menüyü aç.':folder?'Geri dönmek için merkeze dokun veya Esc tuşuna bas.':'Bir dal seç. Menüyü kapatmak için merkeze dokun.');
+ showHint();
  const slice=currentItems().slice(page*6,page*6+6);
  $('empty').hidden=collapsed||slice.length>0;
  $('pages').hidden=collapsed||pageCount()<2;
@@ -943,12 +1147,15 @@ function render(){
   el.style.setProperty('--color',palettes[palette][i]);el.title=label(node);
   el.innerHTML='<span class="glyph">'+icon(node.icon)+'</span><b></b>';
   el.querySelector('b').textContent=label(node);
+  el.dataset.id=node.id;el.draggable=false;
+  el.querySelector('.glyph').insertAdjacentHTML('afterend','<span class="grab" aria-hidden="true">'+icon('grip')+'</span>');
+  el.querySelector('.grab').title=t('Sürükle');
   if(node.children){
    el.insertAdjacentHTML('beforeend','<small>'+node.children.length+'</small>'+icon('right'));
    el.onclick=()=>{trail.push({node,page});page=0;render()};
   }else if(node.url){
    el.href=node.url;el.rel='noopener noreferrer';
-   if(!shared||(node.newTab??doc.menu.blank))el.target='_blank';
+   if(node.newTab??doc.menu.blank)el.target='_blank';
    el.insertAdjacentHTML('beforeend',icon('out'));
   }else el.onclick=()=>notifyUser(t('Örnek öğe')+' · '+label(node));
   el.onpointerenter=el.onfocus=()=>highlight(i);
@@ -963,27 +1170,83 @@ function highlight(i){
  hover=i;
  [...branches.children].forEach((el,k)=>el.classList.toggle('lit',i===k));paint();
 }
-function readShared(){
- try{
-  const value=JSON.parse(localStorage.getItem('menu-samples.shared.v1'));
-  return value?.active?MenuExchange.read(value.data,paths):null;
- }catch{return null}
+// Both the private cards and the shared tree use the portable menu document.
+const privateKey='menu-samples.aurora-loom.menu.v1',sharedKey='menu-samples.shared.v1',modeKey='menu-samples.aurora-loom.private';
+const initialMenu=MenuExchange.read({format:MenuExchange.format,version:1,profiles:[],
+ menu:{tree:examples,blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}},paths);
+let lastShared,lastPrivate,privateOnly,previousMenu,sourceReady=false;
+function rememberBranch(pathIds){
+ let nodes=doc.menu.tree;
+ trail=[];
+ for(const id of pathIds){
+  const pos=nodes.findIndex(n=>n.id===id&&n.children);
+  if(pos<0)break;
+  const node=nodes[pos];
+  trail.push({node,page:Math.floor(pos/6)});
+  nodes=node.children;
+ }
+ page=Math.min(page,pageCount()-1);
 }
-function refreshTree(){
- const next=readShared();
- if(shared&&JSON.stringify(doc)!==JSON.stringify(next)){
-  doc=next;shared=!!doc;trail=[];page=0;render();
- }else doc=next;
+function refreshTree(force=false,reveal=null){
+ let own=null,raw=null,personal=false;
+ try{
+  own=localStorage.getItem(privateKey);raw=localStorage.getItem(sharedKey);
+  personal=localStorage.getItem(modeKey)==='true';
+ }catch{}
+ if(force!==true&&sourceReady&&own===lastPrivate&&raw===lastShared&&personal===privateOnly)return;
+ const prior=shared,ids=trail.map(entry=>entry.node.id);
+ let ownDoc=initialMenu,active=false;
+ previousMenu=null;
+ try{
+  const data=JSON.parse(raw);
+  if(data)previousMenu=MenuExchange.read(data.data,paths);
+  active=!!previousMenu&&data.active===true;
+ }catch{}
+ let invalid=false;
+ try{if(own!==null)ownDoc=MenuExchange.read(JSON.parse(own),paths)}catch{invalid=true}
+ shared=active&&!personal;
+ const changed=!sourceReady||prior!==shared||(shared?lastShared!==raw:lastPrivate!==own);
+ sourceReady=true;lastShared=raw;lastPrivate=own;privateOnly=personal;
+ if(!changed&&force!==true)return;
+ if(rayDrag)finishRay(false);
+ doc=shared?previousMenu:ownDoc;
+ $('editMenu').disabled=!shared&&invalid;
+ if(!shared&&invalid)notifyUser(t('Kayıtlı menü okunamadı.'));
+ if(editor.open&&draft&&(draft.shared!==shared||draft.original!==(shared?raw:own)))showStale();
+ if(prior!==shared){trail=[];page=0;collapsed=false}
+ else rememberBranch(ids);
+ if(reveal){
+  const at=currentItems().findIndex(n=>n.id===reveal);
+  if(at>=0){page=Math.floor(at/6);collapsed=false}
+ }
+ render();
+}
+function usePrivate(value){
+ try{localStorage.setItem(modeKey,String(value))}
+ catch{notifyUser(t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.'));return}
+ refreshTree(true);
 }
 $('mode').onclick=()=>{
- doc=readShared();
- if(!shared&&!doc){notifyUser(t('Önce diğer demolardan birinde ortak menüyü etkinleştir.'));return}
- shared=!shared;trail=[];page=0;collapsed=false;render();
+ refreshTree();
+ if(shared){usePrivate(true);return}
+ if(lastShared&&!previousMenu){notifyUser(t('Kayıtlı menü okunamadı.'));return}
+ if(previousMenu&&JSON.parse(lastShared).active){usePrivate(false);return}
+ const original=lastShared,own=lastPrivate,menu=previousMenu||doc;
+ if($('editMenu').disabled&&!previousMenu)return;
+ confirmAction(t(previousMenu?'Önceki ortak menü dört demoda da açılsın mı? Kişisel menüler korunur.':'Bu menünün bir kopyası dört demoda paylaşılsın mı? Kişisel menüler korunur.'),
+  t(previousMenu?'Ortak menüye devam et':'Menüyü paylaş'),()=>{
+   try{
+    if(localStorage.getItem(privateKey)!==own||!writeMenuDocument(localStorage,sharedKey,original,menu,true)){
+     refreshTree(true);notifyUser(t('Menü değişti. Tekrar dene.'));return;
+    }
+    usePrivate(false);
+   }catch{notifyUser(t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.'))}
+  });
 };
-window.addEventListener('storage',e=>{if(!e.key||e.key==='menu-samples.shared.v1')refreshTree()});
+window.addEventListener('storage',e=>{if(!e.key||[sharedKey,privateKey,modeKey].includes(e.key))refreshTree()});
 window.addEventListener('focus',refreshTree);
-if(location.protocol==='file:')setInterval(()=>{if(shared&&!document.hidden)refreshTree()},1200);
 window.addEventListener('pageshow',refreshTree);
+if(location.protocol==='file:')setInterval(()=>{if(!document.hidden)refreshTree()},1200);
 core.onclick=()=>{
  if(!collapsed&&trail.length){climb(trail.length-1);return}
  collapsed=!collapsed;render();
@@ -1006,6 +1269,8 @@ function pause(value){
 $('pause').onclick=()=>pause(!stopped);
 prefer.onchange=()=>pause(prefer.matches);
 document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]'))return;
+ if(rayDrag){if(e.key==='Escape')finishRay(false);return}
  if(e.target.closest('#demoDock')&&e.key!=='Escape')return;
  if(e.key==='Escape'){if(!collapsed)core.click();core.focus();return}
  if(collapsed)return;
@@ -1151,7 +1416,357 @@ function run(){
 }
 document.addEventListener('visibilitychange',run);
 new ResizeObserver(measure).observe(map);
-controls();render();run();
+function indexMenuTree(tree){
+ const items=new Map();
+ function walk(nodes,parent,ancestors){
+  for(const node of nodes){
+   items.set(node.id,{node,nodes,parent,ancestors});
+   if(node.children)walk(node.children,node.id,[...ancestors,node]);
+  }
+ }
+ walk(tree,'root',[]);
+ return items;
+}
+function categoryDepth(node){
+ if(!node.children)return 0;
+ return 1+node.children.reduce((depth,item)=>Math.max(depth,categoryDepth(item)),0);
+}
+function destinationError(index,item,parent){
+ const entry=index.get(parent);
+ if(entry&&(entry.node===item||entry.ancestors.includes(item)))return 'Bir kategoriyi kendi içine taşıyamazsın.';
+ if((entry?entry.ancestors.length+1:0)+categoryDepth(item)>4)return 'En fazla dört seviye kategori ekleyebilirsin.';
+ return '';
+}
+function moveMenuItem(tree,index,id,parent,anchor,after){
+ const source=index.get(id),destination=parent==='root'?tree:index.get(parent)?.node.children;
+ if(!destination||!source||id===anchor||destinationError(index,source.node,parent))return false;
+ if(anchor&&!destination.some(n=>n.id===anchor))return false;
+ source.nodes.splice(source.nodes.indexOf(source.node),1);
+ const pos=anchor?destination.findIndex(n=>n.id===anchor)+Number(after):destination.length;
+ destination.splice(pos,0,source.node);
+ return true;
+}
+function writeMenuDocument(storage,key,original,data,shared){
+ const valid=MenuExchange.read(data,paths);
+ const raw=JSON.stringify(shared?{active:true,data:valid,copied:false}:valid);
+ if(storage.getItem(key)!==original)return false;
+ storage.setItem(key,raw);
+ return true;
+}
+
+const editor=$('menuEditor'),editTree=$('editTree'),itemEditor=$('itemEditor');
+let draft,editing,sort;
+function confirmAction(message,label,apply){
+ $('confirmText').textContent=message;
+ $('confirmApply').textContent=label;
+ $('confirmApply').onclick=()=>{$('confirmBox').close();apply()};
+ $('confirmBox').showModal();
+}
+$('confirmCancel').onclick=()=>$('confirmBox').close();
+function problem(id,value){
+ $(id).hidden=!value;
+ $(id).textContent=value?t(value):'';
+}
+function showStale(){
+ $('stale').hidden=false;
+ $('saveMenu').disabled=true;
+}
+function beginEditing(){
+ refreshTree();
+ if($('editMenu').disabled)return;
+ const data=structuredClone(doc),tree=data.menu.tree,expanded=new Set(trail.map(entry=>entry.node.id));
+ draft={data,tree,expanded,shared,original:shared?lastShared:lastPrivate};
+ $('editingSource').textContent=shared?t('Ortak menü'):t('Menüm');
+ $('editingSource').classList.toggle('private',!shared);
+ $('saveHelp').textContent=t(shared?'Kaydedince ortak menüyü kullanan dört demo da güncellenir.':'Yalnızca Aurora Loom’da kaydedilir.');
+ $('stale').hidden=true;$('saveMenu').disabled=false;
+ problem('editError','');
+ if(!editor.open)editor.showModal();
+ editTree.scrollTop=0;drawTree(trail.at(-1)?.node.id,true);
+}
+$('editMenu').onclick=beginEditing;
+$('reloadMenu').onclick=beginEditing;
+$('cancelMenu').onclick=()=>editor.close();
+editor.onclose=()=>{endSort(false);draft=null;refreshTree()};
+$('draftDownload').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(draft.data,null,2)],{type:'application/json'}));
+ link.download='aurora-loom-draft.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+$('saveMenu').onclick=()=>{
+ refreshTree();
+ if($('saveMenu').disabled)return;
+ try{
+  if(!writeMenuDocument(localStorage,draft.shared?sharedKey:privateKey,draft.original,draft.data,draft.shared)){
+   showStale();return;
+  }
+ }catch{problem('editError','Kaydedilemedi. Tarayıcı depolama alanını kontrol et.');return}
+ editor.close();refreshTree(true,draft.reveal);notifyUser(t('Menü kaydedildi'));
+};
+function animate(el,frames,duration,delay=0,easing='cubic-bezier(.18,.8,.24,1)'){
+ if(!stopped)el.animate(frames,{duration,delay,easing,fill:'backwards'});
+}
+function flipPositions(elements){
+ if(stopped)return new Map();
+ return new Map([...elements].map(el=>[el.dataset.id,el.getBoundingClientRect()]));
+}
+function settlePositions(before,elements){
+ for(const el of elements){
+  const from=before.get(el.dataset.id);
+  if(!from||!el.offsetHeight)continue;
+  const to=el.getBoundingClientRect(),dx=from.x-to.x,dy=from.y-to.y;
+  if(Math.abs(dx)+Math.abs(dy)<2)continue;
+  animate(el,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],320);
+ }
+}
+function button(symbol,label,action,cls=''){
+ const b=document.createElement('button');b.type='button';b.className=cls;
+ b.innerHTML=icon(symbol);b.title=label;b.setAttribute('aria-label',label);b.onclick=action;return b;
+}
+function drawTree(reveal,opening=false){
+ if(!opening&&reveal)draft.reveal=reveal;
+ const before=flipPositions(opening?[]:editTree.children);
+ const {tree,expanded}=draft;
+ const index=draft.index=indexMenuTree(tree);
+ for(const parent of index.get(reveal)?.ancestors||[])expanded.add(parent.id);
+ const scroll=editTree.scrollTop;
+ editTree.replaceChildren();
+ let focusRow;
+ for(const [id,{node,nodes,parent,ancestors}] of index){
+  if(ancestors.some(n=>!expanded.has(n.id)))continue;
+  const row=document.createElement('div'),name=text(node);
+  row.className='edit-row'+(node.children?' folder':'');row.dataset.id=id;
+  row.style.setProperty('--indent',ancestors.length);
+  if(reveal===id)focusRow=row;
+  const handle=document.createElement('span');
+  handle.className='handle';handle.innerHTML=icon('grip');handle.title=t('Sürükle');
+  row.append(handle);
+  if(node.children){
+   const open=expanded.has(id);
+   const expand=button('right',t(open?'Daralt':'Genişlet')+' · '+name,()=>{
+    if(open)expanded.delete(id);else expanded.add(id);
+    drawTree(id);
+   },'expander');
+   expand.setAttribute('aria-expanded',String(open));row.append(expand);
+  }
+  const main=button(node.children?'folder':'link',t('Düzenle')+' · '+name,()=>showItem(node), 'edit-name');
+  const label=document.createElement('span');label.textContent=name;
+  if(node.url){const url=document.createElement('small');url.textContent=node.url;label.append(url)}
+  main.append(label);main.insertAdjacentHTML('beforeend',icon('pencil'));row.append(main);
+  for(const step of [-1,1]){
+   const sibling=nodes[nodes.indexOf(node)+step];
+   const arrow=button(step<0?'up':'down',t(step<0?'Yukarı taşı':'Aşağı taşı')+' · '+name,()=>{
+    moveMenuItem(tree,index,id,parent,sibling.id,step>0);drawTree(id);
+   });
+   arrow.disabled=!sibling;row.append(arrow);
+  }
+  editTree.append(row);
+ }
+ if(!tree.length)editTree.textContent=t('Menü boş');
+ editTree.scrollTop=scroll;
+ if(focusRow){
+  focusRow.scrollIntoView({block:'nearest'});
+  focusRow.querySelector('.edit-name').focus({preventScroll:true});
+  if(!opening)animate(focusRow,[{backgroundColor:'#4a4079'},{backgroundColor:getComputedStyle(focusRow).backgroundColor}],680);
+ }
+ if(opening){
+  for(const [i,row] of [...editTree.children].slice(0,12).entries()){
+   animate(row,[{opacity:0,transform:'translateX(-11px)'},{opacity:1,transform:'none'}],220,40+i*18);
+  }
+ }else settlePositions(before,editTree.children);
+}
+function showItem(node,isFolder=!!node?.children){
+ const item=node||{id:crypto.randomUUID(),sample:false,icon:isFolder?'folder':'link',...(isFolder?{children:[]}:{url:''})};
+ editing={node,item,symbol:item.icon};
+ const title=isFolder?(node?'Kategoriyi düzenle':'Kategori ekle'):(node?'Bağlantıyı düzenle':'Bağlantı ekle');
+ $('itemTitle').textContent=t(title);
+ $('applyItem').textContent=t(node?'Uygula':'Ekle');
+ $('deleteItem').hidden=!node;
+ $('itemName').value=node?text(node):'';
+ const parent=$('itemParent');
+ parent.replaceChildren(new Option(t('Ana menü'),'root'));
+ for(const [id,entry] of draft.index){
+  if(!entry.node.children||destinationError(draft.index,item,id))continue;
+  parent.add(new Option([...entry.ancestors,entry.node].map(text).join(' › '),id));
+ }
+ parent.value=node?draft.index.get(item.id).parent:trail.at(-1)?.node.id||'root';
+ if(!parent.value)parent.value='root';
+ $('linkOptions').hidden=isFolder;
+ $('itemUrl').disabled=isFolder;$('itemUrl').value=item.url||'';
+ $('itemBlank').checked=item.newTab??draft.data.menu.blank;
+ problem('itemError','');
+ const icons=$('icons');icons.replaceChildren();
+ const symbols=new Set([item.icon,'folder','link','star','work','home','globe','tools','code','mail','book','grid','git','layers','photo','music','calendar',...Object.keys(paths)]);
+ for(const k of symbols){
+  const b=button(k,k,()=>{
+   icons.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+   b.setAttribute('aria-pressed','true');editing.symbol=k;
+  });
+  b.setAttribute('aria-pressed',String(k===item.icon));icons.append(b);
+ }
+ itemEditor.showModal();icons.scrollTop=0;$('itemName').focus();$('itemName').select();
+}
+$('addCategory').onclick=()=>showItem(null,true);
+$('addLink').onclick=()=>showItem(null,false);
+$('cancelItem').onclick=()=>itemEditor.close();
+$('deleteItem').onclick=()=>{
+ const {node}=editing;
+ confirmAction(t(node.children?.length?'“{0}” ve tüm alt öğeleri silinsin mi?':'“{0}” silinsin mi?',text(node)),t('Sil'),()=>{
+  const {nodes}=draft.index.get(node.id);nodes.splice(nodes.indexOf(node),1);
+  itemEditor.close();drawTree();
+ });
+};
+$('itemForm').onsubmit=e=>{
+ e.preventDefault();
+ const {node,item,symbol}=editing;
+ const name=$('itemName').value.trim(),parent=$('itemParent').value,url=$('itemUrl').value.trim();
+ if(!name){problem('itemError','Ad gir.');return}
+ if(!item.children&&url){
+  let valid=false;
+  try{valid=/^https?:\/\//i.test(url)&&new URL(url).hostname}catch{}
+  if(!valid){problem('itemError','Geçerli bir HTTP veya HTTPS adresi gir.');return}
+ }
+ if(!node)(parent==='root'?draft.tree:draft.index.get(parent).node.children).push(item);
+ else if(draft.index.get(item.id).parent!==parent)moveMenuItem(draft.tree,draft.index,item.id,parent);
+ if(!node||name!==text(item)){item.name=name;item.sample=false}
+ item.icon=symbol;
+ if(!item.children){
+  item.url=url;
+  if(!node||$('itemBlank').checked!==(item.newTab??draft.data.menu.blank))item.newTab=$('itemBlank').checked;
+ }
+ itemEditor.close();drawTree(item.id);problem('editError','');
+};
+// Pointer capture keeps a drag active when crossing rows or scrolling a long tree.
+editTree.onpointerdown=e=>{
+ const row=e.target.closest('.edit-row');
+ if(!row||sort||!e.isPrimary||e.button!==0)return;
+ if(!e.target.closest('.handle')&&(e.pointerType!=='mouse'||!e.target.closest('.edit-name')))return;
+ sort={row,id:row.dataset.id,pointer:e.pointerId,x:e.clientX,y:e.clientY};
+};
+function dropTarget(){
+ const {id,x,y,ghost}=sort;
+ ghost.style.left=Math.min(editor.clientWidth-ghost.offsetWidth-5,x-editor.getBoundingClientRect().left+14)+'px';
+ ghost.style.top=Math.max(0,y-editor.getBoundingClientRect().top-50+editor.scrollTop)+'px';
+ const row=document.elementFromPoint(x,y)?.closest('.edit-row');
+ if(sort.target)delete sort.target.dataset.drop;
+ sort.target=row;sort.move=null;
+ if(!row||row===sort.row)return;
+ const anchor=row.dataset.id,entry=draft.index.get(anchor);
+ const rect=row.getBoundingClientRect(),at=(y-rect.top)/rect.height;
+ const inside=entry.node.children&&at>.23&&at<.77;
+ const parent=inside?anchor:entry.parent;
+ const error=destinationError(draft.index,draft.index.get(id).node,parent);
+ const after=at>=.5;
+ row.dataset.drop=error?'invalid':inside?'inside':after?'after':'before';
+ sort.move={parent,anchor:inside?null:anchor,after,error};
+}
+function scrollTree(){
+ const box=editTree.getBoundingClientRect(),y=sort.y;
+ const delta=y<box.top+25?-7:y>box.bottom-25?7:0;
+ if(delta&&y>=box.top&&y<=box.bottom){
+  editTree.scrollTop+=delta;dropTarget();
+ }
+ sort.frame=requestAnimationFrame(scrollTree);
+}
+document.addEventListener('pointermove',e=>{
+ if(e.pointerId!==sort?.pointer)return;
+ if(!sort.active){
+  if(Math.hypot(e.clientX-sort.x,e.clientY-sort.y)<5)return;
+  editTree.setPointerCapture(e.pointerId);
+  sort.active=true;sort.row.classList.add('dragging');editTree.classList.add('sorting');
+  const ghost=sort.ghost=document.createElement('div'),node=draft.index.get(sort.id).node;
+  ghost.className='sort-ghost';ghost.setAttribute('aria-hidden','true');
+  ghost.innerHTML=icon(node.icon)+'<span></span>';ghost.lastChild.textContent=text(node);editor.append(ghost);
+  animate(ghost,[{opacity:.3,scale:'.84'},{opacity:1,scale:'1'}],195);
+  problem('editError','');scrollTree();
+ }
+ sort.x=e.clientX;sort.y=e.clientY;dropTarget();
+});
+function endSort(commit){
+ if(!sort)return;
+ sort.ghost?.remove();
+ const {row,frame,pointer,id,move,target}=sort;sort=null;
+ cancelAnimationFrame(frame);
+ if(editTree.hasPointerCapture(pointer))editTree.releasePointerCapture(pointer);
+ row.classList.remove('dragging');editTree.classList.remove('sorting');
+ if(target)delete target.dataset.drop;
+ if(!commit||!move)return;
+ if(move.error){problem('editError',move.error);return}
+ if(moveMenuItem(draft.tree,draft.index,id,move.parent,move.anchor,move.after))drawTree(id);
+}
+document.addEventListener('pointerup',e=>{if(e.pointerId===sort?.pointer)endSort(true)});
+document.addEventListener('pointercancel',e=>{if(e.pointerId===sort?.pointer)endSort(false)});
+editTree.onlostpointercapture=e=>{if(e.pointerId===sort?.pointer&&e.target===editTree)endSort(false)};
+window.addEventListener('blur',()=>endSort(false));
+editor.oncancel=e=>{if(sort){e.preventDefault();endSort(false)}};
+for(const [id,k] of Object.entries({editMenu:'pencil',addCategory:'folder',addLink:'link'}))$(id).insertAdjacentHTML('afterbegin',icon(k));
+
+// Dragging a visible branch is a single saved action. The editor works on a draft.
+let rayDrag=null;
+branches.onpointerdown=e=>{
+ const el=e.target.closest('.ray');
+ if(!el||rayDrag||!e.isPrimary||e.button!==0||$('editMenu').disabled)return;
+ rayDrag={el,id:el.dataset.id,pointer:e.pointerId,x:e.clientX,y:e.clientY,
+  shared,original:shared?lastShared:lastPrivate};
+};
+document.addEventListener('pointermove',e=>{
+ const drag=rayDrag;
+ if(!drag||drag.pointer!==e.pointerId)return;
+ if(!drag.ghost){
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+  branches.setPointerCapture(e.pointerId);
+  drag.el.classList.add('lifting');
+  drag.index=indexMenuTree(doc.menu.tree);
+  const node=drag.index.get(drag.id).node;
+  const ghost=drag.ghost=document.createElement('div');
+  ghost.className='sort-ghost live';ghost.setAttribute('aria-hidden','true');
+  ghost.innerHTML=icon(node.icon)+'<span></span>';ghost.lastChild.textContent=label(node);
+  document.body.append(ghost);
+  $('hint').textContent=t('Sıralamak için kenara, içine taşımak için kategori ortasına bırak.');
+ }
+ const {ghost}=drag;
+ ghost.style.left=Math.max(6,Math.min(innerWidth-ghost.offsetWidth-8,e.clientX+10))+'px';
+ ghost.style.top=Math.max(5,e.clientY-48)+'px';
+ if(drag.target)delete drag.target.dataset.drop;
+ const target=drag.target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.ray');
+ drag.move=null;
+ if(!target||target===drag.el){highlight(-1);return}
+ highlight([...branches.children].indexOf(target));
+ const r=target.getBoundingClientRect(),at=(e.clientY-r.top)/r.height;
+ const entry=drag.index.get(target.dataset.id);
+ const inside=entry.node.children&&at>.24&&at<.76;
+ const parent=inside?entry.node.id:entry.parent;
+ const error=destinationError(drag.index,drag.index.get(drag.id).node,parent);
+ const after=at>=.5;
+ target.dataset.drop=error?'invalid':inside?'inside':after?'after':'before';
+ drag.move={parent,anchor:inside?null:entry.node.id,after,error};
+});
+function finishRay(commit){
+ const drag=rayDrag;if(!drag)return;
+ rayDrag=null;
+ if(branches.hasPointerCapture(drag.pointer))branches.releasePointerCapture(drag.pointer);
+ if(!drag.ghost)return;
+ drag.ghost.remove();drag.el.classList.remove('lifting');
+ if(drag.target)delete drag.target.dataset.drop;
+ highlight(-1);showHint();
+ const move=drag.move;
+ if(!commit||!move)return;
+ if(move.error){notifyUser(t(move.error));return}
+ const next=structuredClone(doc),tree=next.menu.tree;
+ if(!moveMenuItem(tree,indexMenuTree(tree),drag.id,move.parent,move.anchor,move.after))return;
+ try{
+  if(!writeMenuDocument(localStorage,drag.shared?sharedKey:privateKey,drag.original,next,drag.shared)){
+   refreshTree(true);notifyUser(t('Menü değişti. Tekrar dene.'));return;
+  }
+  refreshTree(true,move.anchor?drag.id:move.parent);
+  notifyUser(t('Menü kaydedildi'));
+ }catch{notifyUser(t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.'))}
+}
+document.addEventListener('pointerup',e=>{if(rayDrag?.pointer===e.pointerId)finishRay(true)});
+document.addEventListener('pointercancel',e=>{if(rayDrag?.pointer===e.pointerId)finishRay(false)});
+branches.onlostpointercapture=e=>{if(e.target===branches&&rayDrag?.pointer===e.pointerId)finishRay(false)};
+window.addEventListener('blur',()=>finishRay(false));
+controls();refreshTree(true);run();
 </script>
 </body>
 </html>

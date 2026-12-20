@@ -75,7 +75,9 @@ Orbit motion and lighting settings live in `orbit`, and rail effects and timing 
 
 Follow a glowing strand to open a category or link. Tap the center to return one level or collapse the main menu. Use the breadcrumb to jump back. The arrow keys move between items or pages, and **Esc** goes back.
 
-Use the palette button to cycle through three color schemes and the pause button to stop motion. Choose **Sample menu** to switch to the shared tree after enabling sharing in one of the editors. Aurora Loom is a read-only prototype. It follows saved changes and has no separate tree or profile library in the backup.
+Use **Edit menu** (the pencil on mobile) to add categories and links, change their names, icons and destinations, or delete items. Drag the dots to reorder the tree or drop onto a category to move inside it. Select **Save** to apply your draft. Dragging a glowing branch directly saves immediately. Drop near the top or bottom of a branch to reorder it, or in the center of a category to move inside.
+
+Use **My menu** to start or resume sharing. In **Shared menu**, saved changes reach Orbit FAB, Stacked Rail and Stack Dock on the same site and browser profile. Click **Shared menu** to return to your private tree. The three-menu backup includes the shared tree. Aurora Loom’s private tree stays in this browser. The palette and pause buttons control the lighting.
 
 ## Stack Dock
 
