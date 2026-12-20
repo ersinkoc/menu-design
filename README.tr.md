@@ -4,7 +4,9 @@
 
 [Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html)
 
-İki etkileşimli menü örneği. Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyanın içindedir. Arayüz Türkçe, İngilizce ve Almanca kullanılabilir.
+Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyanın içindedir. Ana sayfa ve demolar varsayılan olarak İngilizce açılır. Sağ üstten Türkçe veya Almanca seçtiğinde site tercihini hatırlar.
+
+Üst çubuktan **Orbit FAB** ile **Stacked Rail** arasında geçiş yapabilirsin. Açık olan demo mor renkle vurgulanır. Galeriye dönmek için **Ana sayfa** bağlantısını kullan.
 
 | [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) |
 | --- | --- |

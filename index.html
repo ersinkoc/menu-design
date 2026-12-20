@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menü tasarımları · Menu Design</title>
-<meta name="description" content="Orbit FAB ve Stacked Rail ile iki farklı menü tasarımını tarayıcında dene.">
+<title>Menu designs · Menu Design</title>
+<meta name="description" content="Try Orbit FAB and Stacked Rail, two interactive menu designs, in your browser.">
 <meta name="theme-color" content="#f8f9fd">
 <style>
 *{box-sizing:border-box}
@@ -71,9 +71,9 @@ footer svg{width:16px}
  <nav>
   <label>
    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
-   <span id="code">TR</span>
+   <span id="code">EN</span>
    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-   <select id="language" aria-label="Dil"><option value="tr" lang="tr">Türkçe</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select>
+   <select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="de" lang="de">Deutsch</option></select>
   </label>
   <a aria-label="GitHub" href="https://github.com/ersinkoc/menu-design">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3c-3.5 1-3.5-2-5-2.5M15 22v-4c0-1-.3-1.6-.9-2 3.8-.5 6.9-1.8 6.9-7 0-1.3-.5-2.6-1.5-3.6.4-1.2.3-2.6-.1-3.8-1.3 0-3 .8-4 1.6a14 14 0 0 0-6.8 0c-1-.8-2.7-1.6-4-1.6-.4 1.2-.5 2.6-.1 3.8C3.5 6.4 3 7.7 3 9c0 5.2 3.1 6.5 6.9 7-.6.4-.9 1-.9 2v1"/></svg><span>GitHub</span>
@@ -81,39 +81,42 @@ footer svg{width:16px}
  </nav>
 </header>
 <main>
- <h1 data-text="title">Menü tasarımları</h1>
- <p data-text="intro">Kısayollarını yörüngede düzenle veya katmanlı bir yan menüde gezin.</p>
+ <h1 data-text="title">Menu designs</h1>
+ <p data-text="intro">Organize shortcuts in orbit or explore a layered sidebar.</p>
  <div class="gallery">
   <a class="demo" href="Orbit-FAB.html">
    <div class="image"><img src="assets/orbit.jpg" width="1260" height="756" alt=""></div>
    <div class="text">
-    <div class="title"><h2>Orbit FAB</h2><span class="open"><span data-text="open">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-    <p data-text="orbit">Ortadaki düğmeyi sürükle, ikonları kategorilere taşı. Her kategoriye kendi dönüş hızını ve ışık efektlerini ver.</p>
+    <div class="title"><h2>Orbit FAB</h2><span class="open"><span data-text="open">Open demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+    <p data-text="orbit">Drag the central button and move icons into categories. Choose a rotation speed and light effects for each category.</p>
    </div>
   </a>
   <a class="demo" href="Stacked-Rail.html">
-   <div class="image rail"><img id="preview" src="assets/rail-tr.png" width="847" height="980" alt=""></div>
+   <div class="image rail"><img id="preview" src="assets/rail-en.png" width="847" height="980" alt=""></div>
    <div class="text">
-    <div class="title"><h2>Stacked Rail</h2><span class="open"><span data-text="open">Demoyu aç</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-    <p data-text="rail">Alt menüleri açtıkça önceki seviyeler solda birer ikon sütununa dönüşür. Bir ikona tıklayarak başka bir dala geç.</p>
+    <div class="title"><h2>Stacked Rail</h2><span class="open"><span data-text="open">Open demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+    <p data-text="rail">As you open submenus, earlier levels become columns of icons on the left. Click an icon to jump to another branch.</p>
    </div>
   </a>
  </div>
 </main>
-<footer><span>HTML · CSS · JavaScript</span><a id="guide" href="https://github.com/ersinkoc/menu-design/blob/main/README.tr.md"><span data-text="guide">Kullanım kılavuzu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer><span>HTML · CSS · JavaScript</span><a id="guide" href="https://github.com/ersinkoc/menu-design/blob/main/README.MD"><span data-text="guide">User guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 <script>
 const picker=document.querySelector('#language');
 const labels={
- tr:Object.fromEntries([...document.querySelectorAll('[data-text]')].map(el=>[el.dataset.text,el.textContent])),
- en:{title:'Menu designs',intro:'Organize shortcuts in orbit or explore a layered sidebar.',open:'Open demo',guide:'User guide',
-     orbit:'Drag the central button and move icons into categories. Choose a rotation speed and light effects for each category.',
-     rail:'As you open submenus, earlier levels become columns of icons on the left. Click an icon to jump to another branch.'},
+ en:Object.fromEntries([...document.querySelectorAll('[data-text]')].map(el=>[el.dataset.text,el.textContent])),
+ tr:{"title":"Menü tasarımları",
+     "intro":"Kısayollarını yörüngede düzenle veya katmanlı bir yan menüde gezin.",
+     "open":"Demoyu aç",
+     "orbit":"Ortadaki düğmeyi sürükle, ikonları kategorilere taşı. Her kategoriye kendi dönüş hızını ve ışık efektlerini ver.",
+     "rail":"Alt menüleri açtıkça önceki seviyeler solda birer ikon sütununa dönüşür. Bir ikona tıklayarak başka bir dala geç.",
+     "guide":"Kullanım kılavuzu"},
  de:{title:'Menüdesigns',intro:'Ordne Verknüpfungen im Kreis an oder erkunde eine mehrstufige Seitenleiste.',open:'Demo öffnen',guide:'Anleitung',
      orbit:'Verschiebe die mittlere Schaltfläche und ziehe Symbole in Kategorien. Wähle für jede Kategorie Drehtempo und Lichteffekte.',
      rail:'Beim Öffnen eines Untermenüs erscheinen die vorherigen Ebenen links als Symbolleisten. Klicke auf ein Symbol, um den Zweig zu wechseln.'}
 };
 function display(lang){
- if(!Object.hasOwn(labels,lang))lang='tr';
+ if(!Object.hasOwn(labels,lang))lang='en';
  picker.value=document.documentElement.lang=lang;
  picker.setAttribute('aria-label',({tr:'Dil',en:'Language',de:'Sprache'})[lang]);
  document.title=labels[lang].title+' · Menu Design';
@@ -127,9 +130,11 @@ picker.onchange=()=>{
  display(picker.value);
  try{localStorage.setItem(key,picker.value)}catch{}
 };
-window.addEventListener('pageshow',()=>{
+function restoreLanguage(){
  try{display(localStorage.getItem(key))}catch{display(picker.value)}
-});
+}
+restoreLanguage();
+window.addEventListener('pageshow',event=>{if(event.persisted)restoreLanguage()});
 </script>
 </body>
 </html>

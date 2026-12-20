@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Katmanlı menü · Menü örnekleri</title>
+<title>Stacked menu · Menu examples</title>
 <style>
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#19283b;background:#fff;--navy:#192b48;--muted:#697589;--line:#e2e7ee;--side-width:306px;--collapsed-width:70px;--collapse-duration:260ms;--panel-pad:13px;--rail-size:52px;--slide-duration:370ms;--slide-ease:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box}
@@ -12,7 +12,7 @@ button,input{font:inherit}
 button{cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible{outline:2px solid #287eb9;outline-offset:2px}
 svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.sidebar-shell{--depth:0;--stack-width:calc(var(--depth) * var(--rail-size));position:relative;display:flex;flex:none;width:calc(var(--side-width) + var(--stack-width));max-width:100%;height:100vh;height:100dvh;transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1)}
+.sidebar-shell{--depth:0;--stack-width:calc(var(--depth) * var(--rail-size));position:relative;display:flex;flex:none;width:calc(var(--side-width) + var(--stack-width));max-width:100%;height:calc(100vh - var(--bar-height));height:calc(100dvh - var(--bar-height));transition:width var(--collapse-duration) cubic-bezier(.22,.8,.26,1)}
 .sidebar-shell.is-collapsed{width:calc(var(--collapsed-width) + var(--stack-width))}
 .sidebar{display:flex;width:100%;min-width:0;height:100%;overflow:hidden}
 .sidebar-panel{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;background:#fff;border-right:1px solid var(--line)}
@@ -67,7 +67,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  --distance:calc(var(--depth) - var(--level) - 1);
  display:flex;flex:0 0 var(--rail-size);flex-direction:column;align-items:center;
  min-height:0;gap:4px;padding:7px 0;
- margin-top:max(4px,calc(min(177px,max(18dvh,100dvh - 390px)) - var(--level) * var(--step)));
+ margin-top:max(4px,calc(min(177px,max(18dvh,100dvh - var(--bar-height) - 390px)) - var(--level) * var(--step)));
  margin-bottom:max(0px,calc(var(--distance) * min(18px,2dvh)));
  background:#f0f4f9;color:#435b77;border-radius:16px 0 0 16px;
  box-shadow:inset 1px 0 0 #192b4809,inset 0 1px 0 #192b4809,inset 0 -1px 0 #192b4809;
@@ -109,16 +109,6 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .menu-item .result-path{font-size:10px;line-height:1.3;margin-top:4px;font-weight:400;color:#748195;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .menu-item.selected .result-path{color:#d4dce8}
 .no-results{color:#718096;font-size:13px;padding:15px 8px}
-.language{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
-.language svg{width:18px;height:18px;flex-shrink:0}
-.language .caret{width:12px;height:12px}
-.language select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.language:focus-within{outline:2px solid #6655cb;outline-offset:2px}
-.nav-footer{padding:10px 13px;border-top:1px solid var(--line);background:#fff;flex:none}
-.language{padding:0 12px;height:40px;border-radius:8px;color:#425675;background:#f4f6fa;font-weight:550;gap:10px}
-.language:hover{background:#e8eef4}
-.language .caret{margin-left:auto}
-.is-collapsed .language :is(#langName,.caret){display:none}
 @media(max-width:420px){.brand-row{padding-left:12px!important}.brand{gap:6px}.brand-name{text-overflow:ellipsis}}
 .tooltip{position:fixed;z-index:100;background:#101e32;color:#fff;border-radius:6px;padding:7px 11px;font-size:12px;box-shadow:0 4px 16px #18253822;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis}
 .tooltip[hidden]{display:none}
@@ -143,7 +133,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .sidebar-panel{border:0}
 .stack-tab{width:calc(var(--rail-size) - 6px)}
 .stack-tab[aria-current="true"]::after{right:-2px}
-.sidebar{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.sidebar{padding-bottom:env(safe-area-inset-bottom)}
 .sidebar-shell:not(.is-collapsed) .collapse-toggle{right:13px}
 .brand-row{padding:0 16px}
 .nav-head{padding-top:18px}
@@ -157,7 +147,6 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  .sidebar-shell:not(.is-collapsed) .item-name{white-space:normal;overflow-wrap:anywhere}
 }
 @media(max-height:480px){
- .nav-footer{padding-block:3px}.language{height:32px}
  .brand-row{height:50px;min-height:50px}
  .collapse-toggle{top:12px}
  .nav-head{padding-block:7px;gap:4px}
@@ -166,9 +155,60 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
  .stack-level{gap:2px;padding-block:4px}
  .stack-tab{height:clamp(32px,9dvh,42px)}
 }
+/* The demo switcher stays embedded so each file still works on its own. */
+:root{--bar-size:60px;--bar-height:calc(var(--bar-size) + env(safe-area-inset-top,0px))}
+.demo-nav{
+ position:relative;z-index:9;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+ height:var(--bar-height);padding:env(safe-area-inset-top,0px) max(16px,3vw,env(safe-area-inset-right)) 0 max(16px,3vw,env(safe-area-inset-left));
+ background:#fff;border-bottom:1px solid #e2e5ef;color:#303450;
+ font:600 14px/1.2 system-ui,"Segoe UI",sans-serif;--tab-bg:#f0f1f8;--hover:#e6e8f4
+}
+.demo-nav a,.demo-nav label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;border-radius:10px;color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}
+.demo-nav svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.demo-nav .gallery-link{justify-self:start;padding:0 10px;margin-left:-8px}
+.demo-nav .tabs{display:flex;gap:3px;padding:4px;background:var(--tab-bg);border-radius:14px}
+.demo-nav .tabs a{padding:0 16px}
+.demo-nav a[href]:hover,.demo-nav label:hover{background:var(--hover)}
+.demo-nav a[aria-current]{background:#6046e9;color:white;box-shadow:0 2px 6px #30207838;cursor:default}
+.demo-nav a:focus-visible,.demo-nav label:focus-within{outline:2px solid currentColor;outline-offset:2px}
+.demo-nav label{position:relative;justify-self:end;padding:0 10px;gap:6px;border:1px solid #888aad50;font-size:13px}
+.demo-nav .caret{width:12px}
+.demo-nav select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;color:#181931;background:white}
+@media(max-width:600px),(max-height:500px){
+ :root{--bar-size:52px}
+ .demo-nav{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));font-size:13px}
+ .demo-nav .gallery-link span,.demo-nav .caret{display:none}
+ .demo-nav .gallery-link{width:38px;margin-left:0}
+ .demo-nav .gallery-link svg{width:21px;height:21px}
+ .demo-nav .tabs{padding:3px;gap:2px}
+ .demo-nav .tabs a{padding:0 10px;gap:5px}
+ .demo-nav label{padding:0 7px;gap:4px}
+}
+@media(max-width:440px){
+ .demo-nav .tabs svg{display:none}
+ .demo-nav label svg{display:none}
+ .demo-nav label{min-width:38px}
+}
+@media(max-width:355px){
+ .demo-nav{padding-inline:6px;font-size:12px}
+ .demo-nav .tabs a{padding:0 7px}
+}
 </style>
 </head>
 <body>
+<nav class="demo-nav" aria-label="Demo gezintisi">
+ <a class="gallery-link" href="index.html" aria-label="Ana sayfa" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Ana sayfa</span></a>
+ <div class="tabs">
+  <a href="Orbit-FAB.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="19" cy="6" r="2" fill="currentColor"/></svg>Orbit FAB</a>
+  <a aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Stacked Rail</a>
+ </div>
+ <label>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+  <span id="langName" aria-hidden="true">EN</span>
+  <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+  <select id="language" aria-label="Dil"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="de" lang="de">Deutsch</option></select>
+ </label>
+</nav>
 <div class="sidebar-shell" id="sidebarShell">
 <aside class="sidebar" id="sidebar" aria-label="Katmanlı menü">
   <div class="stack-history" id="stackHistory" role="group" aria-label="Üst menüler"></div>
@@ -182,12 +222,6 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
     </div>
     <div class="back-wrap"><div class="root-slot" id="rootSlot"></div><button class="back-row" id="backBtn" aria-label="Bir üst menüye dön" hidden><span>Geri</span><span class="back-parent" id="backParent"></span></button></div>
     <nav class="nav-scroll" id="navScroll" aria-label="Menü seçenekleri"><div id="menuStage"><div id="menuContent"></div></div></nav>
-    <footer class="nav-footer"><label class="language">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
-   <span id="langName" aria-hidden="true">TR</span>
-   <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-   <select id="language" aria-label="Dil"><option value="tr" lang="tr">Türkçe</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select>
-  </label></footer>
   </div>
 </aside>
 <button class="collapse-toggle" id="collapseToggle" aria-label="Menüyü daralt" aria-controls="sidebar" aria-expanded="true" type="button" title="Menüyü daralt"></button>
@@ -198,6 +232,8 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 'use strict';
 // Bind the original static copy once. User-created names are handled separately.
 const translations={
+ "Demo gezintisi":["Demo navigation","Demo-Navigation"],
+ "Ana sayfa":["Home","Startseite"],
  "Dil":["Language","Sprache"],
  "Menü örnekleri":["Menu examples","Menübeispiele"],
  "Ana menü":["Main menu","Hauptmenü"],
@@ -288,7 +324,7 @@ const translations={
 };
 const languagePicker=document.getElementById('language');
 const supported=['tr','en','de'];
-let lang='tr';
+let lang='en';
 try{
  const choice=localStorage.getItem('menu-samples.language');
  if(supported.includes(choice))lang=choice;
@@ -313,7 +349,7 @@ function applyLanguage(){
  document.documentElement.lang=lang;
  document.title=t('Katmanlı menü')+' · '+t('Menü örnekleri');
  languagePicker.value=lang;
- document.getElementById('langName').textContent=languagePicker.selectedOptions[0].textContent;
+ document.getElementById('langName').textContent=lang.toUpperCase();
  for(const update of staticCopy)update();
 }
 languagePicker.addEventListener('change',()=>{
@@ -322,6 +358,12 @@ languagePicker.addEventListener('change',()=>{
  applyLanguage();refreshLanguage();
 });
 applyLanguage();
+window.addEventListener('pageshow',()=>{
+ let saved;
+ try{saved=localStorage.getItem('menu-samples.language')}catch{return}
+ if(!supported.includes(saved)||saved===lang)return;
+ lang=saved;applyLanguage();refreshLanguage();
+});
 const paths={
  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
  box:'<path d="M12 3 3 8l9 5 9-5-9-5ZM3 8v9l9 5 9-5V8M12 13v9"/>',

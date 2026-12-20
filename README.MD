@@ -6,7 +6,9 @@
 
 Try two ways to navigate a menu. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
 
-Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. Both support English, Turkish, and German. Use the language picker to switch languages.
+Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. The gallery and demos open in English by default. Choose Turkish or German in the upper-right corner and the site remembers your preference.
+
+Use the top bar to switch between **Orbit FAB** and **Stacked Rail**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
 
 | [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) |
 | --- | --- |
