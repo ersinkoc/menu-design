@@ -69,6 +69,20 @@ Enter an HTTP or HTTPS address for a working link, or leave the URL blank for a 
 
 Edits to a shared profile apply to every linked category. **Custom settings** makes an independent copy for the selected category. **Inherit from parent** follows the nearest configured ancestor. Renaming or moving a category preserves its direct profile link. Removing a link or deleting a profile leaves the last settings on each affected category.
 
+### Back up or transfer Stacked Rail
+
+Open **Rail settings → Menu backup**. On a small screen, look for the database icon beside **Profiles**.
+
+1. Select **Export** to download one JSON file. It includes the menu tree in order, icons, URLs, new-tab preferences, all profiles, category assignments, and custom settings. The file includes unsaved edits and profiles that have no linked categories.
+2. In another browser or on another device, select **Import** and choose the file. Compare the item counts and expand **Show profile assignments** before confirming.
+3. Use **Replace** to restore the complete backup or **Merge** to keep existing items. The confirmation button saves the result immediately. You can export the current menu before confirming.
+
+**Merge** combines categories with the same name under the same parent and skips duplicate links. Profiles with the same name and different settings get numbered names. Matching categories keep their current assignments unless you choose the backup’s settings.
+
+For a partial transfer, enable **Choose categories and links**. Search by name or URL, then select individual items or all results. Parent categories and the profiles they need are included automatically. Partial imports default to **Merge**.
+
+Stacked Rail uses its own JSON format. Orbit FAB backups are separate. Files are read in your browser and may contain private links, so review them before sharing.
+
 ### Preview and adjust animations
 
 Pick different effects for opening and closing. The three columns in **Live preview** show your changes before you save. Use **Open** or **Close** to test one direction, or **Replay** to watch the rails close and reopen. **Cancel** discards your changes.

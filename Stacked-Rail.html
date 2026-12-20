@@ -297,7 +297,47 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 #profileTargets label{display:flex;align-items:center;gap:10px;padding:9px 5px;border-bottom:1px solid #eef0f7;font-size:13px;font-weight:500;cursor:pointer}
 #profileTargets input{accent-color:#6046e9;width:17px;height:17px;flex:none}
 #profileTargets small{margin-left:auto;max-width:40%;overflow-wrap:anywhere;color:#6352aa}
-.profile-dialog [hidden]{display:none}
+.profile-dialog [hidden]{display:none!important}
+#backupDialog{width:min(540px,calc(100vw - 24px))}
+#backupForm{gap:13px}
+.backup-heading,.backup-tools,.backup-mode{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.backup-tools button,.backup-mode button{flex:1}
+.backup-tools button{display:flex;align-items:center;justify-content:center;gap:6px}
+.backup-tools svg{width:17px;height:17px}
+#backupForm button:disabled{opacity:.5;cursor:default}
+#backupForm button:focus-visible,#backupForm summary:focus-visible{outline:2px solid #6251cf;outline-offset:2px}
+.backup-mode{background:#f2f4fa;padding:4px;border-radius:11px}
+.backup-mode button{background:transparent;color:#4a5674}
+.backup-mode button[aria-pressed=true]{background:white;color:#5138c7;box-shadow:0 2px 6px #152b4920}
+#backupForm label{display:flex;align-items:center;gap:8px;font-size:13px}
+#backupForm input[type=checkbox]{accent-color:#6046e9;height:16px;width:16px;margin:0;flex:none}
+#backupForm table{font-variant-numeric:tabular-nums;width:100%;border-spacing:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:13px}
+#backupForm th,#backupForm td{padding:7px 10px;text-align:right}
+#backupForm thead{background:#f2f4fa;color:#53617c}
+#backupForm tr+tr>*{border-top:1px solid #eef0f6}
+#backupForm th:first-child{text-align:left}
+#backupForm tbody th{font-weight:500}
+#backupFileName,#bindingList,#backupError{overflow-wrap:anywhere}
+#backupError{margin:0;color:#a02b43}
+#backupWarning{padding:11px;border-radius:10px;background:#fff3de;color:#7a4918}
+#backupForm summary{font-weight:600;cursor:pointer;color:#543abf;font-size:13px}
+#bindingList{max-height:18dvh;overflow:auto;padding:0;list-style:none;color:#475677;margin:5px 0 0;font-size:13px}
+#bindingList li{padding:5px;border-bottom:1px solid var(--line)}
+#backupPicker{display:grid;gap:9px}
+#backupSearch{border:1px solid #d5daeb;border-radius:8px;padding:8px;width:100%;font-size:13px}
+#backupRows{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:24dvh}
+#backupRows label{padding:7px 9px 7px calc(9px + 15px * var(--level));overflow-wrap:anywhere}
+#backupRows label:hover{background:#f6f7fc}
+#backupRows svg{height:16px;width:16px}
+#backupRows .leaf{font-weight:400;color:#526282}
+#backupForm .profile-buttons{padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:480px){
+ #backupDialog{padding:14px}
+ #backupForm th,#backupForm td{padding:6px;font-size:12px}
+ #backupForm button{padding:7px;font-size:12px}
+ .rail-header #menuBackup{flex:none}
+ .rail-header #menuBackup span{display:none}
+}
 .rail-layout{display:grid;grid-template-columns: minmax(254px, .87fr) minmax(0,1.3fr);gap:22px;padding:20px 22px;overflow:auto;align-items:start}
 .rail-demo{position:sticky;top:0;display:grid;gap:12px;min-width:0}
 .rail-controls{display:grid;gap:14px;min-width:0}
@@ -432,6 +472,8 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 .rail-header{flex-wrap:wrap}
 .rail-header h2{margin-right:auto!important}
 .rail-header button[aria-pressed=true]{color:white;background:#6046e9}
+#menuBackup{display:flex;align-items:center;justify-content:center;gap:6px}
+#menuBackup svg{width:17px;height:17px}
 #railForm [hidden]{display:none}
 #menuPane{display:flex;flex-direction:column;min-height:0;padding:16px 21px 0;gap:12px}
 .menu-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -529,6 +571,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
    <h2 id="railHeading">Kulakçık ayarları</h2>
    <button id="editMenu" type="button" aria-controls="menuPane" aria-pressed="false">Menüyü düzenle</button>
    <button id="manageProfiles" type="button" aria-haspopup="dialog"><span>Profiller</span> <span id="profileCount"></span></button>
+   <button id="menuBackup" type="button" aria-haspopup="dialog" aria-controls="backupDialog" title="Menü yedeği" aria-label="Menü yedeği"><span>Menü yedeği</span></button>
   </div>
   <div class="rail-layout">
    <div class="rail-context">
@@ -643,6 +686,49 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
   </div>
  </form>
 </dialog>
+<dialog id="backupDialog" class="profile-dialog" aria-labelledby="backupTitle">
+ <form id="backupForm">
+  <div class="backup-heading">
+   <h3 id="backupTitle">Menü yedeği</h3>
+   <button type="button" id="closeBackup" aria-label="Kapat">✕</button>
+  </div>
+  <p class="profile-note" id="backupIntro">Menü ağacı, bağlantılar, tüm profiller ve kategori ayarları tek JSON dosyasına kaydedilir. Kaydedilmemiş değişiklikler de dahildir.</p>
+  <div class="backup-tools">
+   <button id="exportMenu" type="button"><span>Dışarı aktar</span></button>
+   <button id="importMenu" type="button"><span>İçeri aktar</span></button>
+   <input type="file" id="backupFile" accept=".json,application/json" hidden>
+  </div>
+  <strong id="backupFileName" hidden></strong>
+  <div class="backup-mode" id="importModes" hidden>
+   <button type="button" id="replaceBackup" aria-pressed="true">Değiştir</button>
+   <button type="button" id="mergeBackup" aria-pressed="false">Birleştir</button>
+  </div>
+  <label><input id="pickBackup" type="checkbox"><span>Kategori ve bağlantı seç</span></label>
+  <div id="backupPicker" hidden>
+   <input id="backupSearch" type="search" aria-label="Kategori, bağlantı veya URL ara" placeholder="Kategori, bağlantı veya URL ara" autocomplete="off">
+   <label><input id="pickMatches" type="checkbox"><span id="pickMatchesLabel">Tümünü seç</span></label>
+   <div id="backupRows"></div>
+   <p class="profile-note">Üst kategoriler ve ilgili profiller otomatik eklenir.</p>
+  </div>
+  <label id="preferLabel" hidden><input type="checkbox" id="preferBackup"><span>Eşleşen kategorilerde yedekteki profil ve ayarları kullan</span></label>
+  <table>
+   <thead><tr><th>İçerik</th><th>Mevcut</th><th id="backupResult" hidden></th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Kategoriler</th><td></td><td hidden></td></tr>
+    <tr><th scope="row">Bağlantılar</th><td></td><td hidden></td></tr>
+    <tr><th scope="row">Profiller</th><td></td><td hidden></td></tr>
+    <tr><th scope="row">Profil eşleşmeleri</th><td></td><td hidden></td></tr>
+   </tbody>
+  </table>
+  <details id="backupDetails" hidden><summary>Profil eşleşmelerini göster</summary><ul id="bindingList"></ul></details>
+  <p class="profile-note" id="backupWarning" hidden></p>
+  <p role="alert" id="backupError" hidden></p>
+  <div class="profile-buttons" id="restoreActions" hidden>
+   <button type="button" id="cancelRestore">İptal</button>
+   <button type="submit" id="restoreMenu"></button>
+  </div>
+ </form>
+</dialog>
 <dialog id="itemDialog" class="profile-dialog" aria-labelledby="itemHeading">
  <form id="itemForm">
   <h3 id="itemHeading"></h3>
@@ -690,6 +776,33 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 'use strict';
 // Bind the original static copy once. User-created names are handled separately.
 const translations={
+ "Menü yedeği":["Menu backup","Menüsicherung"],
+ "Menü ağacı, bağlantılar, tüm profiller ve kategori ayarları tek JSON dosyasına kaydedilir. Kaydedilmemiş değişiklikler de dahildir.":["Save the tree, links, all profiles, and category settings in one JSON file. Unsaved changes are included.","Menübaum, Links, alle Profile und Kategorieeinstellungen werden zusammen mit ungespeicherten Änderungen in einer JSON-Datei gesichert."],
+ "Dışarı aktar":["Export","Exportieren"],
+ "Mevcut menüyü dışarı aktar":["Export current menu","Aktuelles Menü exportieren"],
+ "İçeri aktar":["Import","Importieren"],
+ "Değiştir":["Replace","Ersetzen"],
+ "Birleştir":["Merge","Zusammenführen"],
+ "Kategori ve bağlantı seç":["Choose categories and links","Kategorien und Links auswählen"],
+ "Kategori, bağlantı veya URL ara":["Search categories, links or URLs","Kategorien, Links oder URLs suchen"],
+ "Tümünü seç":["Select all","Alle auswählen"],
+ "Sonuçları seç":["Select results","Suchergebnisse auswählen"],
+ "Üst kategoriler ve ilgili profiller otomatik eklenir.":["Parent categories and related profiles are included automatically.","Übergeordnete Kategorien und zugehörige Profile werden automatisch übernommen."],
+ "Eşleşen kategorilerde yedekteki profil ve ayarları kullan":["Use the backup’s profiles and settings for matching categories","Bei gleichen Kategorien die Profile und Einstellungen der Sicherung verwenden"],
+ "Mevcut":["Current","Aktuell"],
+ "Bağlantılar":["Links","Links"],
+ "Profil eşleşmeleri":["Profile assignments","Profilzuweisungen"],
+ "Profil eşleşmelerini göster":["Show profile assignments","Profilzuweisungen anzeigen"],
+ "Seçim":["Selection","Auswahl"],
+ "Yedek":["Backup","Sicherung"],
+ "Sonuç":["Result","Ergebnis"],
+ "Geri yükle ve kaydet":["Restore and save","Wiederherstellen und speichern"],
+ "Birleştir ve kaydet":["Merge and save","Zusammenführen und speichern"],
+ "Mevcut menü, profiller ve kaydedilmemiş değişiklikler bu yedekle değiştirilecek.":["This backup will replace your menu, profiles, and unsaved edits.","Diese Sicherung ersetzt das Menü, die Profile und ungespeicherte Änderungen."],
+ "Aynı adlı kategoriler birleşir. Aynı bağlantılar atlanır. Farklı ayarları olan aynı adlı profiller numaralandırılır.":["Categories with the same name are combined. Duplicate links are skipped. Profiles with the same name but different settings get numbered names.","Gleichnamige Kategorien werden zusammengeführt. Doppelte Links werden übersprungen. Gleichnamige Profile mit anderen Einstellungen erhalten eine Nummer."],
+ "Geçerli bir Stacked Rail yedeği seç. Menü değiştirilmedi.":["Choose a valid Stacked Rail backup. The menu was not changed.","Wähle eine gültige Stacked Rail-Sicherung. Das Menü wurde nicht geändert."],
+ "Profil veya kategori eşleşmeleri eksik ya da çakışıyor.":["Profile or category assignments are missing or inconsistent.","Profil- oder Kategoriezuweisungen fehlen oder sind widersprüchlich."],
+ "Yedek oluşturulamadı.":["Could not create the backup.","Die Sicherung konnte nicht erstellt werden."],
  "Menüyü düzenle":["Edit menu","Menü bearbeiten"],
  "Menü içeriği":["Menu content","Menüinhalt"],
  "Menüde ara":["Search menu","Menü durchsuchen"],
@@ -1063,7 +1176,7 @@ const railKey='menu-samples.stacked-rail.v1';
 let savedState;
 try{savedState=JSON.parse(localStorage.getItem(railKey))}catch{}
 function validLink(value){
- if(!/^https?:\/\//i.test(value))return false;
+ if(typeof value!=='string'||!/^https?:\/\//i.test(value))return false;
  try{return !!new URL(value).hostname}catch{return false}
 }
 function validMenu(items,depth=0,seen=new Set()){
@@ -1508,7 +1621,7 @@ railForm.onsubmit=event=>{
  event.preventDefault();
  stageRailScope();
  const menu=menuSnapshot(editorRoot.children);
- try{localStorage.setItem(railKey,JSON.stringify({version:2,...editorState,menu}))}
+ try{persistRailState(editorState,menu)}
  catch{
   $('railSaveError').textContent=t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.');
   $('railSaveError').hidden=false;
@@ -1517,6 +1630,364 @@ railForm.onsubmit=event=>{
  railState=editorState;
  applyEditedMenu();
  railDialog.close();
+};
+function persistRailState({profiles,categories},menu){
+ localStorage.setItem(railKey,JSON.stringify({version:2,profiles,categories,menu}));
+}
+
+// The portable format is independent of the browser storage version.
+const backupFormat='stacked-rail-backup';
+const backupDialog=$('backupDialog');
+const invalidBackup='Geçerli bir Stacked Rail yedeği seç. Menü değiştirilmedi.';
+const invalidAssignment='Profil veya kategori eşleşmeleri eksik ya da çakışıyor.';
+const backupLabel=node=>node.custom?node.name:t(node.name);
+const nameKey=name=>name.normalize('NFC').trim().toLowerCase();
+function decodeBackup(data){
+ const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+ const check=(ok,message=invalidBackup)=>{if(!ok)throw new Error(message)};
+ check(data?.format===backupFormat&&data.version===1&&validMenu(data.menu));
+ check(Array.isArray(data.profiles)&&record(data.categories));
+ const folders=new Set(['root']),profileIds=new Set(),names=new Set();
+ function settings(raw){
+  check(record(raw));
+  const result=normalizeRails(raw);
+  for(const key of Object.keys(result))check(raw[key]===result[key]);
+  return result;
+ }
+ function cleanNode(node){
+  check(record(node)&&typeof node.icon==='string'&&!Object.hasOwn(Object.prototype,node.id));
+  const item={id:node.id,name:node.name,icon:node.icon};
+  check(node.custom===undefined||typeof node.custom==='boolean');
+  if(node.custom)item.custom=true;
+  if(node.children){
+   check(node.url===undefined&&node.newTab===undefined);
+   folders.add(node.id);
+   item.children=node.children.map(cleanNode);
+  }else if(node.url!==undefined){
+   check(validLink(node.url)&&typeof node.newTab==='boolean');
+   item.url=node.url;item.newTab=node.newTab;
+  }else check(node.newTab===undefined);
+  return item;
+ }
+ const menu=data.menu.map(cleanNode);
+ const profiles=data.profiles.map(p=>{
+  check(record(p)&&typeof p.id==='string'&&p.id.trim()&&!['inherit','custom'].includes(p.id));
+  check(typeof p.name==='string'&&p.name.trim());
+  const name=p.name.trim().normalize('NFC');
+  check(!profileIds.has(p.id)&&!names.has(nameKey(name)),invalidAssignment);
+  profileIds.add(p.id);names.add(nameKey(name));
+  return {id:p.id,name,settings:settings(p.settings)};
+ });
+ const categories={};
+ check(Object.hasOwn(data.categories,'root'),invalidAssignment);
+ for(const [id,entry] of Object.entries(data.categories)){
+  check(folders.has(id)&&record(entry),invalidAssignment);
+  if(Object.hasOwn(entry,'profileId')){
+   check(profileIds.has(entry.profileId)&&!Object.hasOwn(entry,'settings'),invalidAssignment);
+   categories[id]={profileId:entry.profileId};
+  }else categories[id]={settings:settings(entry.settings)};
+ }
+ return {format:backupFormat,version:1,menu,profiles,categories};
+}
+function railBackupSnapshot(){
+ const state=structuredClone(editorState);
+ if($('menuPane').hidden&&state.categories[editingCategory]){
+  railSource(state,editingCategory).settings=draftRails();
+ }
+ return decodeBackup({format:backupFormat,version:1,menu:menuSnapshot(editorRoot.children),...state});
+}
+function backupSummary(data){
+ const profiles=new Map(data.profiles.map(p=>[p.id,p.name]));
+ const bindings=[];
+ let folders=0,links=0;
+ function visit(id,children,path){
+  const profileId=data.categories[id]?.profileId;
+  if(profileId)bindings.push([path.join(' › ')||t('Ana menü'),profiles.get(profileId)]);
+  for(const node of children){
+   if(!node.children){links++;continue}
+   folders++;
+   visit(node.id,node.children,[...path,backupLabel(node)]);
+  }
+ }
+ visit('root',data.menu,[]);
+ return {counts:[folders,links,profiles.size,bindings.length],bindings};
+}
+function backupSubset(data,selection){
+ const categories={root:data.categories.root};
+ function collect(nodes){
+  const result=[];
+  for(const node of nodes){
+   if(!node.children){if(selection.has(node.id))result.push(node);continue}
+   const children=collect(node.children);
+   if(!children.length&&!selection.has(node.id))continue;
+   result.push({...node,children});
+   if(data.categories[node.id])categories[node.id]=data.categories[node.id];
+  }
+  return result;
+ }
+ const menu=collect(data.menu);
+ const ids=new Set(Object.values(categories).map(entry=>entry.profileId));
+ return {...data,menu,categories,profiles:data.profiles.filter(p=>ids.has(p.id))};
+}
+function mergeRailBackup(base,source,prefer){
+ const result=structuredClone(base);
+ const profileMap=new Map(),usedProfiles=new Set(base.profiles.map(p=>p.id));
+ const usedNodes=new Set();
+ function remember(items){
+  for(const item of items){usedNodes.add(item.id);if(item.children)remember(item.children)}
+ }
+ remember(result.menu);
+ function allocate(id,used){
+  while(used.has(id))id=crypto.randomUUID();
+  used.add(id);return id;
+ }
+ // Resolve each incoming profile only once, even when it is shared.
+ const profiles=new Map(result.profiles.map(p=>[nameKey(p.name),p]));
+ for(const p of source.profiles){
+  let name=p.name,number=1,match=profiles.get(nameKey(name));
+  while(match&&JSON.stringify(match.settings)!==JSON.stringify(p.settings)){
+   name=p.name+' ('+(++number)+')';
+   match=profiles.get(nameKey(name));
+  }
+  if(!match){
+   match={...p,id:allocate(p.id,usedProfiles),name};
+   result.profiles.push(match);profiles.set(nameKey(name),match);
+  }
+  profileMap.set(p.id,match.id);
+ }
+ function assign(from,to,existing){
+  if(existing&&!prefer)return;
+  const entry=source.categories[from];
+  if(!entry){delete result.categories[to];return}
+  result.categories[to]=entry.profileId?{profileId:profileMap.get(entry.profileId)}:structuredClone(entry);
+ }
+ function combine(dest,items){
+  const existing=new Map(dest.map(n=>[nameKey(backupLabel(n)),n]));
+  for(const node of items){
+   const label=backupLabel(node);
+   let name=label,number=1,match=existing.get(nameKey(label));
+   while(match){
+    if(node.children&&match.children)break;
+    if(!node.children&&!match.children&&node.url===match.url&&node.newTab===match.newTab)break;
+    name=label+' ('+(++number)+')';
+    match=existing.get(nameKey(name));
+   }
+   const reused=!!match;
+   if(!match){
+    match={...node,id:allocate(node.id,usedNodes)};
+    if(name!==label){match.name=name;match.custom=true}
+    if(node.children)match.children=[];
+    dest.push(match);existing.set(nameKey(name),match);
+   }
+   if(node.children){
+    assign(node.id,match.id,reused);
+    combine(match.children,node.children);
+   }
+  }
+ }
+ assign('root','root',true);
+ combine(result.menu,source.menu);
+ return result;
+}
+
+let backupBase,incomingBackup,backupCandidate,backupRequest=0;
+const picker=$('backupPicker'),pickBackup=$('pickBackup'),backupSearch=$('backupSearch');
+const selectedBackupIds=new Set(),backupItems=[];
+function showBackupError(message){
+ $('backupError').textContent=t(message);
+ $('backupError').hidden=false;
+ $('backupError').scrollIntoView({block:'nearest'});
+}
+function buildBackupPicker(data){
+ backupItems.length=0;selectedBackupIds.clear();backupSearch.value='';
+ $('backupRows').replaceChildren();
+ function visit(items,path){
+  for(const node of items){
+   const fullName=[...path,backupLabel(node)];
+   const label=document.createElement('label'),input=document.createElement('input');
+   label.dataset.level=path.length;
+   label.className=node.children?'branch':'leaf';
+   label.title=fullName.join(' › ');
+   label.innerHTML=icon(node.icon);
+   input.type='checkbox';input.setAttribute('aria-label',label.title);
+   label.prepend(input);
+   const caption=document.createElement('span');
+   caption.textContent=backupLabel(node);label.append(caption);
+   $('backupRows').append(label);
+   const item={node,label,input,search:nameKey(fullName.join(' ')+' '+(node.url||''))};
+   backupItems.push(item);
+   input.onchange=()=>{selectBranch(node,input.checked);updatePicker()};
+   if(node.children)visit(node.children,fullName);
+  }
+ }
+ visit(data.menu,[]);
+}
+function selectBranch(node,select){
+ if(node.children?.length)node.children.forEach(child=>selectBranch(child,select));
+ else if(select)selectedBackupIds.add(node.id);
+ else selectedBackupIds.delete(node.id);
+}
+function updatePicker(){
+ const query=nameKey(backupSearch.value);
+ let shown=0,checked=0,partial=false;
+ // A parent is checked only when every descendant is included.
+ const states=new Map();
+ for(let i=backupItems.length-1;i>=0;i--){
+  const {node,label,input,search}=backupItems[i];
+  const children=node.children?.map(child=>states.get(child.id));
+  const all=children?.length?children.every(value=>value===2):selectedBackupIds.has(node.id);
+  const some=!all&&!!children?.some(Boolean);
+  states.set(node.id,all?2:some?1:0);
+  input.checked=all;input.indeterminate=some;
+  label.hidden=!search.includes(query);
+  label.lastElementChild.textContent=query?label.title:backupLabel(node);
+  label.style.setProperty('--level',query?0:label.dataset.level);
+  if(!label.hidden){shown++;if(all)checked++;if(some)partial=true}
+ }
+ $('pickMatchesLabel').textContent=t(query?'Sonuçları seç':'Tümünü seç')+' ('+shown+')';
+ $('pickMatches').disabled=!shown;
+ $('pickMatches').checked=shown>0&&checked===shown;
+ $('pickMatches').indeterminate=partial||(checked>0&&checked<shown);
+ renderBackup();
+}
+function renderBackup(){
+ const importing=!!incomingBackup,selecting=pickBackup.checked;
+ const merging=importing&&$('mergeBackup').getAttribute('aria-pressed')==='true';
+ const source=incomingBackup||backupBase;
+ const chosen=selecting?backupSubset(source,selectedBackupIds):source;
+ const empty=selecting&&!chosen.menu.length;
+ backupCandidate=merging&&!empty?mergeRailBackup(backupBase,chosen,$('preferBackup').checked):chosen;
+ const current=backupSummary(backupBase),result=backupSummary(backupCandidate);
+ $('backupIntro').hidden=importing;
+ $('backupFileName').hidden=$('importModes').hidden=$('restoreActions').hidden=!importing;
+ $('preferLabel').hidden=!merging;
+ $('exportMenu').disabled=!importing&&empty;
+ $('exportMenu').querySelector('span').textContent=t(importing?'Mevcut menüyü dışarı aktar':'Dışarı aktar');
+ $('restoreMenu').disabled=empty;
+ $('restoreMenu').textContent=t(merging?'Birleştir ve kaydet':'Geri yükle ve kaydet');
+ $('restoreMenu').classList.toggle('danger',!merging);
+ $('backupWarning').hidden=!importing;
+ $('backupWarning').textContent=t(merging?'Aynı adlı kategoriler birleşir. Aynı bağlantılar atlanır. Farklı ayarları olan aynı adlı profiller numaralandırılır.':'Mevcut menü, profiller ve kaydedilmemiş değişiklikler bu yedekle değiştirilecek.');
+ $('backupResult').hidden=!importing&&!selecting;
+ $('backupResult').textContent=t(merging?'Sonuç':selecting?'Seçim':'Yedek');
+ $('backupForm').querySelectorAll('tbody tr').forEach((row,i)=>{
+  row.cells[1].textContent=current.counts[i];
+  row.cells[2].hidden=$('backupResult').hidden;
+  row.cells[2].textContent=empty?'—':result.counts[i];
+ });
+ $('backupDetails').hidden=empty||!result.bindings.length;
+ $('bindingList').replaceChildren();
+ for(const [path,name] of result.bindings){
+  const li=document.createElement('li');
+  li.textContent=path+' → '+name;$('bindingList').append(li);
+ }
+}
+function importMode(merge){
+ $('mergeBackup').setAttribute('aria-pressed',String(merge));
+ $('replaceBackup').setAttribute('aria-pressed',String(!merge));
+}
+function resetBackupView(incoming=null,fileName=''){
+ incomingBackup=incoming;
+ $('backupFileName').textContent=fileName;
+ $('backupDetails').open=false;
+ $('backupError').hidden=picker.hidden=true;
+ pickBackup.checked=$('preferBackup').checked=false;
+ importMode(!!incoming?.partial);
+ renderBackup();
+ backupDialog.scrollTop=0;
+}
+$('menuBackup').insertAdjacentHTML('afterbegin',icon('database'));
+$('exportMenu').insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>');
+$('importMenu').insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>');
+$('menuBackup').onclick=()=>{
+ $('railSaveError').hidden=true;
+ try{backupBase=railBackupSnapshot()}
+ catch{
+  $('railSaveError').textContent=t('Yedek oluşturulamadı.');$('railSaveError').hidden=false;return;
+ }
+ resetBackupView();
+ backupDialog.showModal();
+};
+$('mergeBackup').onclick=()=>{importMode(true);renderBackup()};
+$('replaceBackup').onclick=()=>{importMode(false);renderBackup()};
+$('preferBackup').onchange=renderBackup;
+pickBackup.onchange=()=>{
+ picker.hidden=!pickBackup.checked;
+ if(pickBackup.checked){
+  if(incomingBackup)importMode(true);
+  buildBackupPicker(incomingBackup||backupBase);
+  updatePicker();
+ }else renderBackup();
+};
+backupSearch.oninput=updatePicker;
+backupSearch.onkeydown=event=>{if(event.key==='Enter')event.preventDefault()};
+$('pickMatches').onchange=event=>{
+ for(const item of backupItems){
+  if(!item.label.hidden)selectBranch(item.node,event.target.checked);
+ }
+ updatePicker();
+};
+$('closeBackup').onclick=()=>backupDialog.close();
+$('cancelRestore').onclick=()=>{backupRequest++;resetBackupView()};
+backupDialog.onclose=()=>{
+ backupRequest++;backupBase=incomingBackup=backupCandidate=null;
+ backupItems.length=0;selectedBackupIds.clear();$('backupRows').replaceChildren();
+};
+$('exportMenu').onclick=()=>{
+ try{
+  const value=incomingBackup?backupBase:backupCandidate;
+  const partial=!incomingBackup&&pickBackup.checked;
+  const json=JSON.stringify({...value,partial},null,2);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  link.download='stacked-rail-'+(partial?'selection-':'')+new Date().toISOString().slice(0,19).replaceAll(':','-')+'.json';
+  backupDialog.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ }catch{showBackupError('Yedek oluşturulamadı.')}
+};
+$('importMenu').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async event=>{
+ const file=event.target.files[0];event.target.value='';
+ if(!file)return;
+ const request=++backupRequest;
+ resetBackupView();
+ try{
+  const raw=JSON.parse(await file.text());
+  if(request!==backupRequest||!backupDialog.open)return;
+  const data=decodeBackup(raw);
+  data.partial=raw.partial===true;
+  resetBackupView(data,file.name);
+ }catch(error){
+  if(request!==backupRequest||!backupDialog.open)return;
+  resetBackupView();
+  showBackupError(error.message===invalidAssignment?invalidAssignment:invalidBackup);
+ }
+};
+$('backupForm').onsubmit=event=>{
+ event.preventDefault();
+ if(!incomingBackup||!backupCandidate||$('restoreMenu').disabled)return;
+ const merging=$('mergeBackup').getAttribute('aria-pressed')==='true';
+ let data;
+ try{data=decodeBackup(backupCandidate)}
+ catch{showBackupError(invalidBackup);return}
+ const {menu,profiles,categories}=data;
+ const state={profiles,categories};
+ try{persistRailState(state,menu)}
+ catch{showBackupError('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.');return}
+ const restored={...root,children:menu};
+ for(const {node} of indexTree(restored).values()){
+  if(node===restored)continue;
+  node.originalName=node.name;
+  localizeNode(node);
+ }
+ if(!merging){
+  navPath=[];selected=menu[0]?.children?null:menu[0];
+  query='';search.value='';$('navScroll').scrollTop=0;
+ }
+ editorRoot=restored;
+ railState=state;
+ applyEditedMenu();
+ backupDialog.close();railDialog.close();
 };
 
 // All library operations share the settings draft. Cancel leaves saved links intact.

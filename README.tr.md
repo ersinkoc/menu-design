@@ -67,6 +67,20 @@ Bağlantıyı etkinleştirmek için HTTP veya HTTPS adresi gir. Örnek öğe iç
 
 Ortak bir profili düzenlediğinde bağlı tüm kategoriler güncellenir. **Özel ayarlar** ile seçili kategoriye bağımsız bir kopya alabilirsin. **Üst menüden al** seçeneği en yakın üst menünün ayarlarını izler. Kategori adını veya yerini değiştirirsen doğrudan bağlı profili korunur. Bağlantıyı kaldırırsan veya profili silersen son ayarlar ilgili kategorilerde kalır.
 
+### Stacked Rail yedeği alma ve taşıma
+
+**Kulakçık ayarları → Menü yedeği** bölümünü aç. Küçük ekranlarda **Profiller** düğmesinin yanındaki veritabanı simgesini kullan.
+
+1. **Dışarı aktar** ile tek bir JSON dosyası indir. Menü ağacı ve sıralaması, simgeler, adresler, yeni sekme tercihleri, profiller, kategori eşleşmeleri ve özel ayarlar dosyaya eklenir. Henüz kaydetmediğin değişiklikler ve hiçbir kategoriye bağlı olmayan profiller de tam yedekte yer alır.
+2. Başka bir tarayıcıda veya cihazda **İçeri aktar** ile dosyayı seç. Onaylamadan önce öğe sayılarını karşılaştır ve **Profil eşleşmelerini göster** bölümünü incele.
+3. Tam yedeği geri yüklemek için **Değiştir**, mevcut öğeleri korumak için **Birleştir** seçeneğini kullan. Onay düğmesi sonucu hemen kaydeder. Onaylamadan önce mevcut menünün yedeğini de alabilirsin.
+
+**Birleştir** aynı üst menüdeki aynı adlı kategorileri birleştirir ve yinelenen bağlantıları atlar. Aynı adı taşıyan farklı profillere numara ekler. Yedekteki ayarları kullanmayı seçmediğin sürece eşleşen kategorilerde mevcut profil bağlantıları korunur.
+
+Kısmi aktarım için **Kategori ve bağlantı seç** kutusunu işaretle. Ada veya adrese göre arayıp tek tek öğeleri ya da tüm sonuçları seçebilirsin. Üst kategoriler ve ilgili profiller otomatik eklenir. Kısmi içe aktarımda **Birleştir** seçili gelir.
+
+Stacked Rail ve Orbit FAB ayrı JSON biçimleri kullanır. Dosyalar tarayıcında işlenir. Kişisel bağlantılar içerebilecekleri için paylaşmadan önce yedeklerini kontrol et.
+
 ### Animasyonları önizleme ve ayarlama
 
 Açılış ve kapanış için farklı efektler seçebilirsin. **Canlı önizleme** değişiklikleri kaydetmeden önce üç sütun üzerinde gösterir. **Aç** ve **Kapat** düğmeleriyle iki yönü ayrı ayrı dene. **Tekrar oynat** ile kulakçıkların kapanıp yeniden açılmasını izle. **İptal** ile değişiklikleri geri al.
