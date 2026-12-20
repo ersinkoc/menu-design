@@ -54,6 +54,23 @@ Move the pointer away from the menu and the columns fold into narrow tabs. Move 
 
 Select the sliders icon beside **Stacked menu** to open **Rail settings**.
 
+### Edit the menu
+
+Select **Edit menu** to search the tree, add a category or link, or edit an existing item. Click a row to change its name, icon, or parent category. Use the arrows to reorder siblings. On desktop, drag an item onto a category to move it inside, or drop it near the top or bottom of a row to reorder it. Categories can be nested three levels deep.
+
+Enter an HTTP or HTTPS address for a working link, or leave the URL blank for a sample item. You can choose whether to open it in a new tab. Your own labels stay as entered when you switch languages. Unedited sample labels follow the interface language.
+
+### Save and assign rail profiles
+
+1. Select a **Category**. The editor starts on the category you are viewing. The full path distinguishes **Sales** from **System → Settings → Sales**.
+2. Adjust the animations, timing, opening distance, folded width, and whether the rails stay open. Choose **Save as profile**, give it a name, and select **Create and link**.
+3. Pick a saved profile in the **Profile** list for another category. To assign several at once, open **Profiles → Linked categories**. You can also choose a profile when adding or editing a category.
+4. Select **Save** in the main dialog to store the menu, profiles, and assignments together in this browser. **Cancel** discards the entire draft.
+
+Edits to a shared profile apply to every linked category. **Custom settings** makes an independent copy for the selected category. **Inherit from parent** follows the nearest configured ancestor. Renaming or moving a category preserves its direct profile link. Removing a link or deleting a profile leaves the last settings on each affected category.
+
+### Preview and adjust animations
+
 Pick different effects for opening and closing. The three columns in **Live preview** show your changes before you save. Use **Open** or **Close** to test one direction, or **Replay** to watch the rails close and reopen. **Cancel** discards your changes.
 
 Choose the opening and closing order independently. By default, the column next to the panel opens first and the outermost column closes first. Select **All at once** for either direction to move its columns together.

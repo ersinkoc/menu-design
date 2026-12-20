@@ -266,7 +266,38 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 }
 #railDialog::backdrop{background:#14213942;backdrop-filter:blur(3px)}
 #railForm{max-height:calc(100dvh - 28px);display:flex;flex-direction:column}
-#railHeading{padding:18px 22px;border-bottom:1px solid var(--line);flex:none}
+.rail-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 22px;border-bottom:1px solid var(--line);flex:none}
+.rail-context{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr auto;align-items:end;gap:7px 12px;min-width:0}
+.rail-context label{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:600}
+.rail-context select,.profile-dialog input[type=text]{min-width:0;width:100%;height:38px;border:1px solid #d5daeb;border-radius:9px;padding:0 10px;color:var(--navy);font:500 14px system-ui;text-overflow:ellipsis;background:white}
+.rail-context select:focus-visible{outline:2px solid #6046e9}
+.rail-context p,.profile-note{font-size:12px;color:#596781;margin:0;line-height:1.5;overflow-wrap:anywhere}
+.rail-context p{grid-column:1/-1}
+.rail-header button,.rail-context button,.profile-dialog button{background:#f1eeff;color:#4d37bc;border:0;border-radius:9px;min-height:36px;font:600 13px system-ui;padding:7px 12px}
+.rail-context button{min-height:38px}
+.rail-header button:hover,.rail-context button:hover,.profile-dialog button:hover{filter:brightness(.95)}
+#railSaveError,#profileError{color:#a02b43;margin:0;font-size:13px}
+#railSaveError{padding:6px 15px}
+.profile-dialog{width:min(475px,calc(100vw - 24px));max-height:calc(100dvh - 26px);border:1px solid var(--line);padding:20px;border-radius:18px;box-shadow:0 16px 70px #11214d35;color:var(--navy);font:14px/1.45 system-ui,sans-serif}
+.profile-dialog::backdrop{background:#18244136;backdrop-filter:blur(2px)}
+.profile-dialog h3{margin:0;font-size:18px;overflow-wrap:anywhere}
+.profile-dialog p{overflow-wrap:anywhere}
+.profile-dialog label{display:grid;gap:6px;font-weight:600}
+.profile-dialog form,.profile-library{display:grid;gap:14px;min-width:0}
+.profile-buttons{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.profile-dialog button[type=submit]{background:#6046e9;color:white}
+.profile-dialog button.danger{color:#ac2846;background:#fff0f3}
+.profile-dialog button.danger[type=submit]{color:white;background:#ad2944}
+.profile-row{padding:13px;display:grid;gap:8px;border:1px solid #e0e5f1;border-radius:12px;min-width:0}
+.profile-row strong,.profile-row span{overflow-wrap:anywhere}
+.profile-row .profile-buttons{justify-content:flex-start}
+.profile-row button{font-size:12px;min-height:32px;padding:5px 9px}
+#railLibraryList{display:grid;gap:9px;min-width:0;overflow:auto;max-height:56dvh}
+#profileTargets{overflow:auto;max-height:46dvh}
+#profileTargets label{display:flex;align-items:center;gap:10px;padding:9px 5px;border-bottom:1px solid #eef0f7;font-size:13px;font-weight:500;cursor:pointer}
+#profileTargets input{accent-color:#6046e9;width:17px;height:17px;flex:none}
+#profileTargets small{margin-left:auto;max-width:40%;overflow-wrap:anywhere;color:#6352aa}
+.profile-dialog [hidden]{display:none}
 .rail-layout{display:grid;grid-template-columns: minmax(254px, .87fr) minmax(0,1.3fr);gap:22px;padding:20px 22px;overflow:auto;align-items:start}
 .rail-demo{position:sticky;top:0;display:grid;gap:12px;min-width:0}
 .rail-controls{display:grid;gap:14px;min-width:0}
@@ -323,18 +354,22 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 .rail-actions button:hover{filter:brightness(.93)}
 @media(min-width:736px){
  .rail-layout{row-gap:16px}
- .rail-controls{grid-column:2;grid-row:1/3}
- #railPlacement{grid-column:1;grid-row:2}
- .rail-demo{position:static}
+ .rail-controls{grid-column:2;grid-row:2/4}
+ #railPlacement{grid-column:1;grid-row:3}
+ .rail-demo{position:static;grid-column:1;grid-row:2}
 }
-@media(min-width:736px) and (max-height:720px){
- .rail-demo{position:sticky;grid-column:1;grid-row:1/3}
- .rail-controls{grid-column:2;grid-row:1}
- #railPlacement{grid-column:2;grid-row:2}
+@media(min-width:736px) and (max-height:775px){
+ .rail-demo{position:sticky;grid-column:1;grid-row:2/4}
+ .rail-controls{grid-column:2;grid-row:2}
+ #railPlacement{grid-column:2;grid-row:3}
 }
 @media(max-width:735px){
  #railDialog{width:min(500px,calc(100vw - 20px))}
- #railHeading{padding:12px 15px}
+ .rail-header{padding:10px 14px}
+ .rail-context{padding:12px 14px 0;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .rail-context label:first-child{grid-column:1/-1}
+ .rail-context button,.rail-header button{font-size:12px;padding:6px 8px}
+ #railForm #railHeading{font-size:16px}
  .rail-layout{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
  #railForm #railPlacement{margin:0 14px 14px}
  .rail-demo{grid-template-columns:minmax(0,1fr) 52%;grid-template-rows:auto auto;align-items:center;align-content:center;gap:10px;z-index:2;background:white;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -371,7 +406,7 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  .preview-panel span{padding:3px}
 
  .rail-layout{scroll-padding-top:0}
- #railHeading{padding-block:8px}
+ .rail-header{padding-block:6px}
  .rail-actions{padding-block:7px}
 }
 @media(max-width:735px) and (max-height:530px){
@@ -382,6 +417,67 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  .rail-layout{scroll-padding-top:112px}
 }
 @media(max-height:350px){.rail-demo{position:static}}
+@media(min-width:736px) and (min-height:720px) and (max-height:860px){
+ .rail-layout{padding-block:12px;row-gap:11px}
+ .rail-header,.rail-actions{padding-block:9px}
+ .rail-controls{grid-row:2/4}
+ .rail-demo{grid-row:2;position:static;gap:8px}
+ #railPlacement{grid-row:3;grid-column:1}
+ #railForm fieldset,.rail-directions,.rail-controls{gap:9px}
+ .rail-directions section{padding:8px 10px;gap:6px 10px}
+ .rail-directions select{margin-top:3px;padding-block:6px}
+ .rail-setting input{margin-top:2px;height:20px}
+ #railPreview{height:194px}
+}
+.rail-header{flex-wrap:wrap}
+.rail-header h2{margin-right:auto!important}
+.rail-header button[aria-pressed=true]{color:white;background:#6046e9}
+#railForm [hidden]{display:none}
+#menuPane{display:flex;flex-direction:column;min-height:0;padding:16px 21px 0;gap:12px}
+.menu-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.menu-toolbar input{flex:1;min-width:145px;border:1px solid #d5daeb;border-radius:9px;padding:9px;font-size:14px}
+.menu-toolbar button{padding:10px 12px;border:0;border-radius:9px;background:#f1eeff;color:#4d37bc;font:600 13px system-ui}
+.menu-toolbar button:last-child{background:#6046e9;color:white}
+#menuTree{min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 3px 14px;max-height:58dvh;scrollbar-width:thin}
+.edit-row{display:flex;align-items:center;gap:5px;border-bottom:1px solid #edf0f7;min-height:50px;padding:4px 2px 4px calc(2px + var(--level) * 21px);border-radius:8px}
+.edit-row:hover{background:#f8f9fe}
+.edit-row button{display:flex;align-items:center;justify-content:center;flex:none;border:none;background:none;border-radius:7px;color:#526282;padding:7px;min-height:34px}
+.edit-row button:hover:not(:disabled){background:#e8e7fd;color:#523cc4}
+.edit-row button:disabled{opacity:.3;cursor:default}
+.edit-row button.remove:hover{background:#fff0f3;color:#b11a44}
+.edit-row svg{width:17px;height:17px}
+.edit-row .row-name{flex:1;min-width:0;justify-content:flex-start;gap:10px;text-align:left;color:var(--navy);font:600 14px system-ui}
+.edit-row .branch-space{width:31px;flex:none}
+.edit-row .row-name span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edit-row small{display:block;color:#637190;overflow:hidden;text-overflow:ellipsis;font:400 12px system-ui}
+.edit-row .row-icon{background:#eef1fa;padding:7px;width:32px;height:32px;box-sizing:border-box;border-radius:9px;color:#4d6482}
+.edit-row.branch .row-icon{background:#edeaff;color:#5742c4}
+.edit-row .grip{cursor:grab;color:#9da5be;display:flex;align-items:center;min-height:32px}
+.edit-row[data-drop=inside]{background:#e7e4ff;outline:1px solid #8774ef}
+.edit-row[data-drop=before]{box-shadow:inset 0 2px #6046e9}
+.edit-row[data-drop=after]{box-shadow:inset 0 -2px #6046e9}
+#itemForm input[type=url],#itemForm select{border:1px solid #d5daeb;border-radius:9px;padding:9px;width:100%;min-width:0;background:white;color:var(--navy);font:400 14px system-ui;text-overflow:ellipsis}
+#itemForm label{min-width:0}
+#itemForm .new-window:not([hidden]){display:flex;align-items:center}
+#itemForm input[type=checkbox]{accent-color:#6046e9;width:17px;height:17px}
+#itemForm .profile-buttons{position:sticky;bottom:-20px;background:white;padding-block:10px}
+#itemIcons{display:flex;flex-wrap:wrap;gap:5px;max-height:125px;overflow:auto;padding:5px 2px}
+#itemIcons button{padding:7px;display:grid;place-items:center;background:#f3f5fa;color:#465977}
+#itemIcons button[aria-pressed=true]{background:#6046e9;color:white}
+#itemIcons svg{width:18px;height:18px}
+@media(max-width:600px){
+ .rail-header h2{width:100%}
+ .rail-header button{flex:1}
+ #menuPane{padding:12px 9px 0;gap:8px}
+ .menu-toolbar input{flex-basis:100%}
+ .menu-toolbar button{flex:1;padding-inline:5px}
+ .edit-row{gap:0;padding-left:calc(var(--level) * 12px)}
+ .edit-row .branch-space{width:27px}
+ .edit-row .grip{display:none}
+ .edit-row .row-name{gap:5px;padding-inline:2px;font-size:13px}
+ .edit-row .row-icon{width:25px;height:25px;padding:4px}
+ .edit-row button{padding:5px}
+}
 </style>
 </head>
 <body>
@@ -429,8 +525,18 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 <div class="tooltip" role="tooltip" id="tooltip" hidden></div>
 <dialog id="railDialog" aria-labelledby="railHeading">
  <form id="railForm">
-  <h2 id="railHeading">Kulakçık ayarları</h2>
+  <div class="rail-header">
+   <h2 id="railHeading">Kulakçık ayarları</h2>
+   <button id="editMenu" type="button" aria-controls="menuPane" aria-pressed="false">Menüyü düzenle</button>
+   <button id="manageProfiles" type="button" aria-haspopup="dialog"><span>Profiller</span> <span id="profileCount"></span></button>
+  </div>
   <div class="rail-layout">
+   <div class="rail-context">
+    <label><span>Kategori</span><select id="railScope"></select></label>
+    <label><span>Profil</span><select id="railProfile" aria-describedby="railScopeHint"></select></label>
+    <button id="saveRailProfile" type="button" aria-haspopup="dialog">Profil olarak kaydet</button>
+    <p id="railScopeHint" role="status"></p>
+   </div>
    <div class="rail-demo">
     <div class="preview-heading">
      <span>Canlı önizleme</span>
@@ -520,10 +626,62 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
    </div>
    </fieldset>
   </div>
+  <div id="menuPane" hidden>
+   <div class="menu-toolbar">
+    <input type="search" id="treeFilter" autocomplete="off" placeholder="Menüde ara" aria-label="Menüde ara">
+    <button type="button" id="addCategory">+ Kategori</button>
+    <button type="button" id="addLink">+ Bağlantı</button>
+   </div>
+   <p class="profile-note">Düzenlemek için öğeye tıkla. Oklarla sırala veya sürükleyip başka bir kategoriye bırak.</p>
+   <div id="menuTree"></div>
+  </div>
+  <p id="railSaveError" role="alert" hidden></p>
   <div class="rail-actions">
    <button id="resetRails" type="button">Varsayılanlara dön</button>
    <button id="cancelRails" type="button">İptal</button>
    <button type="submit">Kaydet</button>
+  </div>
+ </form>
+</dialog>
+<dialog id="itemDialog" class="profile-dialog" aria-labelledby="itemHeading">
+ <form id="itemForm">
+  <h3 id="itemHeading"></h3>
+  <label><span>Ad</span><input id="itemName" type="text" required maxlength="80" autocomplete="off"></label>
+  <label><span>Üst kategori</span><select id="itemParent"></select></label>
+  <label id="itemProfileRow"><span>Profil</span><select id="itemProfile"></select></label>
+  <label id="itemUrlRow"><span>Bağlantı adresi</span><input type="url" id="itemUrl" placeholder="https://" autocomplete="off"><small class="profile-note">Örnek menü öğesi için boş bırakabilirsin.</small></label>
+  <label class="new-window" id="itemTabRow"><input type="checkbox" id="itemTab"><span>Yeni sekmede aç</span></label>
+  <div><strong>Simge</strong><div id="itemIcons" role="group" aria-label="Simge"></div></div>
+  <p class="profile-note" id="itemNote"></p>
+  <p id="itemError" role="alert" hidden></p>
+  <div class="profile-buttons"><button id="cancelItem" type="button">İptal</button><button type="submit">Uygula</button></div>
+ </form>
+</dialog>
+<dialog id="removeDialog" class="profile-dialog" aria-labelledby="removeHeading">
+ <form id="removeForm">
+  <h3 id="removeHeading">Öğeyi sil</h3>
+  <p id="removeHelp" class="profile-note"></p>
+  <div class="profile-buttons"><button type="button" id="cancelRemove">İptal</button><button type="submit" class="danger">Sil</button></div>
+ </form>
+</dialog>
+<dialog id="railLibrary" class="profile-dialog" aria-labelledby="railLibraryHeading">
+ <div class="profile-library">
+  <h3 id="railLibraryHeading">Kulakçık profilleri</h3>
+  <p class="profile-note">Profil ve kategori değişiklikleri ana pencerede Kaydet'e bastığında kalıcı olur.</p>
+  <div id="railLibraryList"></div>
+  <div class="profile-buttons"><button id="closeLibrary" type="button">Kapat</button></div>
+ </div>
+</dialog>
+<dialog id="profileDialog" class="profile-dialog" aria-labelledby="profileHeading">
+ <form id="profileForm">
+  <h3 id="profileHeading"></h3>
+  <label id="profileNameRow"><span>Profil adı</span><input id="railProfileName" type="text" maxlength="60" required autocomplete="off"></label>
+  <p id="profileHelp" class="profile-note"></p>
+  <div id="profileTargets" hidden></div>
+  <p id="profileError" role="alert" hidden></p>
+  <div class="profile-buttons">
+   <button id="cancelProfile" type="button">İptal</button>
+   <button id="confirmProfile" type="submit"></button>
   </div>
  </form>
 </dialog>
@@ -532,6 +690,65 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 'use strict';
 // Bind the original static copy once. User-created names are handled separately.
 const translations={
+ "Menüyü düzenle":["Edit menu","Menü bearbeiten"],
+ "Menü içeriği":["Menu content","Menüinhalt"],
+ "Menüde ara":["Search menu","Menü durchsuchen"],
+ "+ Kategori":["+ Category","+ Kategorie"],
+ "+ Bağlantı":["+ Link","+ Link"],
+ "Düzenlemek için öğeye tıkla. Oklarla sırala veya sürükleyip başka bir kategoriye bırak.":["Select an item to edit it. Use the arrows to reorder it or drag it into another category.","Zum Bearbeiten einen Eintrag wählen. Mit den Pfeilen sortieren oder in eine andere Kategorie ziehen."],
+ "Ad":["Name","Name"],
+ "Üst kategori":["Parent category","Übergeordnete Kategorie"],
+ "Bağlantı adresi":["Link URL","Link-Adresse"],
+ "Örnek menü öğesi için boş bırakabilirsin.":["Leave blank for a sample menu item.","Für einen Beispieleintrag leer lassen."],
+ "Yeni sekmede aç":["Open in a new tab","In neuem Tab öffnen"],
+ "Simge":["Icon","Symbol"],
+ "Öğeyi sil":["Delete item","Eintrag löschen"],
+ "Kategori ekle":["Add category","Kategorie hinzufügen"],
+ "Bağlantı ekle":["Add link","Link hinzufügen"],
+ "Kategoriyi düzenle":["Edit category","Kategorie bearbeiten"],
+ "Bağlantıyı düzenle":["Edit link","Link bearbeiten"],
+ "Bağlantı":["Link","Link"],
+ "Bu kategori boş.":["This category is empty.","Diese Kategorie ist leer."],
+ "Yukarı taşı":["Move up","Nach oben"],
+ "Aşağı taşı":["Move down","Nach unten"],
+ "Alt öğeleri göster":["Expand branch","Zweig öffnen"],
+ "Alt öğeleri gizle":["Collapse branch","Zweig schließen"],
+ "Düzenle":["Edit","Bearbeiten"],
+ "Taşı":["Move","Verschieben"],
+ "“{0}” ve tüm alt öğeleri silinecek.":["“{0}” and all its contents will be deleted.","„{0}“ und alle untergeordneten Einträge werden gelöscht."],
+ "“{0}” silinecek.":["“{0}” will be deleted.","„{0}“ wird gelöscht."],
+ "Bu menüde aynı adla bir öğe var.":["An item with that name already exists in this menu.","In diesem Menü gibt es bereits einen Eintrag mit diesem Namen."],
+ "Bir ad gir.":["Enter a name.","Gib einen Namen ein."],
+ "http:// veya https:// ile başlayan bir adres gir.":["Enter an address starting with http:// or https://.","Gib eine Adresse mit http:// oder https:// ein."],
+ "En fazla üç kategori seviyesi kullanılabilir.":["You can nest up to three category levels.","Bis zu drei Kategorieebenen sind möglich."],
+ "Bu öğe buraya taşınamaz.":["You can’t move this item here.","Dieser Eintrag kann hier nicht abgelegt werden."],
+ "Profil":["Profile","Profil"],
+ "Profiller":["Profiles","Profile"],
+ "Kategori":["Category","Kategorie"],
+ "Profil olarak kaydet":["Save as profile","Als Profil speichern"],
+ "Profil adı":["Profile name","Profilname"],
+ "Kulakçık profilleri":["Rail profiles","Leistenprofile"],
+ "Profil ve kategori değişiklikleri ana pencerede Kaydet'e bastığında kalıcı olur.":["Select Save in the main dialog to keep changes to profiles and categories.","Speichere die Änderungen an Profilen und Kategorien im Hauptfenster."],
+ "Henüz profil yok. Kulakçık ayarlarında Profil olarak kaydet'i kullan.":["No profiles yet. Use Save as profile in Rail settings.","Noch keine Profile. Wähle Als Profil speichern in den Leisteneinstellungen."],
+ "Özel ayarlar":["Custom settings","Eigene Einstellungen"],
+ "Üst menüden al":["Inherit from parent","Vom übergeordneten Menü"],
+ "Ana menü ayarları, kendi ayarı olmayan kategorilerde de kullanılır.":["Main menu settings apply to categories without their own settings.","Die Einstellungen des Hauptmenüs gelten auch für Kategorien ohne eigene Einstellungen."],
+ "Bu ayarlar yalnızca bu kategoriye ve onu izleyen alt kategorilere uygulanır.":["These settings apply to this category and subcategories that inherit from it.","Diese Einstellungen gelten für diese Kategorie und alle Unterkategorien, die sie übernehmen."],
+ "Üst menüden geliyor ({0}). Bir ayarı değiştirirsen bu kategoriye özel olur.":["Inherited from the parent ({0}). Editing a setting creates a custom configuration for this category.","Vom übergeordneten Menü übernommen ({0}). Änderungen gelten als eigene Einstellungen dieser Kategorie."],
+ "Bu profildeki değişiklikler bağlı tüm kategorilere yansır. Bağlı kategori sayısı: {0}.":["Edits update all linked categories ({0}). Choose Custom settings to edit this category independently.","Änderungen gelten für alle verknüpften Kategorien ({0}). Wähle Eigene Einstellungen für unabhängige Änderungen."],
+ "Bağlı kategori yok":["No linked categories","Keine verknüpften Kategorien"],
+ "Bağlı kategoriler":["Linked categories","Verknüpfte Kategorien"],
+ "Yeniden adlandır":["Rename","Umbenennen"],
+ "Sil":["Delete","Löschen"],
+ "Oluştur ve bağla":["Create and link","Erstellen und verknüpfen"],
+ "Uygula":["Apply","Übernehmen"],
+ "Geçerli ayarlar yeni bir profile kaydedilip şu kategoriye bağlanacak: {0}.":["The new profile will use the current settings and link to {0}.","Das neue Profil übernimmt die aktuellen Einstellungen und wird mit {0} verknüpft."],
+ "Yeni ad tüm bağlı kategorilerde görünür.":["The new name appears in all linked categories.","Der neue Name erscheint in allen verknüpften Kategorien."],
+ "İşaretlediğin kategoriler bu profile bağlanır. Bağlantıyı kaldırırsan son ayarlar özel ayar olarak korunur.":["Checked categories will switch to this profile. Unlinked categories keep their last settings as custom settings.","Markierte Kategorien wechseln zu diesem Profil. Beim Trennen bleiben die letzten Einstellungen als eigene Einstellungen erhalten."],
+ "Bu profil silinsin mi? Bağlı kategoriler son ayarlarını koruyacak.":["Delete this profile? Linked categories will keep their last settings.","Dieses Profil löschen? Verknüpfte Kategorien behalten ihre letzten Einstellungen."],
+ "Bir profil adı gir.":["Enter a profile name.","Gib einen Profilnamen ein."],
+ "Bu ad zaten kullanılıyor.":["That name is already in use.","Dieser Name wird bereits verwendet."],
+ "Kaydedilemedi. Tarayıcı depolama alanını kontrol et.":["Could not save. Check your browser storage.","Speichern fehlgeschlagen. Prüfe den Browserspeicher."],
  "Canlı önizleme":["Live preview","Live-Vorschau"],
  "Tekrar oynat":["Replay","Wiederholen"],
  "Aç":["Open","Öffnen"],
@@ -768,6 +985,11 @@ window.addEventListener('pageshow',()=>{
  lang=saved;applyLanguage();refreshLanguage();
 });
 const paths={
+ folder:'<path d="M3 5h7l2 3h9v12H3Z"/>',
+ link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
+ grip:'<path stroke-width="3" d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"/>',
+ trash:'<path d="M4 6h16M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/>',
+ up:'<path d="M12 20V4m-7 7 7-7 7 7"/>',down:'<path d="M12 4v16m-7-7 7 7 7-7"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
  box:'<path d="M12 3 3 8l9 5 9-5-9-5ZM3 8v9l9 5 9-5V8M12 13v9"/>',
  layers:'<path d="m12 3 10 6-10 6L2 9l10-6ZM2 13l10 6 10-6M2 17l10 6 10-6"/>',
@@ -837,12 +1059,49 @@ const root={
  leaf('Ekip','users'),leaf('Etkinlik','activity'),leaf('Bildirim Geçmişi','history'),leaf('Veri Aktarımı','database'),leaf('Rehber','book')]),
  group('Kuruluma özel','puzzle',[leaf('Vitrin Duyurusu','megaphone')])
  ]};
-const byId=new Map();
-function register(node,parents=[]){byId.set(node.id,{node,parents});(node.children||[]).forEach(child=>register(child,[...parents,node]))}
-register(root);
+const railKey='menu-samples.stacked-rail.v1';
+let savedState;
+try{savedState=JSON.parse(localStorage.getItem(railKey))}catch{}
+function validLink(value){
+ if(!/^https?:\/\//i.test(value))return false;
+ try{return !!new URL(value).hostname}catch{return false}
+}
+function validMenu(items,depth=0,seen=new Set()){
+ if(!Array.isArray(items)||depth>3)return false;
+ return items.every(item=>{
+  if(!item||typeof item.id!=='string'||!/^([a-z0-9-]+)$/i.test(item.id)||['root','constructor','prototype'].includes(item.id)||seen.has(item.id))return false;
+  seen.add(item.id);
+  if(typeof item.name!=='string'||!item.name.trim()||!Object.hasOwn(paths,item.icon))return false;
+  return item.children!==undefined?validMenu(item.children,depth+1,seen):!item.url||validLink(item.url);
+ });
+}
+if(savedState?.version===2&&validMenu(savedState.menu))root.children=savedState.menu;
+function indexTree(tree){
+ const entries=new Map();
+ function visit(node,parents){
+  entries.set(node.id,{node,parents});
+  if(node.children){
+   node.railKey=node.id;
+   for(const child of node.children)visit(child,[...parents,node]);
+  }
+ }
+ visit(tree,[]);
+ return entries;
+}
+function menuSnapshot(children){
+ return children.map(node=>{
+  const item={id:node.id,name:node.originalName,icon:node.icon};
+  if(node.custom)item.custom=true;
+  if(node.children)item.children=menuSnapshot(node.children);
+  else if(node.url){item.url=node.url;item.newTab=node.newTab}
+  return item;
+ });
+}
+function localizeNode(node){node.name=node.custom?node.originalName:t(node.originalName)}
+let byId=indexTree(root);
 for(const {node} of byId.values()){
  node.originalName=node.name;
- node.name=t(node.originalName);
+ localizeNode(node);
 }
 
 const SLIDE_DURATION=370;
@@ -851,7 +1110,7 @@ const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const stack=$('stackHistory'),search=$('search');
 let menuContent=$('menuContent');
-let navPath=[], selected=root.children[0], query='', activeTransition=null, collapsed=false, hoverPreview=false, suppressPeek=false, hoverTimer=null, modeTimer=null;
+let navPath=[], selected=root.children[0]?.children?null:root.children[0], query='', activeTransition=null, collapsed=false, hoverPreview=false, suppressPeek=false, hoverTimer=null, modeTimer=null;
 const iconMode=()=>collapsed&&!hoverPreview;
 const canPeek=()=>iconMode()&&!suppressPeek&&matchMedia('(hover: hover) and (pointer: fine)').matches;
 const scrollByLevel=new Map();
@@ -878,6 +1137,7 @@ function setPath(next,dir='forward'){
  query='';search.value='';$('collapsedSearch').dataset.hasQuery='false';
  if(changed){
   navPath=next;
+  activateRailCategory();
   updateHeading(next);
   syncStack();
   renderMenu(!hadQuery?dir:'',dir==='back'?(scrollByLevel.get(currentNode().id)||0):0);
@@ -894,6 +1154,10 @@ function choose(node,keyboard=false){
   setPath(next,returning?'back':'forward');
   if(keyboard)menuContent.querySelector('button')?.focus();
  }else{
+  if(node.url&&validLink(node.url)){
+   if(node.newTab)window.open(node.url,'_blank','noopener,noreferrer');
+   else{location.assign(node.url);return}
+  }
   const reveal=!!query||!samePath(ancestors);
   selected=node;
   setPath(ancestors,ancestors.length<navPath.length?'back':'forward');
@@ -991,7 +1255,7 @@ function makeItem(node,resultPath){
 }
 function syncSelection(){
  for(const b of [...menuContent.querySelectorAll('.menu-item'),...$('rootSlot').querySelectorAll('.menu-item')]){
-  const active=b.dataset.id===selected.id;
+  const active=b.dataset.id===selected?.id;
   b.classList.toggle('selected',active);
   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
@@ -1041,7 +1305,8 @@ function renderMenu(dir='',restoreScroll=0){
   items.forEach(({node,parents})=>menuContent.append(makeItem(node,parents.filter(n=>n!==root).map(n=>n.name).join(' › '))));
  }else{
   const node=currentNode();
-  if(node===root){section(t('Yönetim'));root.children.slice(1).forEach(n=>menuContent.append(makeItem(n)))}
+  if(!node.children.length)section(t('Bu kategori boş.'));
+  else if(node===root){if(root.children.length>1)section(t('Yönetim'));root.children.slice(1).forEach(n=>menuContent.append(makeItem(n)))}
   else node.children.forEach(n=>menuContent.append(makeItem(n)));
  }
  syncSelection();
@@ -1078,17 +1343,21 @@ function openSearch(){
 $('collapseToggle').onclick=()=>setCollapsed(!collapsed);
 $('collapseToggle').addEventListener('pointerenter',cancelHoverTimer);
 const railShell=$('sidebarShell'),railPanel=railShell.querySelector('.sidebar-panel');
-const railDialog=$('railDialog'),railForm=$('railForm'),railKey='menu-samples.stacked-rail.v1';
+const railDialog=$('railDialog'),railForm=$('railForm');
 const railInputs=Array.from(railForm.querySelectorAll('input[type="range"]'));
 const railOrders=[$('railOpenOrder'),$('railCloseOrder')];
 const railSelects=[...railOrders,$('railOpenEffect'),$('railCloseEffect')];
-function readRailOptions(){
- let stored;
- try{stored=JSON.parse(localStorage.getItem(railKey))}catch{}
+// Bind profiles to persistent node IDs. Names, parents and languages may change.
+const categoriesOf=entries=>new Map([...entries].filter(([,entry])=>entry.node.children));
+let railCategories=categoriesOf(byId);
+function categoryTitle({node,parents}){
+ return [...parents.slice(1),node].map(item=>item.name).join(' › ');
+}
+function normalizeRails(stored){
  const options={keepOpen:stored?.keepOpen===true};
  for(const select of railSelects){
   const value=stored?.[select.id];
-  options[select.id]=Array.from(select.options).some(option=>option.value===value)?value:select.value;
+  options[select.id]=Array.from(select.options).some(option=>option.value===value)?value:(select.querySelector('[selected]')||select.options[0]).value;
  }
  for(const input of railInputs){
   const value=stored?.[input.id];
@@ -1097,7 +1366,99 @@ function readRailOptions(){
  }
  return options;
 }
-let railOptions=readRailOptions();
+function readRailState(){
+ const stored=savedState;
+ // Earlier versions stored a single set of options for the entire tree.
+ const state={profiles:[],categories:{root:{settings:normalizeRails(stored)}}};
+ if(stored?.version!==2)return state;
+ if(Array.isArray(stored.profiles)){
+  for(const item of stored.profiles){
+   if(typeof item?.id!=='string'||!item.id||typeof item.name!=='string'||!item.name.trim())continue;
+   if(state.profiles.some(p=>p.id===item.id))continue;
+   state.profiles.push({id:item.id,name:item.name,settings:normalizeRails(item.settings)});
+  }
+ }
+ for(const key of railCategories.keys()){
+  const entry=stored.categories?.[key];
+  if(!entry)continue;
+  if(state.profiles.some(p=>p.id===entry.profileId))state.categories[key]={profileId:entry.profileId};
+  else if(entry.settings)state.categories[key]={settings:normalizeRails(entry.settings)};
+ }
+ return state;
+}
+function railSource(state,key){
+ const {node,parents}=railCategories.get(key);
+ for(const category of [node,...parents.slice().reverse()]){
+  const entry=state.categories[category.railKey];
+  if(entry?.settings)return entry;
+  const profile=entry&&state.profiles.find(p=>p.id===entry.profileId);
+  if(profile)return profile;
+ }
+ return {settings:normalizeRails()};
+}
+let railState=readRailState(),railOptions=railSource(railState,'root').settings;
+function activateRailCategory(){
+ clearTimeout(tuckTimer);tuckTimer=null;
+ railOptions=railSource(railState,currentNode().railKey).settings;
+ if(railShell.classList.contains('rails-tucked')||motions.has(railShell))snapRails(railShell,false,railOptions);
+}
+const scopeSelect=$('railScope'),bindingSelect=$('railProfile');
+const library=$('railLibrary'),profileDialog=$('profileDialog');
+let editorState,editingCategory;
+function linkedTitles(profile){
+ return [...railCategories].filter(([key])=>editorState.categories[key]?.profileId===profile.id)
+  .map(([,category])=>categoryTitle(category));
+}
+function updateScopeHint(){
+ const entry=editorState.categories[editingCategory];
+ const source=railSource(editorState,editingCategory);
+ if(!entry)$('railScopeHint').textContent=t('Üst menüden geliyor ({0}). Bir ayarı değiştirirsen bu kategoriye özel olur.',source.name||t('Özel ayarlar'));
+ else if(entry.profileId)$('railScopeHint').textContent=t('Bu profildeki değişiklikler bağlı tüm kategorilere yansır. Bağlı kategori sayısı: {0}.',linkedTitles(source).length);
+ else $('railScopeHint').textContent=t(editingCategory==='root'?'Ana menü ayarları, kendi ayarı olmayan kategorilerde de kullanılır.':'Bu ayarlar yalnızca bu kategoriye ve onu izleyen alt kategorilere uygulanır.');
+}
+function populateRailFields(settings){
+ $('keepRails').checked=settings.keepOpen;
+ for(const input of [...railInputs,...railSelects])input.value=settings[input.id];
+ showRailValues();
+}
+function loadRailScope(){
+ const entry=editorState.categories[editingCategory];
+ scopeSelect.value=editingCategory;
+ bindingSelect.replaceChildren();
+ if(editingCategory!=='root')bindingSelect.add(new Option(t('Üst menüden al'),'inherit'));
+ bindingSelect.add(new Option(t('Özel ayarlar'),'custom'));
+ for(const profile of editorState.profiles)bindingSelect.add(new Option(profile.name,profile.id));
+ bindingSelect.value=entry?.profileId||(entry?'custom':'inherit');
+ $('profileCount').textContent='('+editorState.profiles.length+')';
+ updateScopeHint();
+ populateRailFields(railSource(editorState,editingCategory).settings);
+ if($('menuPane').hidden)previewRails('replay');
+ else renderMenuEditor();
+}
+function stageRailScope(){
+ if(!$('menuPane').hidden)return;
+ const entry=editorState.categories[editingCategory];
+ if(!entry)return;
+ railSource(editorState,editingCategory).settings=draftRails();
+}
+function makeCustom(){
+ editorState.categories[editingCategory]={settings:draftRails()};
+ bindingSelect.value='custom';
+ updateScopeHint();
+}
+scopeSelect.onchange=()=>{
+ stageRailScope();
+ editingCategory=scopeSelect.value;
+ loadRailScope();
+};
+bindingSelect.onchange=()=>{
+ const id=bindingSelect.value;
+ if(id==='inherit')delete editorState.categories[editingCategory];
+ else if(id==='custom')makeCustom();
+ else editorState.categories[editingCategory]={profileId:id};
+ loadRailScope();
+};
+
 function showRailValues(){
  $('railPlacement').disabled=$('railAuto').disabled=$('keepRails').checked;
  $('railInterval').disabled=railOrders.every(select=>select.value==='together');
@@ -1110,12 +1471,17 @@ function showRailValues(){
 }
 $('railOptions').onclick=()=>{
  revealRails();hideTip();
- $('keepRails').checked=railOptions.keepOpen;
- for(const input of [...railInputs,...railSelects])input.value=railOptions[input.id];
- showRailValues();
+ editorState=structuredClone(railState);
+ editingCategory=currentNode().railKey;
+ editorRoot=structuredClone(root);
+ collapsedBranches.clear();
+ $('treeFilter').value='';
+ indexDraft();
+ setEditorPane(false);
+ $('railSaveError').hidden=true;
  railDialog.showModal();
  railForm.querySelector('.rail-layout').scrollTop=0;
- previewRails('open');
+ loadRailScope();
 };
 function draftRails(){
  const options={keepOpen:$('keepRails').checked};
@@ -1124,20 +1490,351 @@ function draftRails(){
  return options;
 }
 railForm.addEventListener('input',event=>{
+ if(event.target===scopeSelect||event.target===bindingSelect||event.target===$('treeFilter'))return;
+ if(!editorState.categories[editingCategory])makeCustom();
  showRailValues();
  const id=event.target.id;
  const closing=id.startsWith('railClose')||id==='railDuration'||id==='railWidth';
  const mode=closing?'close':id==='railInterval'||id==='railDelay'?'replay':'open';
  previewRails(mode,event.target.type==='range'?100:0);
 });
-$('resetRails').onclick=()=>{railForm.reset();showRailValues();previewRails('replay')};
+$('resetRails').onclick=()=>{
+ populateRailFields(normalizeRails());
+ if(!editorState.categories[editingCategory])makeCustom();
+ previewRails('replay');
+};
 $('cancelRails').onclick=()=>railDialog.close();
 railForm.onsubmit=event=>{
  event.preventDefault();
- railOptions=draftRails();
- try{localStorage.setItem(railKey,JSON.stringify(railOptions))}catch{}
+ stageRailScope();
+ const menu=menuSnapshot(editorRoot.children);
+ try{localStorage.setItem(railKey,JSON.stringify({version:2,...editorState,menu}))}
+ catch{
+  $('railSaveError').textContent=t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.');
+  $('railSaveError').hidden=false;
+  return;
+ }
+ railState=editorState;
+ applyEditedMenu();
  railDialog.close();
 };
+
+// All library operations share the settings draft. Cancel leaves saved links intact.
+function renderRailLibrary(){
+ const list=$('railLibraryList');
+ list.replaceChildren();
+ if(!editorState.profiles.length)list.textContent=t("Henüz profil yok. Kulakçık ayarlarında Profil olarak kaydet'i kullan.");
+ for(const profile of editorState.profiles){
+  const row=document.createElement('div'),title=document.createElement('strong');
+  const summary=document.createElement('span'),tools=document.createElement('div');
+  row.className='profile-row';summary.className='profile-note';tools.className='profile-buttons';
+  title.textContent=profile.name;
+  summary.textContent=linkedTitles(profile).join(' · ')||t('Bağlı kategori yok');
+  for(const [action,label] of [['link','Bağlı kategoriler'],['rename','Yeniden adlandır'],['delete','Sil']]){
+   const button=document.createElement('button');
+   button.type='button';button.textContent=t(label);
+   if(action==='delete')button.className='danger';
+   button.onclick=()=>openProfileAction(action,profile);
+   tools.append(button);
+  }
+  row.append(title,summary,tools);
+  list.append(row);
+ }
+}
+$('manageProfiles').onclick=()=>{
+ stageRailScope();
+ renderRailLibrary();
+ library.showModal();
+};
+$('closeLibrary').onclick=()=>library.close();
+$('saveRailProfile').onclick=()=>openProfileAction('create');
+$('cancelProfile').onclick=()=>profileDialog.close();
+let profileAction,profileTarget;
+function openProfileAction(action,profile=null){
+ profileAction=action;profileTarget=profile;
+ const naming=action==='create'||action==='rename',input=$('railProfileName');
+ const [title,help,button]={
+  create:['Profil olarak kaydet',t('Geçerli ayarlar yeni bir profile kaydedilip şu kategoriye bağlanacak: {0}.',categoryTitle(railCategories.get(editingCategory))),'Oluştur ve bağla'],
+  rename:['Yeniden adlandır',t('Yeni ad tüm bağlı kategorilerde görünür.'),'Uygula'],
+  link:['Bağlı kategoriler',t('İşaretlediğin kategoriler bu profile bağlanır. Bağlantıyı kaldırırsan son ayarlar özel ayar olarak korunur.'),'Uygula'],
+  delete:['Sil',t('Bu profil silinsin mi? Bağlı kategoriler son ayarlarını koruyacak.'),'Sil']
+ }[action];
+ $('profileHeading').textContent=t(title)+(profile?' · '+profile.name:'');
+ $('profileHelp').textContent=help;
+ $('profileNameRow').hidden=input.disabled=!naming;
+ input.value=profile?.name||'';
+ $('profileError').hidden=true;
+ $('confirmProfile').textContent=t(button);
+ $('confirmProfile').classList.toggle('danger',action==='delete');
+ const targets=$('profileTargets');
+ targets.replaceChildren();targets.hidden=action!=='link';
+ if(action==='link'){
+  for(const [key,category] of railCategories){
+   const label=document.createElement('label'),check=document.createElement('input');
+   const linked=editorState.categories[key]?.profileId;
+   check.type='checkbox';check.value=key;check.checked=linked===profile.id;
+   label.append(check,categoryTitle(category));
+   if(linked&&!check.checked){
+    const note=document.createElement('small');
+    note.textContent=railSource(editorState,key).name;
+    label.append(note);
+   }
+   targets.append(label);
+  }
+ }
+ profileDialog.showModal();
+ if(naming)input.select();
+}
+$('profileForm').onsubmit=event=>{
+ event.preventDefault();
+ const profile=profileTarget,action=profileAction;
+ if(action==='create'||action==='rename'){
+  const name=$('railProfileName').value.trim().normalize('NFC');
+  const duplicate=editorState.profiles.some(p=>p!==profile&&p.name.toLowerCase()===name.toLowerCase());
+  if(!name||duplicate){
+   $('profileError').textContent=t(!name?'Bir profil adı gir.':'Bu ad zaten kullanılıyor.');
+   $('profileError').hidden=false;
+   $('railProfileName').focus();return;
+  }
+  if(action==='rename')profile.name=name;
+  else{
+   const id=crypto.randomUUID();
+   editorState.profiles.push({id,name,settings:draftRails()});
+   editorState.categories[editingCategory]={profileId:id};
+  }
+ }else{
+  const selected=new Set([...$('profileTargets').querySelectorAll('input:checked')].map(input=>input.value));
+  for(const key of railCategories.keys()){
+   if(selected.has(key))editorState.categories[key]={profileId:profile.id};
+   else if(editorState.categories[key]?.profileId===profile.id)
+    editorState.categories[key]={settings:{...profile.settings}};
+  }
+  if(action==='delete')editorState.profiles=editorState.profiles.filter(p=>p!==profile);
+ }
+ profileDialog.close();
+ if(library.open)renderRailLibrary();
+ loadRailScope();
+};
+
+// The menu tree and profile assignments are saved as one draft.
+let editorRoot,editorIndex,itemTarget,itemFolder,itemIcon,dragId;
+const collapsedBranches=new Set();
+const treeView=$('menuTree'),itemDialog=$('itemDialog'),itemForm=$('itemForm');
+const itemName=$('itemName'),itemParent=$('itemParent'),itemProfile=$('itemProfile');
+function indexDraft(){
+ editorIndex=indexTree(editorRoot);
+ railCategories=categoriesOf(editorIndex);
+ if(!railCategories.has(editingCategory))editingCategory='root';
+ scopeSelect.replaceChildren(...Array.from(railCategories,([key,entry])=>new Option(categoryTitle(entry),key)));
+ scopeSelect.value=editingCategory;
+}
+function applyEditedMenu(){
+ const previous=[...navPath].reverse();
+ root.children=editorRoot.children;
+ byId=indexTree(root);railCategories=categoriesOf(byId);
+ const closest=previous.map(item=>byId.get(item.id)).find(Boolean);
+ navPath=closest?[...closest.parents.slice(1),closest.node]:[];
+ selected=byId.get(selected?.id)?.node||null;
+ scrollByLevel.clear();hideTip();
+ activateRailCategory();
+ stack.replaceChildren();updateRootSlot();updateHeading(navPath);syncStack();
+ renderMenu('', $('navScroll').scrollTop);
+}
+function setEditorPane(showMenu){
+ $('menuPane').hidden=!showMenu;
+ railForm.querySelector('.rail-layout').hidden=showMenu;
+ $('resetRails').hidden=showMenu;
+ $('railHeading').textContent=t(showMenu?'Menü içeriği':'Kulakçık ayarları');
+ $('editMenu').textContent=t(showMenu?'Kulakçık ayarları':'Menüyü düzenle');
+ $('editMenu').setAttribute('aria-pressed',String(showMenu));
+ if(showMenu){cancelPreview();renderMenuEditor()}
+}
+$('editMenu').onclick=()=>{
+ if($('menuPane').hidden){stageRailScope();setEditorPane(true)}
+ else{setEditorPane(false);loadRailScope()}
+};
+$('treeFilter').oninput=()=>renderMenuEditor();
+$('treeFilter').onkeydown=event=>{if(event.key==='Enter')event.preventDefault()};
+function canContain(item,parent){
+ if(!parent?.node.children||parent.node===item||parent.parents.includes(item))return false;
+ function levels(node){
+  if(!node.children)return 0;
+  return 1+node.children.reduce((max,child)=>Math.max(max,levels(child)),0);
+ }
+ return parent.parents.length+levels(item)<=3;
+}
+function sameName(parent,name,item){
+ const key=text=>text.trim().normalize('NFC').toLocaleLowerCase(lang);
+ return parent.children.some(child=>child!==item&&key(child.name)===key(name));
+}
+function updateTree(focusId){
+ indexDraft();
+ if(focusId){
+  $('treeFilter').value='';
+  for(const parent of editorIndex.get(focusId).parents)collapsedBranches.delete(parent.id);
+ }
+ renderMenuEditor();
+ if(focusId)treeView.querySelector('[data-id="'+focusId+'"] .row-name')?.focus();
+}
+function moveItem(item,parent,before=null){
+ const old=editorIndex.get(item.id).parents.at(-1);
+ if(!canContain(item,editorIndex.get(parent.id))||item===before)return;
+ if(old!==parent&&sameName(parent,item.name,item))return;
+ old.children.splice(old.children.indexOf(item),1);
+ parent.children.splice(before?parent.children.indexOf(before):parent.children.length,0,item);
+ updateTree(item.id);
+}
+function renderMenuEditor(){
+ const filter=$('treeFilter').value.trim().toLocaleLowerCase(lang);
+ const offset=treeView.scrollTop;
+ treeView.replaceChildren();
+ for(const {node,parents} of editorIndex.values()){
+  if(node===editorRoot)continue;
+  const path=categoryTitle({node,parents});
+  if(filter?!path.toLocaleLowerCase(lang).includes(filter):parents.some(p=>collapsedBranches.has(p.id)))continue;
+  const folder=!!node.children,parent=parents.at(-1),items=parent.children,index=items.indexOf(node);
+  const row=document.createElement('div');
+  row.className='edit-row'+(folder?' branch':'');row.dataset.id=node.id;
+  row.style.setProperty('--level',filter?0:parents.length-1);
+  function button(label,symbol,action,cls=''){
+   const b=document.createElement('button');b.type='button';b.className=cls;
+   b.title=t(label);b.setAttribute('aria-label',b.title+' · '+node.name);
+   b.innerHTML=icon(symbol);b.onclick=action;row.append(b);
+   return b;
+  }
+  const grip=document.createElement('span');grip.className='grip';grip.innerHTML=icon('grip');grip.title=t('Taşı');row.append(grip);
+  if(folder&&node.children.length&&!filter){
+   const closed=collapsedBranches.has(node.id);
+   const toggle=button(closed?'Alt öğeleri göster':'Alt öğeleri gizle',closed?'right':'down',()=>{
+    if(closed)collapsedBranches.delete(node.id);else collapsedBranches.add(node.id);
+    renderMenuEditor();
+   });
+   toggle.setAttribute('aria-expanded',String(!closed));
+  }else if(!filter){
+   const spacer=document.createElement('span');spacer.className='branch-space';row.append(spacer);
+  }
+  const edit=button('Düzenle',node.icon,()=>editItem(node,folder),'row-name');
+  edit.firstChild.classList.add('row-icon');
+  const label=document.createElement('span'),detail=document.createElement('small');
+  label.textContent=node.name;
+  const source=folder?railSource(editorState,node.id):null;
+  detail.textContent=filter?path:folder?
+    [t('Kategori'),node.children.length,source.name||''].filter(v=>v!=='').join(' · '):
+    node.url||t('Bağlantı');
+  label.append(detail);edit.append(label);edit.title=path;
+  button('Yukarı taşı','up',()=>moveItem(node,parent,items[index-1])).disabled=index===0;
+  button('Aşağı taşı','down',()=>moveItem(node,parent,items[index+2])).disabled=index===items.length-1;
+  button('Sil','trash',()=>confirmRemoval(node),'remove');
+  row.draggable=true;
+  row.ondragstart=event=>{
+   dragId=node.id;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',node.id);
+  };
+  row.ondragend=()=>{dragId=null;clearDrop()};
+  function destination(event){
+   const moving=editorIndex.get(dragId)?.node;
+   if(!moving||moving===node)return;
+   const box=row.getBoundingClientRect(),at=(event.clientY-box.top)/box.height;
+   const side=folder&&at>.23&&at<.77?'inside':at<.5?'before':'after';
+   const dest=side==='inside'?node:parent;
+   if(!canContain(moving,editorIndex.get(dest.id))||sameName(dest,moving.name,moving))return;
+   return {moving,dest,side,before:side==='inside'?null:side==='before'?node:items[index+1]};
+  }
+  row.ondragover=event=>{
+   clearDrop();const target=destination(event);if(!target)return;
+   event.preventDefault();row.dataset.drop=target.side;
+  };
+  row.ondragleave=event=>{if(!row.contains(event.relatedTarget))delete row.dataset.drop};
+  row.ondrop=event=>{
+   event.preventDefault();clearDrop();const target=destination(event);dragId=null;
+   if(target)moveItem(target.moving,target.dest,target.before);
+  };
+  treeView.append(row);
+ }
+ if(!treeView.children.length)treeView.textContent=filter?t('Menü bulunamadı.'):t('Bu kategori boş.');
+ treeView.scrollTop=offset;
+}
+function clearDrop(){treeView.querySelectorAll('[data-drop]').forEach(row=>delete row.dataset.drop)}
+function editItem(node,folder){
+ itemTarget=node;itemFolder=folder;
+ $('itemHeading').textContent=t(node?(folder?'Kategoriyi düzenle':'Bağlantıyı düzenle'):(folder?'Kategori ekle':'Bağlantı ekle'));
+ $('itemError').hidden=true;
+ itemName.value=node?.name||'';
+ $('itemUrlRow').hidden=$('itemTabRow').hidden=$('itemUrl').disabled=folder;
+ $('itemProfileRow').hidden=!folder;
+ $('itemUrl').value=node?.url||'';
+ $('itemTab').checked=node?.newTab!==false;
+ itemParent.replaceChildren();
+ const currentParent=node?editorIndex.get(node.id).parents.at(-1).id:editingCategory;
+ const moving=node||(folder?{children:[]}:{});
+ for(const [key,entry] of railCategories){
+  if(canContain(moving,entry))itemParent.add(new Option(categoryTitle(entry),key));
+ }
+ if(railCategories.has(currentParent)&&canContain(moving,railCategories.get(currentParent)))itemParent.value=currentParent;
+ const entry=node&&editorState.categories[node.id];
+ itemProfile.replaceChildren(new Option(t('Üst menüden al'),'inherit'));
+ if(entry)itemProfile.add(new Option(t('Özel ayarlar'),'custom'));
+ for(const p of editorState.profiles)itemProfile.add(new Option(p.name,p.id));
+ itemProfile.value=entry?.profileId||(entry?'custom':'inherit');
+ itemIcon=node?.icon||(folder?'folder':'link');
+ const icons=$('itemIcons');icons.replaceChildren();
+ for(const key of Object.keys(paths)){
+  if(['grip','trash','up','down','close','left','right','arrow'].includes(key))continue;
+  const option=document.createElement('button');option.type='button';option.innerHTML=icon(key);
+  option.setAttribute('aria-label',key);option.title=key;option.setAttribute('aria-pressed',String(key===itemIcon));
+  option.onclick=()=>{
+   itemIcon=key;
+   for(const button of icons.children)button.setAttribute('aria-pressed',String(button===option));
+  };
+  icons.append(option);
+ }
+ $('itemNote').hidden=!folder;$('itemNote').textContent=t('En fazla üç kategori seviyesi kullanılabilir.');
+ itemDialog.showModal();
+ itemDialog.scrollTop=0;icons.scrollTop=0;
+ icons.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+ itemName.focus({preventScroll:true});
+}
+$('addCategory').onclick=()=>editItem(null,true);
+$('addLink').onclick=()=>editItem(null,false);
+$('cancelItem').onclick=()=>itemDialog.close();
+itemForm.onsubmit=event=>{
+ event.preventDefault();
+ const name=itemName.value.trim(),url=$('itemUrl').value.trim();
+ const parent=railCategories.get(itemParent.value).node;
+ const error=message=>{$('itemError').textContent=t(message);$('itemError').hidden=false};
+ if(!name)return error('Bir ad gir.');
+ if(sameName(parent,name,itemTarget))return error('Bu menüde aynı adla bir öğe var.');
+ if(!itemFolder&&url&&!validLink(url))return error('http:// veya https:// ile başlayan bir adres gir.');
+ const node=itemTarget||{id:crypto.randomUUID()};
+ if(itemFolder)node.children??=[];
+ if(!canContain(node,editorIndex.get(parent.id)))return error('Bu öğe buraya taşınamaz.');
+ if(name!==node.name){node.name=name;node.originalName=name;node.custom=true}
+ node.icon=itemIcon;
+ if(itemFolder){
+  const key=node.id,binding=itemProfile.value;
+  if(binding==='inherit')delete editorState.categories[key];
+  else if(binding==='custom')editorState.categories[key]={settings:{...railSource(editorState,key).settings}};
+  else editorState.categories[key]={profileId:binding};
+ }else{node.url=url;node.newTab=$('itemTab').checked}
+ const old=itemTarget&&editorIndex.get(node.id).parents.at(-1);
+ if(old!==parent){
+  if(old)old.children.splice(old.children.indexOf(node),1);
+  parent.children.push(node);
+ }
+ itemDialog.close();
+ updateTree(node.id);
+};
+function confirmRemoval(node){
+ $('removeHelp').textContent=t(node.children?.length?'“{0}” ve tüm alt öğeleri silinecek.':'“{0}” silinecek.',node.name);
+ $('removeForm').onsubmit=event=>{
+  event.preventDefault();
+  const parent=editorIndex.get(node.id).parents.at(-1);
+  parent.children.splice(parent.children.indexOf(node),1);
+  for(const {node:child} of indexTree(node).values())delete editorState.categories[child.id];
+  $('removeDialog').close();updateTree();
+ };
+ $('removeDialog').showModal();
+}
+$('cancelRemove').onclick=()=>$('removeDialog').close();
 
 // The real rails and the preview use the same timeline, with separate lifetimes.
 let tuckTimer;
@@ -1254,7 +1951,10 @@ function previewRails(mode,wait=0){
 $('previewOpen').onclick=()=>previewRails('open');
 $('previewClose').onclick=()=>previewRails('close');
 $('replayRails').onclick=()=>previewRails('replay');
-railDialog.addEventListener('close',cancelPreview);
+railDialog.addEventListener('close',()=>{
+ cancelPreview();
+ railCategories=categoriesOf(byId);
+});
 
 function revealRails(){
  clearTimeout(tuckTimer);tuckTimer=null;
@@ -1322,13 +2022,17 @@ stack.addEventListener('transitionend',e=>{if(e.propertyName==='margin-bottom')f
 $('navScroll').addEventListener('scroll',hideTip);
 document.querySelector('.brand-mark').innerHTML=icon('layers');
 function refreshLanguage(){
- for(const {node} of byId.values())node.name=t(node.originalName);
- $('rootSlot').replaceChildren(makeItem(root.children[0]));
+ for(const {node} of byId.values())localizeNode(node);
+ updateRootSlot();
  updateHeading(navPath);
  stack.replaceChildren();syncStack();
  applyCollapsePresentation();renderMenu('', $('navScroll').scrollTop);
 }
-$('rootSlot').append(makeItem(root.children[0]));
+function updateRootSlot(){
+ $('rootSlot').replaceChildren();
+ if(root.children.length)$('rootSlot').append(makeItem(root.children[0]));
+}
+updateRootSlot();
 renderMenu();
 </script>
 </body>

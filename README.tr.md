@@ -52,6 +52,23 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 **Katmanlı menü** başlığının yanındaki ayar simgesinden **Kulakçık ayarları** penceresini aç.
 
+### Menü içeriğini düzenleme
+
+**Menüyü düzenle** ile menü ağacında arama yapabilir, kategori veya bağlantı ekleyebilirsin. Bir satıra tıklayarak adını, simgesini veya üst kategorisini değiştir. Aynı seviyedeki öğeleri oklarla sırala. Masaüstünde bir öğeyi kategorinin ortasına bırakarak içine taşıyabilir, satırın üst veya alt kenarına bırakarak sıralayabilirsin. Kategoriler üç seviyeye kadar iç içe açılır.
+
+Bağlantıyı etkinleştirmek için HTTP veya HTTPS adresi gir. Örnek öğe için adresi boş bırakabilirsin. Bağlantının yeni sekmede açılıp açılmayacağını da seçebilirsin. Arayüz dilini değiştirdiğinde senin verdiğin adlar korunur. Adını değiştirmediğin örnek öğeler arayüz dilini izler.
+
+### Kulakçık profillerini kaydetme ve bağlama
+
+1. **Kategori** listesinden ayarlamak istediğin menüyü seç. Düzenleyici, bulunduğun kategoride açılır. Tam yol sayesinde **Satış** ile **Sistem → Ayarlar → Satış** kategorilerini ayırt edebilirsin.
+2. Efektleri, süreleri, açılma mesafesini, kapalı genişliği ve sürekli açık kalma tercihini ayarla. **Profil olarak kaydet** ile bir ad verip **Oluştur ve bağla** düğmesine bas.
+3. Başka bir kategori için **Profil** listesinden kayıtlı bir profil seç. Birden çok kategoriyi aynı anda bağlamak için **Profiller → Bağlı kategoriler** bölümünü kullan. Kategori eklerken ve düzenlerken de profil seçebilirsin.
+4. Ana penceredeki **Kaydet** düğmesi menüyü, profilleri ve eşleştirmeleri bu tarayıcıda birlikte saklar. **İptal** tüm taslak değişikliklerini geri alır.
+
+Ortak bir profili düzenlediğinde bağlı tüm kategoriler güncellenir. **Özel ayarlar** ile seçili kategoriye bağımsız bir kopya alabilirsin. **Üst menüden al** seçeneği en yakın üst menünün ayarlarını izler. Kategori adını veya yerini değiştirirsen doğrudan bağlı profili korunur. Bağlantıyı kaldırırsan veya profili silersen son ayarlar ilgili kategorilerde kalır.
+
+### Animasyonları önizleme ve ayarlama
+
 Açılış ve kapanış için farklı efektler seçebilirsin. **Canlı önizleme** değişiklikleri kaydetmeden önce üç sütun üzerinde gösterir. **Aç** ve **Kapat** düğmeleriyle iki yönü ayrı ayrı dene. **Tekrar oynat** ile kulakçıkların kapanıp yeniden açılmasını izle. **İptal** ile değişiklikleri geri al.
 
 Açılma ve kapanma sırasını ayrı ayrı seçebilirsin. Varsayılan olarak önce panele en yakın sütun açılır. Kapanış en dıştaki sütundan başlar. Tüm sütunların birlikte hareket etmesi için açılışta veya kapanışta **Aynı anda** seçeneğini kullan.
