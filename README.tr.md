@@ -8,6 +8,8 @@ Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyan
 
 Üst çubuktan **Orbit FAB** ile **Stacked Rail** arasında geçiş yapabilirsin. Açık olan demo mor renkle vurgulanır. Galeriye dönmek için **Ana sayfa** bağlantısını kullan.
 
+Çubuğu gizlemek için altındaki küçük oka tıkla. İmleci ekranın üstündeki kulakçığa getirdiğinde çubuk geçici olarak açılır. İmleci uzaklaştırınca tekrar gizlenir. Açık tutmak için raptiyeye tıkla. Dokunmatik ekranda kulakçığa dokunarak çubuğu açıp kapatabilirsin. İki demo da tercihini hatırlar.
+
 | [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) |
 | --- | --- |
 | [<img src="assets/orbit.jpg" width="430" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="223" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
@@ -44,7 +46,7 @@ Menü, profiller ve dil tercihi tarayıcıda `localStorage` ile saklanır. Yerel
 
 ## Stacked Rail
 
-**Sistem → Ayarlar → Satış → Kargo** yolunu izle. Her seviyede solda bir ikon sütunu belirir. Bu sütunlardan bir ikona tıklayarak önceki seviyedeki başka bir dala geçebilirsin. Menüdeki mağaza işlemleri örnek gezinme hedefleridir.
+**Sistem → Ayarlar → Satış → Kargo** yolunu izle. Menü sola doğru genişler ve önceki seviyelerin ikonları sağda basamaklar halinde görünür. Bu sütunlardan bir ikona tıklayarak önceki seviyedeki başka bir dala geçebilirsin. Menüdeki mağaza işlemleri örnek gezinme hedefleridir.
 
 - **Ctrl + K** veya **⌘ + K** ile aramayı aç.
 - **Esc** ile geri dön.

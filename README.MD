@@ -10,6 +10,8 @@ Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. The
 
 Use the top bar to switch between **Orbit FAB** and **Stacked Rail**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
 
+Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. Both demos remember your choice.
+
 | [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) |
 | --- | --- |
 | [<img src="assets/orbit.jpg" width="430" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="223" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) |
@@ -46,7 +48,7 @@ The browser stores your menu, profiles, and language preference in `localStorage
 
 ## Stacked Rail
 
-Follow **System → Settings → Sales → Shipping**. Each time you open a submenu, the previous level appears as a column of icons on the left. Click an icon to jump to another branch. The store menu items are sample navigation targets.
+Follow **System → Settings → Sales → Shipping**. Each time you open a submenu, the previous level appears as a column of icons on the right. Click an icon to jump to another branch. The store menu items are sample navigation targets.
 
 - Press **Ctrl + K** or **⌘ + K** to search.
 - Press **Esc** to go back.
