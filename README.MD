@@ -2,20 +2,20 @@
 
 **English** · [Türkçe](README.tr.md)
 
-[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html)
+[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html)
 
-Try three ways to navigate a menu. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
+Try four ways to navigate a menu. Aurora Loom draws glowing paths to your shortcuts. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
 
 Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. The gallery and demos open in English by default. Choose Turkish or German in the upper-right corner and the site remembers your preference.
 
-Use the top bar to switch between **Orbit FAB**, **Stacked Rail** and **Stack Dock**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
+Use the top bar to switch between **Orbit FAB**, **Stacked Rail**, **Stack Dock** and **Aurora Loom**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
 
-Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. All three demos remember your choice.
+Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. All four demos remember your choice.
 
-| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) |
-| --- | --- | --- |
-| [<img src="assets/orbit.jpg" width="305" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="165" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-en.png" width="172" alt="Stacked cards beside the dock">](https://menu-design.oxog.dev/Stack-Dock.html) |
-| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |
+| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) |
+| --- | --- | --- | --- |
+| [<img src="assets/orbit.jpg" width="305" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="165" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-en.png" width="172" alt="Stacked cards beside the dock">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-en.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) |
+| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |Light strands |
 
 ## Use a shared menu
 
@@ -38,21 +38,30 @@ Both options keep the last shared tree available under **Previous shared menu**.
 
 Sharing uses browser storage on the same site and browser profile. It does not sync across devices. Use the hosted demos or the same local server address for both files. Local files and the hosted site use different storage.
 
-## Back up all three demos
+## Back up the three menu editors
 
 Open **Menu backup** from **Edit shortcuts** in Orbit FAB, **Rail settings** in Stacked Rail or **Edit menu** in Stack Dock. In Stack Dock you can also use the chain icon.
 
 1. Leave **Include all three menus** checked and select **Export**. The JSON file includes the current editor’s draft and the other demos’ last saved data from this browser profile and site. Save changes in other tabs first.
-2. Select **Import** in any demo. Review the counts and expand **Category assignments** to check linked profiles.
+2. Select **Import** in any of the three editors. Review the counts and expand **Category assignments** to check linked profiles.
 3. **Restore all three menus** replaces the three private trees, the current or previous shared tree, sharing mode, profiles and settings. The demos reload. Export the current state first if you need to keep a copy.
 
 The file includes Orbit FAB’s position, theme and effects, Stacked Rail’s animation and folding settings, Stack Dock’s layout, pins, animation profiles, per-category overrides and assignments for both trees. Language and top bar preferences also travel with it. **A full backup can contain private links from menus you are not viewing.** Clear the checkbox or use a selective export to share only one tree or a subset.
 
 The top level remains a version 1 `menu-design` document for the exported tree. Its optional `workspace` section names that tree in `source`, contains the remaining trees in `menus`, and stores the Dock library, assignments and layout in `stackDock`. Single-tree exports and selections omit this section.
 
+### Restore a selection or merge
+
+In the full backup preview, click a menu name to expand it. Its checkbox selects the whole group. **Clear selection** lets you start with nothing selected.
+
+- Pick the trees, individual profiles and settings you want. To restore a profile assignment, select the profile and its assignment option. For Stack Dock, select the profile under **Stack Dock animations** and **Card animations and assignments** in the relevant tree.
+- **Replace selected** replaces the checked trees. A partial restore updates matching profile names and keeps unrelated profiles. Leave everything checked for a complete restore.
+- **Merge with existing** keeps existing branches and links. Matching categories combine under the same parent. Different links and profiles with matching names get numbered copies. The preview lists renamed copies. Existing category assignments take priority. Switching from a full selection to merge clears general preferences and appearance by default. Check them again if you want to apply them.
+- To restore just one profile, clear the selection and check that profile. To change only the interface language, check **General preferences → Language**. Confirm after reviewing the selection. The preview uses saved data, so save any open drafts you need first.
+
 ## Transfer a single tree
 
-All three demos accept single-tree JSON files and older Orbit FAB or Stacked Rail menu backups. In Orbit FAB and Stacked Rail, **Open this tree only** opens the top-level tree from a complete backup for merging or selective import.
+The three editors accept single-tree JSON files and older Orbit FAB or Stacked Rail menu backups. In Orbit FAB and Stacked Rail, **Open this tree only** opens the top-level tree from a complete backup for merging or selective import.
 
 1. Open **Menu backup** and clear **Include all three menus**, or choose a selection in Orbit FAB or Stacked Rail.
 2. Export a file. In the destination demo, select **Import** and choose the file.
@@ -61,6 +70,12 @@ All three demos accept single-tree JSON files and older Orbit FAB or Stacked Rai
 The file uses `format: "menu-design"` and `version: 1`. The ordered tree is in `menu.tree`. Each node has an ID, name and icon. Categories have `children` and links have `url`. A `profileId` points to an entry in `profiles`. Shared profiles stay linked.
 
 Orbit motion and lighting settings live in `orbit`, and rail effects and timing live in `rail`. Each demo preserves the other demo’s settings on a full round trip. A profile that has never been used in the other demo starts with that demo’s defaults. Orbit’s separate profile-only export does not include a tree.
+
+## Aurora Loom
+
+Follow a glowing strand to open a category or link. Tap the center to return one level or collapse the main menu. Use the breadcrumb to jump back. The arrow keys move between items or pages, and **Esc** goes back.
+
+Use the palette button to cycle through three color schemes and the pause button to stop motion. Choose **Sample menu** to switch to the shared tree after enabling sharing in one of the editors. Aurora Loom is a read-only prototype. It follows saved changes and has no separate tree or profile library in the backup.
 
 ## Stack Dock
 
@@ -164,7 +179,7 @@ Pick different effects for opening and closing. The three columns in **Live prev
 Choose the opening and closing order independently. By default, the column next to the panel opens first and the outermost column closes first. Select **All at once** for either direction to move its columns together.
 
 | Setting | Default | What it controls |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | Opening effect | Slide | Slide, Grow, Fade, or Fold. |
 | Closing effect | Slide | Slide, Shrink, Fade, or Fold. |
 | Opening order | Away from panel | Which column opens first. |
@@ -198,6 +213,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Run `node --test tests/menu-exchange.mjs` to check the shared format, backward compatibility, and round trips. The Pages workflow runs these tests before publishing.
 
-On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, all three demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
+On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, all four demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
 
 GitHub Pages uses **GitHub Actions** as its deployment source and serves **menu-design.oxog.dev** over HTTPS. The DNS CNAME record for `menu-design` points to `ersinkoc.github.io`.

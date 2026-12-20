@@ -1029,6 +1029,49 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 #archiveOption b{display:block;font:650 13px/1.45 system-ui}
 #archiveOption small{display:block;margin-top:3px;color:#51627a;font:12px/1.45 system-ui}
 #archiveError{color:#a62339!important}
+#archivePreview:has(#archiveSelect:not([hidden])){width:min(624px,calc(100vw - 20px));padding:16px}
+#archivePreview .archive-modes,#archivePreview .archive-picks{display:flex;gap:6px;justify-content:flex-end}
+#archivePreview .archive-modes{background:#edf1f8;padding:4px;border-radius:12px}
+#archivePreview .archive-modes button{flex:1;background:none;padding:7px}
+#archivePreview .archive-modes button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #152b491a;color:#5238be}
+#archivePreview .archive-picks button{background:none;color:#5144b2;padding:6px;font-size:12px}
+#archiveGroups{display:grid;gap:5px;max-height:min(39dvh,395px);overflow:auto;overscroll-behavior:contain}
+#archiveGroups details{border:1px solid #dfe5ec;border-radius:11px;background:#fff}
+#archiveGroups summary{display:flex;align-items:center;gap:9px;padding:8px 10px;cursor:pointer;background:#f4f6fb;border-radius:10px;font-weight:650;font-size:13px;color:#213751}
+#archiveGroups summary::after{content:"⌄";margin-left:auto;font-size:17px}
+#archiveGroups details[open] summary::after{transform:rotate(180deg)}
+#archiveGroups summary small{font-weight:500;display:block;color:#53617c;font-size:11px}
+#archiveGroups label{display:flex;gap:7px;align-items:center;font:500 13px/1.35 system-ui;color:#192f4a;cursor:pointer;padding:6px 0}
+#archiveGroups input{appearance:auto;position:static;opacity:1;accent-color:#5740c9;width:16px;height:16px;flex:none;margin:0;cursor:pointer}
+#archiveGroups .choice-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:5px 13px 10px}
+#archiveGroups .choice-set b{grid-column:1/-1;color:#5546a8;font-size:12px;margin:6px 0 2px}
+#archiveSelect #archiveTotals{font-size:12px;color:#3e5187}
+#archiveCopies{max-height:70px;overflow:auto;color:#10584a;font-size:12px}
+#archivePreview.merge #archiveWarning{color:#145853;background:#e6f8ef}
+#archivePreview.merge #restoreAll{background:#08735f}
+#archivePreview button:disabled{opacity:.5;cursor:default}
+#archivePreview .archive-buttons{position:sticky;bottom:-16px;background:white;padding:8px 0}
+@media(max-width:500px){
+ #archiveGroups .choice-set{grid-template-columns:1fr}
+ #archivePreview .archive-buttons button{font-size:12px;padding:8px}
+ #archiveGroups{max-height:42dvh}
+}
+@media(max-width:1180px){
+ .demo-nav .tabs a{padding-inline:10px}
+ #sharingButton span{display:none}
+}
+@media(max-width:910px){
+ .demo-nav .tabs a{padding-inline:8px;font-size:13px}
+ .demo-nav .tabs svg{display:none}
+}
+@media(max-width:680px){
+ #demoNav .tabs a{font-size:12px;padding:0 6px}
+}
+@media(max-width:545px){
+ #demoNav .tabs{gap:2px}
+ #demoNav .tabs a{font-size:0;gap:0;min-width:36px;width:10vw;padding:0}
+ #demoNav .tabs svg{display:block;width:19px;height:19px}
+}
 </style>
 </head>
 <body>
@@ -1041,9 +1084,10 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 <nav id="demoNav" class="demo-nav" aria-label="Demo gezintisi">
  <a class="gallery-link" href="index.html" aria-label="Ana sayfa" title="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Ana sayfa</span></a>
  <div class="tabs">
-  <a aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="19" cy="6" r="2" fill="currentColor"/></svg>Orbit FAB</a>
-  <a href="Stacked-Rail.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Stacked Rail</a>
-  <a href="Stack-Dock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="3"/><path d="M5 5h14M8 2h8"/></svg>Stack Dock</a>
+  <a aria-current="page" aria-label="Orbit FAB" title="Orbit FAB"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="19" cy="6" r="2" fill="currentColor"/></svg>Orbit FAB</a>
+  <a href="Stacked-Rail.html" aria-label="Stacked Rail" title="Stacked Rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Stacked Rail</a>
+  <a href="Stack-Dock.html" aria-label="Stack Dock" title="Stack Dock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="3"/><path d="M5 5h14M8 2h8"/></svg>Stack Dock</a>
+  <a href="Aurora-Loom.html" aria-label="Aurora Loom" title="Aurora Loom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 6 3 8 9 10-6 1-8 3-9 10-1-7-3-9-9-10 6-2 8-4 9-10Z"/><path d="M18 3v4m-2-2h4"/></svg>Aurora Loom</a>
  </div>
  <div class="menu-tools">
   <button type="button" id="sharingButton" aria-haspopup="dialog" aria-controls="sharingDialog">
@@ -1434,6 +1478,17 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 <dialog id="archivePreview" aria-labelledby="archiveHeading">
  <h2 id="archiveHeading"></h2>
  <p id="archiveFilename"></p>
+ <div id="archiveSelect" hidden>
+  <div class="archive-modes">
+   <button type="button" id="archiveReplace">Seçilenleri değiştir</button>
+   <button type="button" id="archiveMerge">Mevcutlarla birleştir</button>
+  </div>
+  <div class="archive-picks"><button id="archiveAll" type="button">Tümünü seç</button><button id="archiveNone" type="button">Seçimi temizle</button></div>
+  <div id="archiveGroups"></div>
+  <p>Profil seçilmezse yeni bir bağlantı kurulmaz. Profil tek başına da alınabilir.</p>
+  <strong id="archiveTotals" aria-live="polite"></strong>
+  <div id="archiveCopies"></div>
+ </div>
  <div id="archiveList"></div>
  <details id="archiveDetails"><summary>Kategori bağlantıları</summary><div id="archiveLinks"></div></details>
  <p id="archiveWarning"></p>
@@ -1451,6 +1506,30 @@ const $=id=>document.getElementById(id);
 // Bind the original static copy once. User-created names are handled separately.
 let menuSync;
 const translations={
+ "Yedekten geri yükle":["Restore from backup","Sicherung wiederherstellen"],
+ "Seçilenleri değiştir":["Replace selected","Auswahl ersetzen"],
+ "Mevcutlarla birleştir":["Merge with existing","Mit Bestand verbinden"],
+ "Yörünge ve efektler":["Orbit and effects","Umlaufbahn und Effekte"],
+ "Kulakçıklar":["Rail settings","Leisten"],
+ "Tema, konum ve sekmeler":["Theme, position and tabs","Design, Position und Tabs"],
+ "Profil atamaları":["Profile assignments","Profilzuordnungen"],
+ "Kart animasyonları ve atamaları":["Card animations and assignments","Kartenanimationen und Zuordnungen"],
+ "Sabit kartlar":["Pinned cards","Angeheftete Karten"],
+ "Genel tercihler":["General preferences","Allgemeine Einstellungen"],
+ "Üst çubuk":["Top bar","Kopfleiste"],
+ "Paylaşım modu":["Sharing mode","Freigabemodus"],
+ "Stack Dock konumu ve boyutu":["Stack Dock position and collapsed state","Position und Zustand des Stack Dock"],
+ "Profil seçilmezse yeni bir bağlantı kurulmaz. Profil tek başına da alınabilir.":["Only checked profiles can be linked. You can also import profiles on their own.","Nur ausgewählte Profile können verknüpft werden. Ein einzelner Profilimport ist möglich."],
+ "Yalnızca seçilen ağaç ve ayarlar değiştirilir. Aynı adlı seçili profiller güncellenir.":["Only selected trees and settings are replaced. Selected profiles update matching names.","Nur ausgewählte Bäume und Einstellungen werden ersetzt. Gewählte Profile aktualisieren gleichnamige Profile."],
+ "Mevcut öğeler korunur. Aynı adlı kategoriler birleşir, farklı bağlantı ve profillere numara eklenir. Seçili genel ayarlar uygulanır.":["Existing items stay. Categories with matching names merge. Different links and profiles get numbered copies. Selected preferences are applied.","Vorhandene Einträge bleiben. Gleichnamige Kategorien werden zusammengeführt. Abweichende Links und Profile erhalten Nummern. Gewählte Einstellungen werden übernommen."],
+ "Geri yükle ve kaydet":["Restore and save","Wiederherstellen und speichern"],
+ "Birleştir ve kaydet":["Merge and save","Zusammenführen und speichern"],
+ "Ortak menüyü etkinleştirmek için ortak ağacı da seç.":["Select the shared tree to enable sharing.","Wähle auch den gemeinsamen Baum, um die Freigabe zu aktivieren."],
+ "En az bir öğe seç.":["Select at least one item.","Wähle mindestens einen Eintrag."],
+ "{0} seçim · {1} numaralı kopya":["Selected {0} · Numbered copies {1}","Auswahl {0} · Nummerierte Kopien {1}"],
+ "Kayıtlı veriler kullanılır. Açık taslaklar yenilemede kapanır.":["Uses saved data. Reloading closes the current draft.","Verwendet gespeicherte Daten. Beim Neuladen wird der aktuelle Entwurf geschlossen."],
+ "Yedekteki profil bağlantıları":["Profile assignments in the backup","Profilzuordnungen in der Sicherung"],
+ "Değişiklik yok.":["No changes.","Keine Änderungen."],
  "Kısayollarım": ["My shortcuts","Kurzbefehle"],
  "Tasarım stüdyosu": ["Design studio","Designstudio"],
  "Kaynaklar": ["Resources","Ressourcen"],
@@ -6281,12 +6360,12 @@ const MenuArchive=(()=>{
   const read=id=>JSON.parse(storage.getItem(keys[id]));
   const last=read('shared'),dock=read('layout')||{},motion=read('motion');
   const active=!!last?.active;
-  check(active===sharing||app==='dock'&&!sharing);
-  const source=sharing?'shared':app;
+  check(!app||active===sharing||app==='dock'&&!sharing);
+  const source=app?(sharing?'shared':app):'orbit';
   const menus={};
   for(const slot of slots){
    let value;
-   if(slot===source)value=doc;
+   if(app&&slot===source)value=doc;
    else if(slot==='shared')value=last?.data;
    else if(slot==='orbit'){
     const saved=read('orbit')||{tree:orbitExample().tree,blank:true,night:false};
@@ -6315,8 +6394,168 @@ const MenuArchive=(()=>{
  function signature(storage){
   return JSON.stringify(Object.values(keys).map(k=>storage.getItem(k)));
  }
- function restore(storage,raw,icons,expected){
-  const {menus,active,language,hideBar,stackDock}=unpack(raw,icons);
+ // Build a proposed state from the saved menus. No writes occur during preview.
+ function plan(storage,raw,icons,pick,label=s=>s){
+  const incoming=unpack(raw,icons);
+  if(!pick)return {state:incoming,renamed:[]};
+  check(['merge','replace'].includes(pick.mode));
+  const base=unpack(snapshot(storage,icons),icons);
+  const state=structuredClone(base),merge=pick.mode==='merge',renamed=[];
+  const normalized=name=>name.trim().normalize('NFC').toLowerCase();
+  const title=n=>n.sample?label(n.name):n.name;
+  const allocate=(used,id)=>{
+   let next=id,i=1;
+   while(used.has(next))next=id+'-'+(++i);
+   used.add(next);return next;
+  };
+  function addProfiles(dest,source,selected){
+   const used=new Set(dest.map(p=>p.id)),byName=new Map(dest.map(p=>[normalized(p.name),p])),ids=new Map();
+   const same=(a,b)=>JSON.stringify([a.settings,a.orbit,a.rail])===JSON.stringify([b.settings,b.orbit,b.rail]);
+   for(const p of source){
+    if(!selected.includes(p.id))continue;
+    let name=p.name,n=1,match=byName.get(normalized(name));
+    if(merge){
+     while(match&&!same(match,p)){
+      const suffix=' ('+(++n)+')';
+      name=p.name.slice(0,Math.max(1,60-suffix.length)).trimEnd()+suffix;
+      match=byName.get(normalized(name));
+     }
+    }
+    if(!match){
+     match={...p,id:allocate(used,p.id),name};
+     dest.push(match);byName.set(normalized(name),match);
+     if(name!==p.name)renamed.push([p.name,name]);
+    }else if(!merge)Object.assign(match,p,{id:match.id});
+    ids.set(p.id,match.id);
+   }
+   return ids;
+  }
+  const sd=state.stackDock,from=incoming.stackDock;
+  const motionIds=addProfiles(sd.profiles,from.profiles,pick.motion);
+  for(const slot of slots){
+   const source=incoming.menus[slot],choice=pick[slot];
+   if(!source||!choice||!(choice.tree||choice.profiles.length||choice.settings.length))continue;
+   const has=k=>choice.settings.includes(k);
+   const target=state.menus[slot]??={format:MenuExchange.format,version:1,partial:false,profiles:[],
+    menu:{tree:[],blank:true,night:false,orbit:MenuExchange.orbitDefaults,rail:MenuExchange.railDefaults}};
+   const profileIds=addProfiles(target.profiles,source.profiles,choice.profiles);
+   const ids=new Map([['root','root']]),existing=folderIds(target),used=new Set();
+   function reserve(nodes){for(const node of nodes){used.add(node.id);if(node.children)reserve(node.children)}}
+   reserve(target.menu.tree);
+   function applySettings(dest,item,reused){
+    if(item.profileId){
+     const linked=profileIds.get(item.profileId);
+     if(linked&&has('bindings')&&(!merge||!dest.profileId&&!dest.orbit&&!dest.rail)){
+      dest.profileId=linked;delete dest.orbit;delete dest.rail;
+     }
+     return;
+    }
+    if(dest.profileId&&has('bindings')&&!merge)delete dest.profileId;
+    if(dest.profileId)return;
+    for(const k of ['orbit','rail']){
+     if(!has(k)||merge&&reused&&dest[k])continue;
+     if(item[k])dest[k]=item[k];else delete dest[k];
+    }
+   }
+   const root=target.menu;
+   if(has('appearance')){
+    for(const key of ['night','blank','anchor']){
+     if(source.menu[key]===undefined)delete root[key];else root[key]=source.menu[key];
+    }
+   }
+   // A root has baseline settings even when a profile is attached.
+   if(source.menu.profileId&&profileIds.has(source.menu.profileId)&&has('bindings')&&(!merge||!root.profileId)){
+    root.profileId=profileIds.get(source.menu.profileId);
+   }else if(!source.menu.profileId){
+    if(!merge&&has('bindings'))delete root.profileId;
+    if(!root.profileId)for(const key of ['orbit','rail'])if(has(key))root[key]=source.menu[key];
+   }
+   function combine(local,items){
+    const output=choice.tree&&!merge?[]:local.slice();
+    const available=new Set(local);
+    const names=new Map(local.map(n=>[normalized(title(n)),n]));
+    for(const item of items){
+     const name=title(item),folder=!!item.children;
+     const compatible=n=>!!n.children===folder&&(folder||n.url===item.url&&
+      (!n.url||(n.newTab??root.blank)===(item.newTab??source.menu.blank)));
+     let match=[...available].find(n=>normalized(title(n))===normalized(name)&&compatible(n));
+     if(!match&&!merge)match=[...available].find(n=>n.id===item.id&&!!n.children===folder);
+     let display=name;
+     if(!match&&merge){
+      let count=1;
+      while(names.has(normalized(display))){
+       const other=names.get(normalized(display));
+       if(available.has(other)&&compatible(other)){match=other;break}
+       display=name+' ('+(++count)+')';
+      }
+     }
+     if(!match&&!choice.tree)continue;
+     if(match)available.delete(match);
+     const node=match||{id:allocate(used,item.id)};
+     if(!match||choice.tree&&!merge){
+      const prev=node.children;
+      Object.assign(node,{name:item.name,sample:item.sample,icon:item.icon});
+      if(item.color)node.color=item.color;else delete node.color;
+      if(display!==name){node.name=display;node.sample=false;renamed.push([name,display])}
+      if(folder)node.children=prev||[];
+      else{
+       node.url=item.url;
+       if(item.newTab!==undefined||source.menu.blank!==root.blank)node.newTab=item.newTab??source.menu.blank;
+       else delete node.newTab;
+      }
+      output.push(node);names.set(normalized(display),node);
+     }
+     if(folder){
+      ids.set(item.id,node.id);
+      applySettings(node,item,!!match);
+      node.children=combine(node.children,item.children);
+     }
+    }
+    return output;
+   }
+   root.tree=combine(root.tree,source.menu.tree);
+   state.menus[slot]=MenuExchange.read(target,icons);
+   if(slot!=='shared'&&slot!=='dock')continue;
+   const group=slot==='dock'?'private':'shared',pins=slot==='dock'?'pins':'sharedPins';
+   const bindings=sd[group];
+   if(has('motion')){
+    for(const [old,id] of ids){
+     const binding=from[group][old];
+     if(merge&&existing.has(id)&&bindings[id])continue;
+     if(binding?.settings)bindings[id]={settings:binding.settings};
+     else if(binding?.profile&&motionIds.has(binding.profile))bindings[id]={profile:motionIds.get(binding.profile)};
+     else if(!binding&&!merge)delete bindings[id];
+    }
+   }
+   bindings.root??={settings:{sparkles:true,...Object.fromEntries(['open','close','enter','back'].map(k=>[k,{style:'spring',speed:1}]))}};
+   if(has('pins')){
+    const next=from.layout[pins].map(id=>ids.get(id)).filter(Boolean);
+    sd.layout[pins]=merge?[...new Set([...sd.layout[pins],...next])]:next;
+   }
+  }
+  const include=k=>pick.settings.includes(k);
+  if(include('language'))state.language=incoming.language;
+  if(include('bar'))state.hideBar=incoming.hideBar;
+  if(include('position'))for(const k of ['right','level','closed'])sd.layout[k]=from.layout[k];
+  if(include('sharing')){
+   if(incoming.active&&!state.menus.shared)throw new Error('missing shared');
+   state.active=incoming.active;sd.layout.demoOnly=from.layout.demoOnly;
+  }
+  state.stackDock=dockState(sd,state.menus,true);
+  const changed=new Set();
+  for(const k of slots)if(JSON.stringify(base.menus[k])!==JSON.stringify(state.menus[k]))changed.add(k);
+  if(changed.has('orbit'))changed.add('profiles');
+  if(state.active!==base.active)changed.add('shared');
+  if(state.hideBar!==base.hideBar)changed.add('bar');
+  if(state.language!==base.language)changed.add('language');
+  const {layout,...motion}=state.stackDock,{layout:previous,...prior}=base.stackDock;
+  if(JSON.stringify(layout)!==JSON.stringify(previous))changed.add('layout');
+  if(JSON.stringify(motion)!==JSON.stringify(prior))changed.add('motion');
+  return {state,renamed,changed};
+ }
+ function restore(storage,raw,icons,expected,pick,label){
+  const {state,changed}=plan(storage,raw,icons,pick,label);
+  const {menus,active,language,hideBar,stackDock}=state;
   const {layout,...motion}=stackDock;
   const {menu,profiles}=MenuExchange.toOrbit(menus.orbit);
   const {appearance,...orbit}=menu;
@@ -6324,7 +6563,7 @@ const MenuArchive=(()=>{
   const data={orbit:{...orbit,...appearance},profiles,rail:{version:2,menu:rail.menu,profiles:rail.profiles,categories:rail.categories,orbit:rail.orbit},
    dock:menus.dock,layout,motion,language,bar:hideBar,shared:menus.shared?{active,data:menus.shared,copied:false}:null,
    revision:crypto.randomUUID()};
-  const writes=Object.entries(data).map(([field,value])=>{
+  const writes=Object.entries(data).filter(([k])=>!changed||changed.has(k)||k==='revision').map(([field,value])=>{
    const key=keys[field],before=storage.getItem(key);
    const after=value===null?null:typeof value==='string'?value:JSON.stringify(value);
    return {key,before,after};
@@ -6345,7 +6584,7 @@ const MenuArchive=(()=>{
    throw error;
   }
  }
- return {keys,snapshot,unpack,restore,signature};
+ return {keys,snapshot,unpack,plan,restore,signature};
 })();
 // End complete backup v1.
 // Complete backup UI
@@ -6373,6 +6612,111 @@ function archiveControls(icons,app){
   if(!$('includeAll').checked)return doc;
   current();
   return MenuArchive.snapshot(localStorage,icons,app,doc,sharing);
+ }
+ function choices(state,raw,list,names){
+  const groups=$('archiveGroups'),mode=$('archiveMerge'),replace=$('archiveReplace');
+  groups.replaceChildren();
+  const inputs=[],masters=[];
+  const settings={orbit:'Yörünge ve efektler',rail:'Kulakçıklar',appearance:'Tema, konum ve sekmeler',
+   bindings:'Profil atamaları',motion:'Kart animasyonları ve atamaları',pins:'Sabit kartlar',
+   position:'Stack Dock konumu ve boyutu',language:'Dil',bar:'Üst çubuk',sharing:'Paylaşım modu'};
+  let merging=false,selection=null;
+  function group(key,title,summary,profiles,flags,tree){
+   const el=document.createElement('details'),head=document.createElement('summary'),master=document.createElement('input');
+   master.type='checkbox';master.checked=true;master.setAttribute('aria-label',title);master.dataset.group=key;
+   const content=document.createElement('span'),count=document.createElement('small');
+   content.textContent=title;count.textContent=summary;content.append(count);head.append(master,content);
+   const area=document.createElement('div');area.className='choice-set';el.append(head,area);groups.append(el);
+   const children=[];
+   function add(kind,value,label){
+    const wrapper=document.createElement('label'),input=document.createElement('input');
+    input.type='checkbox';input.checked=true;
+    input.dataset.slot=key;input.dataset.kind=kind;input.value=value;
+    wrapper.append(input,document.createTextNode(label));area.append(wrapper);
+    children.push(input);inputs.push(input);
+   }
+   function heading(text){const b=document.createElement('b');b.textContent=t(text);area.append(b)}
+   if(tree)add('tree',key,t('Menü ağacı'));
+   if(profiles.length){
+    heading('Profiller');
+    for(const p of profiles)add('profile',p.id,p.name);
+   }
+   if(flags.length){
+    if(tree)heading('Ayarlar');
+    for(const flag of flags)add('setting',flag,t(settings[flag]));
+   }
+   master.onclick=e=>e.stopPropagation();
+   master.onchange=()=>{for(const child of children)child.checked=master.checked};
+   masters.push({master,children});
+  }
+  let i=0;
+  for(const slot of ['orbit','rail','dock','shared']){
+   const doc=state.menus[slot];if(!doc)continue;
+   const flags=['bindings','orbit','rail','appearance'];
+   if(slot==='dock'||slot==='shared')flags.push('motion','pins');
+   group(slot,names[slot],list.children[i++].lastChild.textContent,doc.profiles,flags,true);
+  }
+  const motion=state.stackDock.profiles;
+  if(motion.length)group('motion',t('Stack Dock animasyonları'),list.children[i].lastChild.textContent,motion,[],false);
+  group('general',t('Genel tercihler'),'',[],['position','sharing','language','bar'],false);
+  function refresh(){
+   const selected=inputs.filter(input=>input.checked);
+   for(const {master,children} of masters){
+    master.checked=children.every(c=>c.checked);master.indeterminate=!master.checked&&children.some(c=>c.checked);
+   }
+   const full=!merging&&selected.length===inputs.length;
+   selection=full?null:{mode:merging?'merge':'replace',motion:[],settings:[]};
+   if(!full)for(const {dataset:{slot,kind},value} of selected){
+    if(slot==='motion')selection.motion.push(value);
+    else if(slot==='general')selection.settings.push(value);
+    else{
+     const target=selection[slot]??={tree:false,profiles:[],settings:[]};
+     if(kind==='tree')target.tree=true;
+     else target[kind+'s'].push(value);
+    }
+   }
+   box.classList.toggle('merge',merging);
+   mode.setAttribute('aria-pressed',String(merging));replace.setAttribute('aria-pressed',String(!merging));
+   $('archiveWarning').textContent=full?t('Üç menünün kayıtları ve açık düzenleyicideki taslak bu yedekle değiştirilecek. Menüler yeniden yüklenir.'):
+    t(merging?'Mevcut öğeler korunur. Aynı adlı kategoriler birleşir, farklı bağlantı ve profillere numara eklenir. Seçili genel ayarlar uygulanır.':'Yalnızca seçilen ağaç ve ayarlar değiştirilir. Aynı adlı seçili profiller güncellenir.')+' '+t('Kayıtlı veriler kullanılır. Açık taslaklar yenilemede kapanır.');
+   const submit=$('restoreAll'),error=$('archiveError');
+   submit.textContent=t(full?'Üç menüyü geri yükle':merging?'Birleştir ve kaydet':'Geri yükle ve kaydet');
+   submit.disabled=false;error.hidden=true;
+   let renamed=[];
+   if(!selected.length){submit.disabled=true;error.hidden=false;error.textContent=t('En az bir öğe seç.')}
+   else if(!full){
+    try{
+     const result=MenuArchive.plan(localStorage,raw,icons,selection,t);
+     renamed=result.renamed;
+     if(!result.changed.size){submit.disabled=true;error.hidden=false;error.textContent=t('Değişiklik yok.')}
+    }catch(e){
+     submit.disabled=true;error.hidden=false;
+     error.textContent=t(e.message==='missing shared'?'Ortak menüyü etkinleştirmek için ortak ağacı da seç.':'Yedek geçersiz. Menüler değiştirilmedi.');
+    }
+   }
+   $('archiveTotals').textContent=t('{0} seçim · {1} numaralı kopya',selected.length,renamed.length);
+   $('archiveCopies').textContent=renamed.map(pair=>pair.join(' → ')).join(' · ');
+  }
+  // Protect local preferences on the first switch to merge. Keep explicit choices.
+  let omitted=[];
+  mode.onclick=()=>{
+   if(!merging&&inputs.every(input=>input.checked)){
+    omitted=inputs.filter(input=>input.dataset.slot==='general'||input.value==='appearance');
+    for(const input of omitted)input.checked=false;
+   }
+   merging=true;refresh();
+  };
+  replace.onclick=()=>{
+   for(const input of omitted)input.checked=true;
+   omitted=[];merging=false;refresh();
+  };
+  $('archiveAll').onclick=$('archiveNone').onclick=e=>{
+   omitted=[];
+   for(const input of inputs)input.checked=e.currentTarget===$('archiveAll');
+   refresh();
+  };
+  groups.onchange=()=>{omitted=[];refresh()};refresh();
+  return ()=>selection;
  }
  function preview(raw,fileName,openTree,restoreTree){
   const single=!Object.hasOwn(raw,'workspace');
@@ -6413,7 +6757,7 @@ function archiveControls(icons,app){
   }
   let linked=0;
   list.replaceChildren();links.replaceChildren();
-  $('archiveHeading').textContent=t(single?'İçe aktarılacak menü':'Üç menü için tek JSON dosyası');
+  $('archiveHeading').textContent=t(single?'İçe aktarılacak menü':'Yedekten geri yükle');
   $('archiveFilename').textContent=fileName;
   if(single)tree(t('İçe aktarılacak menü'),doc);
   else{
@@ -6433,6 +6777,11 @@ function archiveControls(icons,app){
   $('archiveTree').onclick=()=>{box.close();openTree(doc)};
   const error=$('archiveError');error.hidden=true;
   $('restoreAll').textContent=t(single?'Yalnızca etkin ağacı değiştir':'Üç menüyü geri yükle');
+  $('archiveSelect').hidden=single;list.hidden=!single;
+  $('archiveDetails').querySelector('summary').textContent=t('Yedekteki profil bağlantıları');
+  $('restoreAll').disabled=false;
+  box.classList.remove('merge');
+  const getSelection=single?null:choices(state,raw,list,names);
   $('restoreAll').onclick=()=>{
    try{
     current();
@@ -6440,13 +6789,16 @@ function archiveControls(icons,app){
      error.textContent=t('Önizlemeden sonra veriler değişti. Dosyayı tekrar aç.');error.hidden=false;return;
     }
     if(single)restoreTree(doc);
-    else MenuArchive.restore(localStorage,raw,icons,expected);
+    else MenuArchive.restore(localStorage,raw,icons,expected,getSelection(),t);
     location.reload();
    }catch{
     error.textContent=t('Yedek kaydedilemedi. Tarayıcı depolamasını kontrol et.');error.hidden=false;
    }
   };
-  box.onclose=()=>{$('restoreAll').onclick=$('archiveTree').onclick=null;list.replaceChildren();links.replaceChildren()};
+  box.onclose=()=>{
+   for(const id of ['archiveAll','archiveNone','archiveMerge','archiveReplace'])$(id).onclick=null;
+   $('archiveGroups').onchange=null;$('archiveGroups').replaceChildren();
+   $('restoreAll').onclick=$('archiveTree').onclick=null;list.replaceChildren();links.replaceChildren()};
   box.showModal();box.scrollTop=0;
   return true;
  }

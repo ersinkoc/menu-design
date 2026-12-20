@@ -80,6 +80,10 @@ test('Stack Dock profiles follow category IDs, inherit by path and detach with i
 });
 
 test('all standalone demos use the same portable menu contract and icons', () => {
+  const loom=readFileSync(new URL('../Aurora-Loom.html',import.meta.url),'utf8').replaceAll('\r\n','\n');
+  assert.ok(loom.includes(dock.code));
+  const loomIcons=runInNewContext('({'+loom.split('const paths={')[1].split('\n};')[0]+'})');
+  assert.deepEqual(Object.keys(loomIcons).sort(),Object.keys(dock.icons).sort());
   assert.ok(orbit.sync);
   assert.equal(orbit.code, dock.code);
   assert.equal(orbit.archive, dock.archive);
@@ -164,6 +168,75 @@ test('one file restores three private trees, sharing, layout, motion links and u
     assert.deepEqual(json(snapshot(storage,demo.icons,'dock',shared.data,true)),file);
     assert.equal(read(orbit,JSON.parse(values.get(keys.dock))).menu.tree[0].id,'studio');
   }
+});
+
+test('a settings-only restore leaves all unrelated keys untouched',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,signature}=dock.backup;
+  storage.setItem(keys.language,'tr');
+  const before=new Map(values);
+  restore(storage,file,dock.icons,signature(storage),{mode:'replace',settings:['language'],motion:[]});
+  before.set(keys.language,'de');before.set(keys.revision,values.get(keys.revision));
+  assert.deepEqual(values,before);
+});
+
+test('selected libraries and individual settings can be imported without replacing a tree',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,signature}=dock.backup;
+  values.clear();
+  const pick={mode:'replace',settings:[],motion:['mint'],rail:{tree:false,profiles:[],settings:['rail']}};
+  file.workspace.menus.rail.menu.rail.railWidth=18;
+  restore(storage,file,dock.icons,signature(storage),pick);
+  assert.deepEqual(JSON.parse(values.get(keys.motion)).profiles.map(p=>p.name),['Mint']);
+  assert.equal(JSON.parse(values.get(keys.rail)).categories.root.settings.railWidth,18);
+  assert.equal(values.has(keys.dock),false);
+  assert.equal(values.has(keys.orbit),false);
+  assert.equal(values.has(keys.shared),false);
+});
+
+test('partial replacement skips unselected profile links and preserves unrelated trees',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,signature}=dock.backup;
+  values.clear();
+  restore(storage,file,dock.icons,signature(storage),{mode:'replace',motion:[],settings:[],
+    shared:{tree:true,profiles:['p3'],settings:['bindings','motion','pins']}});
+  const {active,data}=JSON.parse(values.get(keys.shared));
+  assert.equal(active,false);
+  assert.equal(data.menu.tree[0].profileId,undefined);
+  assert.deepEqual(data.profiles.map(p=>p.id),['p3']);
+  assert.equal(JSON.parse(values.get(keys.motion)).shared.n1,undefined);
+  assert.deepEqual(JSON.parse(values.get(keys.layout)).sharedPins,['n1']);
+  assert.equal(values.has(keys.rail),false);
+});
+
+test('merge keeps existing links and profile assignments, remaps new references and is repeatable',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,signature,plan}=dock.backup;
+  const local=JSON.parse(values.get(keys.shared));
+  local.data.menu.tree[0].children[0].url='https://local.example/';
+  local.data.profiles[0].rail.railWidth=22;
+  storage.setItem(keys.shared,JSON.stringify(local));
+  const motion=JSON.parse(values.get(keys.motion));
+  motion.profiles[0].settings.back.style='slide';
+  storage.setItem(keys.motion,JSON.stringify(motion));
+  file.menu.tree.push({id:'l0',name:'Extra',icon:'folder',sample:false,children:[],profileId:'p2'});
+  file.menu.tree[0].children[0].id='from-backup';
+  file.workspace.stackDock.shared.l0={profile:'mint'};
+  file.workspace.stackDock.layout.sharedPins.push('l0');
+  const pick={mode:'merge',settings:[],motion:['mint'],shared:{tree:true,profiles:['p2'],settings:['bindings','motion','pins']}};
+  restore(storage,file,dock.icons,signature(storage),pick);
+  const {data}=JSON.parse(values.get(keys.shared));
+  const first=data.menu.tree[0],last=data.menu.tree.at(-1);
+  assert.equal(first.children[0].url,'https://local.example/');
+  assert.equal(first.children.at(-1).name,'Link 0 (2)');
+  assert.equal(first.profileId,'p2');
+  assert.notEqual(last.id,'l0');
+  assert.equal(data.profiles.find(p=>p.id===last.profileId).name,'Shared (2)');
+  const library=JSON.parse(values.get(keys.motion));
+  assert.equal(library.shared.n1.profile,'mint');
+  assert.equal(library.profiles.find(p=>p.id===library.shared[last.id].profile).name,'Mint (2)');
+  assert.ok(JSON.parse(values.get(keys.layout)).sharedPins.includes(last.id));
+  assert.equal(plan(storage,file,dock.icons,pick).changed.size,0);
 });
 
 test('restore separate menus without retaining a previous shared tree on the destination',()=>{

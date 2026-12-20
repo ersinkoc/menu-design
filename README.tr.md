@@ -2,18 +2,18 @@
 
 [English](README.MD) · **Türkçe**
 
-[Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html)
+[Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html)
 
 Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyanın içindedir. Ana sayfa ve demolar varsayılan olarak İngilizce açılır. Sağ üstten Türkçe veya Almanca seçtiğinde site tercihini hatırlar.
 
-Üst çubuktan **Orbit FAB**, **Stacked Rail** ve **Stack Dock** arasında geçiş yapabilirsin. Açık olan demo mor renkle vurgulanır. Galeriye dönmek için **Ana sayfa** bağlantısını kullan.
+Üst çubuktan **Orbit FAB**, **Stacked Rail**, **Stack Dock** ve **Aurora Loom** arasında geçiş yapabilirsin. Açık olan demo mor renkle vurgulanır. Galeriye dönmek için **Ana sayfa** bağlantısını kullan.
 
-Çubuğu gizlemek için altındaki küçük oka tıkla. İmleci ekranın üstündeki kulakçığa getirdiğinde çubuk geçici olarak açılır. İmleci uzaklaştırınca tekrar gizlenir. Açık tutmak için raptiyeye tıkla. Dokunmatik ekranda kulakçığa dokunarak çubuğu açıp kapatabilirsin. Üç demo da tercihini hatırlar.
+Çubuğu gizlemek için altındaki küçük oka tıkla. İmleci ekranın üstündeki kulakçığa getirdiğinde çubuk geçici olarak açılır. İmleci uzaklaştırınca tekrar gizlenir. Açık tutmak için raptiyeye tıkla. Dokunmatik ekranda kulakçığa dokunarak çubuğu açıp kapatabilirsin. Dört demo da tercihini hatırlar.
 
-| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) |
-| --- | --- | --- |
-| [<img src="assets/orbit.jpg" width="305" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="165" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-tr.png" width="172" alt="Kenara sabitlenen kartlar">](https://menu-design.oxog.dev/Stack-Dock.html) |
-| Taşınabilir kısayol menüsü | Çok seviyeli yan menü | Kenara yapışan kartlar |
+| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) |
+| --- | --- | --- | --- |
+| [<img src="assets/orbit.jpg" width="305" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="165" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-tr.png" width="172" alt="Kenara sabitlenen kartlar">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-tr.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) |
+| Taşınabilir kısayol menüsü | Çok seviyeli yan menü | Kenara yapışan kartlar | Işıklı dallar |
 
 ## Ortak menü kullanma
 
@@ -41,16 +41,25 @@ Paylaşım aynı tarayıcı profilinde ve aynı site adresinde çalışır. Ciha
 Orbit FAB’de **Kısayolları düzenle**, Stacked Rail’de **Kulakçık ayarları**, Stack Dock’ta **Menüyü düzenle** bölümünden **Menü yedeği** ekranını aç. Stack Dock’ta üstteki zincir simgesini de kullanabilirsin.
 
 1. **Üç menüyü de dahil et** işaretliyken **Dışarı aktar** düğmesine tıkla. Dosya, açık düzenleyicinin taslağını ve aynı tarayıcı profilinde aynı site adresindeki diğer demoların son kayıtlarını içerir. Diğer sekmelerdeki değişikliklerini önce kaydet.
-2. Herhangi bir demoda **İçeri aktar** ile dosyayı aç. Sayıları ve **Kategori bağlantıları** bölümündeki profil eşleşmelerini incele.
+2. Üç düzenleyiciden herhangi birinde **İçeri aktar** ile dosyayı aç. Sayıları ve **Kategori bağlantıları** bölümündeki profil eşleşmelerini incele.
 3. **Üç menüyü geri yükle** ile üç ayrı ağacı, etkin veya önceki ortak ağacı, paylaşım durumunu, profilleri ve ayarları değiştir. Demolar yeniden yüklenir. Mevcut durumun bir kopyasını saklamak istiyorsan önce dışarı aktar.
 
 Yedek, Orbit FAB’in konumunu, temasını ve efektlerini, Stacked Rail’in animasyonlarını ve kulakçık ayarlarını, Stack Dock’un konumunu, sabit kartlarını, animasyon profillerini ve her iki ağacın kategoriye özel ayarlarıyla profil bağlantılarını içerir. Dil ve üst çubuk tercihleri de taşınır. **Tam yedekte o anda görmediğin menülerdeki özel bağlantılar da bulunabilir.** Tek ağaç veya belirli öğeleri paylaşmak için işareti kaldır veya seçili aktarımı kullan.
 
 Dosyanın üst düzeyinde dışarı aktardığın ağacın sürüm 1 `menu-design` belgesi bulunur. İsteğe bağlı `workspace` bölümünde `source` bu ağacı belirtir. Diğer ağaçlar `menus`, Stack Dock profilleri, bağlantıları ve görünümü `stackDock` içinde tutulur. Tek ağaç ve seçili öğe yedeklerinde bu bölüm yer almaz.
 
+### Seçerek geri yükleme ve birleştirme
+
+Tam yedek önizlemesinde menü adına tıklayarak ayrıntıları aç. Yanındaki kutu tüm grubu seçer. Sıfırdan seçim yapmak için **Seçimi temizle** düğmesini kullan.
+
+- İstediğin ağaçları, profilleri ve ayarları işaretle. Bir profil bağlantısını almak için profili ve atama seçeneğini birlikte seç. Stack Dock için **Stack Dock animasyonları** altında profili, ilgili ağaçta **Kart animasyonları ve atamaları** seçeneğini işaretle.
+- **Seçilenleri değiştir** işaretlenen ağaçları değiştirir. Kısmi geri yüklemede aynı adlı seçili profiller güncellenir, diğer profiller korunur. Tam geri yükleme için her şeyi seçili bırak.
+- **Mevcutlarla birleştir** mevcut dalları ve bağlantıları korur. Aynı üst menüdeki aynı adlı kategorileri birleştirir. Adları aynı, içerikleri farklı bağlantı ve profillere numara ekler. Yeni adlar önizlemede görünür. Mevcut kategori atamaları önceliklidir. Her şey seçiliyken birleştirmeye geçersen genel tercihler ve görünüm varsayılan olarak seçimden çıkar. İstersen tekrar işaretleyebilirsin.
+- Tek bir profili almak için seçimi temizleyip o profili işaretle. Yalnızca arayüz dilini değiştirmek için **Genel tercihler → Dil** seç. Önizleme kayıtlı verileri kullanır. Saklamak istediğin açık taslakları önce kaydet.
+
 ## Tek bir ağacı taşıma
 
-Üç demo da tek ağaç içeren JSON dosyalarını ve eski Orbit FAB veya Stacked Rail menü yedeklerini açabilir. Orbit FAB ve Stacked Rail’de tam yedeğin üst düzeyindeki ağacı birleştirmek veya seçerek aktarmak için **Yalnızca bu ağacı aç** seçeneğini kullan.
+Üç düzenleyici de tek ağaç içeren JSON dosyalarını ve eski Orbit FAB veya Stacked Rail menü yedeklerini açabilir. Orbit FAB ve Stacked Rail’de tam yedeğin üst düzeyindeki ağacı birleştirmek veya seçerek aktarmak için **Yalnızca bu ağacı aç** seçeneğini kullan.
 
 1. **Menü yedeği** ekranında **Üç menüyü de dahil et** işaretini kaldır veya Orbit FAB ya da Stacked Rail’de aktarılacak öğeleri seç.
 2. Menüyü dışarı aktar. Diğer demoda **İçeri aktar** ile aynı dosyayı seç.
@@ -59,6 +68,12 @@ Dosyanın üst düzeyinde dışarı aktardığın ağacın sürüm 1 `menu-desig
 Dosyada `format: "menu-design"` ve `version: 1` alanları bulunur. Sıralı menü ağacı `menu.tree` içinde tutulur. Her öğenin kimliği, adı ve simgesi vardır. Kategorilerde `children`, bağlantılarda `url` alanı bulunur. `profileId`, `profiles` listesindeki bir profile işaret eder. Ortak profil bağlantıları korunur.
 
 Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail` alanında saklanır. Tam yedeği diğer demoya taşıyıp geri getirdiğinde iki menünün ayarları da korunur. Diğer demoda ilk kez kullanılan profiller o demonun varsayılan ayarlarıyla başlar. Orbit’in yalnızca profilleri dışarı aktaran seçeneği menü ağacını içermez.
+
+## Aurora Loom
+
+Işıklı dalları izleyerek kategorileri ve bağlantıları aç. Bir seviye geri dönmek veya ana menüyü kapatmak için merkeze dokun. Üstteki menü yolundan istediğin seviyeye geçebilirsin. Yön tuşlarıyla öğeler ve sayfalar arasında gezin, **Esc** ile geri dön.
+
+Palet düğmesi üç renk düzeni arasında geçiş yapar. Duraklatma düğmesi hareketi durdurur. Düzenleyicilerden birinde paylaşımı açtıktan sonra **Örnek menü** düğmesiyle ortak ağaca geçebilirsin. Aurora Loom, kaydedilen değişiklikleri izleyen salt okunur bir prototiptir. Yedekte ayrı bir ağacı veya profil listesi yoktur.
 
 ## Stack Dock
 
@@ -162,7 +177,7 @@ Açılış ve kapanış için farklı efektler seçebilirsin. **Canlı önizleme
 Açılma ve kapanma sırasını ayrı ayrı seçebilirsin. Varsayılan olarak önce panele en yakın sütun açılır. Kapanış en dıştaki sütundan başlar. Tüm sütunların birlikte hareket etmesi için açılışta veya kapanışta **Aynı anda** seçeneğini kullan.
 
 | Ayar | Varsayılan | İşlevi |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | Açılma efekti | Kayarak | Kayarak, büyüyerek, soluklaşarak veya katlanarak açılır. |
 | Kapanma efekti | Kayarak | Kayarak, küçülerek, soluklaşarak veya katlanarak kapanır. |
 | Açılma sırası | Panelden dışa | İlk açılacak sütunu belirler. |
@@ -196,6 +211,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Ortak biçimi, eski yedeklerle uyumluluğu ve çift yönlü aktarımı `node --test tests/menu-exchange.mjs` komutuyla kontrol edebilirsin. Pages iş akışı bu testleri her yayından önce çalıştırır.
 
-[`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, üç demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
+[`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, dört demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
 
 Pages kaynağı **GitHub Actions**, özel alan adı **menu-design.oxog.dev** olarak ayarlanmıştır. DNS'teki `menu-design` CNAME kaydı `ersinkoc.github.io` hedefine gider. HTTPS zorunludur.
