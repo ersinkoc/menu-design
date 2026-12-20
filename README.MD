@@ -93,6 +93,12 @@ The file uses `format: "menu-design"` and `version: 1`. The ordered tree is in `
 
 Orbit motion and lighting settings live in `orbit`, and rail effects and timing live in `rail`. Each demo preserves the other demo’s settings on a full round trip. A profile that has never been used in the other demo starts with that demo’s defaults. Orbit’s separate profile-only export does not include a tree.
 
+## Drag delays by category and animation profile
+
+In **Infinity Dock** and **Stack Dock**, open the lightning bolt and select a category. Under **Drag hover delays**, choose **Dock default**, **Custom delays** or **Off**. **Enter** uses the destination category. **Go back** uses the category you leave, including when you hover over Home. Turning off **Navigate while dragging** in Dock settings pauses hover navigation for all categories without clearing their settings.
+
+Choose **Save as profile** to capture the displayed delays with the animations. Use **Linked categories** to reuse them and press **Save**. Edits to a linked profile update all its categories. For a single exception, select **Custom settings** before editing. **Inherit from parent** follows the nearest configured ancestor. Older profiles use the dock defaults until you set their delays. Full backups keep these settings with the corresponding animation profiles and assignments.
+
 ## Infinity Dock
 
 Drag an icon to a highlighted gap to reorder it. Drop on a folder to move inside, on **Back** to move up one level or on **Home** to move to the root. Hold over a page arrow to change pages while dragging.

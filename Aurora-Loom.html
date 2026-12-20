@@ -2357,6 +2357,7 @@ const MenuArchive=(()=>{
    check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
    result[name]={style,speed};
   }
+  if(set.dragHover!==undefined)result.dragHover=dragHover(set.dragHover);
   return result;
  }
  function dragHover(value={enabled:true,enter:600,back:600}){

@@ -81,6 +81,33 @@ test('Stack Dock profiles follow category IDs, inherit by path and detach with i
   assert.equal(resolveMotion(lib,'shared',['art']).back.speed,1.5);
 });
 
+test('both motion libraries inherit delays from linked categories and copy them on detach',()=>{
+  const infinityHtml=readFileSync(new URL('../Infinity-Dock.html',import.meta.url),'utf8');
+  const infinityModel=infinityHtml.match(/const phases=\{open:[\s\S]*?\/\/ End Infinity Dock motion model\./)[0];
+  for(const code of [motionModel,infinityModel]){
+    const api=runInNewContext(code+'\n({motionLibrary,motionSet,resolveMotion,detachProfile})');
+    const old=api.motionLibrary(null,{});
+    assert.equal(api.resolveMotion(old,'private',[]).dragHover,undefined);
+    const delays={enabled:true,enter:200,back:1250};
+    old.profiles.push({id:'p',name:'Quick',settings:api.motionSet({dragHover:delays})});
+    old.private.art={profile:'p'};
+    old.shared.home={profile:'p'};
+    const lib=api.motionLibrary(json(old),{});
+    const inherited=api.resolveMotion(lib,'private',['art','child']);
+    assert.deepEqual(json(inherited.dragHover),delays);
+    inherited.dragHover.enter=300;
+    assert.equal(api.resolveMotion(lib,'shared',['home']).dragHover.enter,300);
+    lib.private.child={settings:api.motionSet(inherited)};
+    lib.private.child.settings.dragHover.enabled=false;
+    assert.equal(api.resolveMotion(lib,'private',['art','child']).dragHover.enabled,false);
+    assert.equal(inherited.dragHover.enabled,true);
+    api.detachProfile(lib,lib.profiles[0]);
+    lib.private.art.settings.dragHover.back=600;
+    assert.equal(lib.shared.home.settings.dragHover.back,1250);
+    assert.equal(lib.private.child.settings.dragHover.back,1250);
+  }
+});
+
 test('all standalone demos use the same portable menu contract and icons', () => {
   const treeOperations=operations.replaceAll('indexDockTree','indexMenuTree')
     .replaceAll('moveDockItem','moveMenuItem').replaceAll('writeDockMenu','writeMenuDocument')
@@ -289,7 +316,9 @@ test('Infinity Dock motion profiles and idle preference round-trip independently
   const w=file.workspace,library=w.infinityMotion;
   const id=w.menus.infinity.menu.tree[0].id;
   const settings={open:{style:'spring',speed:.5},close:{style:'comet',speed:.8},
-    enter:{style:'vortex',speed:1.4},back:{style:'bloom',speed:2}};
+    enter:{style:'vortex',speed:1.4},back:{style:'bloom',speed:2},dragHover:{enabled:true,enter:150,back:1350}};
+  w.stackDock.profiles[0].settings.dragHover={enabled:false,enter:500,back:700};
+  w.stackDock.private.root.settings.dragHover={enabled:true,enter:250,back:600};
   library.profiles.push({id:'mint',name:'Mint',settings});
   library.private[id]={profile:'mint'};
   library.shared.n1={profile:'mint'};
@@ -307,6 +336,7 @@ test('Infinity Dock motion profiles and idle preference round-trip independently
   const merged=JSON.parse(values.get(keys.infinityMotion));
   assert.equal(merged.profiles.length,2);
   assert.equal(merged.profiles[1].name,'Mint (2)');
+  assert.deepEqual(merged.profiles[1].settings.dragHover,settings.dragHover);
   assert.equal(merged.shared.n1.profile,merged.profiles[1].id);
   assert.equal(merged.private[id].profile,'mint');
 });
@@ -585,6 +615,8 @@ test('invalid motion data, missing trees and stale confirmations cannot change s
     w=>{w.auroraLoom.paused='yes'},w=>{w.infinityDock.speed=3},w=>{w.infinityDock.zoom=0},
     w=>{w.infinityDock.sky=-1},w=>{w.infinityDock.motion='other'},w=>{w.infinityDock.privateOnly=null},
     w=>{w.infinityDock.idle=-1},w=>{w.infinityMotion.private.root.settings.enter.style='bogus'},
+    w=>{w.infinityMotion.private.root.settings.dragHover={enabled:true,enter:0,back:600}},
+    w=>{w.stackDock.profiles[0].settings.dragHover={enabled:true,enter:500,back:3100}},
     w=>{w.infinityMotion.shared.n1={profile:'missing'}},w=>{w.infinityMotion.shared.root.settings.back.speed=4},
     w=>{w.stackDock.shared.n1.profile='missing'},w=>{w.stackDock.shared.l2={profile:'mint'}},
     w=>{w.stackDock.profiles[0].settings.enter.speed=5},w=>{w.stackDock.profiles[0].settings.close.style='unknown'},
@@ -772,6 +804,7 @@ test('drag hover visits nested folders and Back without moving the item until re
   });
   const delays={enabled:true,enter:250,back:1100};
   install({list,selector:'.tile',horizontal:true,indexTree:indexDockTree,moveItem:moveDockItem,hover:delays,
+    settingsFor:ids=>ids.at(-1)==='nested'?{dragHover:{enabled:true,enter:150,back:850}}:{},
     snapshot:()=>({data,parent,up:parent==='nested'?'group':'root'}),
     browse:id=>{parent=id},saveView:()=>()=>{parent='root'},pause:noop,redraw:noop,report:noop,
     write(storage,key,original,next){saved.push(next);return true}
@@ -781,7 +814,7 @@ test('drag hover visits nested folders and Back without moving the item until re
     hit=element(id);event.clientX=x;document.pointermove(event);
     assert.equal(timers.size,1);
     const [[fn,wait]]=timers;
-    assert.equal(wait,id==='back'?1100:250);timers.delete(fn);fn();
+    assert.equal(wait,{group:250,nested:150,back:850}[id]);timers.delete(fn);fn();
     document.pointermove(event);
     assert.equal(timers.size,0);
   }

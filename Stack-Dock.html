@@ -579,24 +579,35 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 #items .dock-item{user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 #items .dock-item .glyph{cursor:grab;touch-action:none}
 .dock-drop-marker{--drop:#0ab796}
-#dragSettings{margin:16px 0 12px;padding:13px;border-radius:15px;border:1px solid var(--drag-border);background:var(--drag-bg);color:inherit}
-#dragSettings label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font:600 13px/1.35 system-ui}
+.drag-settings{margin:16px 0 12px;padding:13px;border-radius:15px;border:1px solid var(--drag-border);background:var(--drag-bg);color:inherit}
+:is(#effectsPanel,#motionBox) .drag-settings label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font:600 13px/1.35 system-ui}
 #dragSettings .drag-switch{cursor:pointer;font-size:14px}
 #dragSettings #dragHover{appearance:none;flex:none;width:38px;height:22px;border-radius:20px;background:#88899f;cursor:pointer;margin:0;border:0;padding:3px}
 #dragHover:before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 1px 3px #15103f35}
 #dragSettings #dragHover:checked{background:var(--drag-accent)}
 #dragHover:checked:before{transform:translateX(16px)}
-#dragSettings small{display:block;color:inherit;font:400 12px/1.45 system-ui;opacity:.8;margin-top:5px}
-#dragSettings fieldset{margin:10px 0 0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#dragSettings fieldset:disabled{opacity:.5}
-#dragSettings fieldset label{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:3px 4px;align-items:end;min-width:0;font-size:12px}
-#dragSettings fieldset output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--drag-number);font-size:12px}
-#dragSettings input[type=range]{width:100%;margin:0;min-width:0;grid-column:1/-1;accent-color:var(--drag-accent);cursor:pointer;height:22px}
-#dragSettings input:disabled{cursor:default}
-#dragSettings [hidden]{display:none}
-@media(max-width:410px){#dragSettings fieldset{grid-template-columns:1fr;gap:6px}}
+.drag-settings small{display:block;color:inherit;font:400 12px/1.45 system-ui;opacity:.8;margin-top:5px}
+.drag-settings fieldset{margin:10px 0 0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.drag-settings fieldset:disabled{opacity:.5}
+:is(#effectsPanel,#motionBox) .drag-settings fieldset label{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:3px 4px;align-items:end;min-width:0;font-size:12px}
+:is(#effectsPanel,#motionBox) .drag-settings fieldset output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--drag-number);font-size:12px}
+:is(#effectsPanel,#motionBox) .drag-settings input[type=range]{width:100%;margin:0;min-width:0;grid-column:1/-1;accent-color:var(--drag-accent);cursor:pointer;height:22px}
+:is(#effectsPanel,#motionBox) .drag-settings input:disabled{cursor:default}
+.drag-settings [hidden]{display:none}
+@media(max-width:410px){.drag-settings fieldset{grid-template-columns:1fr;gap:6px}}
 #effectsPanel{width:410px}
-#dragSettings{--drag-bg:#f3faf7;--drag-border:#cee6dc;--drag-accent:#087e68;--drag-number:#046855;margin-bottom:0}
+.drag-settings{--drag-bg:#f3faf7;--drag-border:#cee6dc;--drag-accent:#087e68;--drag-number:#046855;margin-bottom:0}
+#motionDrag{margin:10px 0;padding:9px 12px}
+#motionBox{scroll-padding-bottom:62px}
+#motionBox #motionDragMode{width:auto;max-width:49%;height:31px;font-size:12px}
+#motionDrag fieldset{margin-top:5px;column-gap:22px}
+#motionDrag small{margin-top:3px}
+#motionDragMuted{font-weight:600}
+@media(max-width:410px){
+ #motionBox #motionDrag>label{display:grid;grid-template-columns:1fr}
+ #motionBox #motionDragMode{width:100%;max-width:none}
+}
+#effectsPanel #configureMotion{margin-top:12px;width:100%;background:#dbf5e9;color:#086750}
 </style>
 </head>
 <body>
@@ -681,7 +692,7 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 </main>
 <dialog class="editor" id="effectsPanel" aria-labelledby="effectTitle">
  <header><h2 id="effectTitle">Dock ayarları</h2><button id="closeEffects">Kapat</button></header>
- <section id="dragSettings" aria-labelledby="dragTitle">
+ <section id="dragSettings" class="drag-settings" aria-labelledby="dragTitle">
   <label class="drag-switch"><span id="dragTitle">Sürüklerken gezin</span><input id="dragHover" type="checkbox" role="switch" aria-controls="dragDelays" aria-describedby="dragInfo" checked></label>
   <small id="dragInfo">Öğeyi bırakmadan kategori veya Geri simgesinin üzerinde bekle.</small>
   <small id="dragOff" hidden>Otomatik kategori geçişi kapalı. Sürükleyip bırakarak taşımaya devam edebilirsin.</small>
@@ -695,6 +706,7 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
   </fieldset>
   <small id="dragSaveError" role="alert" hidden>Kaydedilemedi. Tarayıcı depolama alanını kontrol et.</small>
  </section>
+ <button id="configureMotion">Animasyonlar ve profiller</button>
 </dialog>
 <dialog class="editor" id="backupDialog" aria-labelledby="backupTitle">
  <header><h2 id="backupTitle">Menü yedeği</h2><button id="closeBackup">Kapat</button></header>
@@ -805,6 +817,19 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
   <button id="deleteMotion" aria-label="Sil" title="Sil"></button>
  </div>
  <p id="motionNote"></p>
+ <section id="motionDrag" class="drag-settings" aria-labelledby="motionDragTitle">
+  <label for="motionDragMode"><span id="motionDragTitle">Sürükleme bekleme süreleri</span><select id="motionDragMode"></select></label>
+  <fieldset id="motionDragRanges" aria-labelledby="motionDragTitle">
+   <label for="motionDragEnter"><span>Giriş</span><output id="motionDragEnterValue" for="motionDragEnter"></output>
+    <input id="motionDragEnter" type="range" min="100" max="3000" step="50">
+   </label>
+   <label for="motionDragBack"><span>Geri dönüş</span><output id="motionDragBackValue" for="motionDragBack"></output>
+    <input id="motionDragBack" type="range" min="100" max="3000" step="50">
+   </label>
+  </fieldset>
+  <small id="motionDragHint">Giriş bu kategoriye geçerken, geri dönüş buradan çıkarken kullanılır.</small>
+  <small id="motionDragMuted" hidden>Dock ayarlarında sürüklerken gezinme kapalı. Süreler kaydedilir.</small>
+ </section>
  <div id="motionDemo">
   <div id="demoPile" aria-hidden="true"><div></div><div></div><div id="demoFront"></div></div>
   <div id="sampleText"><strong id="samplePhase"></strong><small id="sampleStyle"></small></div>
@@ -859,6 +884,12 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Sürükleme bekleme süreleri":["Drag hover delays","Wartezeiten beim Ziehen"],
+ "Dock varsayılanı":["Dock default","Dock-Standard"],
+ "Özel süreler":["Custom delays","Eigene Zeiten"],
+ "Giriş bu kategoriye geçerken, geri dönüş buradan çıkarken kullanılır.":["Enter applies when moving into this folder. Go back applies when leaving it.","Öffnen gilt beim Wechsel in diesen Ordner, Zurück beim Verlassen."],
+ "Dock ayarlarında sürüklerken gezinme kapalı. Süreler kaydedilir.":["Hover navigation is off in Dock settings. Your delays will still be saved.","Die Navigation beim Ziehen ist in den Dock-Einstellungen aus. Die Zeiten werden gespeichert."],
+ "Animasyonlar ve profiller":["Animations and profiles","Animationen und Profile"],
  "Sürüklerken gezin":["Navigate while dragging","Beim Ziehen navigieren"],
  "Dock ayarları":["Dock settings","Dock-Einstellungen"],
  "Öğeyi bırakmadan kategori veya Geri simgesinin üzerinde bekle.":["Hold over a folder or Back without releasing the item.","Halte das Element über einen Ordner oder über Zurück, ohne es loszulassen."],
@@ -2326,6 +2357,12 @@ for(const [id,k] of Object.entries({editMenu:'pencil',addCategory:'folder',addLi
 // Stack Dock motion model. Keep these profiles separate from Orbit/Rail bindings.
 const phases={open:'Açılış',close:'Kapanış',enter:'Alt kategoriye giriş',back:'Geri dönüş'};
 const styles={spring:'Yaylanma',fan:'Yelpaze',slide:'Kaydırma',flip:'Döndürme',fade:'Solma',off:'Kapalı'};
+// A profile is shared by reference. Custom settings get a copy of the two delays.
+function copyDragHover(value){
+ if(typeof value?.enabled!=='boolean')return;
+ const {enabled,enter,back}=value;
+ if([enter,back].every(n=>Number.isInteger(n)&&n>=100&&n<=3000&&n%50===0))return {enabled,enter,back};
+}
 function motionSet(input={},legacy={}){
  const choice={sparkles:input.sparkles??legacy.sparkles??true};
  for(const phase of Object.keys(phases)){
@@ -2334,6 +2371,8 @@ function motionSet(input={},legacy={}){
   choice[phase]={style:Object.hasOwn(styles,style)?style:'spring',
    speed:Number.isFinite(speed)&&speed>=.5&&speed<=2?speed:1};
  }
+ const delays=copyDragHover(input.dragHover);
+ if(delays)choice.dragHover=delays;
  return choice;
 }
 function motionLibrary(stored,legacy){
@@ -2514,9 +2553,38 @@ function profileControls(){
   !link?'Devralınan ayarları değiştirirsen bu kategoriye özel bir kopya oluşturulur.':
   'Bu kategorinin ayarları girişte ve buradan geri dönerken kullanılır.');
 }
+const dragMode=$('motionDragMode');
+const dragInputs={enter:$('motionDragEnter'),back:$('motionDragBack')};
+staticCopy.push(()=>{
+ const selected=dragMode.value;
+ dragMode.replaceChildren(new Option(t('Dock varsayılanı'),'dock'),new Option(t('Özel süreler'),'custom'),new Option(t('Kapalı'),'off'));
+ if(selected)dragMode.value=selected;
+});
+staticCopy.at(-1)();
+function fillDragTimes(set){
+ const local=set.dragHover,values=local??options.dragHover;
+ dragMode.value=!local?'dock':local.enabled?'custom':'off';
+ $('motionDragRanges').disabled=dragMode.value==='off';
+ $('motionDragMuted').hidden=options.dragHover.enabled;
+ $('motionDragHint').hidden=!options.dragHover.enabled;
+ for(const [key,input] of Object.entries(dragInputs)){
+  input.value=values[key];
+  $(input.id+'Value').value=values[key]+' ms';
+  input.setAttribute('aria-valuetext',values[key]+' ms');
+ }
+}
+function editDragTimes(mode){
+ const set=editSettings();
+ if(mode==='dock')delete set.dragHover;
+ else set.dragHover={enabled:mode==='custom',enter:dragInputs.enter.valueAsNumber,back:dragInputs.back.valueAsNumber};
+ fillDragTimes(set);
+}
+dragMode.onchange=()=>editDragTimes(dragMode.value);
+for(const input of Object.values(dragInputs))input.oninput=()=>editDragTimes('custom');
 function fillMotion(){
  profileControls();
  const set=selectedSettings();
+ fillDragTimes(set);
  for(const [k,{select,slider,rate,play}] of Object.entries(phaseControls)){
   const {style,speed}=set[k];
   select.value=style;slider.value=speed;rate.textContent=speed.toFixed(1)+'×';
@@ -2616,7 +2684,10 @@ function profileDialog(action){
    if(action==='rename')p.name=next;
    else{
     const id=crypto.randomUUID();
-    data.profiles.push({id,name:next,settings:motionSet(selectedSettings())});
+    const settings=motionSet(selectedSettings());
+    // Capture the displayed timing when saving a new profile, even from dock defaults.
+    settings.dragHover??={...options.dragHover,enabled:true};
+    data.profiles.push({id,name:next,settings});
     bindings[scopeSelect.value]={profile:id};
    }
   }
@@ -2629,6 +2700,7 @@ $('demoFront').innerHTML=icon('folder')+'<i></i>'+icon('star')+'<i></i>';
 for(const [id,k] of Object.entries({motionTitle:'bolt',createMotion:'plus',linkMotion:'link'}))$(id).insertAdjacentHTML('afterbegin',icon(k));
 for(const [id,k] of Object.entries({play:'undo',motionButton:'bolt',nameMotion:'pencil',deleteMotion:'trash'}))paintControl(id,k);
 buildPhases();
+$('configureMotion').onclick=()=>{$('effectsPanel').close();openMotion()};
 $('motionButton').onclick=$('reloadMotion').onclick=openMotion;
 $('play').onclick=()=>previewMotion();
 scopeSelect.onchange=fillMotion;
@@ -2845,6 +2917,7 @@ const MenuArchive=(()=>{
    check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
    result[name]={style,speed};
   }
+  if(set.dragHover!==undefined)result.dragHover=dragHover(set.dragHover);
   return result;
  }
  function dragHover(value={enabled:true,enter:600,back:600}){
@@ -3916,6 +3989,7 @@ function setupDragHover(key,initial,updateHint){
    input.setAttribute('aria-valuetext',n+' ms');
   }
   updateHint();
+  if(motionBox.open&&motionDraft)fillDragTimes(selectedSettings());
  }
  function load(value){
   try{Object.assign(settings,MenuArchive.dragHover(value))}
@@ -3948,7 +4022,17 @@ function dockDrop(index,id,target,fraction){
  const forward=dest.nodes.indexOf(dest.node)>dest.nodes.indexOf(from.node);
  return {parent:dest.parent,anchor:target,after:Math.abs(fraction-.5)<.1?forward:fraction>=.5};
 }
-function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,write,redraw,report,pause,turn,reorderPins,browse,saveView,hover}){
+// Enter uses the destination folder. Back, Home and ancestor shortcuts use the folder being left.
+function dockHoverDelay(index,from,to,defaults,settingsFor){
+ if(!defaults.enabled)return 0;
+ const source=index.get(from);
+ const returning=to==='root'||source?.ancestors.some(n=>n.id===to);
+ const entry=returning?source:index.get(to);
+ const ids=entry?[...entry.ancestors,entry.node].map(n=>n.id):[];
+ const delays=settingsFor(ids).dragHover??defaults;
+ return delays.enabled?(returning?delays.back:delays.enter):0;
+}
+function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,write,redraw,report,pause,turn,reorderPins,browse,saveView,hover,settingsFor}){
  let grab=null,blockClick=false;
  const items=()=>[...list.querySelectorAll(selector)];
  const marker=document.createElement('div');
@@ -4003,13 +4087,12 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
   }
   g.candidate=null;
   locateDrop(g);
-  if(g.candidate===g.hover)return;
+  if(g.candidate===g.hover&&(!g.hover||g.wait===g.delay))return;
   clearHover(g);
   if(!g.candidate)return;
   const target=g.hover=g.candidate;
   const parent=g.move.parent;
-  const returning=parent==='root'||parent===g.up||g.index.get(g.parent)?.ancestors.some(n=>n.id===parent);
-  const dwell=returning?hover.back:hover.enter;
+  const dwell=g.wait=g.delay;
   marker.classList.add('waiting');
   if(!alertMotionPaused())g.progress=ring.firstChild.animate({strokeDashoffset:[100,0]},{duration:dwell,fill:'forwards'});
   g.hoverTimer=setTimeout(()=>{
@@ -4020,7 +4103,7 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
     finish(false);report(t('Menü değişti. Tekrar dene.'));return;
    }
    update();
-   if(g.hover!==target||g.move?.parent!==parent)return;
+   if(g.hover!==target||g.move?.parent!==parent||g.wait!==dwell)return;
    clearHover(g);clearTimeout(g.scrollTimer);
    g.browsed=true;
    browse(parent,g.index);
@@ -4094,7 +4177,10 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
   const error=destinationError(index,index.get(g.id).node,parent);
   mark(target.getBoundingClientRect(),!anchor,after,error);
   g.move={parent,anchor,after,error};
-  if(!anchor&&!error&&hover.enabled)g.candidate=target;
+  if(!anchor&&!error){
+   g.delay=dockHoverDelay(index,g.parent,parent,hover,settingsFor);
+   if(g.delay)g.candidate=target;
+  }
  }
  document.addEventListener('pointermove',e=>{
   if(!grab||e.pointerId!==grab.pointer)return;
@@ -4158,6 +4244,7 @@ function installDockSort({list,selector,horizontal,snapshot,indexTree,moveItem,w
  },true);
 }
 installDockSort({
+ settingsFor:ids=>resolveMotion(motionData,motionGroup(),ids),
  hover:setupDragHover(dockKey,options.dragHover,updateDragHint),
  list:$('items'),selector:'.dock-item',horizontal:false,
  snapshot:()=>closed||!find.hidden?null:{data:useShared?documentData:privateDoc,shared:useShared,original:useShared?lastShared:lastPrivate,parent:path.at(-1)?.id||'root',up:path.at(-2)?.id||'root'},

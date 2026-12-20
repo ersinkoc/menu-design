@@ -91,6 +91,12 @@ Dosyada `format: "menu-design"` ve `version: 1` alanları bulunur. Sıralı men�
 
 Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail` alanında saklanır. Tam yedeği diğer demoya taşıyıp geri getirdiğinde iki menünün ayarları da korunur. Diğer demoda ilk kez kullanılan profiller o demonun varsayılan ayarlarıyla başlar. Orbit’in yalnızca profilleri dışarı aktaran seçeneği menü ağacını içermez.
 
+## Kategori ve animasyon profiline göre bekleme süreleri
+
+**Infinity Dock** ve **Stack Dock** içinde şimşek simgesine tıkla ve bir kategori seç. **Sürükleme bekleme süreleri** bölümünde **Dock varsayılanı**, **Özel süreler** veya **Kapalı** seçeneklerinden birini kullan. **Giriş** için hedef kategorinin, **Geri dönüş** için çıktığın kategorinin süresi geçerlidir. Ev simgesi de geri dönüş süresini kullanır. Dock ayarlarındaki **Sürüklerken gezin** anahtarını kapatırsan tüm kategorilerde otomatik geçiş durur ve kayıtlı süreler korunur.
+
+**Profil olarak kaydet** ile ekrandaki süreleri animasyonlarla birlikte kaydet. **Bağlı kategoriler** bölümünde aynı süreleri kullanacak kategorileri seç ve **Kaydet** düğmesine bas. Profilde yaptığın değişiklikler tüm bağlı kategorilere uygulanır. Tek bir kategoriyi değiştirmek için önce **Özel ayarlar** seç. **Üst kategoriden devral** en yakın yapılandırılmış üst kategoriyi izler. Eski profiller, sürelerini değiştirene kadar dock varsayılanlarını kullanır. Tam yedek, süreleri ilgili animasyon profilleri ve kategori bağlantılarıyla birlikte saklar.
+
 ## Infinity Dock
 
 Bir simgeyi sürükleyip ışıklı çizginin olduğu yere bırakarak sırayı değiştir. Kategorinin ortasına bıraktığında öğe içine taşınır. **Geri** simgesine bırakırsan bir üst menüye, **Ana menü** simgesine bırakırsan en başa taşınır. Sürüklerken sayfa okunun üzerinde bekleyerek sayfa değiştirebilirsin.
