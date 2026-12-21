@@ -3204,7 +3204,7 @@ const MenuArchive=(()=>{
    result[name]={style,speed};
   }
   if(partial)check(Object.keys(result).length>0);
-  if(kind==='prism')check(!partial&&set.dragHover===undefined);
+  if(kind==='prism')check(set.dragHover===undefined&&set.sparkles===undefined);
   if(set.dragHover!==undefined)result.dragHover=dragHover(set.dragHover);
   return result;
  }
@@ -3249,7 +3249,7 @@ const MenuArchive=(()=>{
    for(const [id,binding] of Object.entries(source)){
     if(exporting&&!categories.has(id))continue;
     check(categories.has(id)&&record(binding));
-    if(kind==='prism')check(binding.animationOverride===undefined&&binding.dragOverride===undefined);
+    if(kind==='prism')check(binding.dragOverride===undefined);
     if(Object.hasOwn(binding,'profile')){
      check(!Object.hasOwn(binding,'settings')&&ids.has(binding.profile));
      bindings[id]={profile:binding.profile};

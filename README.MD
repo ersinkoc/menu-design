@@ -123,6 +123,10 @@ Open **Animations** with the lightning bolt. Pick a category and set the effect 
 
 Use **Save as profile → Create and link**, then **Linked categories** to assign the profile to several categories. Choose **Save** to commit the draft. Profile edits apply to all linked categories. **Custom settings** makes an independent copy. **Inherit from parent** follows the nearest configured ancestor. Full backups include the library and private and shared assignments in `workspace.prismMotion`.
 
+To copy individual transitions, select a source category and choose **Copy settings**. Check any combination of the four effects. Each includes its speed. Search for target categories and select them individually or use **Select results**. **Include subcategories** adds all descendants, including those outside the search results. The source is excluded and each target counts once. Choose **Copy**, then **Save**.
+
+Copied transitions are independent. Unchecked transitions keep their settings and continue following any existing profile or parent links. Children without their own settings still inherit from their parent. Choose **Restore linked animations** to remove a category’s local overrides and return to its profile or parent.
+
 ## Infinity Dock
 
 Drag an icon to a highlighted gap to reorder it. Drop on a folder to move inside, on **Back** to move up one level or on **Home** to move to the root. Hold over a page arrow to change pages while dragging.

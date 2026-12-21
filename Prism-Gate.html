@@ -655,6 +655,63 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 #gate #coreText{position:absolute;background:linear-gradient(180deg,#0d1c30f0,#080c1df0);box-shadow:0 2px 6px #0005}
 #core #gem{display:block}
 @media(max-width:760px){.ray .meta{gap:4px;min-height:14px}.ray .meta .notify-badge{font-size:8px;height:13px}.ray .meta small{letter-spacing:.07em}}
+#motionCopyBox{width:534px;--copy-tint:color-mix(in srgb,var(--copy-accent) 10%,transparent);--copy-edge:color-mix(in srgb,currentColor 16%,transparent)}
+#motionCopyForm{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#motionCopyBox .copy-source{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:11px 13px;border-radius:12px;background:var(--copy-tint)}
+#copySourceName{overflow-wrap:anywhere;line-height:1.35}
+#motionCopyBox label{display:flex;align-items:center;gap:8px;cursor:pointer;font:500 13px/1.35 system-ui;overflow-wrap:anywhere;border-radius:10px;padding:10px}
+#motionCopyBox label:has(input:checked){background:var(--copy-tint);border-color:var(--copy-accent)}
+#motionCopyBox input{accent-color:var(--copy-accent);margin:0;flex:none}
+#copyQuery{width:100%;height:38px;border-radius:10px;border:1px solid var(--copy-edge);background:transparent;color:inherit;padding:0 12px;font:inherit}
+#copyQuery::placeholder{color:inherit;opacity:.65}
+#copyPhases{border:0;display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;min-width:0}
+#motionCopyBox #copyPhases label{padding:7px 9px;gap:5px;border:1px solid var(--copy-edge);font-size:12px}
+#motionCopyBox #copyPhases label:has(input:checked){border-color:var(--copy-accent)}
+#motionCopyBox p{line-height:1.45}
+.copy-actions{display:flex;justify-content:space-between}
+#motionCopyBox .copy-actions button,#motionBox #restoreAnimationLink{padding:3px 4px;background:none;color:var(--copy-accent);font-size:12px}
+#copyTargets{overflow:auto;max-height:clamp(115px,32dvh,350px);min-height:60px;border-block:1px solid var(--copy-edge);padding:5px 0;overscroll-behavior:contain}
+#copyTargets label{margin:2px 0}
+#copyTargets label:has(input:disabled){cursor:default;background:transparent;color:var(--copy-accent)}
+#motionCopyBox .copy-children{padding:7px 10px 7px 0;font-weight:600}
+#motionCopyBox .copy-children:has(input:checked){padding-left:10px}
+#copyCount{flex:1;min-width:0}
+#motionBox #restoreAnimationLink{margin-top:5px}
+#copyTargets small{margin-left:auto;max-width:38%;text-align:right;flex:none}
+#copyTargets p{padding:12px}
+#motionCopyBox footer{margin-top:3px}
+#motionBox #copyStatus{background:color-mix(in srgb,var(--copy-accent) 11%,transparent);padding:9px 10px;border-radius:10px;margin-bottom:8px;color:var(--copy-accent)}
+#motionBox [hidden],#motionCopyBox [hidden]{display:none!important}
+@media(max-width:565px){
+ #profileTools :is(#createMotion,#copyMotion){flex:1 1 43%}
+ #profileTools #linkMotion{flex:1 1 50%;margin-left:0}
+ #profileTools #linkMotion span{display:inline}
+}
+@media(max-width:450px){
+ #copyCount{flex-basis:auto}
+ #motionCopyBox footer{position:sticky;bottom:-14px;padding-block:9px;background:var(--copy-footer)}
+ #motionCopyBox{padding:14px}
+}
+
+#motionBox,#motionCopyBox{--copy-accent:#f5d399;--copy-footer:#081329}
+#motionCopyBox{background:linear-gradient(145deg,#132948,#081329 74%);border:1px solid #b89a60}
+#motionCopyBox #copyPhases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#motionCopyBox #copyPhases label{padding:9px 10px;gap:9px;font-size:13px}
+#copyPhases small{display:block;color:#becce4;font-size:11px;font-weight:450;margin-top:3px}
+#motionCopyBox .copy-source{padding:8px 11px}
+#copyTargets{max-height:clamp(112px,30dvh,275px)}
+#copyQuery{color-scheme:dark}
+#copyRule{min-height:18px}
+#motionBox #restoreAnimationLink{font-size:12px}
+#copyMotion{color:#ffe3a7;border:1px solid #ddb86866}
+#motionCopyBox #applyCopy{background:#ffdfaa;color:#122245}
+#motionCopyBox #applyCopy:hover:enabled{background:#fff0d3}
+@media(max-width:450px){
+ #motionCopyForm{gap:7px}
+ #copyTargets{max-height:clamp(112px,26dvh,235px)}
+ #motionCopyBox #copyPhases label{padding:7px;gap:6px;font-size:12px}
+ #motionCopyBox footer{bottom:-14px}
+}
 </style>
 </head>
 <body>
@@ -813,11 +870,14 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  </div>
  <div id="profileTools">
   <button id="createMotion"><span>Profil olarak kaydet</span></button>
+  <button id="copyMotion" aria-haspopup="dialog"><span>Ayarları kopyala</span></button>
   <button id="linkMotion" title="Bağlı kategoriler" aria-label="Bağlı kategoriler"><span>Bağlı kategoriler</span></button>
   <button id="nameMotion" aria-label="Yeniden adlandır" title="Yeniden adlandır"></button>
   <button id="deleteMotion" aria-label="Sil" title="Sil"></button>
  </div>
+ <p id="copyStatus" role="status" hidden></p>
  <p id="motionNote"></p>
+ <button type="button" id="restoreAnimationLink" hidden>Bağlı animasyonları geri yükle</button>
 
  <div id="motionDemo">
   <div id="demoPile" aria-hidden="true"></div>
@@ -832,6 +892,26 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
  </div>
  <p id="motionError" hidden role="alert"></p>
  <footer><button id="motionCancel">İptal</button><button class="primary" id="motionDone">Kaydet</button></footer>
+</dialog>
+<dialog class="editor" id="motionCopyBox" aria-labelledby="motionCopyHeading">
+ <form id="motionCopyForm">
+  <header><h2 id="motionCopyHeading">Kategorilere kopyala</h2></header>
+  <div class="copy-source"><small>Kaynak</small><strong id="copySourceName"></strong></div>
+  <fieldset id="copyPhases" aria-label="Kopyalanacak animasyonlar"></fieldset>
+  <p id="copyRule"></p>
+  <label class="copy-children"><input id="copyChildren" type="checkbox"><span>Alt kategorileri de dahil et</span></label>
+  <input type="search" id="copyQuery" placeholder="Kategorilerde ara" aria-label="Kategorilerde ara" autocomplete="off">
+  <div class="copy-actions">
+   <button id="copySelect" type="button">Tümünü seç</button>
+   <button id="copyClear" type="button">Seçimi temizle</button>
+  </div>
+  <div id="copyTargets" role="group" aria-label="Hedef kategoriler"></div>
+  <footer>
+   <small id="copyCount" role="status"></small>
+   <button type="button" id="cancelCopy">İptal</button>
+   <button type="submit" class="primary" id="applyCopy" disabled>Kopyala</button>
+  </footer>
+ </form>
 </dialog>
 <dialog class="editor" id="profileBox" aria-labelledby="profileTitle">
  <form id="profileForm">
@@ -872,6 +952,17 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Bu kategoriye özel geçişler · {0}":["Local transitions · {0}","Eigene Übergänge · {0}"],
+ "Seçilen efektler hızlarıyla kopyalanır. Diğer geçişler ve profil bağlantıları korunur.":["Selected effects include their speeds. Other transitions and profile links stay unchanged.","Ausgewählte Effekte werden mit ihrem Tempo kopiert. Andere Übergänge und Profilverknüpfungen bleiben erhalten."],
+ "Kopyalanacak animasyonlar":["Animations to copy","Zu kopierende Animationen"],
+ "Alt kategorileri de dahil et":["Include subcategories","Unterkategorien einbeziehen"],
+ "Bağlı animasyonları geri yükle":["Restore linked animations","Verknüpfte Animationen wiederherstellen"],
+ "Ayarları kopyala":["Copy settings","Einstellungen kopieren"],
+ "Kategorilere kopyala":["Copy to categories","In Kategorien kopieren"],
+ "Kaynak":["Source","Quelle"],
+ "Kategorilerde ara":["Search categories","Kategorien suchen"],
+ "Kopyala":["Copy","Kopieren"],
+ "Hedef kategoriler":["Target categories","Zielkategorien"],
  "Prism Gate animasyonları":["Prism Gate animations","Prism Gate-Animationen"],
  "Prism Gate geçişleri ve atamaları":["Prism Gate transitions and assignments","Prism Gate-Übergänge und Zuweisungen"],
  "{0} öğe":["{0} items","{0} Einträge"],
@@ -1884,25 +1975,63 @@ function motionLibrary(stored){
   for(const [id,b] of Object.entries(stored?.[group]||{})){
    if(b.profile&&library.profiles.some(p=>p.id===b.profile))links[id]={profile:b.profile};
    else if(b.settings)links[id]={settings:motionSet(b.settings)};
+   if(b.animationOverride&&!links[id]?.settings){
+    const local=copyPhases(motionSet(b.animationOverride),Object.keys(b.animationOverride));
+    if(Object.keys(local).length)(links[id]??={}).animationOverride=local;
+   }
   }
  }
  return library;
 }
+function copyPhases(settings,parts){
+ const copy={};
+ for(const phase of parts){
+  if(Object.hasOwn(phases,phase)&&settings[phase])copy[phase]={...settings[phase]};
+ }
+ return copy;
+}
 function resolveMotion(library,group,ids){
+ // Each copied phase is local. Only the missing phases follow the parent or profile.
+ let overrides;
  for(let i=ids.length-1;i>=-1;i--){
   const binding=library[group][i===-1?'root':ids[i]];
-  if(binding?.settings)return binding.settings;
-  if(binding?.profile){
-   const profile=library.profiles.find(p=>p.id===binding.profile);
-   if(profile)return profile.settings;
-  }
+  if(!binding)continue;
+  if(binding.animationOverride)overrides={...binding.animationOverride,...overrides};
+  const base=binding.settings||library.profiles.find(p=>p.id===binding.profile)?.settings;
+  if(base)return overrides?{...base,...overrides}:base;
  }
- return motionSet();
+ return {...motionSet(),...overrides};
 }
+function motionTargetIds(categories,source,targets,includeChildren){
+ const selected=new Set(targets);
+ selected.delete(source);selected.delete('root');
+ const result=new Set();
+ for(const [id,entry] of categories){
+  if(id===source||id==='root')continue;
+  if(selected.has(id)||includeChildren&&entry.ids.some(parent=>selected.has(parent)))result.add(id);
+ }
+ return result;
+}
+function copyMotionTargets(library,group,categories,source,targets,parts,includeChildren=false){
+ const origin=categories.get(source);
+ if(!origin)return 0;
+ // Read the draft once, including inherited effects, even when targeting an ancestor.
+ const settings=copyPhases(resolveMotion(library,group,origin.ids),parts);
+ const keys=Object.keys(settings);
+ if(!keys.length)return 0;
+ const ids=motionTargetIds(categories,source,targets,includeChildren);
+ for(const id of ids){
+  const binding=library[group][id]??={};
+  const dest=binding.settings??(binding.animationOverride??={});
+  Object.assign(dest,copyPhases(settings,keys));
+ }
+ return ids.size;
+}
+
 function detachProfile(library,profile){
  for(const group of [library.private,library.shared]){
   for(const [id,binding] of Object.entries(group)){
-   if(binding.profile===profile.id)group[id]={settings:motionSet(profile.settings)};
+   if(binding.profile===profile.id)group[id]={settings:motionSet({...profile.settings,...binding.animationOverride})};
   }
  }
  library.profiles=library.profiles.filter(p=>p.id!==profile.id);
@@ -2698,6 +2827,7 @@ function openMotion(){
    data:motionLibrary(JSON.parse(original)),phase:'open'};
  }catch{notifyUser(t('Kaydedilemedi. Tarayıcı depolama alanını kontrol et.'));return}
 
+ $('copyStatus').hidden=true;
  $('motionWarning').hidden=true;$('motionDone').disabled=false;
  problem('motionError','');
  $('motionSource').textContent=t(shared?'Ortak menü':'Menüm');
@@ -2715,7 +2845,9 @@ function profileControls(){
  for(const p of motionDraft.data.profiles)profileSelect.add(new Option(p.name,p.id));
  profileSelect.value=profile?.id||(link?.settings?'custom':'inherit');
  for(const id of ['linkMotion','nameMotion','deleteMotion'])$(id).hidden=!profile;
- $('motionNote').textContent=t(profile?'Değişiklikler bu profile bağlı tüm kategorilere uygulanır.':
+ $('restoreAnimationLink').hidden=!link?.animationOverride;
+ const local=Object.keys(link?.animationOverride||{}).map(k=>t(phases[k]));
+ $('motionNote').textContent=local.length?t('Bu kategoriye özel geçişler · {0}',local.join(', ')):t(profile?'Değişiklikler bu profile bağlı tüm kategorilere uygulanır.':
   !link?'Devralınan ayarları değiştirirsen bu kategoriye özel bir kopya oluşturulur.':
   'Bu kategorinin ayarları girişte ve buradan geri dönerken kullanılır.');
 }
@@ -2743,8 +2875,16 @@ function previewMotion(phase=motionDraft.phase){
   gateAnimation(tile,phase,timing);
  }
 }
-function editSettings(){
+function editSettings(phase){
  const bindings=motionBindings(),id=scopeSelect.value;
+ const local=bindings[id]?.animationOverride;
+ if(local){
+  if(!local[phase]){
+   local[phase]={...selectedSettings()[phase]};
+   profileControls();
+  }
+  return local;
+ }
  if(!bindings[id]){
   bindings[id]={settings:motionSet(selectedSettings())};
   profileControls();
@@ -2778,6 +2918,87 @@ function buildPhases(){
   staticCopy.at(-1)();
  }
 }
+function openMotionCopy(){
+ const box=$('motionCopyBox'),form=$('motionCopyForm'),query=$('copyQuery'),list=$('copyTargets');
+ const source=scopeSelect.value,{categories,data,group}=motionDraft;
+ const picks=$('copyPhases'),settings=selectedSettings();
+ form.reset();list.replaceChildren();picks.replaceChildren();
+ $('copySourceName').textContent=categories.get(source).label;
+ for(const [phase,title] of Object.entries(phases)){
+  const {style,speed}=settings[phase];
+  const label=document.createElement('label'),check=document.createElement('input');
+  const name=document.createElement('span'),detail=document.createElement('small');
+  check.type='checkbox';check.name='copyPart';check.value=phase;check.checked=true;
+  name.textContent=t(title);
+  detail.textContent=t(styles[style])+(style==='off'?'':' · '+speed.toFixed(1)+'×');
+  name.append(detail);label.append(check,name);picks.append(label);
+ }
+ const parts=()=>Array.from(picks.querySelectorAll('input:checked'),el=>el.value);
+ const rows=[];
+ for(const [id,entry] of categories){
+  if(id===source||id==='root')continue;
+  const row=document.createElement('label'),check=document.createElement('input'),name=document.createElement('span'),tag=document.createElement('small');
+  check.type='checkbox';check.value=id;name.textContent=entry.label;
+  const binding=data[group][id];
+  tag.textContent=binding?.profile?data.profiles.find(p=>p.id===binding.profile).name:t(binding?.settings?'Özel ayarlar':'Devralınan');
+  row.append(check,name,tag);list.append(row);
+  rows.push({row,check,tag,detail:tag.textContent,path:entry.label.toLocaleLowerCase(lang)});
+ }
+ const empty=document.createElement('p');list.append(empty);
+ empty.textContent=t(rows.length?'Eşleşen kategori yok.':'Başka kategori yok.');
+ const selected=new Set(),children=$('copyChildren');
+ function refresh(){
+  const search=query.value.trim().toLocaleLowerCase(lang);
+  const included=motionTargetIds(categories,source,selected,children.checked);
+  let visible=0,remaining=0;
+  for(const {row,check,path,tag,detail} of rows){
+   row.hidden=!path.includes(search);
+   check.checked=included.has(check.value);
+   check.disabled=check.checked&&!selected.has(check.value);
+   tag.textContent=check.disabled?t('Otomatik eklendi'):detail;
+   if(!row.hidden){visible++;if(!check.checked)remaining++}
+  }
+  empty.hidden=visible!==0;
+  $('copySelect').textContent=t(search?'Sonuçları seç':'Tümünü seç');
+  $('copySelect').disabled=!remaining;
+  const emptyParts=!parts().length;
+  $('copyClear').disabled=!included.size;
+  $('applyCopy').disabled=!included.size||emptyParts;
+  const added=included.size-selected.size;
+  $('copyCount').textContent=added?t('{0} hedef · {1} alt kategori dahil',included.size,added):t('{0} kategori seçildi',included.size);
+  $('copyRule').textContent=t(emptyParts?'En az bir animasyon seç.':'Seçilen efektler hızlarıyla kopyalanır. Diğer geçişler ve profil bağlantıları korunur.');
+ }
+ query.oninput=()=>{refresh();list.scrollTop=0};
+ form.onchange=event=>{
+  const check=event.target;
+  if(check===query)return;
+  if(list.contains(check)){
+   if(check.checked)selected.add(check.value);else selected.delete(check.value);
+  }
+  refresh();
+ };
+ $('copySelect').onclick=()=>{for(const {row,check} of rows)if(!row.hidden&&!check.disabled)selected.add(check.value);refresh()};
+ $('copyClear').onclick=()=>{selected.clear();refresh()};
+ $('cancelCopy').onclick=()=>box.close();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if($('applyCopy').disabled)return;
+  if(staleMotion()){box.close();return}
+  const count=copyMotionTargets(data,group,categories,source,selected,parts(),children.checked);
+  box.close();fillMotion();
+  $('copyStatus').textContent=t('{0} kategoriye kopyalandı. Uygulamak için Kaydet düğmesine bas.',count);
+  $('copyStatus').hidden=false;
+ };
+ refresh();box.showModal();box.scrollTop=list.scrollTop=0;
+}
+$('copyMotion').insertAdjacentHTML('afterbegin',icon('duplicate'));
+$('copyMotion').onclick=openMotionCopy;
+$('restoreAnimationLink').onclick=()=>{
+ const id=scopeSelect.value,binding=motionBindings()[id];
+ if(binding.profile)delete binding.animationOverride;
+ else delete motionBindings()[id];
+ fillMotion();
+};
 function profileDialog(action){
  const p=selectedProfile(),assign=action==='assign',name=$('profileName');
  $('profileTitle').textContent=assign?t('Bağlı kategoriler')+' · '+p.name:t(action==='new'?'Profil oluştur':'Yeniden adlandır');
@@ -2802,7 +3023,7 @@ function profileDialog(action){
     const previous=bindings[check.value];
     if(check.checked){
      if(previous?.profile!==p.id)bindings[check.value]={profile:p.id};
-    }else if(previous?.profile===p.id)bindings[check.value]={settings:motionSet(p.settings)};
+    }else if(previous?.profile===p.id)bindings[check.value]={settings:motionSet({...p.settings,...previous.animationOverride})};
    }
   }else{
    const next=name.value.trim().normalize('NFC');
@@ -2829,7 +3050,7 @@ buildPhases();
 
 $('motionButton').onclick=$('reloadMotion').onclick=openMotion;
 $('play').onclick=()=>previewMotion();
-scopeSelect.onchange=fillMotion;
+scopeSelect.onchange=()=>{$('copyStatus').hidden=true;fillMotion()};
 profileSelect.onchange=()=>{
  const id=scopeSelect.value,value=profileSelect.value,bindings=motionBindings();
  if(value==='inherit')delete bindings[id];
@@ -3023,7 +3244,7 @@ const MenuArchive=(()=>{
    result[name]={style,speed};
   }
   if(partial)check(Object.keys(result).length>0);
-  if(kind==='prism')check(!partial&&set.dragHover===undefined);
+  if(kind==='prism')check(set.dragHover===undefined&&set.sparkles===undefined);
   if(set.dragHover!==undefined)result.dragHover=dragHover(set.dragHover);
   return result;
  }
@@ -3068,7 +3289,7 @@ const MenuArchive=(()=>{
    for(const [id,binding] of Object.entries(source)){
     if(exporting&&!categories.has(id))continue;
     check(categories.has(id)&&record(binding));
-    if(kind==='prism')check(binding.animationOverride===undefined&&binding.dragOverride===undefined);
+    if(kind==='prism')check(binding.dragOverride===undefined);
     if(Object.hasOwn(binding,'profile')){
      check(!Object.hasOwn(binding,'settings')&&ids.has(binding.profile));
      bindings[id]={profile:binding.profile};

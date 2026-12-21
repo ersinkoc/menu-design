@@ -396,6 +396,40 @@ test('Prism Gate transitions inherit by category and detach from profiles indepe
   assert.deepEqual(json(api.motionLibrary(json(lib))),json(lib));
 });
 
+test('Prism Gate copies selected phases to unique descendants, preserving links and untouched phases',()=>{
+  const html=readFileSync(new URL('../Prism-Gate.html',import.meta.url),'utf8');
+  const code=html.match(/const phases=\{open:[\s\S]*?\/\/ End Prism Gate motion model\./)[0];
+  const api=runInNewContext(code+'\n({motionLibrary,motionSet,resolveMotion,copyMotionTargets,detachProfile})');
+  const categories=new Map([['root',{ids:[]}],['source',{ids:['source']}],['group',{ids:['group']}],
+    ['child',{ids:['group','child']}],['leaf',{ids:['group','child','leaf']}],['other',{ids:['other']}]]);
+  const source=api.motionSet({open:{style:'off',speed:1.9},close:{style:'split',speed:1.5}});
+  const profile=api.motionSet({enter:{style:'pulse',speed:1.1},back:{style:'iris',speed:.9}});
+  let lib=api.motionLibrary({profiles:[{id:'p',name:'Gold',settings:profile}],
+    private:{source:{settings:source},child:{profile:'p'},other:{profile:'p'}},shared:{child:{profile:'p'}}});
+  const resolve=id=>api.resolveMotion(lib,'private',categories.get(id).ids);
+  const copy=(parts,nested)=>api.copyMotionTargets(lib,'private',categories,'source',
+    ['group','child','source','root','missing','group'],parts,nested);
+  assert.equal(copy([],true),0);
+  assert.equal(copy(['open'],false),2);
+  assert.equal(lib.private.leaf,undefined);
+  assert.equal(copy(['close'],true),3);
+  assert.deepEqual(Object.keys(lib.private.leaf.animationOverride),['close']);
+  assert.equal(lib.private.child.profile,'p');
+  assert.equal(lib.shared.child.animationOverride,undefined);
+  assert.deepEqual(json(resolve('other')),json(profile));
+  lib=api.motionLibrary(json(lib));
+  lib.profiles[0].settings.enter.speed=1.8;
+  assert.equal(resolve('leaf').enter.speed,1.8);
+  assert.equal(resolve('leaf').open.style,'off');
+  assert.equal(resolve('leaf').close.speed,1.5);
+  resolve('child').close.speed=.6;
+  assert.equal(resolve('source').close.speed,1.5);
+  assert.equal(resolve('leaf').close.speed,1.5);
+  api.detachProfile(lib,lib.profiles[0]);
+  assert.equal(resolve('child').close.speed,.6);
+  assert.equal(resolve('child').back.style,'iris');
+});
+
 test('Prism Gate animates all shortcuts in place with zero stagger and respects pause',()=>{
   const html=readFileSync(new URL('../Prism-Gate.html',import.meta.url),'utf8').replaceAll('\r\n','\n');
   const code=html.slice(html.indexOf('function gateFrames('),html.indexOf('function crumb('));
@@ -425,8 +459,12 @@ test('Prism Gate profiles survive full and selective restore, including remapped
     enter:{style:'split',speed:.7},back:{style:'iris',speed:1.5}};
   const id=w.menus.prism.menu.tree[0].id;
   library.profiles.push({id:'sapphire',name:'Sapphire',settings});
-  library.private[id]={profile:'sapphire'};
-  library.shared.n1={profile:'sapphire'};
+  library.private[id]={profile:'sapphire',animationOverride:{open:{style:'veil',speed:1.3}}};
+  library.shared.n1={profile:'sapphire',animationOverride:{close:{style:'split',speed:.6}}};
+  library.shared.n2={animationOverride:{enter:{style:'shine',speed:1.6}}};
+  for(const demo of [prism,orbit,rail,dock,infinity,loom]){
+    assert.deepEqual(json(demo.backup.unpack(file,demo.icons).prismMotion),library);
+  }
   restore(storage,file,prism.icons,signature(storage));
   assert.deepEqual(json(snapshot(storage,prism.icons)).workspace.prismMotion,library);
   const local=json(library);local.profiles[0].settings.enter.style='fade';delete local.shared.n1;
@@ -436,8 +474,14 @@ test('Prism Gate profiles survive full and selective restore, including remapped
   const merged=JSON.parse(values.get(keys.prismMotion));
   assert.equal(merged.profiles.length,2);
   assert.equal(merged.shared.n1.profile,merged.profiles[1].id);
+  assert.deepEqual(merged.shared.n1.animationOverride,library.shared.n1.animationOverride);
   assert.equal(merged.private[id].profile,'sapphire');
   const prior=values.get(keys.prismMotion);
+  library.shared.n2.animationOverride={};
+  assert.throws(()=>unpack(file,prism.icons));
+  library.shared.n2.animationOverride={enter:{style:'invalid',speed:1}};
+  assert.throws(()=>unpack(file,prism.icons));
+  delete library.shared.n2;
   settings.back.style='unknown';
   assert.throws(()=>unpack(file,prism.icons));
   delete w.prismMotion;

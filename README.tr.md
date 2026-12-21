@@ -121,6 +121,10 @@ Kısayola tıkla veya kristalden hedefe doğru sürükle ve hedef aydınlandığ
 
 **Profil olarak kaydet → Oluştur ve bağla** ile profil oluştur. **Bağlı kategoriler** bölümünde hedefleri seçip **Kaydet** düğmesine bas. Profildeki değişiklikler bağlı tüm kategorilere yansır. Tek bir kategoriyi bağımsız düzenlemek için **Özel ayarlar**, en yakın yapılandırılmış üst kategoriyi izlemek için **Üst kategoriden devral** seç. Tam yedekte profiller ve kişisel ve ortak menüdeki atamalar `workspace.prismMotion` alanında tutulur.
 
+Geçişleri tek tek kopyalamak için kaynak kategoriyi seç ve **Ayarları kopyala** düğmesine bas. Dört efektten istediklerini işaretle. Her efekt hızıyla birlikte kopyalanır. Hedef kategorileri arayıp tek tek işaretleyebilir veya **Sonuçları seç** ile topluca seçebilirsin. **Alt kategorileri de dahil et**, arama sonuçlarında görünmeyenler dahil tüm alt seviyeleri ekler. Kaynak kategori hariç tutulur ve her hedef bir kez sayılır. Önce **Kopyala**, ardından **Kaydet** düğmesine bas.
+
+Kopyalanan geçişler bağımsızdır. İşaretlemediğin geçişler mevcut ayarlarını ve varsa profil ya da üst kategori bağlantılarını korur. Kendi ayarları olmayan alt kategoriler üst kategoriyi izlemeye devam eder. Bir kategorideki özel geçişleri kaldırıp profilin veya üst kategorinin ayarlarına dönmek için **Bağlı animasyonları geri yükle** düğmesine bas.
+
 ## Infinity Dock
 
 Bir simgeyi sürükleyip ışıklı çizginin olduğu yere bırakarak sırayı değiştir. Kategorinin ortasına bıraktığında öğe içine taşınır. **Geri** simgesine bırakırsan bir üst menüye, **Ana menü** simgesine bırakırsan en başa taşınır. Sürüklerken sayfa okunun üzerinde bekleyerek sayfa değiştirebilirsin.
