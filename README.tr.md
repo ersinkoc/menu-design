@@ -101,7 +101,10 @@ Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail`
 
 İki dock’ta da **Animasyonlar** ekranında kaynak kategoriyi seç ve **Ayarları kopyala** düğmesine bas. Kategori adına veya yoluna göre arayabilirsin. **Sonuçları seç** görünen eşleşmeleri mevcut seçimine ekler. **Seçimi temizle** aramada görünmeyenler dahil tüm işaretleri kaldırır.
 
+**Alt kategorileri de dahil et** seçeneği üç kopyalama türünde de çalışır. Seçtiğin kategorilerin altındaki tüm seviyeler, aramada görünmeseler de hedeflere eklenir. Her kategori bir kez sayılır ve kaynak kategori hariç tutulur. Seçeneği kapatırsan yalnızca elle işaretlediğin hedefler kalır.
+
 - **Animasyonlar ve süreler** dört geçiş efektini, hızlarını, sürükleme sürelerini ve Stack Dock’ta ışık parçacığı ayarını kopyalar. Her hedef bağımsız bir kopya alır. Hedefin önceki animasyon profiliyle bağlantısı kaldırılır. Profilin kendisi korunur.
+- **Yalnızca animasyonlar** efektleri, hızları ve Stack Dock’ta ışık parçacığı ayarını kopyalar. Hedeflerin bekleme süreleri, açık veya kapalı durumu ve profil ya da üst kategori bağlantıları korunur. Profilin veya üst kategorinin animasyonlarına dönmek için **Bağlı animasyonları geri yükle** düğmesine bas.
 - **Yalnızca bekleme süreleri** ekranda görünen giriş ve geri dönüş süreleriyle açık veya kapalı durumunu kopyalar. Hedeflerin animasyonları, profil bağlantıları ve animasyonları üst kategoriden devralma tercihleri korunur. Profilin veya üst kategorinin sürelerine dönmek için **Bağlı süreleri geri yükle** düğmesine bas.
 
 **Kopyala** düğmesine, ardından animasyon ekranında **Kaydet** düğmesine bas. Animasyon ekranında **İptal** dersen taslak silinir. Değişiklikler ilgili dock’un etkin menü ağacına uygulanır. Ayarlarını üst kategoriden devralan alt kategoriler de onu izler.

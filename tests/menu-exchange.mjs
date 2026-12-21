@@ -150,6 +150,57 @@ test('batch copies use independent settings and preserve profile and parent link
   }
 });
 
+test('animation-only copies preserve each delay source and expand subtrees once in both docks',()=>{
+  const infinityHtml=readFileSync(new URL('../Infinity-Dock.html',import.meta.url),'utf8');
+  const infinityModel=infinityHtml.match(/const phases=\{open:[\s\S]*?\/\/ End Infinity Dock motion model\./)[0];
+  const categories=new Map([['root',{ids:[]}],['source',{ids:['source']}],['group',{ids:['group']}],
+    ['blue',{ids:['group','blue']}],['inner',{ids:['group','blue','inner']}],
+    ['deep',{ids:['group','blue','inner','deep']}],['other',{ids:['other']}]]);
+  const defaults={enabled:true,enter:600,back:600};
+  for(const code of [motionModel,infinityModel]){
+    const api=runInNewContext(code+'\n({motionLibrary,motionSet,resolveMotion,detachProfile,copyMotionTargets})');
+    let lib=api.motionLibrary(null,{});
+    const resolve=id=>api.resolveMotion(lib,'private',categories.get(id).ids);
+    const copy=(mode,children,ids=['group'])=>api.copyMotionTargets(lib,'private',categories,'source',ids,mode,defaults,children);
+    lib.private.source={settings:api.motionSet({sparkles:false,enter:{style:'fade',speed:1.5},
+      dragHover:{enabled:true,enter:100,back:3000}})};
+    lib.private.group={settings:api.motionSet({dragHover:{enabled:false,enter:500,back:750}})};
+    lib.profiles.push({id:'mint',settings:api.motionSet({enter:{style:'slide',speed:2},
+      dragHover:{enabled:true,enter:850,back:1200}})});
+    lib.private.blue={profile:'mint'};
+    lib.private.deep={dragOverride:'dock'};
+    lib.shared.blue={profile:'mint'};
+    const before=json(lib);
+    assert.equal(copy('animations',false),1);
+    assert.equal(resolve('blue').enter.style,'slide');
+    assert.equal(copy('animations',true,['group','blue','group','root','source','missing']),4);
+    lib=api.motionLibrary(json(lib),{});
+    for(const id of ['group','blue','inner','deep']){
+      const settings=resolve(id);
+      assert.deepEqual(json(settings.enter),{style:'fade',speed:1.5});
+      if('sparkles' in settings)assert.equal(settings.sparkles,false);
+    }
+    assert.deepEqual(json(resolve('group').dragHover),before.private.group.settings.dragHover);
+    assert.equal(lib.private.blue.profile,'mint');
+    assert.equal(resolve('deep').dragHover,undefined);
+    assert.deepEqual(json(lib.profiles),before.profiles);
+    assert.deepEqual(json(lib.shared),before.shared);
+    assert.equal(lib.private.other,undefined);
+    lib.profiles[0].settings.dragHover.back=900;
+    assert.equal(resolve('inner').dragHover.back,900);
+    resolve('blue').enter.speed=.5;
+    assert.equal(resolve('inner').enter.speed,1.5);
+    assert.equal(copy('delays',true),4);
+    assert.equal(resolve('deep').dragHover.enter,100);
+    assert.equal(resolve('blue').enter.speed,.5);
+    api.detachProfile(lib,lib.profiles[0]);
+    assert.equal(resolve('blue').enter.speed,.5);
+    assert.equal(resolve('blue').dragHover.back,3000);
+    assert.equal(copy('full',true),4);
+    for(const id of ['group','blue','inner','deep'])assert.deepEqual(json(lib.private[id]),json(lib.private.source));
+  }
+});
+
 test('all standalone demos use the same portable menu contract and icons', () => {
   const treeOperations=operations.replaceAll('indexDockTree','indexMenuTree')
     .replaceAll('moveDockItem','moveMenuItem').replaceAll('writeDockMenu','writeMenuDocument')
@@ -383,16 +434,21 @@ test('Infinity Dock motion profiles and idle preference round-trip independently
   assert.equal(merged.private[id].profile,'mint');
 });
 
-test('delay-only copies round-trip and follow remapped profile IDs in selective restores',()=>{
+test('partial copies round-trip and follow remapped profile IDs in selective restores',()=>{
   const {storage,values,file,keys}=archiveFixture();
   const {restore,snapshot,signature}=dock.backup;
   const w=file.workspace,delays={enabled:true,enter:450,back:900};
   w.stackDock.shared.n1.dragOverride=delays;
-  w.stackDock.shared.n2={dragOverride:'dock'};
+  const animation=json(motionSet({enter:{style:'slide',speed:1.8},sparkles:false}));
+  w.stackDock.shared.n1.animationOverride=animation;
+  w.stackDock.shared.n2={dragOverride:'dock',animationOverride:animation};
+  w.infinityMotion.shared.n1={animationOverride:json(w.infinityMotion.shared.root.settings)};
   w.infinityMotion.shared.n2={dragOverride:delays};
   for(const demo of [orbit,rail,dock,loom,infinity]){
     const parsed=demo.backup.unpack(file,demo.icons);
     assert.deepEqual(json(parsed.stackDock.shared.n1.dragOverride),delays);
+    assert.deepEqual(json(parsed.stackDock.shared.n2.animationOverride),animation);
+    assert.deepEqual(json(parsed.infinityMotion.shared.n1),w.infinityMotion.shared.n1);
     assert.deepEqual(json(parsed.infinityMotion.shared.n2.dragOverride),delays);
     assert.equal(parsed.stackDock.shared.n2.dragOverride,'dock');
   }
@@ -407,6 +463,10 @@ test('delay-only copies round-trip and follow remapped profile IDs in selective 
   const merged=JSON.parse(values.get(keys.motion));
   assert.notEqual(merged.shared.n1.profile,'mint');
   assert.deepEqual(merged.shared.n1.dragOverride,delays);
+  assert.deepEqual(merged.shared.n1.animationOverride,animation);
+  w.stackDock.shared.n1.animationOverride={...animation,dragHover:delays};
+  assert.throws(()=>dock.backup.unpack(file,dock.icons));
+  w.stackDock.shared.n1.animationOverride=animation;
   w.stackDock.shared.n1.dragOverride={...delays,enter:-50};
   assert.throws(()=>dock.backup.unpack(file,dock.icons));
 });

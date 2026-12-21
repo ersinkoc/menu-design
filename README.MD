@@ -103,7 +103,10 @@ Choose **Save as profile** to capture the displayed delays with the animations. 
 
 In either dock, open **Animations**, select the source category and choose **Copy settings**. Search by category name or path. **Select results** adds the visible matches to your selection. **Clear selection** clears all checked categories, including hidden matches.
 
+**Include subcategories** applies any of the three modes to all levels below the selected categories, even when search hides some descendants. The count includes automatically added categories once each and excludes the source. Turn the option off to return to your explicit selection.
+
 - **Animations and delays** copies the four effects, their speeds, drag delays and, in Stack Dock, the light particle setting. Each target gets an independent copy. Its previous animation profile link is removed. The original profile stays available.
+- **Animations only** copies the effects, speeds and Stack Dock particle setting. Each target keeps its drag delays, on/off state and profile or parent links. Use **Restore linked animations** to follow the profile or parent again.
 - **Delays only** copies the displayed entry and return times and their on/off state. Targets keep their animations, profile links and animation inheritance. Use **Restore linked delays** to follow the profile or parent again.
 
 Choose **Copy**, then **Save** in the animation panel. **Cancel** in the animation panel discards the draft. The changes apply to the active tree in that dock. Children that inherit settings follow their parent.
