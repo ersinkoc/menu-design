@@ -4051,7 +4051,15 @@ const MenuArchive=(()=>{
     if(Object.hasOwn(binding,'profile')){
      check(!Object.hasOwn(binding,'settings')&&ids.has(binding.profile));
      bindings[id]={profile:binding.profile};
-    }else bindings[id]={settings:motionSettings(binding.settings,infinity)};
+    }else if(binding.settings!==undefined)bindings[id]={settings:motionSettings(binding.settings,infinity)};
+    else{
+     check(id!=='root'&&binding.dragOverride!==undefined);
+     bindings[id]={};
+    }
+    if(binding.dragOverride!==undefined){
+     check(binding.settings===undefined);
+     bindings[id].dragOverride=binding.dragOverride==='dock'?'dock':dragHover(binding.dragOverride);
+    }
    }
   }
   return result;
@@ -4275,7 +4283,8 @@ const MenuArchive=(()=>{
       const binding=sourceBindings[old];
       if(merge&&existing.has(id)&&bindings[id])continue;
       if(binding?.settings)bindings[id]={settings:binding.settings};
-      else if(binding?.profile&&map.has(binding.profile))bindings[id]={profile:map.get(binding.profile)};
+      else if(binding?.profile&&map.has(binding.profile))bindings[id]={...binding,profile:map.get(binding.profile)};
+      else if(binding?.dragOverride!==undefined&&!binding.profile)bindings[id]={dragOverride:binding.dragOverride};
       else if(!binding&&!merge)delete bindings[id];
      }
     }

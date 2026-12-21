@@ -97,6 +97,15 @@ Yörünge ve ışık ayarları `orbit`, kulakçık efektleri ve süreleri `rail`
 
 **Profil olarak kaydet** ile ekrandaki süreleri animasyonlarla birlikte kaydet. **Bağlı kategoriler** bölümünde aynı süreleri kullanacak kategorileri seç ve **Kaydet** düğmesine bas. Profilde yaptığın değişiklikler tüm bağlı kategorilere uygulanır. Tek bir kategoriyi değiştirmek için önce **Özel ayarlar** seç. **Üst kategoriden devral** en yakın yapılandırılmış üst kategoriyi izler. Eski profiller, sürelerini değiştirene kadar dock varsayılanlarını kullanır. Tam yedek, süreleri ilgili animasyon profilleri ve kategori bağlantılarıyla birlikte saklar.
 
+### Ayarları birden çok kategoriye kopyalama
+
+İki dock’ta da **Animasyonlar** ekranında kaynak kategoriyi seç ve **Ayarları kopyala** düğmesine bas. Kategori adına veya yoluna göre arayabilirsin. **Sonuçları seç** görünen eşleşmeleri mevcut seçimine ekler. **Seçimi temizle** aramada görünmeyenler dahil tüm işaretleri kaldırır.
+
+- **Animasyonlar ve süreler** dört geçiş efektini, hızlarını, sürükleme sürelerini ve Stack Dock’ta ışık parçacığı ayarını kopyalar. Her hedef bağımsız bir kopya alır. Hedefin önceki animasyon profiliyle bağlantısı kaldırılır. Profilin kendisi korunur.
+- **Yalnızca bekleme süreleri** ekranda görünen giriş ve geri dönüş süreleriyle açık veya kapalı durumunu kopyalar. Hedeflerin animasyonları, profil bağlantıları ve animasyonları üst kategoriden devralma tercihleri korunur. Profilin veya üst kategorinin sürelerine dönmek için **Bağlı süreleri geri yükle** düğmesine bas.
+
+**Kopyala** düğmesine, ardından animasyon ekranında **Kaydet** düğmesine bas. Animasyon ekranında **İptal** dersen taslak silinir. Değişiklikler ilgili dock’un etkin menü ağacına uygulanır. Ayarlarını üst kategoriden devralan alt kategoriler de onu izler.
+
 ## Infinity Dock
 
 Bir simgeyi sürükleyip ışıklı çizginin olduğu yere bırakarak sırayı değiştir. Kategorinin ortasına bıraktığında öğe içine taşınır. **Geri** simgesine bırakırsan bir üst menüye, **Ana menü** simgesine bırakırsan en başa taşınır. Sürüklerken sayfa okunun üzerinde bekleyerek sayfa değiştirebilirsin.

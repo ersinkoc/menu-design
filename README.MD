@@ -99,6 +99,15 @@ In **Infinity Dock** and **Stack Dock**, open the lightning bolt and select a ca
 
 Choose **Save as profile** to capture the displayed delays with the animations. Use **Linked categories** to reuse them and press **Save**. Edits to a linked profile update all its categories. For a single exception, select **Custom settings** before editing. **Inherit from parent** follows the nearest configured ancestor. Older profiles use the dock defaults until you set their delays. Full backups keep these settings with the corresponding animation profiles and assignments.
 
+### Copy settings to multiple categories
+
+In either dock, open **Animations**, select the source category and choose **Copy settings**. Search by category name or path. **Select results** adds the visible matches to your selection. **Clear selection** clears all checked categories, including hidden matches.
+
+- **Animations and delays** copies the four effects, their speeds, drag delays and, in Stack Dock, the light particle setting. Each target gets an independent copy. Its previous animation profile link is removed. The original profile stays available.
+- **Delays only** copies the displayed entry and return times and their on/off state. Targets keep their animations, profile links and animation inheritance. Use **Restore linked delays** to follow the profile or parent again.
+
+Choose **Copy**, then **Save** in the animation panel. **Cancel** in the animation panel discards the draft. The changes apply to the active tree in that dock. Children that inherit settings follow their parent.
+
 ## Infinity Dock
 
 Drag an icon to a highlighted gap to reorder it. Drop on a folder to move inside, on **Back** to move up one level or on **Home** to move to the root. Hold over a page arrow to change pages while dragging.
