@@ -201,6 +201,35 @@ test('animation-only copies preserve each delay source and expand subtrees once 
   }
 });
 
+test('opening and closing can be copied without taking over other phases or delays',()=>{
+  const inf=readFileSync(new URL('../Infinity-Dock.html',import.meta.url),'utf8');
+  for(const code of [motionModel,inf.match(/const phases=\{open:[\s\S]*?\/\/ End Infinity Dock motion model\./)[0]]){
+    const api=runInNewContext(code+'\n({motionLibrary,motionSet,resolveMotion,copyMotionTargets})');
+    let lib=api.motionLibrary(null,{});
+    const categories=new Map([['root',{ids:[]}],['a',{ids:['a']}],['b',{ids:['a','b']}]]);
+    const source=lib.private.root.settings;
+    source.open={style:'slide',speed:2};source.close={style:'fade',speed:.8};
+    source.dragHover={enabled:true,enter:100,back:100};
+    const target=api.motionSet({enter:{style:'off',speed:1.9},dragHover:{enabled:false,enter:800,back:500}});
+    lib.profiles.push({id:'target',name:'Track',settings:target});
+    lib.private.a={profile:'target'};
+    const copy=(mode,keys)=>api.copyMotionTargets(lib,'private',categories,'root',['a'],mode,{},true,keys);
+    assert.equal(copy('animations',[]),0);
+    assert.equal(copy('animations',['open','close']),2);
+    lib=api.motionLibrary(json(lib),{});
+    lib.profiles[0].settings.back.speed=1.6;
+    const value=()=>api.resolveMotion(lib,'private',['a','b']);
+    assert.deepEqual(json(value().open),json(source.open));
+    assert.deepEqual(json(value().close),json(source.close));
+    assert.equal(value().back.speed,1.6);
+    assert.equal(value().enter.style,'off');
+    assert.equal(value().dragHover.enabled,false);
+    assert.equal(copy('full',['close']),2);
+    assert.equal(value().dragHover.enter,100);
+    assert.equal(value().back.speed,1.6);
+  }
+});
+
 test('all standalone demos use the same portable menu contract and icons', () => {
   const treeOperations=operations.replaceAll('indexDockTree','indexMenuTree')
     .replaceAll('moveDockItem','moveMenuItem').replaceAll('writeDockMenu','writeMenuDocument')
@@ -439,7 +468,7 @@ test('partial copies round-trip and follow remapped profile IDs in selective res
   const {restore,snapshot,signature}=dock.backup;
   const w=file.workspace,delays={enabled:true,enter:450,back:900};
   w.stackDock.shared.n1.dragOverride=delays;
-  const animation=json(motionSet({enter:{style:'slide',speed:1.8},sparkles:false}));
+  const animation={enter:{style:'slide',speed:1.8}};
   w.stackDock.shared.n1.animationOverride=animation;
   w.stackDock.shared.n2={dragOverride:'dock',animationOverride:animation};
   w.infinityMotion.shared.n1={animationOverride:json(w.infinityMotion.shared.root.settings)};

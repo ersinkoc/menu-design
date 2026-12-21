@@ -621,6 +621,9 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 #motionCopyBox input{accent-color:var(--copy-accent);margin:0;flex:none}
 #copyQuery{width:100%;height:38px;border-radius:10px;border:1px solid var(--copy-edge);background:transparent;color:inherit;padding:0 12px;font:inherit}
 #copyQuery::placeholder{color:inherit;opacity:.65}
+#copyPhases{border:0;display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;min-width:0}
+#motionCopyBox #copyPhases label{padding:7px 9px;gap:5px;border:1px solid var(--copy-edge);font-size:12px}
+#motionCopyBox #copyPhases label:has(input:checked){border-color:var(--copy-accent)}
 #motionCopyBox p{line-height:1.45}
 .copy-actions{display:flex;justify-content:space-between}
 #motionCopyBox .copy-actions button,#motionDrag #restoreDragLink,#motionBox #restoreAnimationLink{padding:3px 4px;background:none;color:var(--copy-accent);font-size:12px}
@@ -898,6 +901,7 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
    <label><input type="radio" name="copyMode" value="animations"><span>Yalnızca animasyonlar</span></label>
    <label><input type="radio" name="copyMode" value="delays"><span>Yalnızca bekleme süreleri</span></label>
   </fieldset>
+  <fieldset id="copyPhases" aria-label="Kopyalanacak animasyonlar"></fieldset>
   <p id="copyRule"></p>
   <label class="copy-children"><input id="copyChildren" type="checkbox"><span>Alt kategorileri de dahil et</span></label>
   <input type="search" id="copyQuery" placeholder="Kategorilerde ara" aria-label="Kategorilerde ara" autocomplete="off">
@@ -952,6 +956,10 @@ body.still :is(.glyph,.spine button,.dock-item>svg){scale:1;rotate:0deg;translat
 'use strict';
 const $=id=>document.getElementById(id);
 const translations={
+ "Kopyalanacak animasyonlar":["Animations to copy","Zu kopierende Animationen"],
+ "En az bir animasyon seç.":["Select at least one animation.","Wähle mindestens eine Animation aus."],
+ "Seçilen efektler, hızları ve bekleme süreleri kopyalanır. Diğer animasyonlar korunur.":["Copy selected effects, their speeds and drag delays. Other animations stay unchanged.","Ausgewählte Effekte, Geschwindigkeiten und Wartezeiten kopieren. Andere Animationen bleiben erhalten."],
+ "Seçilen animasyonlar bu kategoriye özel. Diğer ayarlar bağlı kalır.":["Selected animations are local to this category. Other settings stay linked.","Ausgewählte Animationen gelten für diese Kategorie. Andere Einstellungen bleiben verknüpft."],
  "Yalnızca animasyonlar":["Animations only","Nur Animationen"],
  "Alt kategorileri de dahil et":["Include subcategories","Unterkategorien einbeziehen"],
  "Sadece animasyonlar kopyalanır. Hedeflerin bekleme süreleri ve profil bağlantıları korunur.":["Only animations are copied. Each target keeps its delays and profile link.","Nur Animationen werden kopiert. Wartezeiten und Profilverknüpfungen bleiben erhalten."],
@@ -2490,10 +2498,9 @@ function motionLibrary(stored,legacy){
  }
  return library;
 }
-function animationsOnly(settings){
+function animationsOnly(settings,keys=Object.keys(settings)){
  const copy=motionSet(settings);
- delete copy.dragHover;
- return copy;
+ return Object.fromEntries(keys.filter(k=>k!=='dragHover'&&Object.hasOwn(copy,k)&&Object.hasOwn(settings,k)).map(k=>[k,copy[k]]));
 }
 function withMotionOverrides(settings,animation,delays){
  if(!animation&&delays===undefined)return settings;
@@ -2508,7 +2515,7 @@ function resolveMotion(library,group,ids){
  for(let i=ids.length-1;i>=-1;i--){
   const binding=library[group][i===-1?'root':ids[i]];
   if(!binding)continue;
-  animation??=binding.animationOverride;
+  if(binding.animationOverride)animation={...binding.animationOverride,...animation};
   delays??=binding.dragOverride;
   const settings=binding.settings||library.profiles.find(p=>p.id===binding.profile)?.settings;
   if(settings)return withMotionOverrides(settings,animation,delays);
@@ -2525,22 +2532,29 @@ function motionTargetIds(categories,source,targets,includeChildren){
  }
  return result;
 }
-function copyMotionTargets(library,group,categories,source,targets,mode,defaults,includeChildren=false){
+function copyMotionTargets(library,group,categories,source,targets,mode,defaults,includeChildren=false,parts=null){
  const bindings=library[group],origin=categories.get(source);
  if(!origin||!['full','animations','delays'].includes(mode))return 0;
  // Resolve once, before writing any ancestor of the source.
  const current=motionSet(resolveMotion(library,group,origin.ids));
  current.dragHover??={...defaults,enabled:true};
+ const selected=mode==='delays'?{}:animationsOnly(current,parts??Object.keys(current));
+ if(mode!=='delays'&&!Object.keys(selected).length)return 0;
+ const complete=mode==='full'&&Object.keys(selected).length===Object.keys(animationsOnly(current)).length;
  const ids=motionTargetIds(categories,source,targets,includeChildren);
  for(const id of ids){
   const prior=bindings[id];
-  if(mode==='full')bindings[id]={settings:motionSet(current)};
-  else if(mode==='animations'){
-   const animationOverride=animationsOnly(current);
-   if(prior?.settings)bindings[id]={settings:motionSet({...prior.settings,...animationOverride})};
-   else bindings[id]={...prior,animationOverride};
-  }else if(prior?.settings)bindings[id]={settings:motionSet({...prior.settings,dragHover:current.dragHover})};
-  else bindings[id]={...prior,dragOverride:{...current.dragHover}};
+  if(complete){bindings[id]={settings:motionSet(current)};continue}
+  if(prior?.settings){
+   const settings=motionSet({...prior.settings,...selected});
+   if(mode!=='animations')settings.dragHover={...current.dragHover};
+   bindings[id]={settings};
+  }else{
+   const next={...prior};
+   if(mode!=='delays')next.animationOverride={...prior?.animationOverride,...animationsOnly(selected)};
+   if(mode!=='animations')next.dragOverride={...current.dragHover};
+   bindings[id]=next;
+  }
  }
  return ids.size;
 }
@@ -2694,7 +2708,9 @@ function profileControls(){
  $('restoreDragLink').hidden=link?.dragOverride===undefined;
  $('restoreAnimationLink').hidden=!link?.animationOverride;
  for(const id of ['linkMotion','nameMotion','deleteMotion'])$(id).hidden=!profile;
- $('motionNote').textContent=t(link?.animationOverride&&link.dragOverride!==undefined?'Animasyonlar ve bekleme süreleri bu kategoriye özel.':
+ $('motionNote').textContent=t(link?.animationOverride&&Object.keys(link.animationOverride).length<Object.keys(animationsOnly(selectedSettings())).length?
+  'Seçilen animasyonlar bu kategoriye özel. Diğer ayarlar bağlı kalır.':
+  link?.animationOverride&&link.dragOverride!==undefined?'Animasyonlar ve bekleme süreleri bu kategoriye özel.':
   link?.animationOverride?(profile?'Animasyonlar bu kategoriye özel. Bekleme süreleri profile bağlı.':'Animasyonlar bu kategoriye özel. Bekleme süreleri üst kategoriden devralınıyor.'):
   link?.dragOverride!==undefined?
   (profile?'Animasyonlar profile bağlı. Bekleme süreleri bu kategoriye özel.':'Animasyonlar üst kategoriden devralınıyor. Bekleme süreleri bu kategoriye özel.'):
@@ -2772,9 +2788,13 @@ function previewMotion(phase=motionDraft.phase){
  }
  if(set.sparkles)sparks($('demoFront'),$('motionDemo'),timing);
 }
-function editSettings(){
+function editSettings(part){
  const bindings=motionBindings(),id=scopeSelect.value;
- if(bindings[id]?.animationOverride)return bindings[id].animationOverride;
+ if(bindings[id]?.animationOverride){
+  const local=bindings[id].animationOverride;
+  if(part&&!Object.hasOwn(local,part))Object.assign(local,animationsOnly(selectedSettings(),[part]));
+  return local;
+ }
  const profile=selectedProfile();
  if(profile)return profile.settings;
  if(!bindings[id]?.settings){
@@ -2793,11 +2813,11 @@ function buildPhases(){
   row.append(play);$('phaseRows').append(row);
   phaseControls[phase]={row,select,slider,rate,play};
   select.onchange=()=>{
-   editSettings()[phase].style=select.value;
+   editSettings(phase)[phase].style=select.value;
    motionDraft.phase=phase;fillMotion();
   };
   slider.oninput=()=>{
-   editSettings()[phase].speed=slider.valueAsNumber;
+   editSettings(phase)[phase].speed=slider.valueAsNumber;
    rate.textContent=slider.valueAsNumber.toFixed(1)+'×';
    previewMotion(phase);
   };
@@ -2815,6 +2835,15 @@ function openMotionCopy(){
  const source=scopeSelect.value,{categories,data,group}=motionDraft;
  const times=selectedSettings().dragHover??{...options.dragHover,enabled:true};
  form.reset();list.replaceChildren();
+ const picks=$('copyPhases'),keys={...phases};
+ if('sparkles' in selectedSettings())keys.sparkles='Işık parçacıkları';
+ picks.replaceChildren();
+ for(const [key,title] of Object.entries(keys)){
+  const label=document.createElement('label'),check=document.createElement('input');
+  check.type='checkbox';check.name='copyPart';check.value=key;check.checked=true;
+  label.append(check,document.createTextNode(t(title)));picks.append(label);
+ }
+ const parts=()=>Array.from(picks.querySelectorAll('input:checked'),el=>el.value);
  $('copySourceName').textContent=categories.get(source).label;
  $('copySourceTimes').textContent=times.enabled?t('Giriş')+' '+times.enter+' ms · '+t('Geri dönüş')+' '+times.back+' ms':t('Kapalı');
  const rows=[];
@@ -2849,11 +2878,16 @@ function openMotionCopy(){
   empty.hidden=visible!==0;
   $('copySelect').textContent=t(search?'Sonuçları seç':'Tümünü seç');
   $('copySelect').disabled=!remaining;
-  $('copyClear').disabled=$('applyCopy').disabled=!included.size;
+  const mode=form.elements.copyMode.value;
+  picks.hidden=mode==='delays';
+  const emptyParts=!picks.hidden&&!parts().length;
+  $('copyClear').disabled=!included.size;
+  $('applyCopy').disabled=!included.size||emptyParts;
   const added=included.size-selected.size;
   $('copyCount').textContent=added?t('{0} hedef · {1} alt kategori dahil',included.size,added):t('{0} kategori seçildi',included.size);
   $('copySourceTimes').hidden=form.elements.copyMode.value==='animations';
-  $('copyRule').textContent=t(rules[form.elements.copyMode.value]);
+  $('copyRule').textContent=t(emptyParts?'En az bir animasyon seç.':
+   mode==='full'&&parts().length<Object.keys(keys).length?'Seçilen efektler, hızları ve bekleme süreleri kopyalanır. Diğer animasyonlar korunur.':rules[mode]);
  }
  query.oninput=()=>{refresh();list.scrollTop=0};
  form.onchange=event=>{
@@ -2869,9 +2903,9 @@ function openMotionCopy(){
  $('cancelCopy').onclick=()=>box.close();
  form.onsubmit=e=>{
   e.preventDefault();
-  if(!selected.size)return;
+  if($('applyCopy').disabled)return;
   if(staleMotion()){box.close();return}
-  const count=copyMotionTargets(data,group,categories,source,selected,form.elements.copyMode.value,options.dragHover,children.checked);
+  const count=copyMotionTargets(data,group,categories,source,selected,form.elements.copyMode.value,options.dragHover,children.checked,parts());
   box.close();fillMotion();
   $('copyStatus').textContent=t('{0} kategoriye kopyalandı. Uygulamak için Kaydet düğmesine bas.',count);
   $('copyStatus').hidden=false;
@@ -2950,7 +2984,7 @@ profileSelect.onchange=()=>{
  else bindings[id]={profile:value};
  fillMotion();
 };
-$('sparkles').onchange=()=>{editSettings().sparkles=$('sparkles').checked;previewMotion()};
+$('sparkles').onchange=()=>{editSettings('sparkles').sparkles=$('sparkles').checked;previewMotion()};
 $('createMotion').onclick=()=>profileDialog('new');
 $('nameMotion').onclick=()=>profileDialog('rename');
 $('linkMotion').onclick=()=>profileDialog('assign');
@@ -3146,16 +3180,18 @@ const MenuArchive=(()=>{
   if(doc){ids.add('root');visit(doc.menu.tree)}
   return ids;
  }
- function motionSettings(set,infinity){
-  check(record(set)&&(infinity||typeof set.sparkles==='boolean'));
-  const result=infinity?{}:{sparkles:set.sparkles};
+ function motionSettings(set,infinity,partial=false){
+  check(record(set)&&(infinity||typeof set.sparkles==='boolean'||partial&&set.sparkles===undefined));
+  const result=infinity||set.sparkles===undefined?{}:{sparkles:set.sparkles};
   const styles=infinity?['wave','bloom','flip','vortex','comet','spring','slide','fade','off']:['spring','fan','slide','flip','fade','off'];
   for(const name of ['open','close','enter','back']){
+   if(partial&&set[name]===undefined)continue;
    const {style,speed}=set[name]||{};
    check(styles.includes(style));
    check(Number.isFinite(speed)&&speed>=.5&&speed<=2&&Number.isInteger(speed*10));
    result[name]={style,speed};
   }
+  if(partial)check(Object.keys(result).length>0);
   if(set.dragHover!==undefined)result.dragHover=dragHover(set.dragHover);
   return result;
  }
@@ -3210,7 +3246,7 @@ const MenuArchive=(()=>{
     }
     if(binding.animationOverride!==undefined){
      check(binding.settings===undefined&&record(binding.animationOverride)&&binding.animationOverride.dragHover===undefined);
-     bindings[id].animationOverride=motionSettings(binding.animationOverride,infinity);
+     bindings[id].animationOverride=motionSettings(binding.animationOverride,infinity,true);
     }
     if(binding.dragOverride!==undefined){
      check(binding.settings===undefined);

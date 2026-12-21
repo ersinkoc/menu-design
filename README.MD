@@ -103,6 +103,8 @@ Choose **Save as profile** to capture the displayed delays with the animations. 
 
 In either dock, open **Animations**, select the source category and choose **Copy settings**. Search by category name or path. **Select results** adds the visible matches to your selection. **Clear selection** clears all checked categories, including hidden matches.
 
+Select the animation phases individually. To copy only the first two, choose **Animations only** and leave **Opening** and **Closing** checked. Each phase includes its speed. Unchecked phases retain their settings and profile or parent links. Stack Dock also has a separate checkbox for light particles.
+
 **Include subcategories** applies any of the three modes to all levels below the selected categories, even when search hides some descendants. The count includes automatically added categories once each and excludes the source. Turn the option off to return to your explicit selection.
 
 - **Animations and delays** copies the four effects, their speeds, drag delays and, in Stack Dock, the light particle setting. Each target gets an independent copy. Its previous animation profile link is removed. The original profile stays available.
