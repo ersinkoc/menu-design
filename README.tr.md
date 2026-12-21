@@ -117,6 +117,10 @@ Kısayola tıkla veya kristalden hedefe doğru sürükle ve hedef aydınlandığ
 
 Üstteki kontrollerle renk paletini değiştir veya hareketi durdur. **Menüyü düzenle** ile ağaç düzenleyicisini aç. Kısayolu bir kategorinin ortasına sürükleyerek içine taşı veya kenarına bırakarak sırala. **Menüm** ortak ağaca geçer. **Ortak menü** ile kişisel kısayollarına dönersin.
 
+Şimşek simgesiyle **Animasyonlar** ekranını aç. Bir kategori seçip **Açılış**, **Kapanış**, **Alt kategoriye giriş** ve **Geri dönüş** için efektleri ve hızları (0,5×–2×) ayrı ayrı ayarla. Her satırda önizleme ve **Kapalı** seçeneği var. Kartlar aynı anda, son konumlarında belirir. Girişte hedef kategorinin, geri dönüşte çıktığın kategorinin ayarı kullanılır. Eksi ve artı düğmeleriyle bulunduğun seviyeyi kapatıp yeniden açabilirsin.
+
+**Profil olarak kaydet → Oluştur ve bağla** ile profil oluştur. **Bağlı kategoriler** bölümünde hedefleri seçip **Kaydet** düğmesine bas. Profildeki değişiklikler bağlı tüm kategorilere yansır. Tek bir kategoriyi bağımsız düzenlemek için **Özel ayarlar**, en yakın yapılandırılmış üst kategoriyi izlemek için **Üst kategoriden devral** seç. Tam yedekte profiller ve kişisel ve ortak menüdeki atamalar `workspace.prismMotion` alanında tutulur.
+
 ## Infinity Dock
 
 Bir simgeyi sürükleyip ışıklı çizginin olduğu yere bırakarak sırayı değiştir. Kategorinin ortasına bıraktığında öğe içine taşınır. **Geri** simgesine bırakırsan bir üst menüye, **Ana menü** simgesine bırakırsan en başa taşınır. Sürüklerken sayfa okunun üzerinde bekleyerek sayfa değiştirebilirsin.

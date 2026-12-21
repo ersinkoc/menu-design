@@ -1126,6 +1126,8 @@ body.bar-hidden{--bar-height:env(safe-area-inset-top,0px)}
 // Bind the original static copy once. User-created names are handled separately.
 let menuSync;
 const translations={
+ "Prism Gate animasyonları":["Prism Gate animations","Prism Gate-Animationen"],
+ "Prism Gate geçişleri ve atamaları":["Prism Gate transitions and assignments","Prism Gate-Übergänge und Zuweisungen"],
  "Altı menüyü geri yükle":["Restore all six menus","Alle sechs Menüs wiederherstellen"],
  "Bu yedek altı menünün ve açık taslağın yerini alır.":["This backup replaces the six menus and the open draft.","Diese Sicherung ersetzt alle sechs Menüs und den offenen Entwurf."],
  "Sürüklerken gezin":["Navigate while dragging","Beim Ziehen navigieren"],
@@ -3986,6 +3988,7 @@ const MenuArchive=(()=>{
   dock:'menu-samples.stack-dock.menu.v1',layout:'menu-samples.stack-dock.v1',motion:'menu-samples.stack-dock.motion.v1',
   loom:'menu-samples.aurora-loom.menu.v1',loomVisual:'menu-samples.aurora-loom.effects.v1',loomMode:'menu-samples.aurora-loom.private',
   prism:'menu-samples.prism-gate.menu.v1',prismVisual:'menu-samples.prism-gate.effects.v1',prismMode:'menu-samples.prism-gate.private',
+  prismMotion:'menu-samples.prism-gate.motion.v1',
   infinityMotion:'menu-samples.infinity-dock.motion.v1',
   infinity:'menu-samples.infinity-dock.menu.v1',infinityVisual:'menu-samples.infinity-dock.effects.v1',infinityMode:'menu-samples.infinity-dock.private',
   language:'menu-samples.language',bar:'menu-samples.hideBar',shared:'menu-samples.shared.v1',revision:'menu-samples.restore.v1'
@@ -4003,10 +4006,10 @@ const MenuArchive=(()=>{
   if(doc){ids.add('root');visit(doc.menu.tree)}
   return ids;
  }
- function motionSettings(set,infinity,partial=false){
-  check(record(set)&&(infinity||typeof set.sparkles==='boolean'||partial&&set.sparkles===undefined));
-  const result=infinity||set.sparkles===undefined?{}:{sparkles:set.sparkles};
-  const styles=infinity?['wave','bloom','flip','vortex','comet','spring','slide','fade','off']:['spring','fan','slide','flip','fade','off'];
+ function motionSettings(set,kind,partial=false){
+  check(record(set)&&(kind!=='dock'||typeof set.sparkles==='boolean'||partial&&set.sparkles===undefined));
+  const result=kind!=='dock'||set.sparkles===undefined?{}:{sparkles:set.sparkles};
+  const styles=kind==='prism'?['shine','iris','split','veil','pulse','fade','off']:kind==='infinity'?['wave','bloom','flip','vortex','comet','spring','slide','fade','off']:['spring','fan','slide','flip','fade','off'];
   for(const name of ['open','close','enter','back']){
    if(partial&&set[name]===undefined)continue;
    const {style,speed}=set[name]||{};
@@ -4015,6 +4018,7 @@ const MenuArchive=(()=>{
    result[name]={style,speed};
   }
   if(partial)check(Object.keys(result).length>0);
+  if(kind==='prism')check(!partial&&set.dragHover===undefined);
   if(set.dragHover!==undefined)result.dragHover=dragHover(set.dragHover);
   return result;
  }
@@ -4024,10 +4028,10 @@ const MenuArchive=(()=>{
   check([enter,back].every(n=>Number.isInteger(n)&&n>=100&&n<=3000&&n%50===0));
   return {enabled,enter,back};
  }
- function dockState(input,menus,exporting,infinity=false){
+ function dockState(input,menus,exporting,kind='dock'){
   check(record(input)&&Array.isArray(input.profiles));
   let layout;
-  if(!infinity){
+  if(kind==='dock'){
    check(record(input.layout));
    const {right,closed,level,demoOnly}=input.layout;
    check([right,closed,demoOnly].every(v=>typeof v==='boolean')&&Number.isFinite(level)&&level>=0&&level<=1);
@@ -4040,12 +4044,12 @@ const MenuArchive=(()=>{
    const name=p.name.trim().normalize('NFC');
    check(!names.has(name.toLowerCase()));
    ids.add(p.id);names.add(name.toLowerCase());
-   return {id:p.id,name,settings:motionSettings(p.settings,infinity)};
+   return {id:p.id,name,settings:motionSettings(p.settings,kind)};
   });
-  const result=infinity?{profiles}:{layout,profiles};
+  const result=kind==='dock'?{layout,profiles}:{profiles};
   for(const group of ['private','shared']){
-   const categories=folderIds(group==='private'?menus[infinity?'infinity':'dock']:menus.shared);
-   if(!infinity){
+   const categories=folderIds(group==='private'?menus[kind]:menus.shared);
+   if(kind==='dock'){
     const pins=group==='private'?'pins':'sharedPins';
     const list=input.layout[pins];
     check(Array.isArray(list));
@@ -4059,17 +4063,18 @@ const MenuArchive=(()=>{
    for(const [id,binding] of Object.entries(source)){
     if(exporting&&!categories.has(id))continue;
     check(categories.has(id)&&record(binding));
+    if(kind==='prism')check(binding.animationOverride===undefined&&binding.dragOverride===undefined);
     if(Object.hasOwn(binding,'profile')){
      check(!Object.hasOwn(binding,'settings')&&ids.has(binding.profile));
      bindings[id]={profile:binding.profile};
-    }else if(binding.settings!==undefined)bindings[id]={settings:motionSettings(binding.settings,infinity)};
+    }else if(binding.settings!==undefined)bindings[id]={settings:motionSettings(binding.settings,kind)};
     else{
      check(id!=='root'&&(binding.dragOverride!==undefined||binding.animationOverride!==undefined));
      bindings[id]={};
     }
     if(binding.animationOverride!==undefined){
      check(binding.settings===undefined&&record(binding.animationOverride)&&binding.animationOverride.dragHover===undefined);
-     bindings[id].animationOverride=motionSettings(binding.animationOverride,infinity,true);
+     bindings[id].animationOverride=motionSettings(binding.animationOverride,kind,true);
     }
     if(binding.dragOverride!==undefined){
      check(binding.settings===undefined);
@@ -4078,6 +4083,9 @@ const MenuArchive=(()=>{
    }
   }
   return result;
+ }
+ function prismDefaults(){
+  return {settings:{open:{style:'shine',speed:1},close:{style:'fade',speed:1},enter:{style:'shine',speed:1},back:{style:'veil',speed:1}}};
  }
  function infinityDefaults(visual){
   const settings={};
@@ -4118,6 +4126,7 @@ const MenuArchive=(()=>{
   check(w.source!=='shared'||w.active);
   const visuals=w.version>=2?visualState(w.auroraLoom,w.infinityDock):{};
   if(w.version===3){
+   if(w.prismMotion!==undefined)visuals.prismMotion=dockState(w.prismMotion,menus,false,'prism');
    const prism=w.prismGate;
    check(record(prism)&&[0,1,2].includes(prism.palette)&&typeof prism.paused==='boolean'&&typeof prism.privateOnly==='boolean');
    visuals.prismGate={palette:prism.palette,paused:prism.paused,privateOnly:prism.privateOnly};
@@ -4125,7 +4134,7 @@ const MenuArchive=(()=>{
   if(w.version>=2){
    // Earlier v2 documents carry a single style and speed, without a profile library.
    const legacy=w.infinityMotion===undefined;
-   visuals.infinityMotion=dockState(legacy?infinityLibrary(visuals.infinityDock):w.infinityMotion,menus,legacy,true);
+   visuals.infinityMotion=dockState(legacy?infinityLibrary(visuals.infinityDock):w.infinityMotion,menus,legacy,'infinity');
   }
   return {menus,source:w.source,active:w.active,hideBar:w.hideBar,language:w.language,stackDock:dockState(w.stackDock,menus,false),...visuals};
  }
@@ -4161,9 +4170,12 @@ const MenuArchive=(()=>{
   const visuals=visualState(
    {palette:0,paused:false,...read('loomVisual'),privateOnly:read('loomMode')??false},
    {sky:0,motion:'wave',zoom:1.8,speed:1,lights:true,enabled:true,...read('infinityVisual'),privateOnly:read('infinityMode')??false});
-  const infinityMotion=dockState(infinityLibrary(visuals.infinityDock,read('infinityMotion')),menus,true,true);
+  const infinityMotion=dockState(infinityLibrary(visuals.infinityDock,read('infinityMotion')),menus,true,'infinity');
   const prismGate={palette:0,paused:false,...read('prismVisual'),privateOnly:read('prismMode')??false};
-  const workspace={version:3,...visuals,prismGate,infinityMotion,source,active,language:storage.getItem(keys.language)||'en',
+  const gate=read('prismMotion');
+  const prismMotion=dockState({profiles:gate?.profiles??[],private:{root:prismDefaults(),...gate?.private},
+   shared:{root:prismDefaults(),...gate?.shared}},menus,true,'prism');
+  const workspace={version:3,...visuals,prismGate,prismMotion,infinityMotion,source,active,language:storage.getItem(keys.language)||'en',
    hideBar:read('bar')??false,stackDock,menus:{...menus}};
   delete workspace.menus[source];
   const result={...menus[source],workspace};
@@ -4211,6 +4223,7 @@ const MenuArchive=(()=>{
   }
   const sd=state.stackDock,from=incoming.stackDock;
   const motionIds=addProfiles(sd.profiles,from.profiles,pick.motion||[]);
+  const prismIds=addProfiles(state.prismMotion.profiles,incoming.prismMotion?.profiles||[],pick.prismMotion||[]);
   const infinityIds=addProfiles(state.infinityMotion.profiles,incoming.infinityMotion?.profiles||[],pick.infinityMotion||[]);
   for(const slot of slots){
    const source=incoming.menus[slot],choice=pick[slot];
@@ -4311,6 +4324,9 @@ const MenuArchive=(()=>{
     }
     bindings.root??=fallback;
    }
+   if(slot==='prism'||slot==='shared'){
+    applyMotion(state.prismMotion[group],incoming.prismMotion?.[group]||{},prismIds,'prismBindings',prismDefaults());
+   }
    if(slot==='infinity'||slot==='shared'){
     applyMotion(state.infinityMotion[group],incoming.infinityMotion?.[group]||{},infinityIds,'infinityBindings',infinityDefaults(state.infinityDock));
    }
@@ -4339,8 +4355,10 @@ const MenuArchive=(()=>{
    state.active=incoming.active;sd.layout.demoOnly=from.layout.demoOnly;
   }
   state.stackDock=dockState(sd,state.menus,true);
-  state.infinityMotion=dockState(state.infinityMotion,state.menus,true,true);
+  state.prismMotion=dockState(state.prismMotion,state.menus,true,'prism');
+  state.infinityMotion=dockState(state.infinityMotion,state.menus,true,'infinity');
   const changed=new Set();
+  if(JSON.stringify(state.prismMotion)!==JSON.stringify(base.prismMotion))changed.add('prismMotion');
   if(JSON.stringify(state.infinityMotion)!==JSON.stringify(base.infinityMotion))changed.add('infinityMotion');
   for(const k of slots)if(JSON.stringify(base.menus[k])!==JSON.stringify(state.menus[k]))changed.add(k);
   for(const [slot,name] of [['loom','auroraLoom'],['infinity','infinityDock'],['prism','prismGate']]){
@@ -4372,6 +4390,7 @@ const MenuArchive=(()=>{
    const {privateOnly,...effects}=state[name];
    data[slot]=menus[slot];data[slot+'Visual']=effects;data[slot+'Mode']=privateOnly;
   }
+  if(state.prismMotion)data.prismMotion=state.prismMotion;
   if(state.infinityMotion)data.infinityMotion=state.infinityMotion;
   const writes=Object.entries(data).filter(([k])=>!changed||changed.has(k)||k==='revision').map(([field,value])=>{
    const key=keys[field],before=storage.getItem(key);
@@ -4427,7 +4446,7 @@ function archiveControls(icons,app){
   const groups=$('archiveGroups'),mode=$('archiveMerge'),replace=$('archiveReplace');
   groups.replaceChildren();groups.scrollTop=0;
   const inputs=[],masters=[];
-  const settings={dragHover:'Sürüklerken gezin',idle:'Ana menüye otomatik dön',infinityBindings:'Infinity Dock geçişleri ve atamaları',palette:'Renk paleti',paused:'Hareketi duraklat',privateOnly:'Kişisel veya ortak menü tercihi',
+  const settings={prismBindings:'Prism Gate geçişleri ve atamaları',dragHover:'Sürüklerken gezin',idle:'Ana menüye otomatik dön',infinityBindings:'Infinity Dock geçişleri ve atamaları',palette:'Renk paleti',paused:'Hareketi duraklat',privateOnly:'Kişisel veya ortak menü tercihi',
    sky:'Manzara',motionStyle:'Geçiş efekti',zoom:'Büyütme oranı',speed:'Animasyon hızı',lights:'Işık parçacıkları',enabled:'Hareketi etkinleştir',orbit:'Yörünge ve efektler',rail:'Kulakçıklar',appearance:'Tema, konum ve sekmeler',
    bindings:'Profil atamaları',motion:'Kart animasyonları ve atamaları',pins:'Sabit kartlar',
    position:'Stack Dock konumu ve boyutu',language:'Dil',bar:'Üst çubuk',sharing:'Paylaşım modu'};
@@ -4472,12 +4491,14 @@ function archiveControls(icons,app){
    if((slot==='loom'||slot==='infinity'||slot==='prism')&&doc.profiles.length)flags.push('bindings');
    if(slot==='dock'||slot==='shared')flags.push('motion','pins');
    if(slot==='dock'||slot==='infinity')flags.push('dragHover');
+   if(state.prismMotion&&(slot==='prism'||slot==='shared'))flags.push('prismBindings');
    if(state.infinityMotion&&(slot==='infinity'||slot==='shared'))flags.push('infinityBindings');
    group(slot,names[slot],list.children[i++].lastChild.textContent,doc.profiles,flags,true);
   }
   const motion=state.stackDock.profiles;
   if(motion.length)group('motion',t('Stack Dock animasyonları'),list.children[i].lastChild.textContent,motion,[],false);
   if(state.infinityMotion?.profiles.length)group('infinityMotion',t('Infinity Dock animasyonları'),list.children[i+1].lastChild.textContent,state.infinityMotion.profiles,[],false);
+  if(state.prismMotion?.profiles.length)group('prismMotion',t('Prism Gate animasyonları'),list.children[i+2].lastChild.textContent,state.prismMotion.profiles,[],false);
   group('general',t('Genel tercihler'),'',[],['position','sharing','language','bar'],false);
   function refresh(){
    const selected=inputs.filter(input=>input.checked);
@@ -4485,9 +4506,9 @@ function archiveControls(icons,app){
     master.checked=children.every(c=>c.checked);master.indeterminate=!master.checked&&children.some(c=>c.checked);
    }
    const full=!merging&&selected.length===inputs.length;
-   selection=full?null:{mode:merging?'merge':'replace',motion:[],infinityMotion:[],settings:[]};
+   selection=full?null:{mode:merging?'merge':'replace',motion:[],infinityMotion:[],prismMotion:[],settings:[]};
    if(!full)for(const {dataset:{slot,kind},value} of selected){
-    if(slot==='motion'||slot==='infinityMotion')selection[slot].push(value);
+    if(slot==='motion'||slot==='infinityMotion'||slot==='prismMotion')selection[slot].push(value);
     else if(slot==='general')selection.settings.push(value);
     else{
      const target=selection[slot]??={tree:false,profiles:[],settings:[]};
@@ -4521,7 +4542,7 @@ function archiveControls(icons,app){
   let omitted=[];
   mode.onclick=()=>{
    if(!merging&&inputs.every(input=>input.checked)){
-    omitted=inputs.filter(input=>input.dataset.slot==='general'||input.value==='appearance'||(['loom','infinity','prism'].includes(input.dataset.slot)&&input.dataset.kind==='setting'&&!['bindings','infinityBindings'].includes(input.value)));
+    omitted=inputs.filter(input=>input.dataset.slot==='general'||input.value==='appearance'||(['loom','infinity','prism'].includes(input.dataset.slot)&&input.dataset.kind==='setting'&&!['bindings','infinityBindings','prismBindings'].includes(input.value)));
     for(const input of omitted)input.checked=false;
    }
    merging=true;refresh();
@@ -4550,7 +4571,7 @@ function archiveControls(icons,app){
    const el=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');
    b.textContent=title;span.textContent=summary;el.append(b,span);list.append(el);
   }
-  function tree(title,value,bindings,infinityBindings){
+  function tree(title,value,bindings,infinityBindings,prismBindings){
    if(!value)return;
    let folders=0,items=0;
    const nodeLabel=n=>n.sample?t(n.name):n.name;
@@ -4567,6 +4588,12 @@ function archiveControls(icons,app){
      const name=setting.profile?state.stackDock.profiles.find(p=>p.id===setting.profile).name:t('Kişisel ayarlar');
      append(path,(title==='Stack Dock'?'':'Stack Dock · ')+name);
     }
+    const gate=prismBindings?.[id];
+    if(gate){
+     if(gate.profile)prismLinked++;
+     const name=gate.profile?state.prismMotion.profiles.find(p=>p.id===gate.profile).name:t('Kişisel ayarlar');
+     append(path,(title==='Prism Gate'?'':'Prism Gate · ')+name);
+    }
     const effect=infinityBindings?.[id];
     if(effect){
      if(effect.profile)infinityLinked++;
@@ -4581,7 +4608,7 @@ function archiveControls(icons,app){
    walk({...value.menu,children:value.menu.tree},'root',[]);
    row(title,t('{0} kategori · {1} bağlantı · {2} profil',folders,items,profiles.size));
   }
-  let linked=0,infinityLinked=0;
+  let linked=0,infinityLinked=0,prismLinked=0;
   list.replaceChildren();links.replaceChildren();
   $('archiveHeading').textContent=t(single?'İçe aktarılacak menü':'Yedekten geri yükle');
   $('archiveFilename').textContent=fileName;
@@ -4592,10 +4619,12 @@ function archiveControls(icons,app){
    $('archiveFilename').textContent+=' · '+t(state.active?'Ortak menü':'Ayrı menüler')+' · '+state.language.toUpperCase();
    for(const key of ['orbit','rail','dock','loom','infinity','prism','shared']){
     tree(names[key],menus[key],key==='dock'?sd.private:key==='shared'?sd.shared:null,
-     key==='infinity'?state.infinityMotion.private:key==='shared'?state.infinityMotion?.shared:null);
+     key==='infinity'?state.infinityMotion.private:key==='shared'?state.infinityMotion?.shared:null,
+     key==='prism'?state.prismMotion?.private:key==='shared'?state.prismMotion?.shared:null);
    }
    row(t('Stack Dock animasyonları'),t('{0} profil · {1} bağlantı · {2} sabit kart',sd.profiles.length,linked,sd.layout.pins.length+sd.layout.sharedPins.length));
    if(state.infinityMotion)row(t('Infinity Dock animasyonları'),t('{0} profil · {1} kategori ataması',state.infinityMotion.profiles.length,infinityLinked));
+   if(state.prismMotion)row(t('Prism Gate animasyonları'),t('{0} profil · {1} kategori ataması',state.prismMotion.profiles.length,prismLinked));
   }
   $('archiveDetails').hidden=!links.childElementCount;$('archiveDetails').open=false;
   $('archiveWarning').textContent=t(single?'Bu dosya tek bir ağaç içeriyor. Etkin menü ve profil bağlantıları değiştirilecek. Stack Dock animasyonları dosyada yok.':
@@ -4652,7 +4681,7 @@ function alertMotionPaused(){
 }
 function animateBadgeIcon(host,style='bounce',badge){
  if(style==='off'||alertMotionPaused())return;
- const glyph=host.querySelector('svg');
+ const glyph=host.querySelector('svg')||host.closest('a,button')?.querySelector('svg');
  if(!glyph?.animate)return;
  const color=badge?getComputedStyle(badge).backgroundColor:'currentColor';
  const glow='drop-shadow(0 0 5px '+color+')';

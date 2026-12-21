@@ -119,6 +119,10 @@ Click a shortcut or drag from the floating crystal toward a target and release w
 
 Choose a palette or pause the scene with the top controls. **Edit menu** opens the tree editor. Drag a shortcut to a folder or its edge to move or reorder it. **My menu** connects to the shared tree. **Shared menu** switches back to your private shortcuts.
 
+Open **Animations** with the lightning bolt. Pick a category and set the effect and speed (0.5×–2×) separately for **Opening**, **Closing**, **Enter category** and **Go back**. Each row has a preview and an **Off** option. All cards start together at their final positions. Enter uses the destination category and Back uses the one you leave. The minus and plus buttons close and reopen the current level.
+
+Use **Save as profile → Create and link**, then **Linked categories** to assign the profile to several categories. Choose **Save** to commit the draft. Profile edits apply to all linked categories. **Custom settings** makes an independent copy. **Inherit from parent** follows the nearest configured ancestor. Full backups include the library and private and shared assignments in `workspace.prismMotion`.
+
 ## Infinity Dock
 
 Drag an icon to a highlighted gap to reorder it. Drop on a folder to move inside, on **Back** to move up one level or on **Home** to move to the root. Hold over a page arrow to change pages while dragging.

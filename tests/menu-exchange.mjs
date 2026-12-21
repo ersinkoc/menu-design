@@ -374,6 +374,77 @@ test('Prism Gate round-trips in v3, restores selectively and survives a v2 resto
   assert.equal(values.get(keys.prismMode),'true');
 });
 
+test('Prism Gate transitions inherit by category and detach from profiles independently',()=>{
+  const html=readFileSync(new URL('../Prism-Gate.html',import.meta.url),'utf8');
+  const code=html.match(/const phases=\{open:[\s\S]*?\/\/ End Prism Gate motion model\./)[0];
+  const api=runInNewContext(code+'\n({motionLibrary,motionSet,resolveMotion,detachProfile})');
+  const timings={open:{style:'iris',speed:2},close:{style:'split',speed:.5},
+    enter:{style:'pulse',speed:1.6},back:{style:'veil',speed:.9}};
+  const lib=api.motionLibrary({profiles:[{id:'p',name:'Gem',settings:timings}],
+    private:{art:{profile:'p'},other:{profile:'p'}},shared:{root:{profile:'p'}}});
+  const read=(id,group='private')=>api.resolveMotion(lib,group,id);
+  assert.deepEqual(json(read(['art','child'])),timings);
+  assert.equal(read(['art']).open.speed,2);
+  assert.equal(read([]).open.speed,1);
+  read(['art']).enter.speed=1.1;
+  assert.equal(read(['other']).enter.speed,1.1);
+  assert.equal(read([],'shared').enter.speed,1.1);
+  api.detachProfile(lib,lib.profiles[0]);
+  read(['art']).close.style='off';
+  assert.equal(read(['other']).close.style,'split');
+  assert.equal(read([],'shared').close.style,'split');
+  assert.deepEqual(json(api.motionLibrary(json(lib))),json(lib));
+});
+
+test('Prism Gate animates all shortcuts in place with zero stagger and respects pause',()=>{
+  const html=readFileSync(new URL('../Prism-Gate.html',import.meta.url),'utf8').replaceAll('\r\n','\n');
+  const code=html.slice(html.indexOf('function gateFrames('),html.indexOf('function crumb('));
+  const env={stopped:false};
+  const play=runInNewContext(code+'\ngateAnimation',env);
+  const tile={animate:(frames,options)=>({frames,options})};
+  for(const phase of ['open','close','enter','back']){
+    for(const style of ['shine','iris','split','veil','pulse','fade']){
+      const {frames,options}=play(tile,phase,{style,speed:2});
+      assert.equal(options.delay??0,0);
+      assert.equal(options.duration,play(tile,phase,{style,speed:1}).options.duration/2);
+      for(const frame of frames){
+        assert.ok(Object.keys(frame).every(k=>['opacity','filter','clipPath','offset'].includes(k)));
+      }
+    }
+    assert.equal(play(tile,phase,{style:'off',speed:1}),undefined);
+  }
+  env.stopped=true;
+  assert.equal(play(tile,'enter',{style:'fade',speed:1}),undefined);
+});
+
+test('Prism Gate profiles survive full and selective restore, including remapped profile IDs',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {snapshot,restore,signature,unpack}=prism.backup;
+  const w=file.workspace,library=w.prismMotion;
+  const settings={open:{style:'pulse',speed:2},close:{style:'off',speed:1},
+    enter:{style:'split',speed:.7},back:{style:'iris',speed:1.5}};
+  const id=w.menus.prism.menu.tree[0].id;
+  library.profiles.push({id:'sapphire',name:'Sapphire',settings});
+  library.private[id]={profile:'sapphire'};
+  library.shared.n1={profile:'sapphire'};
+  restore(storage,file,prism.icons,signature(storage));
+  assert.deepEqual(json(snapshot(storage,prism.icons)).workspace.prismMotion,library);
+  const local=json(library);local.profiles[0].settings.enter.style='fade';delete local.shared.n1;
+  storage.setItem(keys.prismMotion,JSON.stringify(local));
+  restore(storage,file,prism.icons,signature(storage),{mode:'merge',settings:[],prismMotion:['sapphire'],
+    shared:{tree:false,profiles:[],settings:['prismBindings']}});
+  const merged=JSON.parse(values.get(keys.prismMotion));
+  assert.equal(merged.profiles.length,2);
+  assert.equal(merged.shared.n1.profile,merged.profiles[1].id);
+  assert.equal(merged.private[id].profile,'sapphire');
+  const prior=values.get(keys.prismMotion);
+  settings.back.style='unknown';
+  assert.throws(()=>unpack(file,prism.icons));
+  delete w.prismMotion;
+  restore(storage,file,prism.icons,signature(storage));
+  assert.equal(values.get(keys.prismMotion),prior);
+});
+
 test('editing a personal tree while sharing preserves all six trees, visuals and menu choices',()=>{
   const {storage,values,keys}=archiveFixture();
   const {restore,snapshot,signature}=infinity.backup;
