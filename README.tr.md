@@ -2,18 +2,18 @@
 
 [English](README.MD) · **Türkçe**
 
-[Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html) · [Infinity Dock](https://menu-design.oxog.dev/Infinity-Dock.html)
+[Canlı demoları aç](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html) · [Infinity Dock](https://menu-design.oxog.dev/Infinity-Dock.html) · [Prism Gate](https://menu-design.oxog.dev/Prism-Gate.html)
 
 Her demo tek bir HTML dosyasında çalışır. CSS, JavaScript ve ikonlar dosyanın içindedir. Ana sayfa ve demolar varsayılan olarak İngilizce açılır. Sağ üstten Türkçe veya Almanca seçtiğinde site tercihini hatırlar.
 
-Üst çubuktan **Orbit FAB**, **Stacked Rail**, **Stack Dock**, **Aurora Loom** ve **Infinity Dock** arasında geçiş yapabilirsin. Açık olan demo mor renkle vurgulanır. Galeriye dönmek için **Ana sayfa** bağlantısını kullan.
+Üst çubuktan **Orbit FAB**, **Stacked Rail**, **Stack Dock**, **Aurora Loom**, **Infinity Dock** ve **Prism Gate** arasında geçiş yapabilirsin. Açık olan demo mor renkle vurgulanır. Galeriye dönmek için **Ana sayfa** bağlantısını kullan.
 
-Çubuğu gizlemek için altındaki küçük oka tıkla. İmleci ekranın üstündeki kulakçığa getirdiğinde çubuk geçici olarak açılır. İmleci uzaklaştırınca tekrar gizlenir. Açık tutmak için raptiyeye tıkla. Dokunmatik ekranda kulakçığa dokunarak çubuğu açıp kapatabilirsin. Beş demo da tercihini hatırlar.
+Çubuğu gizlemek için altındaki küçük oka tıkla. İmleci ekranın üstündeki kulakçığa getirdiğinde çubuk geçici olarak açılır. İmleci uzaklaştırınca tekrar gizlenir. Açık tutmak için raptiyeye tıkla. Dokunmatik ekranda kulakçığa dokunarak çubuğu açıp kapatabilirsin. Altı demo da tercihini hatırlar.
 
-| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) | [Infinity Dock](Infinity-Dock.html) |
-| --- | --- | --- | --- | --- |
-| [<img src="assets/orbit.jpg" width="305" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="165" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-tr.png" width="172" alt="Kenara sabitlenen kartlar">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-tr.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) | [<img src="assets/infinity.jpg" width="240" alt="Infinity Dock">](https://menu-design.oxog.dev/Infinity-Dock.html) |
-| Taşınabilir kısayol menüsü | Çok seviyeli yan menü | Kenara yapışan kartlar | Işıklı dallar | Tek sıralı dock |
+| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) | [Infinity Dock](Infinity-Dock.html) | [Prism Gate](Prism-Gate.html) |
+| --- | --- | --- | --- | --- | --- |
+| [<img src="assets/orbit.jpg" width="305" alt="Düğmenin çevresinde dönen kısayollar">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-tr.png" width="165" alt="Önceki menü seviyelerini gösteren üç ikon sütunu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-tr.png" width="172" alt="Kenara sabitlenen kartlar">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-tr.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) | [<img src="assets/infinity.jpg" width="240" alt="Infinity Dock">](https://menu-design.oxog.dev/Infinity-Dock.html) | [<img src="assets/prism.jpg" width="240" alt="Prism Gate">](https://menu-design.oxog.dev/Prism-Gate.html) |
+| Taşınabilir kısayol menüsü | Çok seviyeli yan menü | Kenara yapışan kartlar | Işıklı dallar | Tek sıralı dock | Kristalle seçim |
 
 ## Ortak menü kullanma
 
@@ -44,7 +44,7 @@ Herhangi bir demoda bağlantıyı veya kategoriyi düzenlerken **Bildirim rozeti
 
 ### Canlı sayaçlar
 
-1. Beş demodan birinde bağlantıyı düzenle. **Bildirim rozeti → API sayacı** seçeneğini seç, API adresini gir ve yenileme aralığını belirle. Varsayılan süre 60 saniye. 5 ile 86.400 saniye arasında bir değer girebilirsin.
+1. Altı demodan birinde bağlantıyı düzenle. **Bildirim rozeti → API sayacı** seçeneğini seç, API adresini gir ve yenileme aralığını belirle. Varsayılan süre 60 saniye. 5 ile 86.400 saniye arasında bir değer girebilirsin.
 2. API `8`, `{"count":8}` veya `{"data":{"unread":8}}` döndürüyorsa **JSON alanı** boş kalabilir. `{"mail":{"unseen":8}}` için `mail.unseen` yaz. **API’yi dene** ile tek bir istek gönderip sonucu önizleyebilirsin.
 3. **Bu API’yi bu tarayıcıda etkinleştir** seçeneğini işaretle, değişiklikleri uygula ve menüyü kaydet. Sekme gizliyken sorgular duraklar. Sayı sıfırsa rozet gizlenir. İstek zaman aşımına uğrarsa veya yanıt geçersizse son geçerli sayı korunur.
 
@@ -58,17 +58,17 @@ Tarayıcı çerez göndermeden GET isteği yapar. API’ye veri yazmaz. Canlı s
 
 İlk geçerli yanıt başlangıç sayısını belirler. Yalnızca sayı arttığında uyarı verilir. Bağlantı kapalı bir kategorideyse artışı ekranda görünen otomatik kategori rozeti de gösterebilir. Ortak menü birden fazla sekmede açıksa sesi tek sekme çalar. Hareket azaltma açıkken animasyonlar çalışmaz. Sesler tarayıcıda Web Audio ile üretilir. Sayfayı açtıktan sonra sesi etkinleştirmek için tıklaman veya bir tuşa basman gerekebilir.
 
-## Beş menüyü tek dosyada yedekleme
+## Altı menüyü tek dosyada yedekleme
 
-Orbit FAB’de **Kısayolları düzenle**, Stacked Rail’de **Kulakçık ayarları**, Stack Dock, Aurora Loom ve Infinity Dock’ta **Menüyü düzenle** bölümünden **Menü yedeği** ekranını aç. Stack Dock’ta üstteki zincir simgesini de kullanabilirsin.
+Orbit FAB’de **Kısayolları düzenle**, Stacked Rail’de **Kulakçık ayarları**, Stack Dock, Aurora Loom, Infinity Dock ve Prism Gate’te **Menüyü düzenle** bölümünden **Menü yedeği** ekranını aç. Stack Dock’ta üstteki zincir simgesini de kullanabilirsin.
 
-1. **Beş menüyü de dahil et** işaretliyken **Dışarı aktar** düğmesine tıkla. Dosya, açık düzenleyicinin taslağını ve aynı tarayıcı profilinde aynı site adresindeki diğer demoların son kayıtlarını içerir. Diğer sekmelerdeki değişikliklerini önce kaydet.
-2. Beş düzenleyiciden herhangi birinde **İçeri aktar** ile dosyayı aç. Sayıları ve **Kategori bağlantıları** bölümündeki profil eşleşmelerini incele.
-3. **Beş menüyü geri yükle** ile beş ayrı ağacı, etkin veya önceki ortak ağacı, paylaşım durumunu, profilleri ve ayarları değiştir. Demolar yeniden yüklenir. Mevcut durumun bir kopyasını saklamak istiyorsan önce dışarı aktar.
+1. **Altı menüyü de dahil et** işaretliyken **Dışarı aktar** düğmesine tıkla. Dosya, açık düzenleyicinin taslağını ve aynı tarayıcı profilinde aynı site adresindeki diğer demoların son kayıtlarını içerir. Diğer sekmelerdeki değişikliklerini önce kaydet.
+2. Altı düzenleyiciden herhangi birinde **İçeri aktar** ile dosyayı aç. Sayıları ve **Kategori bağlantıları** bölümündeki profil eşleşmelerini incele.
+3. **Altı menüyü geri yükle** ile altı ayrı ağacı, etkin veya önceki ortak ağacı, paylaşım durumunu, profilleri ve ayarları değiştir. Demolar yeniden yüklenir. Mevcut durumun bir kopyasını saklamak istiyorsan önce dışarı aktar.
 
 Yedek, Orbit FAB’in konumunu, temasını ve efektlerini, Stacked Rail’in animasyonlarını ve kulakçık ayarlarını, Stack Dock’un konumunu, sabit kartlarını, animasyon profillerini ve her iki ağacın kategoriye özel ayarlarıyla profil bağlantılarını içerir. Aurora Loom’un renk paleti ve duraklatma tercihi, Infinity Dock’un manzarası, büyütme oranı, geçiş efekti, hızı, ışık parçacıkları ve hareket tercihi de yedeklenir. Menü kaynağı, dil ve üst çubuk tercihleri de taşınır. **Tam yedekte o anda görmediğin menülerdeki özel bağlantılar da bulunabilir.** Tek ağaç veya belirli öğeleri paylaşmak için işareti kaldır veya seçili aktarımı kullan.
 
-Dosyanın üst düzeyinde dışarı aktardığın ağacın sürüm 1 `menu-design` belgesi bulunur. İsteğe bağlı `workspace` bölümünde `source` bu ağacı belirtir. Diğer ağaçlar `menus`, Stack Dock profilleri, bağlantıları ve görünümü `stackDock` içinde tutulur. Bu bölümün 2. sürümü Aurora Loom ve Infinity Dock’un kişisel ağaçlarıyla `auroraLoom` ve `infinityDock` ayarlarını ekler. 1. sürüm bir yedek geri yüklenirken bu iki kişisel ağaç ve görsel ayarları korunur. Tek ağaç ve seçili öğe yedeklerinde bu bölüm yer almaz.
+Dosyanın üst düzeyinde dışarı aktardığın ağacın sürüm 1 `menu-design` belgesi bulunur. İsteğe bağlı `workspace` bölümünde `source` bu ağacı belirtir. Diğer ağaçlar `menus`, Stack Dock profilleri, bağlantıları ve görünümü `stackDock` içinde tutulur. Bu bölümün 2. sürümü Aurora Loom ve Infinity Dock’un kişisel ağaçlarıyla `auroraLoom` ve `infinityDock` ayarlarını ekler. 1. sürüm bir yedek geri yüklenirken bu iki kişisel ağaç ve görsel ayarları korunur. 3. sürüm, Prism Gate ağacıyla birlikte palet, duraklatma ve menü kaynağı tercihlerini `prismGate` alanına ekler. 1. ve 2. sürüm yedeklerini geri yüklediğinde Prism Gate’in kişisel verileri korunur. Tek ağaç ve seçili öğe yedeklerinde bu bölüm yer almaz.
 
 ### Seçerek geri yükleme ve birleştirme
 
@@ -81,11 +81,11 @@ Tam yedek önizlemesinde menü adına tıklayarak ayrıntıları aç. Yanındaki
 
 ## Tek bir ağacı taşıma
 
-Beş düzenleyici de tek ağaç içeren JSON dosyalarını ve eski Orbit FAB veya Stacked Rail menü yedeklerini açabilir. Orbit FAB ve Stacked Rail’de tam yedeğin üst düzeyindeki ağacı birleştirmek veya seçerek aktarmak için **Yalnızca bu ağacı aç** seçeneğini kullan.
+Altı düzenleyici de tek ağaç içeren JSON dosyalarını ve eski Orbit FAB veya Stacked Rail menü yedeklerini açabilir. Orbit FAB ve Stacked Rail’de tam yedeğin üst düzeyindeki ağacı birleştirmek veya seçerek aktarmak için **Yalnızca bu ağacı aç** seçeneğini kullan.
 
-1. **Menü yedeği** ekranında **Beş menüyü de dahil et** işaretini kaldır veya Orbit FAB ya da Stacked Rail’de aktarılacak öğeleri seç.
+1. **Menü yedeği** ekranında **Altı menüyü de dahil et** işaretini kaldır veya Orbit FAB ya da Stacked Rail’de aktarılacak öğeleri seç.
 2. Menüyü dışarı aktar. Diğer demoda **İçeri aktar** ile aynı dosyayı seç.
-3. Önizlemeyi ve profil eşleşmelerini kontrol et. Orbit FAB ve Stacked Rail’de **Değiştir** veya **Birleştir** seçeneklerini kullanabilirsin. Stack Dock, Aurora Loom ve Infinity Dock tek ağaç içeren dosyalar için yalnızca etkin ağacı değiştirir.
+3. Önizlemeyi ve profil eşleşmelerini kontrol et. Orbit FAB ve Stacked Rail’de **Değiştir** veya **Birleştir** seçeneklerini kullanabilirsin. Stack Dock, Aurora Loom, Infinity Dock ve Prism Gate tek ağaç içeren dosyalar için yalnızca etkin ağacı değiştirir.
 
 Dosyada `format: "menu-design"` ve `version: 1` alanları bulunur. Sıralı menü ağacı `menu.tree` içinde tutulur. Her öğenin kimliği, adı ve simgesi vardır. Kategorilerde `children`, bağlantılarda `url` alanı bulunur. `profileId`, `profiles` listesindeki bir profile işaret eder. Ortak profil bağlantıları korunur.
 
@@ -110,6 +110,12 @@ Geçişleri tek tek seçebilirsin. Örneğin **Yalnızca animasyonlar** seçene�
 - **Yalnızca bekleme süreleri** ekranda görünen giriş ve geri dönüş süreleriyle açık veya kapalı durumunu kopyalar. Hedeflerin animasyonları, profil bağlantıları ve animasyonları üst kategoriden devralma tercihleri korunur. Profilin veya üst kategorinin sürelerine dönmek için **Bağlı süreleri geri yükle** düğmesine bas.
 
 **Kopyala** düğmesine, ardından animasyon ekranında **Kaydet** düğmesine bas. Animasyon ekranında **İptal** dersen taslak silinir. Değişiklikler ilgili dock’un etkin menü ağacına uygulanır. Ayarlarını üst kategoriden devralan alt kategoriler de onu izler.
+
+## Prism Gate
+
+Kısayola tıkla veya kristalden hedefe doğru sürükle ve hedef aydınlandığında bırak. Dokunmatik ekranda parmağını hedefin üzerine kaydır. Geri dönmek için kristale dokun ya da **Esc** tuşuna bas. Ana menüde kristal geçidi açıp kapatır. Üstteki menü yolundan önceki seviyelere dönebilirsin. Yukarı ve aşağı oklarıyla kısayolları seçebilir, sağ ve sol oklarıyla sayfa değiştirebilirsin.
+
+Üstteki kontrollerle renk paletini değiştir veya hareketi durdur. **Menüyü düzenle** ile ağaç düzenleyicisini aç. Kısayolu bir kategorinin ortasına sürükleyerek içine taşı veya kenarına bırakarak sırala. **Menüm** ortak ağaca geçer. **Ortak menü** ile kişisel kısayollarına dönersin.
 
 ## Infinity Dock
 
@@ -277,6 +283,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Ortak biçimi, eski yedeklerle uyumluluğu ve çift yönlü aktarımı `node --test tests/menu-exchange.mjs` komutuyla kontrol edebilirsin. Pages iş akışı bu testleri her yayından önce çalıştırır.
 
-[`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, beş demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
+[`pages.yml`](.github/workflows/pages.yml) iş akışı `main` dalına her gönderimde galeriyi, altı demoyu, önizlemeleri ve [`CNAME`](CNAME) dosyasını GitHub Pages'e yayımlar. İş akışı [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml) üzerinden elle de başlatılabilir.
 
 Pages kaynağı **GitHub Actions**, özel alan adı **menu-design.oxog.dev** olarak ayarlanmıştır. DNS'teki `menu-design` CNAME kaydı `ersinkoc.github.io` hedefine gider. HTTPS zorunludur.

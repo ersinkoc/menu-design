@@ -2,20 +2,20 @@
 
 **English** · [Türkçe](README.tr.md)
 
-[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html) · [Infinity Dock](https://menu-design.oxog.dev/Infinity-Dock.html)
+[Open the demo gallery](https://menu-design.oxog.dev/) · [Orbit FAB](https://menu-design.oxog.dev/Orbit-FAB.html) · [Stacked Rail](https://menu-design.oxog.dev/Stacked-Rail.html) · [Stack Dock](https://menu-design.oxog.dev/Stack-Dock.html) · [Aurora Loom](https://menu-design.oxog.dev/Aurora-Loom.html) · [Infinity Dock](https://menu-design.oxog.dev/Infinity-Dock.html) · [Prism Gate](https://menu-design.oxog.dev/Prism-Gate.html)
 
-Try five ways to navigate a menu. Infinity Dock switches categories inside one row of icons. Aurora Loom draws glowing paths to your shortcuts. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
+Try six ways to navigate a menu. Prism Gate lets you steer a floating crystal toward a shortcut. Infinity Dock switches categories inside one row of icons. Aurora Loom draws glowing paths to your shortcuts. Stack Dock snaps to either edge and stacks categories as cards. Orbit FAB arranges shortcuts around a movable button. Stacked Rail keeps earlier menu levels within reach as you explore a sidebar.
 
 Each demo is a standalone HTML file with its own CSS, JavaScript, and icons. The gallery and demos open in English by default. Choose Turkish or German in the upper-right corner and the site remembers your preference.
 
-Use the top bar to switch between **Orbit FAB**, **Stacked Rail**, **Stack Dock**, **Aurora Loom** and **Infinity Dock**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
+Use the top bar to switch between **Orbit FAB**, **Stacked Rail**, **Stack Dock**, **Aurora Loom**, **Infinity Dock** and **Prism Gate**. The highlighted tab marks the current demo. Select **Home** to return to the gallery.
 
-Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. All five demos remember your choice.
+Click the small arrow below the bar to hide it. Hover over the tab at the top of the screen to preview the bar, then move away to hide it again. Click the pin to keep it open. On touchscreens, tap the tab to toggle the bar. All six demos remember your choice.
 
-| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) | [Infinity Dock](Infinity-Dock.html) |
-| --- | --- | --- | --- | --- |
-| [<img src="assets/orbit.jpg" width="305" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="165" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-en.png" width="172" alt="Stacked cards beside the dock">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-en.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) | [<img src="assets/infinity.jpg" width="240" alt="Infinity Dock">](https://menu-design.oxog.dev/Infinity-Dock.html) |
-| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |Light strands | Single-row dock |
+| [Orbit FAB](Orbit-FAB.html) | [Stacked Rail](Stacked-Rail.html) | [Stack Dock](Stack-Dock.html) | [Aurora Loom](Aurora-Loom.html) | [Infinity Dock](Infinity-Dock.html) | [Prism Gate](Prism-Gate.html) |
+| --- | --- | --- | --- | --- | --- |
+| [<img src="assets/orbit.jpg" width="305" alt="Shortcut icons orbiting a central button">](https://menu-design.oxog.dev/Orbit-FAB.html) | [<img src="assets/rail-en.png" width="165" alt="Three columns of icons beside the open Sales menu">](https://menu-design.oxog.dev/Stacked-Rail.html) | [<img src="assets/dock-en.png" width="172" alt="Stacked cards beside the dock">](https://menu-design.oxog.dev/Stack-Dock.html) | [<img src="assets/loom-en.jpg" width="240" alt="Aurora Loom">](https://menu-design.oxog.dev/Aurora-Loom.html) | [<img src="assets/infinity.jpg" width="240" alt="Infinity Dock">](https://menu-design.oxog.dev/Infinity-Dock.html) | [<img src="assets/prism.jpg" width="240" alt="Prism Gate">](https://menu-design.oxog.dev/Prism-Gate.html) |
+| Floating shortcut menu | Multilevel sidebar | Snap-to-edge cards |Light strands | Single-row dock | Crystal selector |
 
 ## Use a shared menu
 
@@ -46,7 +46,7 @@ Edit a link or category in any demo and open **Notification badge**. Choose **Co
 
 ### Live counters
 
-1. Edit a link in any of the five demos. Choose **Notification badge → API count**, enter the API URL and set the interval in seconds. The default is 60 seconds and the range is 5 to 86,400.
+1. Edit a link in any of the six demos. Choose **Notification badge → API count**, enter the API URL and set the interval in seconds. The default is 60 seconds and the range is 5 to 86,400.
 2. Leave **JSON field** empty for responses such as `8`, `{"count":8}` or `{"data":{"unread":8}}`. For `{"mail":{"unseen":8}}`, enter `mail.unseen`. Choose **Test API** to preview a single response.
 3. Check **Enable this API in this browser**, apply the link changes and save the menu. Polling pauses while the page is hidden. Zero hides the badge. A timeout or invalid response keeps the last valid count.
 
@@ -60,17 +60,17 @@ Under **API count → When the count rises**, choose an icon effect and a sound 
 
 The first successful response sets the baseline. Only a higher count triggers an alert. When a link sits inside a closed category, its visible automatic category badge can signal the increase. Shared menus coordinate playback so one tab plays the tone. Reduced motion suppresses the effect. Sounds are generated locally with Web Audio and may require a click or key press after opening the page.
 
-## Back up all five menus
+## Back up all six menus
 
-Open **Menu backup** from **Edit shortcuts** in Orbit FAB, **Rail settings** in Stacked Rail or **Edit menu** in Stack Dock, Aurora Loom or Infinity Dock. In Stack Dock you can also use the chain icon.
+Open **Menu backup** from **Edit shortcuts** in Orbit FAB, **Rail settings** in Stacked Rail or **Edit menu** in Stack Dock, Aurora Loom, Infinity Dock or Prism Gate. In Stack Dock you can also use the chain icon.
 
-1. Leave **Include all five menus** checked and select **Export**. The JSON file includes the current editor’s draft and the other demos’ last saved data from this browser profile and site. Save changes in other tabs first.
-2. Select **Import** in any of the five editors. Review the counts and expand **Category assignments** to check linked profiles.
-3. **Restore all five menus** replaces the five private trees, the current or previous shared tree, sharing mode, profiles and settings. The demos reload. Export the current state first if you need to keep a copy.
+1. Leave **Include all six menus** checked and select **Export**. The JSON file includes the current editor’s draft and the other demos’ last saved data from this browser profile and site. Save changes in other tabs first.
+2. Select **Import** in any of the six editors. Review the counts and expand **Category assignments** to check linked profiles.
+3. **Restore all six menus** replaces the six private trees, the current or previous shared tree, sharing mode, profiles and settings. The demos reload. Export the current state first if you need to keep a copy.
 
 The file includes Orbit FAB’s position, theme and effects, Stacked Rail’s animation and folding settings, Stack Dock’s layout, pins, animation profiles, per-category overrides and assignments for both trees. It also includes Aurora Loom’s palette and pause preference, Infinity Dock’s landscape, magnification, transition, speed, particles and motion preference, plus each demo’s menu source. Language and top bar preferences travel with it. **A full backup can contain private links from menus you are not viewing.** Clear the checkbox or use a selective export to share only one tree or a subset.
 
-The top level remains a version 1 `menu-design` document for the exported tree. Its optional `workspace` section names that tree in `source`, contains the remaining trees in `menus`, and stores the Dock library, assignments and layout in `stackDock`. Version 2 of this section adds the private trees for Aurora Loom and Infinity Dock and their settings in `auroraLoom` and `infinityDock`. Restoring a version 1 workspace leaves these two private trees and their visual preferences untouched. Single-tree exports and selections omit this section.
+The top level remains a version 1 `menu-design` document for the exported tree. Its optional `workspace` section names that tree in `source`, contains the remaining trees in `menus`, and stores the Dock library, assignments and layout in `stackDock`. Version 2 of this section adds the private trees for Aurora Loom and Infinity Dock and their settings in `auroraLoom` and `infinityDock`. Restoring a version 1 workspace leaves these two private trees and their visual preferences untouched. Version 3 adds the Prism Gate tree and its palette, pause and menu source settings in `prismGate`. Restoring a v1 or v2 backup leaves Prism Gate’s private data intact. Single-tree exports and selections omit this section.
 
 ### Restore a selection or merge
 
@@ -83,11 +83,11 @@ In the full backup preview, click a menu name to expand it. Its checkbox selects
 
 ## Transfer a single tree
 
-All five editors accept single-tree JSON files and older Orbit FAB or Stacked Rail menu backups. In Orbit FAB and Stacked Rail, **Open this tree only** opens the top-level tree from a complete backup for merging or selective import.
+All six editors accept single-tree JSON files and older Orbit FAB or Stacked Rail menu backups. In Orbit FAB and Stacked Rail, **Open this tree only** opens the top-level tree from a complete backup for merging or selective import.
 
-1. Open **Menu backup** and clear **Include all five menus**, or choose a selection in Orbit FAB or Stacked Rail.
+1. Open **Menu backup** and clear **Include all six menus**, or choose a selection in Orbit FAB or Stacked Rail.
 2. Export a file. In the destination demo, select **Import** and choose the file.
-3. Check the preview and profile assignments. Orbit FAB and Stacked Rail offer **Replace** and **Merge**. Stack Dock, Aurora Loom and Infinity Dock replace only the active tree for single-tree files.
+3. Check the preview and profile assignments. Orbit FAB and Stacked Rail offer **Replace** and **Merge**. Stack Dock, Aurora Loom, Infinity Dock and Prism Gate replace only the active tree for single-tree files.
 
 The file uses `format: "menu-design"` and `version: 1`. The ordered tree is in `menu.tree`. Each node has an ID, name and icon. Categories have `children` and links have `url`. A `profileId` points to an entry in `profiles`. Shared profiles stay linked.
 
@@ -112,6 +112,12 @@ Select the animation phases individually. To copy only the first two, choose **A
 - **Delays only** copies the displayed entry and return times and their on/off state. Targets keep their animations, profile links and animation inheritance. Use **Restore linked delays** to follow the profile or parent again.
 
 Choose **Copy**, then **Save** in the animation panel. **Cancel** in the animation panel discards the draft. The changes apply to the active tree in that dock. Children that inherit settings follow their parent.
+
+## Prism Gate
+
+Click a shortcut or drag from the floating crystal toward a target and release when it lights up. On a touchscreen, slide onto the target. Tap the crystal or press **Esc** to go back. At the main menu, the crystal closes or opens the gate. Use the breadcrumb trail to jump to an earlier level. Up and Down focus shortcuts, Left and Right switch pages.
+
+Choose a palette or pause the scene with the top controls. **Edit menu** opens the tree editor. Drag a shortcut to a folder or its edge to move or reorder it. **My menu** connects to the shared tree. **Shared menu** switches back to your private shortcuts.
 
 ## Infinity Dock
 
@@ -279,6 +285,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Run `node --test tests/menu-exchange.mjs` to check the shared format, backward compatibility, and round trips. The Pages workflow runs these tests before publishing.
 
-On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, all five demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
+On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) publishes the gallery, all six demos, the preview images, and the [`CNAME` file](CNAME). You can also run the workflow manually from [Actions](https://github.com/ersinkoc/menu-design/actions/workflows/pages.yml).
 
 GitHub Pages uses **GitHub Actions** as its deployment source and serves **menu-design.oxog.dev** over HTTPS. The DNS CNAME record for `menu-design` points to `ersinkoc.github.io`.

@@ -9,10 +9,10 @@ function demo(file, iconTable) {
   const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replaceAll('\r\n','\n');
   const code = html.match(/const MenuExchange=[\s\S]*?\/\/ End shared Menu Design JSON v1\./)[0];
   const sync = html.match(/function connectMenus\([\s\S]*?\/\/ End shared menu mode\./)?.[0];
-  const archive = html.match(/const MenuArchive=[\s\S]*?\/\/ End complete backup v2\./)[0];
+  const archive = html.match(/const MenuArchive=[\s\S]*?\/\/ End complete backup v3\./)[0];
   const factories = html.match(/function orbitExample\(\)[\s\S]*?\/\/ End shared menu mode\./)?.[0]
     ?? html.slice(html.indexOf('function orbitExample(){'),html.indexOf('function dockExample(icons)'));
-  const cards = html.slice(html.indexOf('function dockExample(icons)'),html.indexOf('// Complete backup v2.'));
+  const cards = html.slice(html.indexOf('function dockExample(icons)'),html.indexOf('// Complete backup v3.'));
   const icons = html.split('const ' + iconTable + '={')[1].split('\n};')[0];
   return {
     code, sync, archive,
@@ -26,6 +26,7 @@ const rail = demo('Stacked-Rail.html', 'paths');
 const dock = demo('Stack-Dock.html', 'paths');
 const loom = demo('Aurora-Loom.html','paths');
 const infinity = demo('Infinity-Dock.html','paths');
+const prism = demo('Prism-Gate.html','paths');
 const json = value => JSON.parse(JSON.stringify(value));
 const read = (demo, value) => json(demo.codec.read(json(value), demo.icons));
 
@@ -234,7 +235,7 @@ test('all standalone demos use the same portable menu contract and icons', () =>
   const treeOperations=operations.replaceAll('indexDockTree','indexMenuTree')
     .replaceAll('moveDockItem','moveMenuItem').replaceAll('writeDockMenu','writeMenuDocument')
     .split('// End Stack Dock tree operations.')[0];
-  for(const name of ['Aurora-Loom','Infinity-Dock']){
+  for(const name of ['Aurora-Loom','Infinity-Dock','Prism-Gate']){
     const html=readFileSync(new URL('../'+name+'.html',import.meta.url),'utf8').replaceAll('\r\n','\n');
     assert.ok(html.includes(dock.code));
     assert.ok(html.includes(treeOperations));
@@ -246,6 +247,7 @@ test('all standalone demos use the same portable menu contract and icons', () =>
   assert.equal(orbit.archive, dock.archive);
   assert.equal(orbit.archive, rail.archive);
   assert.equal(orbit.archive, loom.archive);
+  assert.equal(orbit.archive, prism.archive);
   assert.equal(orbit.archive, infinity.archive);
   assert.deepEqual(Object.keys(orbit.icons).sort(), Object.keys(dock.icons).sort());
   assert.equal(orbit.code, rail.code);
@@ -304,7 +306,7 @@ function archiveFixture() {
   return {file,storage,values,keys};
 }
 
-test('one file restores five private trees, sharing, layout, motion links and unused profiles in any demo',()=>{
+test('one file restores six private trees, sharing, layout, motion links and unused profiles in any demo',()=>{
   const {file}=archiveFixture();
   const {stackDock:sd}=file.workspace;
   assert.deepEqual(sd.layout.pins,['resources']);
@@ -313,7 +315,7 @@ test('one file restores five private trees, sharing, layout, motion links and un
   assert.ok(!sd.private.deleted);
   assert.equal(sd.profiles.length,2);
   assert.deepEqual(read(dock,file),read(rail,legacyRail));
-  for(const demo of [orbit,rail,dock,loom,infinity]){
+  for(const demo of [orbit,rail,dock,loom,infinity,prism]){
     const {storage,values,keys}=archiveFixture();
     values.clear();
     const {restore,snapshot,signature}=demo.backup;
@@ -346,7 +348,33 @@ test('a v1 workspace never overwrites newer private trees, display settings or s
   for(const [k,v] of Object.entries(existing))assert.equal(values.get(keys[k]),JSON.stringify(v));
 });
 
-test('editing a personal tree while sharing preserves all five trees, visuals and menu choices',()=>{
+test('Prism Gate round-trips in v3, restores selectively and survives a v2 restore',()=>{
+  const {storage,values,file,keys}=archiveFixture();
+  const {restore,snapshot,signature}=prism.backup;
+  const custom=read(prism,legacyRail);
+  storage.setItem(keys.prismMode,'true');
+  storage.setItem(keys.prismVisual,JSON.stringify({palette:2,paused:true}));
+  const full=json(snapshot(storage,prism.icons,'prism',custom,false));
+  assert.equal(full.workspace.source,'prism');
+  assert.deepEqual(full.workspace.prismGate,{palette:2,paused:true,privateOnly:true});
+  values.clear();
+  restore(storage,full,prism.icons,signature(storage));
+  assert.deepEqual(JSON.parse(values.get(keys.prism)),custom);
+  const older=json(file);
+  older.workspace.version=2;
+  delete older.workspace.menus.prism;
+  delete older.workspace.prismGate;
+  restore(storage,older,prism.icons,signature(storage));
+  assert.deepEqual(JSON.parse(values.get(keys.prism)),custom);
+  assert.deepEqual(JSON.parse(values.get(keys.prismVisual)),{palette:2,paused:true});
+  restore(storage,file,prism.icons,signature(storage),{mode:'replace',settings:[],
+    prism:{tree:false,profiles:[],settings:['palette']}});
+  assert.deepEqual(JSON.parse(values.get(keys.prismVisual)),{palette:0,paused:true});
+  assert.deepEqual(JSON.parse(values.get(keys.prism)),custom);
+  assert.equal(values.get(keys.prismMode),'true');
+});
+
+test('editing a personal tree while sharing preserves all six trees, visuals and menu choices',()=>{
   const {storage,values,keys}=archiveFixture();
   const {restore,snapshot,signature}=infinity.backup;
   storage.setItem(keys.loomMode,'true');
@@ -357,7 +385,7 @@ test('editing a personal tree while sharing preserves all five trees, visuals an
   const draft=read(infinity,legacyOrbit);
   draft.menu.tree[0].name='Unsaved folder';
   const file=json(snapshot(storage,infinity.icons,'infinity',draft,false));
-  assert.equal(file.workspace.version,2);
+  assert.equal(file.workspace.version,3);
   assert.equal(file.workspace.source,'infinity');
   assert.equal(file.menu.tree[0].name,'Unsaved folder');
   assert.ok(file.workspace.active);
@@ -473,7 +501,7 @@ test('partial copies round-trip and follow remapped profile IDs in selective res
   w.stackDock.shared.n2={dragOverride:'dock',animationOverride:animation};
   w.infinityMotion.shared.n1={animationOverride:json(w.infinityMotion.shared.root.settings)};
   w.infinityMotion.shared.n2={dragOverride:delays};
-  for(const demo of [orbit,rail,dock,loom,infinity]){
+  for(const demo of [orbit,rail,dock,loom,infinity,prism]){
     const parsed=demo.backup.unpack(file,demo.icons);
     assert.deepEqual(json(parsed.stackDock.shared.n1.dragOverride),delays);
     assert.deepEqual(json(parsed.stackDock.shared.n2.animationOverride),animation);
@@ -519,14 +547,14 @@ test('both new trees merge without overwriting local shortcuts and settings',()=
   assert.equal(plan(storage,file,infinity.icons,pick).changed.size,0);
 });
 
-test('badges aggregate once across nested categories and round-trip in all five demos',()=>{
+test('badges aggregate once across nested categories and round-trip in all six demos',()=>{
   const doc=read(loom,legacyRail);
   const [folder,other]=doc.menu.tree;
   const count={type:'count',color:'rose',pulse:true,value:80};
   folder.children[0].badge=count;
   folder.children[1].badge={...count,value:35};
   other.children[0].badge={type:'text',value:'Yeni',color:'green',pulse:false};
-  for(const demo of [orbit,rail,dock,loom,infinity]){
+  for(const demo of [orbit,rail,dock,loom,infinity,prism]){
     const root={children:doc.menu.tree};
     assert.equal(demo.codec.badgeFor(root).value,115);
     assert.equal(demo.codec.badgeFor(other).type,'dot');
@@ -553,7 +581,7 @@ test('per-link API settings and reset flags survive every menu and full backups'
     attention:'swing',sound:'chime',volume:42};
   link.badge=badge;
   folder.children[1].badge={type:'count',value:4,color:'rose',pulse:true,reset:true};
-  for(const demo of [orbit,rail,dock,loom,infinity]){
+  for(const demo of [orbit,rail,dock,loom,infinity,prism]){
     assert.deepEqual(read(demo,doc),doc);
     assert.equal(demo.codec.badgeFor(folder).value,4);
     const resolve=(_,b)=>b.type==='api'?{...b,type:'count',value:8}:b;
@@ -582,7 +610,7 @@ test('legacy API badges stay portable and each link keeps independent alert choi
   for(const [attention,sound] of [['off','bell'],['bounce','off'],['swing','drop'],['glow','sparkle'],['spin','chime']]){
     a.badge={...api,attention,sound,volume:15};
     b.badge=api;
-    for(const demo of [orbit,rail,dock,loom,infinity])assert.deepEqual(read(demo,doc),doc);
+    for(const demo of [orbit,rail,dock,loom,infinity,prism])assert.deepEqual(read(demo,doc),doc);
   }
 });
 
@@ -608,7 +636,7 @@ test('badge APIs accept zero, common JSON shapes and explicit own fields only',(
 
 test('live badges require local opt-in, poll on schedule and retain read state on errors', async()=>{
   const runtime=dockHtml.replaceAll('\r\n','\n').match(/async function fetchBadgeCount\([\s\S]*?function initBadgeEditor/)[0].split('function initBadgeEditor')[0];
-  for(const name of ['Orbit-FAB','Stacked-Rail','Aurora-Loom','Infinity-Dock']){
+  for(const name of ['Orbit-FAB','Stacked-Rail','Aurora-Loom','Infinity-Dock','Prism-Gate']){
     assert.ok(readFileSync(new URL('../'+name+'.html',import.meta.url),'utf8').replaceAll('\r\n','\n').includes(runtime));
   }
   const badge={type:'api',endpoint:'https://example.org/counter',interval:30,path:'',color:'blue',pulse:false,reset:true,
@@ -769,7 +797,7 @@ test('invalid motion data, missing trees and stale confirmations cannot change s
   const {restore,signature}=rail.backup;
   const before=signature(storage);
   for(const change of [
-    w=>{w.version=3},w=>{delete w.menus.orbit},w=>{w.menus.dock.menu.tree[0].icon='invalid'},
+    w=>{w.version=4},w=>{delete w.menus.prism},w=>{w.prismGate.palette=9},w=>{delete w.menus.orbit},w=>{w.menus.dock.menu.tree[0].icon='invalid'},
     w=>{delete w.menus.loom},w=>{delete w.menus.infinity},w=>{w.auroraLoom.palette=3},
     w=>{w.auroraLoom.paused='yes'},w=>{w.infinityDock.speed=3},w=>{w.infinityDock.zoom=0},
     w=>{w.infinityDock.sky=-1},w=>{w.infinityDock.motion='other'},w=>{w.infinityDock.privateOnly=null},
