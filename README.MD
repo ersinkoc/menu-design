@@ -117,7 +117,9 @@ Choose **Copy**, then **Save** in the animation panel. **Cancel** in the animati
 
 Click a shortcut or drag from the floating crystal toward a target and release when it lights up. On a touchscreen, slide onto the target. Tap the crystal or press **Esc** to go back. At the main menu, the crystal closes or opens the gate. Use the breadcrumb trail to jump to an earlier level. Up and Down focus shortcuts, Left and Right switch pages.
 
-Choose a palette or pause the scene with the top controls. **Edit menu** opens the tree editor. Drag a shortcut to a folder or its edge to move or reorder it. **My menu** connects to the shared tree. **Shared menu** switches back to your private shortcuts.
+Drag a card over the center of a category for **600 ms**. When the ring fills, the category opens. Keep holding to explore deeper, hover over the crystal to go back one level, or hover over a page arrow to change pages. Drop to save the move or press **Esc** to cancel. A quick drop on a category moves the card inside it. Drop near a card’s top or bottom edge to reorder.
+
+Choose a palette or pause the scene with the top controls. **Edit menu** opens the tree editor. **My menu** connects to the shared tree. **Shared menu** switches back to your private shortcuts.
 
 Open **Animations** with the lightning bolt. Pick a category and set the effect and speed (0.5×–2×) separately for **Opening**, **Closing**, **Enter category** and **Go back**. Each row has a preview and an **Off** option. All cards start together at their final positions. Enter uses the destination category and Back uses the one you leave. The minus and plus buttons close and reopen the current level.
 

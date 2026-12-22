@@ -115,7 +115,9 @@ Geçişleri tek tek seçebilirsin. Örneğin **Yalnızca animasyonlar** seçene�
 
 Kısayola tıkla veya kristalden hedefe doğru sürükle ve hedef aydınlandığında bırak. Dokunmatik ekranda parmağını hedefin üzerine kaydır. Geri dönmek için kristale dokun ya da **Esc** tuşuna bas. Ana menüde kristal geçidi açıp kapatır. Üstteki menü yolundan önceki seviyelere dönebilirsin. Yukarı ve aşağı oklarıyla kısayolları seçebilir, sağ ve sol oklarıyla sayfa değiştirebilirsin.
 
-Üstteki kontrollerle renk paletini değiştir veya hareketi durdur. **Menüyü düzenle** ile ağaç düzenleyicisini aç. Kısayolu bir kategorinin ortasına sürükleyerek içine taşı veya kenarına bırakarak sırala. **Menüm** ortak ağaca geçer. **Ortak menü** ile kişisel kısayollarına dönersin.
+Bir kartı sürükleyip kategorinin ortasında **600 ms** bekle. Halka dolunca kategori açılır. Kartı bırakmadan alt kategorilere girebilir, kristalin üzerinde bekleyerek bir üst seviyeye dönebilir veya sayfa oklarının üzerinde bekleyerek sayfa değiştirebilirsin. Taşımayı kaydetmek için kartı bırak, iptal etmek için **Esc** tuşuna bas. Kartı doğrudan bir kategorinin içine taşımak için ortasına, sırasını değiştirmek için başka bir kartın üst veya alt kenarına bırak.
+
+Üstteki kontrollerle renk paletini değiştir veya hareketi durdur. **Menüyü düzenle** ile ağaç düzenleyicisini aç. **Menüm** ortak ağaca geçer. **Ortak menü** ile kişisel kısayollarına dönersin.
 
 Şimşek simgesiyle **Animasyonlar** ekranını aç. Bir kategori seçip **Açılış**, **Kapanış**, **Alt kategoriye giriş** ve **Geri dönüş** için efektleri ve hızları (0,5×–2×) ayrı ayrı ayarla. Her satırda önizleme ve **Kapalı** seçeneği var. Kartlar aynı anda, son konumlarında belirir. Girişte hedef kategorinin, geri dönüşte çıktığın kategorinin ayarı kullanılır. Eksi ve artı düğmeleriyle bulunduğun seviyeyi kapatıp yeniden açabilirsin.
 

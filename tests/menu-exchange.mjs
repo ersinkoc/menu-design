@@ -1140,6 +1140,65 @@ test('drag hover visits nested folders and Back without moving the item until re
   assert.equal(indexDockTree(saved[1].menu.tree).get('one').parent,'group');
 });
 
+test('Prism Gate keeps a drag through nested categories and a single crystal return, saving only on drop',()=>{
+  const html=readFileSync(new URL('../Prism-Gate.html',import.meta.url),'utf8');
+  const treeOps=html.slice(html.indexOf('function indexMenuTree('),html.indexOf('function writeMenuDocument('));
+  const drag=html.slice(html.indexOf('let rayDrag='),html.indexOf("const motionBox=$('motionBox')"));
+  const tree=[{id:'one',url:'/'},{id:'group',children:[{id:'nested',children:[]}]}];
+  const timers=new Map(),saved=[],phases=[];
+  const noop=()=>{};
+  let hit;
+  function element(id){
+    return {
+      id,dataset:{id},style:{},lastChild:{},children:[],classList:{add:noop,remove:noop,toggle:noop},
+      addEventListener(name,fn){this[name]=fn},setAttribute:noop,removeAttribute:noop,append:noop,remove:noop,
+      closest(selector){return selector===(id==='core'?'#core':'.ray')?this:null},
+      getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})
+    };
+  }
+  const document={...element(),body:element(),elementFromPoint:()=>hit,createElement:element};
+  const branches={...element(),setPointerCapture:noop,hasPointerCapture:()=>false};
+  const core=element('core');
+  const env={document,branches,core,stage:element(),window:element(),$:element,innerWidth:600,stopped:true,
+    aim:null,shared:false,lastPrivate:null,privateKey:'local',localStorage:{},doc:{menu:{tree}},trail:[],page:0,
+    icon:noop,label:n=>n.id,t:s=>s,highlight:noop,gateHover:noop,showHint:noop,notifyUser:noop,
+    currentMotion:()=>({back:{}}),render(phase){phases.push(phase)},refreshTree:noop,
+    setTimeout(fn,ms){timers.set(fn,ms);return fn},clearTimeout:fn=>timers.delete(fn),
+    structuredClone,archive:{current:noop},writeMenuDocument(storage,key,original,next){saved.push(next);return true}
+  };
+  runInNewContext(treeOps+'\n'+drag,env);
+  const event={target:element('one'),pointerId:1,isPrimary:true,button:0,clientX:0,clientY:50};
+  function point(target,x,y=50){
+    hit=target;event.clientX=x;event.clientY=y;document.pointermove(event);
+  }
+  function dwell(target,x){
+    point(target,x);
+    assert.equal(timers.size,1);
+    const [[fn,wait]]=timers;
+    assert.equal(wait,600);timers.delete(fn);fn();
+    document.pointermove(event);
+    assert.equal(timers.size,0);
+  }
+  const group=element('group'),nested=element('nested');
+  branches.onpointerdown(event);
+  point(group,30);assert.equal(timers.size,1);
+  point(group,30,5);assert.equal(timers.size,0);
+  dwell(group,30);dwell(nested,90);dwell(core,60);
+  point(core,70);assert.equal(timers.size,0);
+  assert.deepEqual(phases,['enter','enter','back']);
+  assert.equal(env.trail.at(-1).node.id,'group');
+  document.pointercancel(event);
+  assert.equal(env.trail.length,0);
+  assert.equal(saved.length,0);
+  branches.onpointerdown(event);
+  dwell(group,30);dwell(nested,90);
+  assert.equal(saved.length,0);
+  document.pointerup(event);
+  assert.equal(saved.length,1);
+  assert.equal(indexDockTree(saved[0].menu.tree).get('one').parent,'nested');
+  assert.equal(indexDockTree(tree).get('one').parent,'root');
+});
+
 test('Stack Dock reorders siblings and reparents branches without losing IDs, settings or profiles',()=>{
   const doc=read(dock,legacyRail);
   const {tree}=doc.menu;
