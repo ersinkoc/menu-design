@@ -558,6 +558,28 @@ test('drag navigation delays restore independently and old backups keep the 600 
   }
 });
 
+test('Infinity Dock only reserves visible navigation controls and keeps the parent page after resizing',()=>{
+  const html=readFileSync(new URL('../Infinity-Dock.html',import.meta.url),'utf8');
+  const source=html.slice(html.indexOf('function pageSize('),html.indexOf('function sourceLabel('));
+  const tree=Array.from({length:8},(_,i)=>({id:i,children:Array(5).fill({})}));
+  const trail=[],stage={clientWidth:390,clientHeight:780};
+  const state={stage,trail,doc:{},rootItems:()=>tree,capacity:8,page:0,size:0,gap:0,rim:0,step:0,
+    currentItems:()=>trail.at(-1)?.node.children||tree,
+    pageCount:()=>Math.max(1,Math.ceil(state.currentItems().length/state.capacity)),
+    clamp:(n,min,max)=>Math.max(min,Math.min(max,n))};
+  const fit=runInNewContext(source+'\ndimensions',state);
+  fit();
+  assert.equal(state.capacity,5);
+  trail.push({node:tree[4],page:0});fit();
+  assert.equal(state.pageCount(),1);
+  stage.clientWidth=320;fit(true);
+  assert.equal(trail[0].page,1);
+  assert.equal(state.pageCount(),2);
+  stage.clientWidth=1200;fit(true);
+  assert.equal(trail[0].page,0);
+  assert.equal(state.pageCount(),1);
+});
+
 test('Infinity Dock migrates legacy preferences to four independent timings',()=>{
   const {file}=archiveFixture();
   const w=file.workspace;

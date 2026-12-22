@@ -131,6 +131,8 @@ Copied transitions are independent. Unchecked transitions keep their settings an
 
 ## Infinity Dock
 
+Use the sun, aurora or moon button beside **Edit menu** to cycle through three landscapes. The dock remembers your choice. Hover over a folder to see its item count. The light follows the active icon, and the illustrations respond individually. Try the compass on **Explore**. All three scenes are embedded for offline use.
+
 Drag an icon to a highlighted gap to reorder it. Drop on a folder to move inside, on **Back** to move up one level or on **Home** to move to the root. Hold over a page arrow to change pages while dragging.
 
 To browse while dragging, hold over the center of a folder. A small ring shows the wait. Keep holding the item and move to another folder to go deeper, or hover over **Back** to go up one level. Release to place the item in the open folder. **Esc** cancels and restores the original view. Only the drop changes the shared menu.

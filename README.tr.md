@@ -129,6 +129,8 @@ Kopyalanan geçişler bağımsızdır. İşaretlemediğin geçişler mevcut ayar
 
 ## Infinity Dock
 
+**Menüyü düzenle** düğmesinin yanındaki güneş, kutup ışıkları veya ay simgesiyle üç manzara arasında geçiş yapabilirsin. Dock son seçimini hatırlar. Bir kategorinin üzerine geldiğinde içindeki öğe sayısı görünür. Işık seçtiğin simgeyi izler ve her çizim farklı hareket eder. **Keşif** simgesindeki pusulayı dene. Üç manzara da çevrimdışı kullanım için HTML dosyasına gömülüdür.
+
 Bir simgeyi sürükleyip ışıklı çizginin olduğu yere bırakarak sırayı değiştir. Kategorinin ortasına bıraktığında öğe içine taşınır. **Geri** simgesine bırakırsan bir üst menüye, **Ana menü** simgesine bırakırsan en başa taşınır. Sürüklerken sayfa okunun üzerinde bekleyerek sayfa değiştirebilirsin.
 
 Sürükleme sırasında bir kategorinin ortasında bekle. Küçük halka dolunca kategori açılır. Öğeyi bırakmadan başka bir kategorinin üzerine geçerek daha derine inebilir veya **Geri** simgesinde bekleyerek bir üst menüye dönebilirsin. Öğeyi açık kategoriye yerleştirmek için bırak. **Esc** işlemi iptal eder ve başlangıçtaki görünüme döndürür. Ortak menü yalnızca öğeyi bıraktığında değişir.
