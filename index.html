@@ -129,7 +129,7 @@ footer svg{width:16px}
    <div class="image"><img src="assets/infinity.jpg" width="1000" height="600" alt=""></div>
    <div class="text">
     <div class="title"><h2>Infinity Dock</h2><span class="open"><span data-text="open">Open demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-    <p data-text="infinity">Move closer to magnify icons. Each category opens in the same dock. Use the first icon to go back.</p>
+    <p data-text="infinity">Hover over the glass dock to animate its icons. Switch between sunset, aurora and moonlight with the sky button.</p>
    </div>
   </a>
   <a class="demo" href="Prism-Gate.html">
@@ -141,7 +141,7 @@ footer svg{width:16px}
   </a>
  </div>
 </main>
-<footer><span>HTML · CSS · JavaScript</span><a id="guide" href="https://github.com/ersinkoc/menu-design/blob/main/README.MD"><span data-text="guide">User guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer><span>HTML · CSS · JavaScript</span><!-- pages-revision --><a id="guide" href="https://github.com/ersinkoc/menu-design/blob/main/README.MD"><span data-text="guide">User guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 <script>
 const picker=document.querySelector('#language');
 const labels={
@@ -149,7 +149,7 @@ const labels={
  tr:{"title":"Menü tasarımları",
      "intro":"Kısayollarında gezinmenin altı farklı yolunu dene.",
      "prism":"Kristali bir kısayola doğru sürükleyip bırak. Geri dönmek için kristale dokun.",
-     "infinity":"Yaklaştıkça simgeler büyür. Her kategori aynı dock içinde açılır. İlk simgeyle önceki menüye dön.",
+     "infinity":"Cam dock’taki simgeler yaklaştıkça hareket eder. Manzara düğmesiyle gün batımı, kutup ışıkları ve ay ışığı arasında geçiş yap.",
      "loom":"Işıklı dalları takip ederek kısayollarına ulaş. Renkleri değiştir, ortak menüyü keşfet ve merkeze dokunarak geri dön.",
      "dock":"Menüyü sağ veya sol kenara sürükle. Kategorileri üst üste aç, favorilerini sabitle ve tek tıkla önceki kartlara dön.",
      "open":"Demoyu aç",
@@ -158,7 +158,7 @@ const labels={
      "guide":"Kullanım kılavuzu"},
  de:{title:'Menüdesigns',intro:'Entdecke sechs Wege zu deinen Verknüpfungen.',open:'Demo öffnen',guide:'Anleitung',
      prism:'Ziehe den Kristall zu einem Ziel und lasse los. Tippe zum Zurückgehen auf den Kristall.',
-     infinity:'Beim Annähern wachsen die Symbole. Öffne Kategorien direkt im Dock und gehe mit dem ersten Symbol zurück.',
+     infinity:'Bewege die Maus über das Glasdock, um die Symbole zu animieren. Wechsle zwischen Sonnenuntergang, Polarlichtern und Mondlicht.',
      loom:'Folge leuchtenden Fäden zu deinen Links. Wechsle die Farben, erkunde das gemeinsame Menü und tippe auf die Mitte, um zurückzukehren.',
      dock:'Ziehe das Menü an den linken oder rechten Rand. Öffne Kategorien als Karten, hefte Favoriten an und springe mit einem Klick zurück.',
      orbit:'Verschiebe die mittlere Schaltfläche und ziehe Symbole in Kategorien. Wähle für jede Kategorie Drehtempo und Lichteffekte.',
@@ -171,9 +171,12 @@ function display(lang){
  document.title=labels[lang].title+' · Menu Design';
  document.querySelector('#guide').href='https://github.com/ersinkoc/menu-design/blob/main/'+(lang==='tr'?'README.tr.md':'README.MD');
  document.querySelector('#code').textContent=lang.toUpperCase();
- document.querySelector('#preview').src='assets/rail-'+lang+'.png';
- document.querySelector('#dockPreview').src='assets/dock-'+lang+'.png';
- document.querySelector('#loomPreview').src='assets/loom-'+lang+'.jpg';
+ // Switch the language without dropping the release query on Pages.
+ for(const img of document.querySelectorAll('.gallery img[id]')){
+  const src=img.getAttribute('src');
+  const next=src.replace(/-(en|tr|de)\./,'-'+lang+'.');
+  if(next!==src)img.setAttribute('src',next);
+ }
  document.querySelectorAll('[data-text]').forEach(el=>el.textContent=labels[lang][el.dataset.text]);
 }
 const key='menu-samples.language';
